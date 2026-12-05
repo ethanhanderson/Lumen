@@ -1,0 +1,12 @@
+{
+  "assets" : "assets",
+  "categories" : [
+    "categories/social/category.json"
+  ],
+  "id" : "ncbf-brand",
+  "name" : "Brand Assets",
+  "order" : 0,
+  "schemaVersion" : 1,
+  "summary" : "Social banners.",
+  "symbol" : "building.columns"
+}

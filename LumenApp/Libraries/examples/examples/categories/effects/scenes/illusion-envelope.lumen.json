@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "illusion-envelope",
+  "meta": {
+    "name": "Envelope Warp",
+    "summary": "Warp envelope with halation.",
+    "kind": "still",
+    "tags": [
+      "warp",
+      "halation"
+    ]
+  },
+  "canvas": {
+    "background": "#131313",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 1200,
+    "toneMapping": "linear",
+    "width": 964
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "bg",
+            "props": {
+              "color": "#131313"
+            },
+            "type": "SolidColor"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "ill-word",
+                    "props": {
+                      "center": {
+                        "x": 0.519,
+                        "y": 0.461
+                      },
+                      "color": "#f8eba0",
+                      "fontFamily": "SFCompactRounded-Heavy",
+                      "fontSize": 0.143,
+                      "fontWeight": 400,
+                      "letterSpacing": 0,
+                      "text": "ILLUSION"
+                    },
+                    "type": "Text"
+                  }
+                ],
+                "id": "ill-warp",
+                "props": {
+                  "bottom": [
+                    0.1015,
+                    0.04,
+                    -0.0105,
+                    0.034,
+                    0.0265,
+                    0.1105,
+                    0.2015,
+                    0.2855
+                  ],
+                  "bottomShift": [
+                    0.0,
+                    -0.0535,
+                    -0.0135,
+                    0.002,
+                    -0.074,
+                    -0.0535,
+                    0.0135,
+                    0.031
+                  ],
+                  "center": {
+                    "x": 0.519,
+                    "y": 0.461
+                  },
+                  "flow": {
+                    "amount": 7,
+                    "octaves": 1,
+                    "scale": 110,
+                    "seed": 3,
+                    "stretch": 0.6,
+                    "x": 1,
+                    "y": 0.2
+                  },
+                  "height": 0.321,
+                  "pulls": [
+                    {
+                      "dx": 22,
+                      "dy": 8,
+                      "radius": 0.04,
+                      "x": 0.235,
+                      "y": 0.6
+                    }
+                  ],
+                  "stretch": 3.29,
+                  "style": "none",
+                  "top": [
+                    -0.56,
+                    -0.5524,
+                    -0.4287,
+                    -0.24,
+                    -0.07,
+                    0.0293,
+                    -0.0203,
+                    -0.2867
+                  ],
+                  "topShift": [
+                    -0.02,
+                    -0.0231,
+                    -0.14,
+                    -0.1756,
+                    -0.2044,
+                    -0.22,
+                    -0.1,
+                    0.05
+                  ],
+                  "width": 0.747
+                },
+                "type": "Warp"
+              }
+            ],
+            "id": "ill-glow",
+            "props": {
+              "color": "#ff2456",
+              "intensity": 1.7,
+              "nearAmount": 0.5,
+              "nearColor": "#ff7a30",
+              "placement": "over",
+              "size": 11,
+              "softness": 8,
+              "tail": 0.06
+            },
+            "type": "Halation"
+          }
+        ],
+        "id": "g",
+        "type": "Group"
+      }
+    ],
+    "id": "ill-grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "sharpness": 0.3,
+      "strength": 0.9
+    },
+    "type": "FilmGrain"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

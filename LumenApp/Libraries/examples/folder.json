@@ -1,0 +1,8 @@
+{
+  "id" : "examples",
+  "name" : "Examples",
+  "order" : 10,
+  "schemaVersion" : 1,
+  "summary" : "Engine feature demos.",
+  "symbol" : "sparkles"
+}

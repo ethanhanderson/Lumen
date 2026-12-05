@@ -1,0 +1,131 @@
+{
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "canvas": {
+    "background": "#f2f1ed",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 4,
+    "fps": 24,
+    "height": 1308,
+    "toneMapping": "linear",
+    "width": 736
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  },
+  "id": "nature-is-beatiful",
+  "root": {
+    "children": [
+      {
+        "id": "paper",
+        "props": {
+          "color": "#f2f1ed"
+        },
+        "type": "SolidColor"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "title-0",
+                "props": {
+                  "anchorX": "left",
+                  "baseline": true,
+                  "center": {
+                    "x": 0.0299,
+                    "y": 0.0673
+                  },
+                  "color": "#1c1c1c",
+                  "fontFamily": "HelveticaNeue-Bold",
+                  "fontSize": 0.109,
+                  "fontWeight": 400,
+                  "letterSpacing": -0.04,
+                  "text": "nature",
+                  "textAlign": "left"
+                },
+                "type": "Text"
+              },
+              {
+                "id": "title-1",
+                "props": {
+                  "anchorX": "left",
+                  "baseline": true,
+                  "center": {
+                    "x": 0.6182,
+                    "y": 0.2156
+                  },
+                  "color": "#1c1c1c",
+                  "fontFamily": "HelveticaNeue-Bold",
+                  "fontSize": 0.109,
+                  "fontWeight": 400,
+                  "letterSpacing": -0.04,
+                  "text": "is",
+                  "textAlign": "left"
+                },
+                "type": "Text"
+              },
+              {
+                "id": "title-2",
+                "props": {
+                  "anchorX": "left",
+                  "baseline": true,
+                  "center": {
+                    "x": 0.0951,
+                    "y": 0.3976
+                  },
+                  "color": "#1c1c1c",
+                  "fontFamily": "HelveticaNeue-Bold",
+                  "fontSize": 0.109,
+                  "fontWeight": 400,
+                  "letterSpacing": -0.04,
+                  "text": "beatiful",
+                  "textAlign": "left"
+                },
+                "type": "Text"
+              }
+            ],
+            "id": "title",
+            "props": {},
+            "type": "Group"
+          }
+        ],
+        "id": "title-ink",
+        "props": {
+          "animated": true,
+          "bleed": 0,
+          "dropout": 0,
+          "feather": 0.3,
+          "fps": 12,
+          "grain": 0.35,
+          "grainChroma": 0,
+          "grainColor": "#1c1c1c",
+          "grainSize": 1.2,
+          "grainSmooth": 1,
+          "mottle": 0.25,
+          "mottleScale": 2,
+          "roughness": 1.0,
+          "roughnessScale": 1.4,
+          "seed": 0,
+          "softness": 1.3,
+          "spread": 0,
+          "weight": 0.5
+        },
+        "type": "TextTexture"
+      }
+    ],
+    "id": "page",
+    "props": {},
+    "type": "Group"
+  },
+  "schemaVersion": 1
+}

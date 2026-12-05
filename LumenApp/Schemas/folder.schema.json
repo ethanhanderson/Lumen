@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumen.local/schemas/folder.schema.json",
+  "title": "Lumen folder of design files (Libraries/<folder id>/folder.json)",
+  "description": "Decoded by LumenComponents.FolderManifest. A folder only groups libraries: each child directory with a library.json is a library in it. It is not part of a scene address (<library>/<scene>) or a page key (<library>/<category>). Name the directory by the folder id.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "summary": { "type": "string" },
+    "symbol": { "type": "string", "description": "SF Symbol name" },
+    "order": { "type": "integer", "description": "Sidebar position: lower comes first." }
+  },
+  "additionalProperties": false
+}

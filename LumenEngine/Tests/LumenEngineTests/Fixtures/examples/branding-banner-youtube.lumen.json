@@ -1,0 +1,68 @@
+{
+  "assets": {
+    "fonts": {
+      "display": "NCBF Display"
+    },
+    "photos": {},
+    "sdf": {}
+  },
+  "canvas": {
+    "background": "#F2EFE7",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 30,
+    "height": 1440,
+    "toneMapping": "neutral",
+    "width": 2560
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": false
+    }
+  },
+  "id": "branding-banner-youtube",
+  "root": {
+    "children": [
+      {
+        "id": "plaster-field",
+        "props": {
+          "color": "#F2EFE7"
+        },
+        "type": "SolidColor"
+      },
+      {
+        "children": [
+          {
+            "props": {
+              "color": "#6B5B8E"
+            },
+            "type": "SolidColor"
+          }
+        ],
+        "id": "mark-lettermark",
+        "props": {
+          "blur": 20,
+          "center": {
+            "x": 0.5,
+            "y": 0.42
+          },
+          "refraction": 0.2,
+          "scale": 0.8,
+          "shape": {
+            "bevel": 0.02,
+            "depth": 0.5,
+            "type": "svgExtrude3D"
+          }
+        },
+        "type": "Glass"
+      }
+    ],
+    "id": "youtube-banner",
+    "type": "Group"
+  },
+  "schemaVersion": 1
+}

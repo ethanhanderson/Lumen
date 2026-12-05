@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xcodebuild -list:*)",
+      "Bash(xcodebuild -project LumenApp/Lumen.xcodeproj:*)",
+      "Bash(xcodebuild -project Lumen.xcodeproj:*)",
+      "Bash(swift build:*)",
+      "Bash(swift test:*)",
+      "Bash(swift run:*)",
+      "Bash(swift package:*)"
+    ]
+  }
+}

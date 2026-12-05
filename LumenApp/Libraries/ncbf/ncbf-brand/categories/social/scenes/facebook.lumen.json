@@ -1,0 +1,455 @@
+{
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 315,
+    "toneMapping" : "linear",
+    "width" : 851
+  },
+  "export" : {
+
+  },
+  "id" : "facebook",
+  "meta" : {
+    "kind" : "still",
+    "name" : "Facebook Cover",
+    "summary" : "Facebook page cover, 851 x 315.",
+    "tags" : [
+      "social",
+      "banner",
+      "ncbf"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+
+                                        ],
+                                        "id" : "facebook-ground",
+                                        "props" : {
+                                          "color" : "#6B5B8E"
+                                        },
+                                        "type" : "SolidColor"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "facebook-photo",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : -0.2002645502645502
+                                              },
+                                              "url" : "rolling-grassy-hills.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "facebook-lens",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.5,
+                                            "y" : 0.5
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : 0,
+                                          "lensCircle" : 0,
+                                          "mask" : {
+                                            "placement" : {
+                                              "grow" : 1.08,
+                                              "mode" : "ink",
+                                              "rotation" : 0
+                                            },
+                                            "source" : {
+                                              "svg" : "<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\">\n  <polygon points=\"334.18 149.29 250 50 165.82 149.29 50 202.79 113.8 317.65 126.39 450 250 421.69 373.61 450 386.2 317.65 450 202.79 334.18 149.29\"/>\n</svg>"
+                                            },
+                                            "type" : "alpha"
+                                          },
+                                          "noise" : 0,
+                                          "perspective" : 0,
+                                          "spread" : 0.4,
+                                          "swirl" : 0.12
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "facebook-plate",
+                                    "props" : {
+
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "filters" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "facebook-glass-0-saturation",
+                                    "props" : {
+                                      "intensity" : 0.86
+                                    },
+                                    "type" : "Saturation"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "facebook-glass-0-vibrance",
+                                    "props" : {
+                                      "intensity" : -0.18
+                                    },
+                                    "type" : "Vibrance"
+                                  }
+                                ],
+                                "id" : "facebook-glass-0",
+                                "props" : {
+                                  "aberration" : 0,
+                                  "blur" : 10,
+                                  "center" : {
+                                    "x" : 0.041128084606345476,
+                                    "y" : 0.20634922996399893
+                                  },
+                                  "cutout" : false,
+                                  "darken" : 0.55,
+                                  "edgeSoftness" : 0.16,
+                                  "fresnel" : 0.05,
+                                  "fresnelSoftness" : 0.18,
+                                  "highlight" : 0.04,
+                                  "innerZoom" : 1,
+                                  "refraction" : 0.2,
+                                  "rotation" : 346,
+                                  "scale" : 1.5476190476190477,
+                                  "shape" : {
+                                    "bevel" : 0.02,
+                                    "depth" : 0.5,
+                                    "rotX" : -3,
+                                    "rotY" : -7,
+                                    "rotZ" : -0.1,
+                                    "type" : "svgExtrude3D"
+                                  },
+                                  "shapeSdfUrl" : "55.svg",
+                                  "shapeType" : "svgExtrude3D",
+                                  "thickness" : 0.45,
+                                  "tintColor" : "#853732",
+                                  "tintIntensity" : 0.65,
+                                  "tintPreserveLuminosity" : true
+                                },
+                                "type" : "Glass"
+                              }
+                            ],
+                            "filters" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "facebook-glass-1-saturation",
+                                "props" : {
+                                  "intensity" : 0.86
+                                },
+                                "type" : "Saturation"
+                              },
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "facebook-glass-1-vibrance",
+                                "props" : {
+                                  "intensity" : -0.18
+                                },
+                                "type" : "Vibrance"
+                              }
+                            ],
+                            "id" : "facebook-glass-1",
+                            "props" : {
+                              "aberration" : 0,
+                              "blur" : 10,
+                              "center" : {
+                                "x" : 0.19682528324783036,
+                                "y" : 0.7063438522826895
+                              },
+                              "cutout" : false,
+                              "darken" : 0.55,
+                              "edgeSoftness" : 0.16,
+                              "fresnel" : 0.05,
+                              "fresnelSoftness" : 0.18,
+                              "highlight" : 0.04,
+                              "innerZoom" : 1,
+                              "refraction" : 0.2,
+                              "rotation" : 22,
+                              "scale" : 0.5357009209833622,
+                              "shape" : {
+                                "bevel" : 0.02,
+                                "depth" : 0.5,
+                                "rotX" : 3,
+                                "rotY" : -5,
+                                "rotZ" : -0.1,
+                                "type" : "svgExtrude3D"
+                              },
+                              "shapeSdfUrl" : "92.svg",
+                              "shapeType" : "svgExtrude3D",
+                              "thickness" : 0.45,
+                              "tintColor" : "#E8DCC8",
+                              "tintIntensity" : 0.65,
+                              "tintPreserveLuminosity" : true
+                            },
+                            "type" : "Glass"
+                          }
+                        ],
+                        "filters" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "facebook-glass-2-saturation",
+                            "props" : {
+                              "intensity" : 0.86
+                            },
+                            "type" : "Saturation"
+                          },
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "facebook-glass-2-vibrance",
+                            "props" : {
+                              "intensity" : -0.18
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "facebook-glass-2",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 0.9048178570811249,
+                            "y" : 0.6656714689918429
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 10,
+                          "scale" : 1.507936622982942,
+                          "shape" : {
+                            "bevel" : 0.02,
+                            "depth" : 0.5,
+                            "rotX" : 2,
+                            "rotY" : 7,
+                            "rotZ" : -0.1,
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "101.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.45,
+                          "tintColor" : "#425D75",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
+                      }
+                    ],
+                    "filters" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "facebook-glass-3-saturation",
+                        "props" : {
+                          "intensity" : 0.86
+                        },
+                        "type" : "Saturation"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "facebook-glass-3-vibrance",
+                        "props" : {
+                          "intensity" : -0.18
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "facebook-glass-3",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 0.7285528772887528,
+                        "y" : 0.7142809623817484
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 344,
+                      "scale" : 0.4761785601010205,
+                      "shape" : {
+                        "bevel" : 0.02,
+                        "depth" : 0.5,
+                        "rotX" : 3,
+                        "rotY" : 4,
+                        "rotZ" : -0.1,
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "52.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.45,
+                      "tintColor" : "#4A6B63",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "facebook-title",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.324291,
+                            "y" : 0.464993
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.178865,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.028,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "facebook-subtitle",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.310171,
+                            "y" : 0.674384
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.157401,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.018,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "facebook-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "facebook-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "facebook-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 0.5,
+              "strength" : 2.52
+            },
+            "type" : "FilmGrain"
+          }
+        ],
+        "id" : "facebook-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
+      }
+    ],
+    "id" : "facebook-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

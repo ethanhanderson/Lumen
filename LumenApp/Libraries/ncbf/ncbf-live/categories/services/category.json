@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "services",
+  "name": "Services",
+  "summary": "Service slides",
+  "symbol": "book.closed",
+  "media": "video",
+  "scenes": [
+    "scenes/service.lumen.json",
+    "scenes/logo.lumen.json",
+    "scenes/supper.lumen.json",
+    "scenes/sharing.lumen.json",
+    "scenes/break.lumen.json",
+    "scenes/teaching-start.lumen.json"
+  ]
+}

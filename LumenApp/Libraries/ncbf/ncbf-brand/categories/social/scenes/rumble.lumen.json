@@ -1,0 +1,455 @@
+{
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 600,
+    "toneMapping" : "linear",
+    "width" : 3600
+  },
+  "export" : {
+
+  },
+  "id" : "rumble",
+  "meta" : {
+    "kind" : "still",
+    "name" : "Rumble Banner",
+    "summary" : "Rumble channel backsplash, 3600 x 600.",
+    "tags" : [
+      "social",
+      "banner",
+      "ncbf"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+
+                                        ],
+                                        "id" : "rumble-ground",
+                                        "props" : {
+                                          "color" : "#853732"
+                                        },
+                                        "type" : "SolidColor"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "rumble-photo",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : -0.17862903225806467
+                                              },
+                                              "url" : "golden-rolling-hill.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "rumble-lens",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.5,
+                                            "y" : 0.5
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : 0,
+                                          "lensCircle" : 0,
+                                          "mask" : {
+                                            "placement" : {
+                                              "grow" : 1.08,
+                                              "mode" : "ink",
+                                              "rotation" : 0
+                                            },
+                                            "source" : {
+                                              "svg" : "<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\">\n  <path d=\"M50,225v225h200c0-124.26-89.54-225-200-225Z\"/>\n  <path d=\"M250,450h200v-225c-110.46,0-200,100.74-200,225Z\"/>\n  <path d=\"M250,50H50c0,124.26,89.54,225,200,225s200-100.74,200-225h-200Z\"/>\n</svg>"
+                                            },
+                                            "type" : "alpha"
+                                          },
+                                          "noise" : 0,
+                                          "perspective" : 0,
+                                          "spread" : 0.4,
+                                          "swirl" : 0.12
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "rumble-plate",
+                                    "props" : {
+
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "filters" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "rumble-glass-0-saturation",
+                                    "props" : {
+                                      "intensity" : 0.9
+                                    },
+                                    "type" : "Saturation"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "rumble-glass-0-vibrance",
+                                    "props" : {
+                                      "intensity" : -0.14
+                                    },
+                                    "type" : "Vibrance"
+                                  }
+                                ],
+                                "id" : "rumble-glass-0",
+                                "props" : {
+                                  "aberration" : 0,
+                                  "blur" : 10,
+                                  "center" : {
+                                    "x" : 0.038883758724611826,
+                                    "y" : 0.30002836978884895
+                                  },
+                                  "cutout" : false,
+                                  "darken" : 0.55,
+                                  "edgeSoftness" : 0.16,
+                                  "fresnel" : 0.05,
+                                  "fresnelSoftness" : 0.18,
+                                  "highlight" : 0.04,
+                                  "innerZoom" : 1,
+                                  "refraction" : 0.2,
+                                  "rotation" : 346,
+                                  "scale" : 1.5416604328407586,
+                                  "shape" : {
+                                    "bevel" : 0.02,
+                                    "depth" : 0.5,
+                                    "rotX" : -2,
+                                    "rotY" : -7,
+                                    "rotZ" : -0.1,
+                                    "type" : "svgExtrude3D"
+                                  },
+                                  "shapeSdfUrl" : "37.svg",
+                                  "shapeType" : "svgExtrude3D",
+                                  "thickness" : 0.45,
+                                  "tintColor" : "#6B5B8E",
+                                  "tintIntensity" : 0.65,
+                                  "tintPreserveLuminosity" : true
+                                },
+                                "type" : "Glass"
+                              }
+                            ],
+                            "filters" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "rumble-glass-1-saturation",
+                                "props" : {
+                                  "intensity" : 0.9
+                                },
+                                "type" : "Saturation"
+                              },
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "rumble-glass-1-vibrance",
+                                "props" : {
+                                  "intensity" : -0.14
+                                },
+                                "type" : "Vibrance"
+                              }
+                            ],
+                            "id" : "rumble-glass-1",
+                            "props" : {
+                              "aberration" : 0,
+                              "blur" : 10,
+                              "center" : {
+                                "x" : 0.11249920062899901,
+                                "y" : 0.7083285517299678
+                              },
+                              "cutout" : false,
+                              "darken" : 0.55,
+                              "edgeSoftness" : 0.16,
+                              "fresnel" : 0.05,
+                              "fresnelSoftness" : 0.18,
+                              "highlight" : 0.04,
+                              "innerZoom" : 1,
+                              "refraction" : 0.2,
+                              "rotation" : 18,
+                              "scale" : 0.4791546761016519,
+                              "shape" : {
+                                "bevel" : 0.02,
+                                "depth" : 0.5,
+                                "rotX" : 3,
+                                "rotY" : -6,
+                                "rotZ" : -0.1,
+                                "type" : "svgExtrude3D"
+                              },
+                              "shapeSdfUrl" : "52.svg",
+                              "shapeType" : "svgExtrude3D",
+                              "thickness" : 0.45,
+                              "tintColor" : "#4A6B63",
+                              "tintIntensity" : 0.65,
+                              "tintPreserveLuminosity" : true
+                            },
+                            "type" : "Glass"
+                          }
+                        ],
+                        "filters" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "rumble-glass-2-saturation",
+                            "props" : {
+                              "intensity" : 0.9
+                            },
+                            "type" : "Saturation"
+                          },
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "rumble-glass-2-vibrance",
+                            "props" : {
+                              "intensity" : -0.14
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "rumble-glass-2",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 0.9694444444444444,
+                            "y" : 0.85
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 12,
+                          "scale" : 1.4583333333333333,
+                          "shape" : {
+                            "bevel" : 0.02,
+                            "depth" : 0.5,
+                            "rotX" : 4,
+                            "rotY" : 7,
+                            "rotZ" : -0.1,
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "96.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.45,
+                          "tintColor" : "#B8873A",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
+                      }
+                    ],
+                    "filters" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "rumble-glass-3-saturation",
+                        "props" : {
+                          "intensity" : 0.9
+                        },
+                        "type" : "Saturation"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "rumble-glass-3-vibrance",
+                        "props" : {
+                          "intensity" : -0.14
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "rumble-glass-3",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 0.9041666666666667,
+                        "y" : 0.20833333333333334
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 342,
+                      "scale" : 0.3958333333333333,
+                      "shape" : {
+                        "bevel" : 0.02,
+                        "depth" : 0.5,
+                        "rotX" : -3,
+                        "rotY" : 6,
+                        "rotZ" : -0.1,
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "75.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.45,
+                      "tintColor" : "#425D75",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "rumble-title",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.420903,
+                            "y" : 0.463049
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.178259,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.028,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "rumble-subtitle",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.414567,
+                            "y" : 0.671731
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.156868,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.018,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "rumble-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "rumble-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "rumble-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 1.5,
+              "strength" : 1.323
+            },
+            "type" : "FilmGrain"
+          }
+        ],
+        "id" : "rumble-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
+      }
+    ],
+    "id" : "rumble-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

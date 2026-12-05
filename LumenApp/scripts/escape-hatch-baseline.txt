@@ -1,0 +1,2 @@
+Lumen/MetalCanvasView.swift:    final class Coordinator: NSObject, MTKViewDelegate, CAMetalDisplayLinkDelegate, @unchecked Sendable {
+Lumen/MetalCanvasView.swift:final class CanvasRenderThread: Thread, @unchecked Sendable {

@@ -1,0 +1,5 @@
+{"schemaVersion":1,"id":"loop-33-6s","canvas":{"width":64,"height":64,"fps":30,"durationSeconds":33.6,"colorSpace":"p3-linear","toneMapping":"linear"},
+ "root":{"type":"Group","id":"root","children":[{"type":"SolidColor","id":"ground","props":{"color":"#204060"}}]},
+ "timeline":{"tracks":[
+   {"target":"ground.opacity","loop":8.4,"keys":[{"t":0,"v":1,"ease":"linear"},{"t":4.2,"v":0.5,"ease":"linear"},{"t":8.4,"v":1}]},
+   {"target":"root.opacity","loop":33.6,"keys":[{"t":0,"v":1,"ease":"hold"},{"t":33.6,"v":1}]}]}}

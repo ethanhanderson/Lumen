@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "grain-stipple",
+  "meta": {
+    "name": "Stipple Grain",
+    "summary": "Hard stipple grain with bloom.",
+    "kind": "still",
+    "tags": [
+      "grain",
+      "bloom"
+    ]
+  },
+  "canvas": {
+    "background": "#000000",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 733,
+    "toneMapping": "linear",
+    "width": 735
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "bg",
+                "props": {
+                  "color": "#2f6b3a"
+                },
+                "type": "SolidColor"
+              },
+              {
+                "id": "p0",
+                "props": {
+                  "color": "#f4f6d2",
+                  "pointA": {
+                    "x": 0.5,
+                    "y": 0.42
+                  },
+                  "pointB": {
+                    "x": 0.62,
+                    "y": 0.2
+                  },
+                  "thickness": 0.13
+                },
+                "type": "Line"
+              },
+              {
+                "id": "p1",
+                "props": {
+                  "color": "#f4f6d2",
+                  "pointA": {
+                    "x": 0.48,
+                    "y": 0.45
+                  },
+                  "pointB": {
+                    "x": 0.25,
+                    "y": 0.3
+                  },
+                  "thickness": 0.12
+                },
+                "type": "Line"
+              },
+              {
+                "id": "p2",
+                "props": {
+                  "color": "#eef3c8",
+                  "pointA": {
+                    "x": 0.52,
+                    "y": 0.48
+                  },
+                  "pointB": {
+                    "x": 0.82,
+                    "y": 0.4
+                  },
+                  "thickness": 0.12
+                },
+                "type": "Line"
+              },
+              {
+                "id": "p3",
+                "props": {
+                  "color": "#f4f6d2",
+                  "pointA": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "pointB": {
+                    "x": 0.68,
+                    "y": 0.68
+                  },
+                  "thickness": 0.12
+                },
+                "type": "Line"
+              },
+              {
+                "id": "p4",
+                "props": {
+                  "color": "#e9f0c0",
+                  "pointA": {
+                    "x": 0.47,
+                    "y": 0.52
+                  },
+                  "pointB": {
+                    "x": 0.3,
+                    "y": 0.72
+                  },
+                  "thickness": 0.13
+                },
+                "type": "Line"
+              },
+              {
+                "id": "p5",
+                "props": {
+                  "color": "#3a4a2a",
+                  "pointA": {
+                    "x": 0.47,
+                    "y": 0.4
+                  },
+                  "pointB": {
+                    "x": 0.5,
+                    "y": 0.44
+                  },
+                  "thickness": 0.015
+                },
+                "type": "Line"
+              },
+              {
+                "id": "p6",
+                "props": {
+                  "color": "#1f4a2a",
+                  "pointA": {
+                    "x": 0.1,
+                    "y": 0.85
+                  },
+                  "pointB": {
+                    "x": 0.9,
+                    "y": 0.95
+                  },
+                  "thickness": 0.12
+                },
+                "type": "Line"
+              }
+            ],
+            "id": "src",
+            "props": {},
+            "type": "Group"
+          }
+        ],
+        "id": "soften",
+        "props": {
+          "dispersion": 0,
+          "intensity": 0,
+          "mist": 1,
+          "mistRadius": 0.95,
+          "shoulder": 0,
+          "threshold": 1,
+          "veil": 0
+        },
+        "type": "Bloom"
+      }
+    ],
+    "id": "grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "chroma": 0.15,
+      "grainSize": 1,
+      "scatter": 4,
+      "scatterSize": 1,
+      "sharpness": 0.8,
+      "strength": 3
+    },
+    "type": "FilmGrain"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

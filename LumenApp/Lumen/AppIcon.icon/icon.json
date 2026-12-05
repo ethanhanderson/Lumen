@@ -1,0 +1,120 @@
+{
+  "features": [
+    "refractivity"
+  ],
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.06000,0.06000,0.22000,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "4-L",
+          "image-name": "4-L.svg",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.35
+      },
+      "blur-material": 0.3,
+      "refractivity": {
+        "depth": 0,
+        "enabled": true,
+        "strength": 0.6
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "3-quarters",
+          "image-name": "3-quarters.svg",
+          "glass": true
+        },
+        {
+          "name": "3-pills",
+          "image-name": "3-pills.svg",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.75
+      },
+      "blur-material": 0.15,
+      "refractivity": {
+        "depth": 0,
+        "enabled": true,
+        "strength": 0.6
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "2-arches",
+          "image-name": "2-arches.svg",
+          "glass": true
+        },
+        {
+          "name": "2-star",
+          "image-name": "2-star.svg",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.75
+      },
+      "blur-material": 0.15,
+      "refractivity": {
+        "depth": 0,
+        "enabled": true,
+        "strength": 0.6
+      }
+    },
+    {
+      "layers": [
+        {
+          "name": "1-background",
+          "image-name": "1-background.png",
+          "glass": false
+        }
+      ],
+      "lighting": "combined",
+      "specular": false,
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "blur-material": null
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

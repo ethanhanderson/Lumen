@@ -1,0 +1,378 @@
+{
+  "assets" : {
+    "folder" : "covers",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 2160,
+    "toneMapping" : "linear",
+    "width" : 2160
+  },
+  "export" : {
+    "still" : {
+      "enabled" : true,
+      "mime" : "image/png"
+    },
+    "video" : {
+      "enabled" : false
+    }
+  },
+  "id" : "cover-deuteronomy",
+  "meta" : {
+    "kind" : "still",
+    "name" : "Deuteronomy (2017-2020)",
+    "summary" : "Square series cover for Deuteronomy (2017-2020): a nature photo, the series name in the series font, and the NCBF logo.",
+    "tags" : [
+      "cover",
+      "series",
+      "ncbf",
+      "deuteronomy"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "sc-photo",
+                                "props" : {
+                                  "objectFit" : "cover",
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0
+                                  },
+                                  "url" : "golden-hazy-mountain-range.jpg"
+                                },
+                                "type" : "ImageTexture"
+                              }
+                            ],
+                            "id" : "sc-lens",
+                            "props" : {
+                              "angle" : 0,
+                              "bias" : 0,
+                              "center" : {
+                                "x" : 0.5,
+                                "y" : 0.5
+                              },
+                              "count" : 40,
+                              "dispersion" : 1,
+                              "dispersionColor" : 0.55,
+                              "dispersionShift" : 0.4,
+                              "focusCenter" : 0.9,
+                              "focusEdges" : 0,
+                              "grainMixer" : 0,
+                              "grainOverlay" : 0,
+                              "lensBulge" : 0,
+                              "lensCircle" : 0,
+                              "noise" : 0,
+                              "perspective" : 0.9,
+                              "spread" : 0.15,
+                              "swirl" : 0.18,
+                              "transform" : {
+                                "edges" : "mirror",
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1.08
+                              }
+                            },
+                            "type" : "LensDistortion"
+                          }
+                        ],
+                        "id" : "sc-vibrance",
+                        "props" : {
+                          "intensity" : 0.3
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "sc-bloom",
+                    "props" : {
+                      "dispersion" : 0.4,
+                      "intensity" : 0.2,
+                      "knee" : 0.6,
+                      "mist" : 0.1,
+                      "mistRadius" : 0.8,
+                      "radius" : 0.7,
+                      "saturation" : 1.2,
+                      "shoulder" : 0.5,
+                      "threshold" : 0.85,
+                      "tint" : "#fff0f6",
+                      "veil" : 0.05
+                    },
+                    "type" : "Bloom"
+                  }
+                ],
+                "id" : "sc-stock",
+                "props" : {
+                  "halation" : 0.2,
+                  "halationRadius" : 40,
+                  "stock" : "pastel400",
+                  "strength" : 0.8,
+                  "weave" : 0
+                },
+                "type" : "FilmStock"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "sc-shade",
+                "props" : {
+                  "color" : "#0c0a10",
+                  "opacity" : 0.26
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "sc-title-1",
+                                "props" : {
+                                  "center" : {
+                                    "x" : 0.5,
+                                    "y" : 0.47743
+                                  },
+                                  "color" : "#FFFFFF",
+                                  "fontFamily" : "DM Serif Display",
+                                  "fontSize" : 0.15292,
+                                  "fontWeight" : 400,
+                                  "letterSpacing" : -0.015,
+                                  "lineHeight" : 1,
+                                  "text" : "Deuteronomy",
+                                  "textAlign" : "center"
+                                },
+                                "type" : "Text"
+                              }
+                            ],
+                            "id" : "sc-title",
+                            "props" : {
+
+                            },
+                            "type" : "Group"
+                          }
+                        ],
+                        "id" : "sc-title-bleed",
+                        "props" : {
+                          "angle" : 0,
+                          "core" : 1,
+                          "gain" : 6,
+                          "level" : 0.5,
+                          "points" : [
+                            {
+                              "amount" : 2,
+                              "coreBlur" : 0,
+                              "reach" : 3,
+                              "x" : 0.5,
+                              "y" : 0.5
+                            }
+                          ],
+                          "radius" : 8,
+                          "stretch" : 1
+                        },
+                        "type" : "Bleed"
+                      }
+                    ],
+                    "id" : "sc-title-ink",
+                    "props" : {
+                      "alphaRamp" : 0.5,
+                      "amount" : 1,
+                      "space" : "srgb",
+                      "stops" : [
+                        {
+                          "color" : "#FFFAF2",
+                          "position" : 0
+                        },
+                        {
+                          "color" : "#FFFAF2",
+                          "position" : 1
+                        }
+                      ],
+                      "transparent" : true
+                    },
+                    "type" : "GradientMap"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "sc-wordmark-italic",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.250656,
+                                        "y" : 0.080241
+                                      },
+                                      "color" : "#FFFFFF",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.04103,
+                                      "fontWeight" : 600,
+                                      "italic" : true,
+                                      "letterSpacing" : -0.026,
+                                      "lineHeight" : 1,
+                                      "opticalSize" : 144,
+                                      "soft" : 0,
+                                      "text" : "New Covenant",
+                                      "textAlign" : "left",
+                                      "wonk" : 1
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "sc-wordmark-roman",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.479109,
+                                        "y" : 0.080241
+                                      },
+                                      "color" : "#FFFFFF",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.04103,
+                                      "fontWeight" : 700,
+                                      "letterSpacing" : -0.012,
+                                      "lineHeight" : 1,
+                                      "opticalSize" : 144,
+                                      "soft" : 0,
+                                      "text" : "Bible Fellowship",
+                                      "textAlign" : "left",
+                                      "wonk" : 1
+                                    },
+                                    "type" : "Text"
+                                  }
+                                ],
+                                "id" : "sc-logo",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              }
+                            ],
+                            "id" : "sc-small",
+                            "props" : {
+
+                            },
+                            "type" : "Group"
+                          }
+                        ],
+                        "id" : "sc-small-bleed",
+                        "props" : {
+                          "angle" : 0,
+                          "core" : 1,
+                          "gain" : 6,
+                          "level" : 0.45,
+                          "points" : [
+                            {
+                              "amount" : 2,
+                              "coreBlur" : 0,
+                              "reach" : 3,
+                              "x" : 0.5,
+                              "y" : 0.5
+                            }
+                          ],
+                          "radius" : 3,
+                          "stretch" : 1
+                        },
+                        "type" : "Bleed"
+                      }
+                    ],
+                    "id" : "sc-small-ink",
+                    "props" : {
+                      "alphaRamp" : 0.5,
+                      "amount" : 1,
+                      "space" : "srgb",
+                      "stops" : [
+                        {
+                          "color" : "#FFFAF2",
+                          "position" : 0
+                        },
+                        {
+                          "color" : "#FFFAF2",
+                          "position" : 1
+                        }
+                      ],
+                      "transparent" : true
+                    },
+                    "type" : "GradientMap"
+                  }
+                ],
+                "id" : "sc-text",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "sc-stack",
+            "props" : {
+
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "sc-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0.5,
+          "chroma" : 0.3,
+          "grainSize" : 2.8,
+          "sharpness" : 0.3,
+          "strength" : 0.9
+        },
+        "type" : "FilmGrain"
+      }
+    ],
+    "id" : "sc-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

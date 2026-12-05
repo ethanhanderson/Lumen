@@ -1,0 +1,892 @@
+{
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 225,
+    "fps" : 30,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "export" : {
+
+  },
+  "id" : "logo",
+  "meta" : {
+    "kind" : "timed",
+    "name" : "Logo",
+    "summary" : "Logo plate between parts of the service.",
+    "tags" : [
+      "service",
+      "loop",
+      "ncbf"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+
+                                                    ],
+                                                    "id" : "logo-photo-0",
+                                                    "props" : {
+                                                      "objectFit" : "cover",
+                                                      "url" : "golden-rolling-hill.jpg"
+                                                    },
+                                                    "type" : "ImageTexture"
+                                                  }
+                                                ],
+                                                "id" : "logo-stock-0",
+                                                "props" : {
+                                                  "halation" : 0.12,
+                                                  "halationRadius" : 20,
+                                                  "stock" : "chrome64",
+                                                  "strength" : 0.8,
+                                                  "weave" : 0
+                                                },
+                                                "type" : "FilmStock"
+                                              }
+                                            ],
+                                            "id" : "logo-lens-0",
+                                            "props" : {
+                                              "angle" : 0,
+                                              "bias" : 0,
+                                              "center" : {
+                                                "x" : 0.5,
+                                                "y" : 0.42
+                                              },
+                                              "count" : 24,
+                                              "dispersion" : 0.28,
+                                              "dispersionColor" : 0.55,
+                                              "dispersionShift" : 0,
+                                              "focusCenter" : 0.62,
+                                              "focusEdges" : 0.85,
+                                              "grainMixer" : 0,
+                                              "grainOverlay" : 0,
+                                              "lensBulge" : -0.28,
+                                              "lensCircle" : 0,
+                                              "noise" : 0,
+                                              "perspective" : 0.35,
+                                              "spread" : 0.11,
+                                              "swirl" : 0.07,
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "scale" : 1.08
+                                              }
+                                            },
+                                            "type" : "LensDistortion"
+                                          }
+                                        ],
+                                        "id" : "logo-photo-layer-0",
+                                        "props" : {
+                                          "opacity" : 1
+                                        },
+                                        "type" : "Group"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+
+                                                    ],
+                                                    "id" : "logo-photo-1",
+                                                    "props" : {
+                                                      "objectFit" : "cover",
+                                                      "url" : "milky-turquoise-lake.jpg"
+                                                    },
+                                                    "type" : "ImageTexture"
+                                                  }
+                                                ],
+                                                "id" : "logo-stock-1",
+                                                "props" : {
+                                                  "halation" : 0.12,
+                                                  "halationRadius" : 20,
+                                                  "stock" : "everyday400",
+                                                  "strength" : 0.8,
+                                                  "weave" : 0
+                                                },
+                                                "type" : "FilmStock"
+                                              }
+                                            ],
+                                            "id" : "logo-lens-1",
+                                            "props" : {
+                                              "angle" : 0,
+                                              "bias" : 0,
+                                              "center" : {
+                                                "x" : 0.42,
+                                                "y" : 0.46
+                                              },
+                                              "count" : 24,
+                                              "dispersion" : 0.28,
+                                              "dispersionColor" : 0.55,
+                                              "dispersionShift" : 0,
+                                              "focusCenter" : 0.62,
+                                              "focusEdges" : 0.85,
+                                              "grainMixer" : 0,
+                                              "grainOverlay" : 0,
+                                              "lensBulge" : -0.3,
+                                              "lensCircle" : 0,
+                                              "noise" : 0,
+                                              "perspective" : 0.35,
+                                              "spread" : 0.09,
+                                              "swirl" : 0.05,
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "scale" : 1.08
+                                              }
+                                            },
+                                            "type" : "LensDistortion"
+                                          }
+                                        ],
+                                        "id" : "logo-photo-layer-1",
+                                        "props" : {
+                                          "opacity" : 0
+                                        },
+                                        "type" : "Group"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+
+                                                    ],
+                                                    "id" : "logo-photo-2",
+                                                    "props" : {
+                                                      "objectFit" : "cover",
+                                                      "url" : "hilltop-tiny-figures.jpg"
+                                                    },
+                                                    "type" : "ImageTexture"
+                                                  }
+                                                ],
+                                                "id" : "logo-stock-2",
+                                                "props" : {
+                                                  "halation" : 0.12,
+                                                  "halationRadius" : 20,
+                                                  "stock" : "velvet50",
+                                                  "strength" : 0.8,
+                                                  "weave" : 0
+                                                },
+                                                "type" : "FilmStock"
+                                              }
+                                            ],
+                                            "id" : "logo-lens-2",
+                                            "props" : {
+                                              "angle" : 0,
+                                              "bias" : 0,
+                                              "center" : {
+                                                "x" : 0.64,
+                                                "y" : 0.38
+                                              },
+                                              "count" : 24,
+                                              "dispersion" : 0.28,
+                                              "dispersionColor" : 0.55,
+                                              "dispersionShift" : 0,
+                                              "focusCenter" : 0.62,
+                                              "focusEdges" : 0.85,
+                                              "grainMixer" : 0,
+                                              "grainOverlay" : 0,
+                                              "lensBulge" : -0.36,
+                                              "lensCircle" : 0,
+                                              "noise" : 0,
+                                              "perspective" : 0.35,
+                                              "spread" : 0.14,
+                                              "swirl" : 0.1,
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "scale" : 1.08
+                                              }
+                                            },
+                                            "type" : "LensDistortion"
+                                          }
+                                        ],
+                                        "id" : "logo-photo-layer-2",
+                                        "props" : {
+                                          "opacity" : 0
+                                        },
+                                        "type" : "Group"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+
+                                                    ],
+                                                    "id" : "logo-photo-3",
+                                                    "props" : {
+                                                      "objectFit" : "cover",
+                                                      "url" : "calm-coastal-harbor.jpg"
+                                                    },
+                                                    "type" : "ImageTexture"
+                                                  }
+                                                ],
+                                                "id" : "logo-stock-3",
+                                                "props" : {
+                                                  "halation" : 0.12,
+                                                  "halationRadius" : 20,
+                                                  "stock" : "slide100",
+                                                  "strength" : 0.8,
+                                                  "weave" : 0
+                                                },
+                                                "type" : "FilmStock"
+                                              }
+                                            ],
+                                            "id" : "logo-lens-3",
+                                            "props" : {
+                                              "angle" : 0,
+                                              "bias" : 0,
+                                              "center" : {
+                                                "x" : 0.34,
+                                                "y" : 0.56
+                                              },
+                                              "count" : 24,
+                                              "dispersion" : 0.28,
+                                              "dispersionColor" : 0.55,
+                                              "dispersionShift" : 0,
+                                              "focusCenter" : 0.62,
+                                              "focusEdges" : 0.85,
+                                              "grainMixer" : 0,
+                                              "grainOverlay" : 0,
+                                              "lensBulge" : -0.4,
+                                              "lensCircle" : 0,
+                                              "noise" : 0,
+                                              "perspective" : 0.35,
+                                              "spread" : 0.08,
+                                              "swirl" : 0.04,
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "scale" : 1.08
+                                              }
+                                            },
+                                            "type" : "LensDistortion"
+                                          }
+                                        ],
+                                        "id" : "logo-photo-layer-3",
+                                        "props" : {
+                                          "opacity" : 0
+                                        },
+                                        "type" : "Group"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+
+                                                    ],
+                                                    "id" : "logo-photo-4",
+                                                    "props" : {
+                                                      "objectFit" : "cover",
+                                                      "url" : "rolling-green-hills.jpg"
+                                                    },
+                                                    "type" : "ImageTexture"
+                                                  }
+                                                ],
+                                                "id" : "logo-stock-4",
+                                                "props" : {
+                                                  "halation" : 0.12,
+                                                  "halationRadius" : 20,
+                                                  "stock" : "warm200",
+                                                  "strength" : 0.8,
+                                                  "weave" : 0
+                                                },
+                                                "type" : "FilmStock"
+                                              }
+                                            ],
+                                            "id" : "logo-lens-4",
+                                            "props" : {
+                                              "angle" : 0,
+                                              "bias" : 0,
+                                              "center" : {
+                                                "x" : 0.58,
+                                                "y" : 0.5
+                                              },
+                                              "count" : 24,
+                                              "dispersion" : 0.28,
+                                              "dispersionColor" : 0.55,
+                                              "dispersionShift" : 0,
+                                              "focusCenter" : 0.62,
+                                              "focusEdges" : 0.85,
+                                              "grainMixer" : 0,
+                                              "grainOverlay" : 0,
+                                              "lensBulge" : -0.32,
+                                              "lensCircle" : 0,
+                                              "noise" : 0,
+                                              "perspective" : 0.35,
+                                              "spread" : 0.12,
+                                              "swirl" : 0.08,
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "scale" : 1.08
+                                              }
+                                            },
+                                            "type" : "LensDistortion"
+                                          }
+                                        ],
+                                        "id" : "logo-photo-layer-4",
+                                        "props" : {
+                                          "opacity" : 0
+                                        },
+                                        "type" : "Group"
+                                      }
+                                    ],
+                                    "id" : "logo-photos",
+                                    "props" : {
+
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "filters" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "logo-glass-0-saturation",
+                                    "props" : {
+                                      "intensity" : 0.86
+                                    },
+                                    "type" : "Saturation"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "logo-glass-0-vibrance",
+                                    "props" : {
+                                      "intensity" : -0.188
+                                    },
+                                    "type" : "Vibrance"
+                                  }
+                                ],
+                                "id" : "logo-glass-0",
+                                "props" : {
+                                  "aberration" : 0,
+                                  "blur" : 10,
+                                  "center" : {
+                                    "x" : 0.02,
+                                    "y" : 0.1
+                                  },
+                                  "cutout" : false,
+                                  "darken" : 0.55,
+                                  "edgeSoftness" : 0.16,
+                                  "fresnel" : 0.05,
+                                  "fresnelSoftness" : 0.18,
+                                  "highlight" : 0.04,
+                                  "innerZoom" : 1,
+                                  "refraction" : 0.2,
+                                  "rotation" : 10,
+                                  "scale" : 1.14,
+                                  "shape" : {
+                                    "bevel" : 0.03,
+                                    "depth" : 0.22,
+                                    "rotX" : -6,
+                                    "rotY" : {
+                                      "easing" : "soft",
+                                      "mode" : "ping-pong",
+                                      "outputMax" : -17.5,
+                                      "outputMin" : -0.5,
+                                      "speed" : 0.066666667,
+                                      "type" : "auto-animate"
+                                    },
+                                    "rotZ" : 0,
+                                    "type" : "svgExtrude3D"
+                                  },
+                                  "shapeSdfUrl" : "46.svg",
+                                  "shapeType" : "svgExtrude3D",
+                                  "thickness" : 0.22,
+                                  "tintColor" : "#853732",
+                                  "tintIntensity" : 0.65,
+                                  "tintPreserveLuminosity" : true
+                                },
+                                "type" : "Glass"
+                              }
+                            ],
+                            "filters" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "logo-glass-1-saturation",
+                                "props" : {
+                                  "intensity" : 0.86
+                                },
+                                "type" : "Saturation"
+                              },
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "logo-glass-1-vibrance",
+                                "props" : {
+                                  "intensity" : -0.188
+                                },
+                                "type" : "Vibrance"
+                              }
+                            ],
+                            "id" : "logo-glass-1",
+                            "props" : {
+                              "aberration" : 0,
+                              "blur" : 10,
+                              "center" : {
+                                "x" : 0.23,
+                                "y" : 0.02
+                              },
+                              "cutout" : false,
+                              "darken" : 0.55,
+                              "edgeSoftness" : 0.16,
+                              "fresnel" : 0.05,
+                              "fresnelSoftness" : 0.18,
+                              "highlight" : 0.04,
+                              "innerZoom" : 1,
+                              "refraction" : 0.2,
+                              "rotation" : 352,
+                              "scale" : 0.64,
+                              "shape" : {
+                                "bevel" : 0.03,
+                                "depth" : 0.22,
+                                "rotX" : -6,
+                                "rotY" : {
+                                  "easing" : "soft",
+                                  "mode" : "ping-pong",
+                                  "outputMax" : 17.5,
+                                  "outputMin" : 0.5,
+                                  "speed" : 0.066666667,
+                                  "type" : "auto-animate"
+                                },
+                                "rotZ" : 0,
+                                "type" : "svgExtrude3D"
+                              },
+                              "shapeSdfUrl" : "100.svg",
+                              "shapeType" : "svgExtrude3D",
+                              "thickness" : 0.22,
+                              "tintColor" : "#425D75",
+                              "tintIntensity" : 0.65,
+                              "tintPreserveLuminosity" : true
+                            },
+                            "type" : "Glass"
+                          }
+                        ],
+                        "filters" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "logo-glass-2-saturation",
+                            "props" : {
+                              "intensity" : 0.86
+                            },
+                            "type" : "Saturation"
+                          },
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "logo-glass-2-vibrance",
+                            "props" : {
+                              "intensity" : -0.188
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "logo-glass-2",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 1,
+                            "y" : 0.94
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 12,
+                          "scale" : 1.12,
+                          "shape" : {
+                            "bevel" : 0.03,
+                            "depth" : 0.22,
+                            "rotX" : 7,
+                            "rotY" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : 0.5,
+                              "outputMin" : 17.5,
+                              "speed" : 0.066666667,
+                              "type" : "auto-animate"
+                            },
+                            "rotZ" : 0,
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "arches.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.22,
+                          "tintColor" : "#B8873A",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
+                      }
+                    ],
+                    "filters" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "logo-glass-3-saturation",
+                        "props" : {
+                          "intensity" : 0.86
+                        },
+                        "type" : "Saturation"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "logo-glass-3-vibrance",
+                        "props" : {
+                          "intensity" : -0.188
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "logo-glass-3",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 0.79,
+                        "y" : 0.93
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 348,
+                      "scale" : 0.62,
+                      "shape" : {
+                        "bevel" : 0.03,
+                        "depth" : 0.22,
+                        "rotX" : 7,
+                        "rotY" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : -0.5,
+                          "outputMin" : -17.5,
+                          "speed" : 0.066666667,
+                          "type" : "auto-animate"
+                        },
+                        "rotZ" : 0,
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "seal.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.22,
+                      "tintColor" : "#4A6B63",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "logo-mark-title",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.315672,
+                            "y" : 0.471013
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.123349,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.028,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "logo-mark-sub",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.300874,
+                            "y" : 0.615413
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.108547,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.018,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "logo-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "logo-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "logo-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 0.8,
+              "strength" : 0.735
+            },
+            "type" : "FilmGrain"
+          }
+        ],
+        "id" : "logo-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
+      }
+    ],
+    "id" : "logo-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1,
+  "timeline" : {
+    "tracks" : [
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 215,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 1
+          }
+        ],
+        "loop" : 225,
+        "target" : "logo-photo-layer-0.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 35,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "logo-photo-layer-1.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 80,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "logo-photo-layer-2.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 125,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 180,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "logo-photo-layer-3.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 170,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 180,
+            "v" : 1
+          },
+          {
+            "ease" : "smooth",
+            "t" : 215,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "logo-photo-layer-4.opacity"
+      }
+    ]
+  }
+}

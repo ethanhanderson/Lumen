@@ -1,0 +1,14 @@
+{
+  "assets" : "assets",
+  "categories" : [
+    "categories/live/category.json",
+    "categories/overlays/category.json",
+    "categories/services/category.json"
+  ],
+  "id" : "ncbf-live",
+  "name" : "Live and Services",
+  "order" : 1,
+  "schemaVersion" : 1,
+  "summary" : "Stream titles, lower thirds and service slides.",
+  "symbol" : "dot.radiowaves.left.and.right"
+}

@@ -1,0 +1,2 @@
+{"schemaVersion":1,"id":"no-timeline","canvas":{"width":64,"height":64,"fps":30,"durationSeconds":0,"colorSpace":"p3-linear","toneMapping":"linear"},
+ "root":{"type":"SolidColor","id":"ground","props":{"color":"#204060"}}}

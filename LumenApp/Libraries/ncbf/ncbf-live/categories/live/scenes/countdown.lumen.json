@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "id": "countdown",
+  "meta": {
+    "name": "Countdown",
+    "summary": "Background loop for the stream countdown. The text is hidden in a video export.",
+    "kind": "timed",
+    "tags": [
+      "live",
+      "stream",
+      "loop",
+      "ncbf"
+    ]
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "p3-linear",
+    "toneMapping": "aces",
+    "fps": 30,
+    "durationSeconds": 225.0
+  },
+  "root": {
+    "type": "Group",
+    "id": "countdown-root",
+    "props": {},
+    "children": [
+      {
+        "type": "Paper",
+        "id": "countdown-paper",
+        "props": {
+          "roughness": 0.62,
+          "grainScale": 0.62,
+          "displacement": 0.34,
+          "seed": 4
+        },
+        "children": [
+          {
+            "type": "FilmGrain",
+            "id": "countdown-grain",
+            "props": {
+              "animated": false,
+              "bias": 0,
+              "chroma": 0,
+              "grainSize": 0.8,
+              "strength": 0.735
+            },
+            "children": [
+              {
+                "type": "Group",
+                "id": "countdown-stack",
+                "props": {},
+                "children": [
+                  {
+                    "type": "Glass",
+                    "id": "countdown-glass-1",
+                    "props": {
+                      "cutout": false,
+                      "blur": 8,
+                      "refraction": 0.5,
+                      "edgeSoftness": 0.16,
+                      "thickness": 0.22,
+                      "aberration": 0.3,
+                      "innerZoom": 1,
+                      "highlight": 0.25,
+                      "fresnel": 0.3,
+                      "fresnelSoftness": 0.18,
+                      "tintIntensity": 0.6,
+                      "tintPreserveLuminosity": true,
+                      "shapeSdfUrl": "96.svg",
+                      "shapeType": "svgExtrude3D",
+                      "shape": {
+                        "type": "svgExtrude3D",
+                        "depth": 0.22,
+                        "bevel": 0.03,
+                        "rotX": {
+                          "type": "auto-animate",
+                          "mode": "ping-pong",
+                          "outputMin": 0.25,
+                          "outputMax": 19.75,
+                          "speed": 0.066666667,
+                          "easing": "soft"
+                        },
+                        "rotY": {
+                          "type": "auto-animate",
+                          "mode": "ping-pong",
+                          "outputMin": 9.0,
+                          "outputMax": 39.0,
+                          "speed": 0.066666667,
+                          "easing": "soft"
+                        },
+                        "rotZ": 0
+                      },
+                      "center": {
+                        "x": 1.0,
+                        "y": 0.92
+                      },
+                      "scale": 1.07,
+                      "rotation": 8.0,
+                      "tintColor": "#4A6B63",
+                      "darken": 0.45
+                    },
+                    "children": [
+                      {
+                        "type": "Glass",
+                        "id": "countdown-glass-0",
+                        "props": {
+                          "cutout": false,
+                          "blur": 8,
+                          "refraction": 0.5,
+                          "edgeSoftness": 0.16,
+                          "thickness": 0.22,
+                          "aberration": 0.3,
+                          "innerZoom": 1,
+                          "highlight": 0.25,
+                          "fresnel": 0.3,
+                          "fresnelSoftness": 0.18,
+                          "tintIntensity": 0.6,
+                          "tintPreserveLuminosity": true,
+                          "shapeSdfUrl": "37.svg",
+                          "shapeType": "svgExtrude3D",
+                          "shape": {
+                            "type": "svgExtrude3D",
+                            "depth": 0.22,
+                            "bevel": 0.03,
+                            "rotX": {
+                              "type": "auto-animate",
+                              "mode": "ping-pong",
+                              "outputMin": 19.75,
+                              "outputMax": 0.25,
+                              "speed": 0.066666667,
+                              "easing": "soft"
+                            },
+                            "rotY": {
+                              "type": "auto-animate",
+                              "mode": "ping-pong",
+                              "outputMin": -9.0,
+                              "outputMax": -39.0,
+                              "speed": 0.066666667,
+                              "easing": "soft"
+                            },
+                            "rotZ": 0
+                          },
+                          "center": {
+                            "x": 0.0,
+                            "y": 0.9
+                          },
+                          "scale": 1.16,
+                          "rotation": 348.0,
+                          "tintColor": "#853732",
+                          "darken": 0.45
+                        },
+                        "children": [
+                          {
+                            "type": "Group",
+                            "id": "countdown-photos",
+                            "props": {},
+                            "children": [
+                              {
+                                "type": "Group",
+                                "id": "countdown-photo-layer-0",
+                                "props": {
+                                  "opacity": 1
+                                },
+                                "children": [
+                                  {
+                                    "type": "LensDistortion",
+                                    "id": "countdown-lens-0",
+                                    "props": {
+                                      "spread": 0.11,
+                                      "angle": 0,
+                                      "perspective": 0.35,
+                                      "bias": 0,
+                                      "count": 24,
+                                      "dispersion": 0.28,
+                                      "dispersionShift": 0,
+                                      "dispersionColor": 0.55,
+                                      "focusCenter": 0.62,
+                                      "focusEdges": 0.85,
+                                      "lensBulge": -0.28,
+                                      "lensCircle": 0,
+                                      "swirl": 0.06,
+                                      "noise": 0,
+                                      "grainMixer": 0,
+                                      "grainOverlay": 0,
+                                      "center": {
+                                        "x": 0.48,
+                                        "y": 0.44
+                                      },
+                                      "transform": {
+                                        "scale": 1.08,
+                                        "edges": "stretch"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "type": "FilmStock",
+                                        "id": "countdown-stock-0",
+                                        "props": {
+                                          "stock": "chrome64",
+                                          "strength": 0.8,
+                                          "halation": 0.12,
+                                          "halationRadius": 20,
+                                          "weave": 0
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "ImageTexture",
+                                            "id": "countdown-photo-0",
+                                            "props": {
+                                              "url": "isolated-ocean-rocks.jpg",
+                                              "objectFit": "cover",
+                                              "transform": {
+                                                "offsetX": 0,
+                                                "offsetY": 0.04,
+                                                "edges": "stretch"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Group",
+                                "id": "countdown-photo-layer-1",
+                                "props": {
+                                  "opacity": 0
+                                },
+                                "children": [
+                                  {
+                                    "type": "LensDistortion",
+                                    "id": "countdown-lens-1",
+                                    "props": {
+                                      "spread": 0.12,
+                                      "angle": 0,
+                                      "perspective": 0.35,
+                                      "bias": 0,
+                                      "count": 24,
+                                      "dispersion": 0.28,
+                                      "dispersionShift": 0,
+                                      "dispersionColor": 0.55,
+                                      "focusCenter": 0.62,
+                                      "focusEdges": 0.85,
+                                      "lensBulge": -0.34,
+                                      "lensCircle": 0,
+                                      "swirl": 0.08,
+                                      "noise": 0,
+                                      "grainMixer": 0,
+                                      "grainOverlay": 0,
+                                      "center": {
+                                        "x": 0.4,
+                                        "y": 0.38
+                                      },
+                                      "transform": {
+                                        "scale": 1.08,
+                                        "edges": "stretch"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "type": "FilmStock",
+                                        "id": "countdown-stock-1",
+                                        "props": {
+                                          "stock": "everyday400",
+                                          "strength": 0.8,
+                                          "halation": 0.12,
+                                          "halationRadius": 20,
+                                          "weave": 0
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "ImageTexture",
+                                            "id": "countdown-photo-1",
+                                            "props": {
+                                              "url": "sunlit-mountain-peaks.jpg",
+                                              "objectFit": "cover",
+                                              "transform": {
+                                                "offsetX": 0,
+                                                "offsetY": 0.08,
+                                                "edges": "stretch"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Group",
+                                "id": "countdown-photo-layer-2",
+                                "props": {
+                                  "opacity": 0
+                                },
+                                "children": [
+                                  {
+                                    "type": "LensDistortion",
+                                    "id": "countdown-lens-2",
+                                    "props": {
+                                      "spread": 0.09,
+                                      "angle": 0,
+                                      "perspective": 0.35,
+                                      "bias": 0,
+                                      "count": 24,
+                                      "dispersion": 0.28,
+                                      "dispersionShift": 0,
+                                      "dispersionColor": 0.55,
+                                      "focusCenter": 0.62,
+                                      "focusEdges": 0.85,
+                                      "lensBulge": -0.4,
+                                      "lensCircle": 0,
+                                      "swirl": 0.05,
+                                      "noise": 0,
+                                      "grainMixer": 0,
+                                      "grainOverlay": 0,
+                                      "center": {
+                                        "x": 0.66,
+                                        "y": 0.52
+                                      },
+                                      "transform": {
+                                        "scale": 1.08,
+                                        "edges": "stretch"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "type": "FilmStock",
+                                        "id": "countdown-stock-2",
+                                        "props": {
+                                          "stock": "velvet50",
+                                          "strength": 0.8,
+                                          "halation": 0.12,
+                                          "halationRadius": 20,
+                                          "weave": 0
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "ImageTexture",
+                                            "id": "countdown-photo-2",
+                                            "props": {
+                                              "url": "golden-savanna-hills.jpg",
+                                              "objectFit": "cover",
+                                              "transform": {
+                                                "offsetX": 0,
+                                                "offsetY": -0.08,
+                                                "edges": "stretch"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Group",
+                                "id": "countdown-photo-layer-3",
+                                "props": {
+                                  "opacity": 0
+                                },
+                                "children": [
+                                  {
+                                    "type": "LensDistortion",
+                                    "id": "countdown-lens-3",
+                                    "props": {
+                                      "spread": 0.15,
+                                      "angle": 0,
+                                      "perspective": 0.35,
+                                      "bias": 0,
+                                      "count": 24,
+                                      "dispersion": 0.28,
+                                      "dispersionShift": 0,
+                                      "dispersionColor": 0.55,
+                                      "focusCenter": 0.62,
+                                      "focusEdges": 0.85,
+                                      "lensBulge": -0.3,
+                                      "lensCircle": 0,
+                                      "swirl": 0.1,
+                                      "noise": 0,
+                                      "grainMixer": 0,
+                                      "grainOverlay": 0,
+                                      "center": {
+                                        "x": 0.34,
+                                        "y": 0.58
+                                      },
+                                      "transform": {
+                                        "scale": 1.08,
+                                        "edges": "stretch"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "type": "FilmStock",
+                                        "id": "countdown-stock-3",
+                                        "props": {
+                                          "stock": "slide100",
+                                          "strength": 0.8,
+                                          "halation": 0.12,
+                                          "halationRadius": 20,
+                                          "weave": 0
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "ImageTexture",
+                                            "id": "countdown-photo-3",
+                                            "props": {
+                                              "url": "misty-golden-coast.jpg",
+                                              "objectFit": "cover",
+                                              "transform": {
+                                                "offsetX": 0,
+                                                "offsetY": 0.08,
+                                                "edges": "stretch"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "Group",
+                                "id": "countdown-photo-layer-4",
+                                "props": {
+                                  "opacity": 0
+                                },
+                                "children": [
+                                  {
+                                    "type": "LensDistortion",
+                                    "id": "countdown-lens-4",
+                                    "props": {
+                                      "spread": 0.1,
+                                      "angle": 0,
+                                      "perspective": 0.35,
+                                      "bias": 0,
+                                      "count": 24,
+                                      "dispersion": 0.28,
+                                      "dispersionShift": 0,
+                                      "dispersionColor": 0.55,
+                                      "focusCenter": 0.62,
+                                      "focusEdges": 0.85,
+                                      "lensBulge": -0.36,
+                                      "lensCircle": 0,
+                                      "swirl": 0.04,
+                                      "noise": 0,
+                                      "grainMixer": 0,
+                                      "grainOverlay": 0,
+                                      "center": {
+                                        "x": 0.56,
+                                        "y": 0.34
+                                      },
+                                      "transform": {
+                                        "scale": 1.08,
+                                        "edges": "stretch"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "type": "FilmStock",
+                                        "id": "countdown-stock-4",
+                                        "props": {
+                                          "stock": "warm200",
+                                          "strength": 0.8,
+                                          "halation": 0.12,
+                                          "halationRadius": 20,
+                                          "weave": 0
+                                        },
+                                        "children": [
+                                          {
+                                            "type": "ImageTexture",
+                                            "id": "countdown-photo-4",
+                                            "props": {
+                                              "url": "golden-rolling-hills.jpg",
+                                              "objectFit": "cover",
+                                              "transform": {
+                                                "offsetX": 0,
+                                                "offsetY": -0.04,
+                                                "edges": "stretch"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "filters": [
+                          {
+                            "type": "Saturation",
+                            "id": "countdown-glass-0-saturation",
+                            "props": {
+                              "intensity": 0.86
+                            }
+                          },
+                          {
+                            "type": "Vibrance",
+                            "id": "countdown-glass-0-vibrance",
+                            "props": {
+                              "intensity": -0.188
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "filters": [
+                      {
+                        "type": "Saturation",
+                        "id": "countdown-glass-1-saturation",
+                        "props": {
+                          "intensity": 0.86
+                        }
+                      },
+                      {
+                        "type": "Vibrance",
+                        "id": "countdown-glass-1-vibrance",
+                        "props": {
+                          "intensity": -0.188
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Group",
+                    "id": "countdown-text",
+                    "props": {},
+                    "children": [
+                      {
+                        "type": "Text",
+                        "id": "countdown-kicker",
+                        "props": {
+                          "text": "BEGINS IN",
+                          "fontFamily": "Inter",
+                          "fontWeight": 600,
+                          "letterSpacing": 0.14,
+                          "fontSize": 0.039111,
+                          "color": "#2A2733",
+                          "baseline": true,
+                          "center": {
+                            "x": 0.500224,
+                            "y": 0.360486
+                          }
+                        }
+                      },
+                      {
+                        "type": "Text",
+                        "id": "countdown-word0",
+                        "props": {
+                          "text": "New",
+                          "fontFamily": "Fraunces",
+                          "fontWeight": 600,
+                          "letterSpacing": -0.012,
+                          "fontSize": 0.052622,
+                          "color": "#2A2733",
+                          "baseline": true,
+                          "center": {
+                            "x": 0.314025,
+                            "y": 0.674256
+                          },
+                          "anchorX": "left",
+                          "textAlign": "left",
+                          "italic": true,
+                          "opticalSize": 144,
+                          "soft": 50,
+                          "wonk": 1
+                        }
+                      },
+                      {
+                        "type": "Text",
+                        "id": "countdown-word1",
+                        "props": {
+                          "text": "Covenant",
+                          "fontFamily": "Fraunces",
+                          "fontWeight": 600,
+                          "letterSpacing": -0.012,
+                          "fontSize": 0.052622,
+                          "color": "#2A2733",
+                          "baseline": true,
+                          "center": {
+                            "x": 0.372171,
+                            "y": 0.674266
+                          },
+                          "anchorX": "left",
+                          "textAlign": "left",
+                          "italic": true,
+                          "opticalSize": 144,
+                          "soft": 50,
+                          "wonk": 1
+                        }
+                      },
+                      {
+                        "type": "Text",
+                        "id": "countdown-word2",
+                        "props": {
+                          "text": "Bible",
+                          "fontFamily": "Fraunces",
+                          "fontWeight": 700,
+                          "letterSpacing": -0.012,
+                          "fontSize": 0.052622,
+                          "color": "#2A2733",
+                          "baseline": true,
+                          "center": {
+                            "x": 0.488019,
+                            "y": 0.674284
+                          },
+                          "anchorX": "left",
+                          "textAlign": "left",
+                          "opticalSize": 144,
+                          "soft": 0,
+                          "wonk": 0
+                        }
+                      },
+                      {
+                        "type": "Text",
+                        "id": "countdown-word3",
+                        "props": {
+                          "text": "Fellowship",
+                          "fontFamily": "Fraunces",
+                          "fontWeight": 700,
+                          "letterSpacing": -0.012,
+                          "fontSize": 0.052622,
+                          "color": "#2A2733",
+                          "baseline": true,
+                          "center": {
+                            "x": 0.557581,
+                            "y": 0.674247
+                          },
+                          "anchorX": "left",
+                          "textAlign": "left",
+                          "opticalSize": 144,
+                          "soft": 0,
+                          "wonk": 0
+                        }
+                      },
+                      {
+                        "type": "DropShadow",
+                        "id": "countdown-clock-shadow-far",
+                        "props": {
+                          "color": "#2A2733",
+                          "distance": 0.018518518518518517,
+                          "angle": 180,
+                          "blur": 2.8,
+                          "intensity": 1.0
+                        },
+                        "children": [
+                          {
+                            "type": "DropShadow",
+                            "id": "countdown-clock-shadow-near",
+                            "props": {
+                              "color": "#2A2733",
+                              "distance": 0.004629629629629629,
+                              "angle": 180,
+                              "blur": 0.4,
+                              "intensity": 1.0
+                            },
+                            "children": [
+                              {
+                                "type": "Text",
+                                "id": "countdown-clock",
+                                "props": {
+                                  "text": "00:00",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontWeight": 500,
+                                  "letterSpacing": 0,
+                                  "fontSize": 0.213333,
+                                  "color": "#F2EFE7",
+                                  "baseline": true,
+                                  "center": {
+                                    "x": 0.500151,
+                                    "y": 0.573071
+                                  },
+                                  "tabularNumbers": true
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "tracks": [
+      {
+        "target": "countdown-photo-layer-0.opacity",
+        "loop": 225.0,
+        "keys": [
+          {
+            "t": 0,
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": 45.0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 215.0,
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": 225.0,
+            "v": 1
+          }
+        ]
+      },
+      {
+        "target": "countdown-photo-layer-1.opacity",
+        "loop": 225.0,
+        "keys": [
+          {
+            "t": 0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 35.0,
+            "v": 0,
+            "ease": "smooth"
+          },
+          {
+            "t": 45.0,
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": 90.0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 225.0,
+            "v": 0
+          }
+        ]
+      },
+      {
+        "target": "countdown-photo-layer-2.opacity",
+        "loop": 225.0,
+        "keys": [
+          {
+            "t": 0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 80.0,
+            "v": 0,
+            "ease": "smooth"
+          },
+          {
+            "t": 90.0,
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": 135.0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 225.0,
+            "v": 0
+          }
+        ]
+      },
+      {
+        "target": "countdown-photo-layer-3.opacity",
+        "loop": 225.0,
+        "keys": [
+          {
+            "t": 0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 125.0,
+            "v": 0,
+            "ease": "smooth"
+          },
+          {
+            "t": 135.0,
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": 180.0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 225.0,
+            "v": 0
+          }
+        ]
+      },
+      {
+        "target": "countdown-photo-layer-4.opacity",
+        "loop": 225.0,
+        "keys": [
+          {
+            "t": 0,
+            "v": 0,
+            "ease": "hold"
+          },
+          {
+            "t": 170.0,
+            "v": 0,
+            "ease": "smooth"
+          },
+          {
+            "t": 180.0,
+            "v": 1,
+            "ease": "hold"
+          },
+          {
+            "t": 215.0,
+            "v": 1,
+            "ease": "smooth"
+          },
+          {
+            "t": 225.0,
+            "v": 0
+          }
+        ]
+      }
+    ]
+  },
+  "export": {
+    "video": {
+      "enabled": true,
+      "hide": [
+        "countdown-clock"
+      ]
+    }
+  }
+}

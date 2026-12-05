@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumen.local/schemas/library.schema.json",
+  "title": "Lumen library manifest (Libraries/<library>/library.json, or Libraries/<folder>/<library>/library.json)",
+  "description": "Decoded by LumenComponents.LibraryManifest. It has no folder field: the parent directory (a folder with a folder.json) decides. Name the directory by the library id.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "categories"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "summary": { "type": "string" },
+    "symbol": { "type": "string", "description": "SF Symbol name" },
+    "categories": { "type": "array", "items": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.).*category\\.json$" } },
+    "assets": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)" },
+    "order": { "type": "integer" }
+  },
+  "additionalProperties": false
+}

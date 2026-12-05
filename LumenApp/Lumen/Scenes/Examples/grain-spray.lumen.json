@@ -1,0 +1,242 @@
+{
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "canvas": {
+    "background": "#000000",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 4,
+    "fps": 24,
+    "height": 1500,
+    "toneMapping": "linear",
+    "width": 1200
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  },
+  "id": "grain-spray",
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "bg",
+                    "props": {
+                      "color": "#fbf2dc"
+                    },
+                    "type": "SolidColor"
+                  },
+                  {
+                    "id": "p0",
+                    "props": {
+                      "color": "#ff2d3a",
+                      "pointA": {
+                        "x": 0.08,
+                        "y": 0.25
+                      },
+                      "pointB": {
+                        "x": 0.2,
+                        "y": 0.35
+                      },
+                      "thickness": 0.18
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p1",
+                    "props": {
+                      "color": "#ff8a1c",
+                      "pointA": {
+                        "x": 0.3,
+                        "y": 0.2
+                      },
+                      "pointB": {
+                        "x": 0.55,
+                        "y": 0.25
+                      },
+                      "thickness": 0.12
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p2",
+                    "props": {
+                      "color": "#ff5a10",
+                      "pointA": {
+                        "x": 0.45,
+                        "y": 0.38
+                      },
+                      "pointB": {
+                        "x": 0.75,
+                        "y": 0.5
+                      },
+                      "thickness": 0.14
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p3",
+                    "props": {
+                      "color": "#ff9a50",
+                      "pointA": {
+                        "x": 0.25,
+                        "y": 0.5
+                      },
+                      "pointB": {
+                        "x": 0.5,
+                        "y": 0.6
+                      },
+                      "thickness": 0.18
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p4",
+                    "props": {
+                      "color": "#1fd3c8",
+                      "pointA": {
+                        "x": 0.08,
+                        "y": 0.45
+                      },
+                      "pointB": {
+                        "x": 0.2,
+                        "y": 0.75
+                      },
+                      "thickness": 0.12
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p5",
+                    "props": {
+                      "color": "#e8e030",
+                      "pointA": {
+                        "x": 0.2,
+                        "y": 0.75
+                      },
+                      "pointB": {
+                        "x": 0.4,
+                        "y": 0.8
+                      },
+                      "thickness": 0.1
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p6",
+                    "props": {
+                      "color": "#2fbf2a",
+                      "pointA": {
+                        "x": 0.15,
+                        "y": 0.85
+                      },
+                      "pointB": {
+                        "x": 0.25,
+                        "y": 0.88
+                      },
+                      "thickness": 0.1
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p7",
+                    "props": {
+                      "color": "#e8203a",
+                      "pointA": {
+                        "x": 0.18,
+                        "y": 0.88
+                      },
+                      "pointB": {
+                        "x": 0.3,
+                        "y": 0.92
+                      },
+                      "thickness": 0.08
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p8",
+                    "props": {
+                      "color": "#ff7ac8",
+                      "pointA": {
+                        "x": 0.05,
+                        "y": 0.3
+                      },
+                      "pointB": {
+                        "x": 0.1,
+                        "y": 0.2
+                      },
+                      "thickness": 0.1
+                    },
+                    "type": "Line"
+                  },
+                  {
+                    "id": "p9",
+                    "props": {
+                      "color": "#ffb030",
+                      "pointA": {
+                        "x": 0.8,
+                        "y": 0.45
+                      },
+                      "pointB": {
+                        "x": 0.9,
+                        "y": 0.55
+                      },
+                      "thickness": 0.12
+                    },
+                    "type": "Line"
+                  }
+                ],
+                "id": "src",
+                "props": {},
+                "type": "Group"
+              }
+            ],
+            "id": "soften",
+            "props": {
+              "dispersion": 0,
+              "intensity": 0,
+              "mist": 1,
+              "mistRadius": 0.9,
+              "shoulder": 0,
+              "threshold": 1,
+              "veil": 0
+            },
+            "type": "Bloom"
+          }
+        ],
+        "id": "sat",
+        "props": {
+          "intensity": 1.5
+        },
+        "type": "Saturation"
+      }
+    ],
+    "id": "grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "chroma": 0.35,
+      "grainSize": 1,
+      "scatter": 14,
+      "scatterFlow": 0.7,
+      "scatterSize": 1,
+      "sharpness": 0.8,
+      "strength": 2.5
+    },
+    "type": "FilmGrain"
+  },
+  "schemaVersion": 1
+}

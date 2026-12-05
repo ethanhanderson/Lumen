@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lumen": {
+      "command": "LumenApp/Packages/LumenKit/.build/release/lumen",
+      "args": ["mcp"]
+    }
+  }
+}

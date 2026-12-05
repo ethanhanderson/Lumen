@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumen.local/schemas/scene.v1.schema.json",
+  "title": "Lumen scene file (*.lumen.json), schema version 1",
+  "description": "Decoded by LumenComponents.SceneDocument (app) and LumenEngine.SceneDocument (engine). See INVARIANTS.md I-APP-SCN-*.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "canvas", "root"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "summary": { "type": "string" },
+        "kind": { "enum": ["still", "timed", "live", "video"], "description": "video plays once from 0 to the trimmed audio length (or canvas.durationSeconds) and exports with sound." },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "defaultTime": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "colorSpace": { "type": "string", "default": "p3-linear" },
+        "toneMapping": { "enum": ["linear", "aces"] },
+        "fps": { "type": "number", "exclusiveMinimum": 0, "default": 30 },
+        "durationSeconds": { "type": "number", "minimum": 0, "default": 0 },
+        "background": { "$ref": "#/$defs/hex" }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "photos": { "$ref": "#/$defs/stringMap" },
+        "fonts": { "$ref": "#/$defs/stringMap" },
+        "sdf": { "$ref": "#/$defs/stringMap" },
+        "folder": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "The id of the scene whose asset folder this scene uses. Without it, the scene uses the folder of its own id."
+        }
+      },
+      "additionalProperties": false
+    },
+    "root": { "$ref": "#/$defs/node" },
+    "timeline": {
+      "type": "object",
+      "required": ["tracks"],
+      "properties": {
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } },
+        "markers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "t"],
+            "properties": { "name": { "type": "string" }, "t": { "type": "number", "minimum": 0 } },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "description": "Scene sound. file is relative to the scene asset folder, or an absolute or ~ path.",
+      "properties": {
+        "file": { "type": "string" },
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "subtitles": {
+      "type": "object",
+      "description": "Subtitles of a video scene. file is an .srt or .vtt file, relative to the scene asset folder, or an absolute or ~ path. Cue times are video seconds.",
+      "properties": {
+        "file": { "type": "string", "minLength": 1 }
+      },
+      "required": ["file"],
+      "additionalProperties": false
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "still": { "$ref": "#/$defs/exportToggle" },
+        "video": { "$ref": "#/$defs/exportToggle" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" },
+    "stringMap": { "type": "object", "additionalProperties": { "type": "string" } },
+    "node": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1, "description": "A component name in LumenEngine ComponentRegistry; an unknown name renders the stub." },
+        "id": { "type": "string", "pattern": "^[^.]+$", "description": "Timeline targets name it, so it has no dot." },
+        "props": { "type": "object", "description": "Component props: Resources/ShaderParameters.json in LumenEngine. A number prop may be an auto-animate object." },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "filters": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "fallback": { "type": "boolean" },
+        "drivers": { "type": "array" }
+      },
+      "additionalProperties": false
+    },
+    "autoAnimate": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "auto-animate" },
+        "mode": { "enum": ["ping-pong", "loop"] },
+        "speed": { "type": "number" },
+        "easing": { "type": "string" },
+        "waveform": { "type": "string" },
+        "outputMin": { "type": "number" },
+        "outputMax": { "type": "number" }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": ["target"],
+      "properties": {
+        "target": { "type": "string", "pattern": "^[^.]+\\.[^.]+(\\..+)?$", "description": "<node id>.<prop>[.<field>]" },
+        "loop": { "type": "number", "exclusiveMinimum": 0 },
+        "keys": {
+          "type": "array",
+          "description": "Sorted by t (not expressible here; I-APP-SCN-4).",
+          "items": {
+            "type": "object",
+            "required": ["t", "v"],
+            "properties": {
+              "t": { "type": "number", "minimum": 0 },
+              "v": { "type": "number" },
+              "ease": { "enum": ["linear", "hold", "smooth", "sine", "quad", "expo", "bezier", "back", "spring"] },
+              "bezier": {
+                "type": "array",
+                "description": "CSS cubic-bezier [x1, y1, x2, y2], used when ease is bezier. Default (0.25, 0.1, 0.25, 1).",
+                "items": { "type": "number" },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "wave": {
+          "type": "object",
+          "required": ["rate"],
+          "properties": {
+            "shape": { "enum": ["sin", "cos"] },
+            "base": { "type": "number" },
+            "amplitude": { "type": "number" },
+            "rate": { "type": "number" },
+            "phase": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "audio": {
+          "type": "object",
+          "required": ["band", "base", "gain"],
+          "description": "Value follows the scene audio: base + gain x level(band), clamped to min..max.",
+          "properties": {
+            "band": { "enum": ["level", "low", "mid", "high"] },
+            "base": { "type": "number" },
+            "gain": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "oneOf": [ { "required": ["keys"] }, { "required": ["wave"] }, { "required": ["audio"] } ],
+      "additionalProperties": false
+    },
+    "exportToggle": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "mime": { "enum": ["image/png", "image/jpeg", "image/tiff", "image/heif", "video/quicktime", "video/mp4"] },
+        "hide": { "type": "array", "items": { "type": "string" }, "description": "Node ids hidden in video exports only (I-APP-EXP-1)." }
+      },
+      "additionalProperties": false
+    }
+  }
+}

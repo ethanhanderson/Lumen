@@ -1,0 +1,917 @@
+{
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 225,
+    "fps" : 30,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "export" : {
+
+  },
+  "id" : "supper",
+  "meta" : {
+    "kind" : "timed",
+    "name" : "Lord's Supper",
+    "summary" : "Plate for the Lord's Supper.",
+    "tags" : [
+      "service",
+      "loop",
+      "ncbf"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "supper-photo-0",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : -0.08
+                                                  },
+                                                  "url" : "coastal-cliff-walkers.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "supper-stock-0",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "chrome64",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "supper-lens-0",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.48,
+                                            "y" : 0.34
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.28,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.1,
+                                          "swirl" : 0.08,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "supper-photo-layer-0",
+                                    "props" : {
+                                      "opacity" : 1
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "supper-photo-1",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0.08
+                                                  },
+                                                  "url" : "desert-rock-formations.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "supper-stock-1",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "everyday400",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "supper-lens-1",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.6,
+                                            "y" : 0.36
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.38,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.13,
+                                          "swirl" : 0.06,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "supper-photo-layer-1",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "supper-photo-2",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0.08
+                                                  },
+                                                  "url" : "green-hill-sea-cliffs.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "supper-stock-2",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "velvet50",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "supper-lens-2",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.38,
+                                            "y" : 0.52
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.3,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.09,
+                                          "swirl" : 0.11,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "supper-photo-layer-2",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "supper-photo-3",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0
+                                                  },
+                                                  "url" : "snow-capped-range.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "supper-stock-3",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "slide100",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "supper-lens-3",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.66,
+                                            "y" : 0.58
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.34,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.15,
+                                          "swirl" : 0.04,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "supper-photo-layer-3",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "supper-photo-4",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0.08
+                                                  },
+                                                  "url" : "misty-olive-ridge.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "supper-stock-4",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "warm200",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "supper-lens-4",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.54,
+                                            "y" : 0.46
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.4,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.13,
+                                          "swirl" : 0.05,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "supper-photo-layer-4",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "id" : "supper-photos",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              }
+                            ],
+                            "filters" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "supper-glass-0-saturation",
+                                "props" : {
+                                  "intensity" : 0.86
+                                },
+                                "type" : "Saturation"
+                              },
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "supper-glass-0-vibrance",
+                                "props" : {
+                                  "intensity" : -0.188
+                                },
+                                "type" : "Vibrance"
+                              }
+                            ],
+                            "id" : "supper-glass-0",
+                            "props" : {
+                              "aberration" : 0,
+                              "blur" : 10,
+                              "center" : {
+                                "x" : 0,
+                                "y" : 1
+                              },
+                              "cutout" : false,
+                              "darken" : 0.55,
+                              "edgeSoftness" : 0.16,
+                              "fresnel" : 0.05,
+                              "fresnelSoftness" : 0.18,
+                              "highlight" : 0.04,
+                              "innerZoom" : 1,
+                              "refraction" : 0.2,
+                              "rotation" : 350,
+                              "scale" : 1.16,
+                              "shape" : {
+                                "bevel" : 0.03,
+                                "depth" : 0.22,
+                                "rotX" : 10,
+                                "rotY" : {
+                                  "easing" : "soft",
+                                  "mode" : "ping-pong",
+                                  "outputMax" : -0.5,
+                                  "outputMin" : -27.5,
+                                  "speed" : 0.066666667,
+                                  "type" : "auto-animate"
+                                },
+                                "rotZ" : {
+                                  "easing" : "soft",
+                                  "mode" : "ping-pong",
+                                  "outputMax" : 9.75,
+                                  "outputMin" : -9.75,
+                                  "speed" : 0.066666667,
+                                  "type" : "auto-animate"
+                                },
+                                "type" : "svgExtrude3D"
+                              },
+                              "shapeSdfUrl" : "wings.svg",
+                              "shapeType" : "svgExtrude3D",
+                              "thickness" : 0.22,
+                              "tintColor" : "#6B5B8E",
+                              "tintIntensity" : 0.65,
+                              "tintPreserveLuminosity" : true
+                            },
+                            "type" : "Glass"
+                          }
+                        ],
+                        "filters" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "supper-glass-1-saturation",
+                            "props" : {
+                              "intensity" : 0.86
+                            },
+                            "type" : "Saturation"
+                          },
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "supper-glass-1-vibrance",
+                            "props" : {
+                              "intensity" : -0.188
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "supper-glass-1",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 1,
+                            "y" : 1
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 8,
+                          "scale" : 1.08,
+                          "shape" : {
+                            "bevel" : 0.03,
+                            "depth" : 0.22,
+                            "rotX" : 10,
+                            "rotY" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : 0.5,
+                              "outputMin" : 27.5,
+                              "speed" : 0.066666667,
+                              "type" : "auto-animate"
+                            },
+                            "rotZ" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : -9.75,
+                              "outputMin" : 9.75,
+                              "speed" : 0.066666667,
+                              "type" : "auto-animate"
+                            },
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "52.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.22,
+                          "tintColor" : "#B8873A",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
+                      }
+                    ],
+                    "filters" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "supper-glass-2-saturation",
+                        "props" : {
+                          "intensity" : 0.86
+                        },
+                        "type" : "Saturation"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "supper-glass-2-vibrance",
+                        "props" : {
+                          "intensity" : -0.188
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "supper-glass-2",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 0.84,
+                        "y" : 0.78
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 348,
+                      "scale" : 0.62,
+                      "shape" : {
+                        "bevel" : 0.03,
+                        "depth" : 0.22,
+                        "rotX" : 7,
+                        "rotY" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : 19.5,
+                          "outputMin" : 0.5,
+                          "speed" : 0.066666667,
+                          "type" : "auto-animate"
+                        },
+                        "rotZ" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : 9.75,
+                          "outputMin" : -9.75,
+                          "speed" : 0.066666667,
+                          "type" : "auto-animate"
+                        },
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "37.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.22,
+                      "tintColor" : "#4A6B63",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "supper-title",
+                                "props" : {
+                                  "baseline" : true,
+                                  "center" : {
+                                    "x" : 0.499859,
+                                    "y" : 0.545925
+                                  },
+                                  "color" : "#F2EFE7",
+                                  "fontFamily" : "Fraunces",
+                                  "fontSize" : 0.131556,
+                                  "fontWeight" : 560,
+                                  "letterSpacing" : -0.03,
+                                  "text" : "Lord's Supper"
+                                },
+                                "type" : "Text"
+                              }
+                            ],
+                            "id" : "supper-title-shadow-near",
+                            "props" : {
+                              "angle" : 180,
+                              "blur" : 0.4,
+                              "color" : "#2A2733",
+                              "distance" : 0.004629629629629629,
+                              "intensity" : 1
+                            },
+                            "type" : "DropShadow"
+                          }
+                        ],
+                        "id" : "supper-title-shadow-far",
+                        "props" : {
+                          "angle" : 180,
+                          "blur" : 2.8,
+                          "color" : "#2A2733",
+                          "distance" : 0.018518518518518517,
+                          "intensity" : 1
+                        },
+                        "type" : "DropShadow"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "supper-mark-title",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.425847,
+                            "y" : 0.669828
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.049516,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.028,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "supper-mark-sub",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.419907,
+                            "y" : 0.727796
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.043574,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.018,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "supper-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "supper-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "supper-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 0.8,
+              "strength" : 0.735
+            },
+            "type" : "FilmGrain"
+          }
+        ],
+        "id" : "supper-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
+      }
+    ],
+    "id" : "supper-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1,
+  "timeline" : {
+    "tracks" : [
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 215,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 1
+          }
+        ],
+        "loop" : 225,
+        "target" : "supper-photo-layer-0.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 35,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "supper-photo-layer-1.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 80,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "supper-photo-layer-2.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 125,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 180,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "supper-photo-layer-3.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 170,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 180,
+            "v" : 1
+          },
+          {
+            "ease" : "smooth",
+            "t" : 215,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "supper-photo-layer-4.opacity"
+      }
+    ]
+  }
+}

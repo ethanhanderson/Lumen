@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "social",
+  "name": "Social",
+  "summary": "Banner canvases",
+  "symbol": "photo.on.rectangle",
+  "media": "image",
+  "scenes": [
+    "scenes/sermon.lumen.json",
+    "scenes/youtube.lumen.json",
+    "scenes/facebook.lumen.json",
+    "scenes/x.lumen.json",
+    "scenes/rumble.lumen.json"
+  ]
+}

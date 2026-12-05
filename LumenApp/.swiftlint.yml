@@ -1,0 +1,11 @@
+# Erosion verifier. SwiftLint counts McCabe minus 1, so 9 fails each function above McCabe 10.
+# Old violations are in .swiftlint-baseline.json; run with --baseline so that only new ones fail.
+only_rules:
+  - cyclomatic_complexity
+included:
+  - Lumen
+  - Packages/LumenKit/Sources
+  - Tools/SceneLibrary/Sources
+cyclomatic_complexity:
+  warning: 9
+  error: 9

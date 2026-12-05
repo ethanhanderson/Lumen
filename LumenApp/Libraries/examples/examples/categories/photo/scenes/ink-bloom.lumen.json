@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "ink-bloom",
+  "meta": {
+    "name": "Ink Bloom",
+    "summary": "Ink type over a photo with a bloom.",
+    "kind": "still",
+    "tags": [
+      "ink",
+      "bloom",
+      "photo"
+    ]
+  },
+  "canvas": {
+    "background": "#000000",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 1080,
+    "toneMapping": "linear",
+    "width": 1620
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "bloom-photo",
+                    "props": {
+                      "objectFit": "cover",
+                      "url": "purple-twilight-mountain-peaks.jpg"
+                    },
+                    "type": "ImageTexture"
+                  }
+                ],
+                "id": "bloom-stock",
+                "props": {
+                  "halation": 0.3,
+                  "halationRadius": 28,
+                  "stock": "warm200",
+                  "strength": 1,
+                  "weave": 0
+                },
+                "type": "FilmStock"
+              },
+              {
+                "children": [
+                  {
+                    "id": "bloom-title",
+                    "props": {
+                      "center": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "color": "#f4f8f6",
+                      "fontFamily": "Fraunces",
+                      "fontSize": 0.16,
+                      "fontWeight": 400,
+                      "text": "Superbloom"
+                    },
+                    "type": "Text"
+                  }
+                ],
+                "id": "bloom-ink",
+                "props": {
+                  "animated": true,
+                  "bleed": 0,
+                  "dropout": 0.04,
+                  "feather": 0.2,
+                  "fps": 12,
+                  "grain": 0.3,
+                  "grainColor": "#fff3b0",
+                  "grainSize": 1,
+                  "roughness": 1,
+                  "roughnessScale": 5,
+                  "seed": 0,
+                  "softness": 1.2,
+                  "spread": 0,
+                  "weight": 0
+                },
+                "type": "TextTexture"
+              }
+            ],
+            "id": "bloom-plate",
+            "props": {},
+            "type": "Group"
+          }
+        ],
+        "id": "bloom-glow",
+        "props": {
+          "dispersion": 0.3,
+          "intensity": 1.3,
+          "knee": 0.6,
+          "mist": 0.35,
+          "mistRadius": 0.85,
+          "pulse": 0,
+          "pulseSpeed": 0.125,
+          "radius": 0.6,
+          "saturation": 1.15,
+          "shoulder": 0.5,
+          "threshold": 0.45,
+          "tint": "#fff0e0",
+          "veil": 0.18
+        },
+        "type": "Bloom"
+      }
+    ],
+    "id": "bloom-grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "strength": 0.55
+    },
+    "type": "FilmGrain"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

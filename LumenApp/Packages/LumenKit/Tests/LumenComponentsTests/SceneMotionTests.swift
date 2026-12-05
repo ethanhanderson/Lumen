@@ -1,0 +1,165 @@
+import Foundation
+import LumenComponents
+import Testing
+
+private let librariesFolder = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Libraries")
+
+private func scene(root: String = #"{"type":"SolidColor","id":"s"}"#, timeline: String = "", duration: Double = 0) throws -> SceneDocument {
+    let timelinePart = timeline.isEmpty ? "" : #","timeline":{"tracks":[\#(timeline)]}"#
+    let json = #"{"schemaVersion":1,"id":"a","canvas":{"width":8,"height":8,"durationSeconds":\#(duration)},"root":\#(root)\#(timelinePart)}"#
+    return try SceneStore.decoder().decode(SceneDocument.self, from: Data(json.utf8))
+}
+
+@Suite("SceneMotion: which scenes move (I-APP-PAGE-5)")
+struct SceneMotionTests {
+    @Test("a scene with no animation is not dynamic")
+    func staticScene() throws {
+        #expect(try !SceneMotion.isDynamic(scene()))
+    }
+
+    @Test("keys that hold two different values are dynamic; one value is not")
+    func keys() throws {
+        let moving = #"{"target":"s.opacity","keys":[{"t":0,"v":0},{"t":1,"v":1}]}"#
+        let flat = #"{"target":"s.opacity","keys":[{"t":0,"v":1},{"t":2,"v":1}]}"#
+        let single = #"{"target":"s.opacity","keys":[{"t":0,"v":1}]}"#
+        #expect(try SceneMotion.isDynamic(scene(timeline: moving)))
+        #expect(try !SceneMotion.isDynamic(scene(timeline: flat)))
+        #expect(try !SceneMotion.isDynamic(scene(timeline: single)))
+    }
+
+    @Test("a wave is dynamic unless its amplitude or its rate is 0")
+    func waves() throws {
+        func wave(amplitude: Double, rate: Double) -> String {
+            #"{"target":"s.opacity","wave":{"shape":"sin","base":0.5,"amplitude":\#(amplitude),"rate":\#(rate)}}"#
+        }
+        #expect(try SceneMotion.isDynamic(scene(timeline: wave(amplitude: 0.5, rate: 2))))
+        #expect(try !SceneMotion.isDynamic(scene(timeline: wave(amplitude: 0, rate: 2))))
+        #expect(try !SceneMotion.isDynamic(scene(timeline: wave(amplitude: 0.5, rate: 0))))
+    }
+
+    @Test("an audio track alone is not dynamic: the page view plays no sound")
+    func audioOnly() throws {
+        let audio = #"{"target":"s.opacity","audio":{"band":"low","base":0.5,"gain":1}}"#
+        #expect(try !SceneMotion.isDynamic(scene(timeline: audio)))
+    }
+
+    @Test("an auto-animate prop is dynamic, also under children and filters, nested in an object or an array")
+    func autoAnimate() throws {
+        let moving = #"{"type":"auto-animate","speed":1,"outputMin":0,"outputMax":1}"#
+        #expect(try SceneMotion.isDynamic(scene(root: #"{"type":"Blur","props":{"radius":\#(moving)}}"#)))
+        #expect(try SceneMotion.isDynamic(scene(root: #"{"type":"Group","children":[{"type":"Blur","props":{"radius":\#(moving)}}]}"#)))
+        #expect(try SceneMotion.isDynamic(scene(root: #"{"type":"Group","filters":[{"type":"Blur","props":{"radius":\#(moving)}}]}"#)))
+        #expect(try SceneMotion.isDynamic(scene(root: #"{"type":"Shape","props":{"offset":{"x":\#(moving),"y":0}}}"#)))
+        #expect(try SceneMotion.isDynamic(scene(root: #"{"type":"Shape","props":{"offset":[0,\#(moving)]}}"#)))
+    }
+
+    @Test("an auto-animate prop that cannot change its value is not dynamic")
+    func autoAnimateConstant() throws {
+        let still = #"{"type":"auto-animate","speed":0,"outputMin":0,"outputMax":1}"#
+        let flat = #"{"type":"auto-animate","speed":1,"outputMin":0.5,"outputMax":0.5}"#
+        let bare = #"{"type":"auto-animate"}"#
+        for prop in [still, flat, bare] {
+            #expect(try !SceneMotion.isDynamic(scene(root: #"{"type":"Blur","props":{"radius":\#(prop)}}"#)), "\(prop)")
+        }
+    }
+
+    @Test("a countdown text is dynamic; a drivers entry is not (the engine never evaluates it)")
+    func clockAndDrivers() throws {
+        #expect(try SceneMotion.isDynamic(scene(root: #"{"type":"Text","props":{"text":"05:00","clock":{"seconds":300,"lead":0}}}"#)))
+        #expect(try !SceneMotion.isDynamic(scene(root: #"{"type":"Text","props":{"text":"x"},"drivers":[{"type":"clock"}]}"#)))
+    }
+
+    @Test("a component that reads the clock through an engine prop is dynamic only when the prop is on")
+    func clockComponents() throws {
+        func moves(_ node: String) throws -> Bool { try SceneMotion.isDynamic(scene(root: node)) }
+        #expect(try moves(#"{"type":"FilmGrain","props":{"animated":true}}"#))
+        #expect(try !moves(#"{"type":"FilmGrain","props":{"animated":false}}"#))
+        #expect(try !moves(#"{"type":"FilmGrain"}"#))
+        #expect(try moves(#"{"type":"TextTexture"}"#))
+        #expect(try !moves(#"{"type":"TextTexture","props":{"animated":false}}"#))
+        #expect(try !moves(#"{"type":"TextTexture","props":{"fps":0}}"#))
+        #expect(try moves(#"{"type":"Bloom","props":{"pulse":0.4}}"#))
+        #expect(try !moves(#"{"type":"Bloom","props":{"intensity":1}}"#))
+        #expect(try moves(#"{"type":"FilmStock","props":{"weave":0.3}}"#))
+        #expect(try moves(#"{"type":"WaveWarp","props":{"speed":1}}"#))
+        #expect(try !moves(#"{"type":"WaveWarp","props":{"speed":0}}"#))
+        #expect(try moves(#"{"type":"Warp","props":{"flow":{"amount":1,"speed":0.5}}}"#))
+        #expect(try !moves(#"{"type":"Warp","props":{"flow":{"amount":1}}}"#))
+        #expect(try moves(#"{"type":"Group","children":[{"type":"Watercolor"}]}"#))
+    }
+
+    @Test("the loop is the scene duration when it is above 0, else none")
+    func loop() throws {
+        #expect(try SceneMotion.loopDuration(scene(duration: 24)) == 24)
+        #expect(try SceneMotion.loopDuration(scene(duration: 0)) == nil)
+    }
+
+    /// The facts of 2026-12-03 (each scene rendered at 0.37 s and 1.91 s and compared), as rules that hold when scenes are added.
+    @Test("shipped scenes: live, overlays, services move; brand and sermons do not; examples move except gradient-maps")
+    func shippedScenes() {
+        let found = LibraryLoader.discover(in: [librariesFolder])
+        var counts: [String: Int] = [:]
+        for library in found.libraries {
+            for category in library.categories {
+                let key = "\(library.id)/\(category.manifest.id)"
+                counts[key] = category.scenes.count
+                for item in category.scenes {
+                    let expected: Bool
+                    switch library.id {
+                    case "ncbf-live": expected = true
+                    case "ncbf-brand", "ncbf-sermons": expected = false
+                    default: expected = item.sceneID != "gradient-maps"
+                    }
+                    #expect(SceneMotion.isDynamic(item.document) == expected, "\(key)/\(item.sceneID)")
+                }
+            }
+        }
+        #expect(counts["ncbf-live/services"] == 6)
+        #expect(counts["examples/effects"] != nil)
+    }
+}
+
+@Suite("FrameMotionPolicy: one rate for every moving frame (I-APP-PAGE-5)")
+struct FrameMotionPolicyTests {
+    private func frames(_ costs: [Double?]) -> [FrameMotionPolicy.Frame] {
+        costs.enumerated().map { FrameMotionPolicy.Frame(id: "f\($0.offset)", lastRenderMs: $0.element) }
+    }
+
+    @Test("no frame, or no measured cost, gives 30")
+    func unmeasured() {
+        #expect(FrameMotionPolicy.rate(for: [], workers: 2, budgetMsPerWorker: 700) == 30)
+        #expect(FrameMotionPolicy.rate(for: frames([nil, nil]), workers: 2, budgetMsPerWorker: 700) == 30)
+    }
+
+    @Test("a cheap page runs at 30")
+    func fits() {
+        // 6 frames x 10 ms x 30 = 1800 ms per second; 4 workers x 700 = 2800.
+        #expect(FrameMotionPolicy.rate(for: frames(Array(repeating: 10.0, count: 6)), workers: 4, budgetMsPerWorker: 700) == 30)
+    }
+
+    @Test("the rate is the highest that fits, and it falls as the cost grows")
+    func steps() {
+        // Capacity 1400 ms per second: total 100 ms fits 12 (1200) and not 15 (1500).
+        #expect(FrameMotionPolicy.rate(for: frames([50, 50]), workers: 2, budgetMsPerWorker: 700) == 12)
+        var last = 30
+        for cost in stride(from: 1.0, through: 400, by: 7) {
+            let rate = FrameMotionPolicy.rate(for: frames(Array(repeating: cost, count: 6)), workers: 2, budgetMsPerWorker: 700)
+            #expect(FrameMotionPolicy.rates.contains(rate))
+            #expect(rate <= last)
+            last = rate
+        }
+    }
+
+    @Test("an overloaded page slows down to 6 and never stops")
+    func overload() {
+        #expect(FrameMotionPolicy.rate(for: frames([900, 900, 900]), workers: 1, budgetMsPerWorker: 700) == 6)
+        #expect(FrameMotionPolicy.rate(for: frames([1e9]), workers: 1, budgetMsPerWorker: 1) == 6)
+    }
+
+    @Test("one frame that is not measured does not hold the others back")
+    func partial() {
+        #expect(FrameMotionPolicy.rate(for: frames([10, nil]), workers: 1, budgetMsPerWorker: 700) == 30)
+    }
+}

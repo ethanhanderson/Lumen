@@ -1,0 +1,79 @@
+{
+  "assets": {
+    "fonts": {
+      "display": "NCBF Display"
+    },
+    "photos": {
+      "cliff-top-ocean-view": "cliff-top-ocean-view.jpg",
+      "milky-turquoise-lake": "milky-turquoise-lake.jpg",
+      "rolling-green-hills": "rolling-green-hills.jpg",
+      "snow-capped-range": "snow-capped-range.jpg",
+      "sunlit-alpine-valley": "sunlit-alpine-valley.jpg"
+    },
+    "sdf": {}
+  },
+  "canvas": {
+    "background": "#2A2733",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 8,
+    "fps": 30,
+    "height": 1080,
+    "toneMapping": "linear",
+    "width": 1920
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  },
+  "id": "welcome",
+  "root": {
+    "children": [
+      {
+        "id": "slate-field",
+        "props": {
+          "color": "#2A2733"
+        },
+        "type": "SolidColor"
+      },
+      {
+        "id": "welcome-title",
+        "props": {
+          "color": "#F2EFE7",
+          "font": "display",
+          "line": "Sunday morning",
+          "text": "Welcome"
+        },
+        "type": "Text"
+      },
+      {
+        "fallback": true,
+        "id": "welcome-mark",
+        "props": {
+          "center": {
+            "x": 0.12,
+            "y": 0.16
+          },
+          "rotZ": 8,
+          "scale": 0.42,
+          "shapeSdfUrl": "100.svg",
+          "tint": "#4A6B63"
+        },
+        "type": "Glass"
+      }
+    ],
+    "drivers": [
+      {
+        "source": "frame",
+        "uniform": "time"
+      }
+    ],
+    "id": "welcome-plate",
+    "type": "Group"
+  },
+  "schemaVersion": 1
+}

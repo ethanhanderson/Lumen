@@ -1,0 +1,5 @@
+{"schemaVersion":1,"id":"clock","canvas":{"width":64,"height":64,"fps":30,"durationSeconds":300,"colorSpace":"p3-linear","toneMapping":"linear"},
+ "root":{"type":"Group","id":"root","children":[
+   {"type":"SolidColor","id":"ground","props":{"color":"#204060"}},
+   {"type":"Text","id":"timer","props":{"text":"5:00","clock":{"seconds":300,"lead":0}}}]},
+ "timeline":{"tracks":[{"target":"ground.opacity","loop":42,"keys":[{"t":0,"v":1,"ease":"linear"},{"t":42,"v":1}]}]}}

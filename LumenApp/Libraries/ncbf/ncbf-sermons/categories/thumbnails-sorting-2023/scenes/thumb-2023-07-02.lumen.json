@@ -1,0 +1,308 @@
+{
+  "assets" : {
+    "folder" : "sermon-thumbnails",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "linear",
+    "width" : 1920
+  },
+  "export" : {
+    "still" : {
+      "enabled" : true,
+      "mime" : "image/png"
+    },
+    "video" : {
+      "enabled" : false
+    }
+  },
+  "id" : "thumb-2023-07-02",
+  "meta" : {
+    "kind" : "still",
+    "name" : "2023-07-02 · Your Heart Lies",
+    "summary" : "YouTube thumbnail for the sermon of 2023-07-02 in Sorting Out God’s Will (2023), layout: hook over the speaker.",
+    "tags" : [
+      "thumbnail",
+      "youtube",
+      "ncbf",
+      "sorting-gods-will-2023"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "th-photo",
+                                "props" : {
+                                  "objectFit" : "cover",
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0.05,
+                                    "scale" : 1
+                                  },
+                                  "url" : "unsplash--dsT6KLzhhE.jpg"
+                                },
+                                "type" : "ImageTexture"
+                              }
+                            ],
+                            "id" : "th-lens",
+                            "props" : {
+                              "angle" : 0,
+                              "bias" : 0,
+                              "center" : {
+                                "x" : 0.58,
+                                "y" : 0.48
+                              },
+                              "count" : 40,
+                              "dispersion" : 1,
+                              "dispersionColor" : 0.55,
+                              "dispersionShift" : 0.4,
+                              "focusCenter" : 0.9,
+                              "focusEdges" : 0,
+                              "grainMixer" : 0,
+                              "grainOverlay" : 0,
+                              "lensBulge" : 0,
+                              "lensCircle" : 0,
+                              "noise" : 0,
+                              "perspective" : 0.9,
+                              "spread" : 0.15,
+                              "swirl" : 0.22,
+                              "transform" : {
+                                "edges" : "mirror",
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1.08
+                              }
+                            },
+                            "type" : "LensDistortion"
+                          }
+                        ],
+                        "id" : "th-vibrance",
+                        "props" : {
+                          "intensity" : 0.35
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "th-bloom",
+                    "props" : {
+                      "dispersion" : 0.4,
+                      "intensity" : 0.25,
+                      "knee" : 0.6,
+                      "mist" : 0.1,
+                      "mistRadius" : 0.8,
+                      "radius" : 0.7,
+                      "saturation" : 1.2,
+                      "shoulder" : 0.5,
+                      "threshold" : 0.85,
+                      "tint" : "#fff4e0",
+                      "veil" : 0.05
+                    },
+                    "type" : "Bloom"
+                  }
+                ],
+                "id" : "th-stock",
+                "props" : {
+                  "halation" : 0.25,
+                  "halationRadius" : 40,
+                  "stock" : "vivid100",
+                  "strength" : 0.9,
+                  "weave" : 0
+                },
+                "type" : "FilmStock"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-shade",
+                "props" : {
+                  "color" : "#0a0c14",
+                  "opacity" : 0.24
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-top-shade",
+                "props" : {
+                  "color" : "#0a0c14",
+                  "opacity" : 0.36,
+                  "wipe" : {
+                    "angle" : -90,
+                    "feather" : 900,
+                    "position" : 0.5
+                  }
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05826,
+                        "y" : 0.16407
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.26049,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "YOUR HEART LIES",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-speaker-photo",
+                        "props" : {
+                          "edges" : "transparent",
+                          "objectFit" : "cover",
+                          "url" : "2023-07-02-speaker.png"
+                        },
+                        "type" : "ImageTexture"
+                      }
+                    ],
+                    "id" : "th-speaker-grade",
+                    "props" : {
+                      "amount" : 0.12,
+                      "space" : "srgb",
+                      "stops" : [
+                        {
+                          "color" : "#10160f",
+                          "position" : 0
+                        },
+                        {
+                          "color" : "#8c7a66",
+                          "position" : 0.5
+                        },
+                        {
+                          "color" : "#fff6ea",
+                          "position" : 1
+                        }
+                      ],
+                      "transparent" : false
+                    },
+                    "type" : "GradientMap"
+                  }
+                ],
+                "id" : "th-speaker",
+                "props" : {
+                  "transform" : {
+                    "anchorX" : 0.5,
+                    "anchorY" : 1,
+                    "edges" : "transparent",
+                    "offsetX" : -0.06536458333333328,
+                    "offsetY" : 0.21990740740740744,
+                    "rotation" : 0,
+                    "scale" : 1.0046511627906978
+                  }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-lettermark",
+                "props" : {
+                  "anchorX" : "left",
+                  "baseline" : true,
+                  "center" : {
+                    "x" : 0.065747,
+                    "y" : 0.951862
+                  },
+                  "color" : "#FFF6E8",
+                  "fontFamily" : "Fraunces",
+                  "fontSize" : 0.061022,
+                  "fontWeight" : 600,
+                  "letterSpacing" : -0.05,
+                  "lineHeight" : 1,
+                  "opacity" : 0.7,
+                  "opticalSize" : 144,
+                  "soft" : 0,
+                  "text" : "NCBF",
+                  "textAlign" : "left",
+                  "wonk" : 1
+                },
+                "type" : "Text"
+              }
+            ],
+            "id" : "th-stack",
+            "props" : {
+
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "th-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0.5,
+          "chroma" : 0.3,
+          "grainSize" : 2.8,
+          "sharpness" : 0.3,
+          "strength" : 0.9
+        },
+        "type" : "FilmGrain"
+      }
+    ],
+    "id" : "th-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

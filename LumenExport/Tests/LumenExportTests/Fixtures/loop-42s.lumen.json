@@ -1,0 +1,8 @@
+{"schemaVersion":1,"id":"loop-42s","canvas":{"width":64,"height":64,"fps":30,"durationSeconds":42,"colorSpace":"p3-linear","toneMapping":"linear"},
+ "root":{"type":"Group","id":"root","children":[
+   {"type":"SolidColor","id":"ground","props":{"color":"#204060"}},
+   {"type":"Saturation","id":"tone","props":{"intensity":1},"children":[{"type":"SolidColor","id":"sky","props":{"color":"#80a0ff"}}]}]},
+ "timeline":{"tracks":[
+   {"target":"tone.intensity","loop":42,"keys":[{"t":0,"v":0,"ease":"smooth"},{"t":21,"v":1,"ease":"smooth"},{"t":42,"v":0}]},
+   {"target":"ground.opacity","loop":8.4,"keys":[{"t":0,"v":1,"ease":"linear"},{"t":4.2,"v":0.5,"ease":"linear"},{"t":8.4,"v":1}]},
+   {"target":"sky.opacity","wave":{"shape":"sin","base":0.8,"amplitude":0.2,"rate":0.14959965017094254}}]}}

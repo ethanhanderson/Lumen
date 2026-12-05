@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "id": "lower-third-chapel",
+  "meta": {
+    "name": "Lower Third Chapel",
+    "summary": "Speaker name and role on a chapel card; brass arches and verdigris arcs.",
+    "kind": "timed",
+    "tags": [
+      "live",
+      "overlay",
+      "lower third",
+      "ncbf"
+    ]
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "p3-linear",
+    "toneMapping": "linear",
+    "fps": 30,
+    "durationSeconds": 24.0
+  },
+  "root": {
+    "type": "Group",
+    "id": "lower-third-chapel-root",
+    "props": {},
+    "children": [
+      {
+        "type": "Group",
+        "id": "lower-third-chapel-card",
+        "props": {
+          "transform": {
+            "scale": 1,
+            "rotation": 0,
+            "offsetX": -0.222917,
+            "offsetY": 0.307407,
+            "edges": "transparent"
+          }
+        },
+        "children": [
+          {
+            "type": "Group",
+            "id": "lower-third-chapel-body",
+            "props": {},
+            "children": [
+              {
+                "type": "FilmGrain",
+                "id": "lower-third-chapel-grain",
+                "props": {
+                  "animated": false,
+                  "bias": 0,
+                  "chroma": 0.35,
+                  "grainSize": 1,
+                  "scatter": 14,
+                  "scatterFlow": 0.7,
+                  "scatterSize": 1,
+                  "sharpness": 0.8,
+                  "strength": 2.5,
+                  "mask": {
+                    "source": {
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 176\"><rect x=\"0\" y=\"0\" width=\"840\" height=\"176\"/></svg>"
+                    },
+                    "type": "alpha",
+                    "placement": {
+                      "mode": "ink",
+                      "grow": 0.4375,
+                      "rotation": 0
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "type": "Saturation",
+                    "id": "lower-third-chapel-saturation",
+                    "props": {
+                      "intensity": 1.5
+                    },
+                    "children": [
+                      {
+                        "type": "Bloom",
+                        "id": "lower-third-chapel-mist",
+                        "props": {
+                          "dispersion": 0,
+                          "intensity": 0,
+                          "mist": 1,
+                          "mistRadius": 0.9,
+                          "shoulder": 0,
+                          "threshold": 1,
+                          "veil": 0
+                        },
+                        "children": [
+                          {
+                            "type": "SolidColor",
+                            "id": "lower-third-chapel-fill",
+                            "props": {
+                              "color": "#685D7F"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Glass",
+                "id": "lower-third-chapel-glass-0",
+                "props": {
+                  "blur": 10,
+                  "refraction": 0.2,
+                  "edgeSoftness": 0.16,
+                  "thickness": 0.22,
+                  "aberration": 0,
+                  "innerZoom": 1,
+                  "highlight": 0.04,
+                  "fresnel": 0.05,
+                  "fresnelSoftness": 0.18,
+                  "tintIntensity": 0.85,
+                  "tintPreserveLuminosity": false,
+                  "darken": 0,
+                  "cutout": true,
+                  "shapeSdfUrl": "67.svg",
+                  "shapeType": "svgExtrude3D",
+                  "shape": {
+                    "type": "svgExtrude3D",
+                    "depth": 0.22,
+                    "bevel": 0.03,
+                    "rotX": 8,
+                    "rotY": {
+                      "type": "auto-animate",
+                      "mode": "loop",
+                      "outputMin": 45,
+                      "outputMax": 405,
+                      "speed": 0.208333333,
+                      "easing": "linear"
+                    },
+                    "rotZ": 0
+                  },
+                  "center": {
+                    "x": 0.716,
+                    "y": 0.505
+                  },
+                  "scale": 0.2,
+                  "rotation": 0,
+                  "tintColor": "#B8873A"
+                },
+                "children": [
+                  {
+                    "type": "FilmGrain",
+                    "id": "lower-third-chapel-grain-0",
+                    "props": {
+                      "animated": false,
+                      "bias": 0,
+                      "chroma": 0.35,
+                      "grainSize": 1,
+                      "scatter": 14,
+                      "scatterFlow": 0.7,
+                      "scatterSize": 1,
+                      "sharpness": 0.8,
+                      "strength": 2.5
+                    },
+                    "children": [
+                      {
+                        "type": "Saturation",
+                        "id": "lower-third-chapel-saturation-0",
+                        "props": {
+                          "intensity": 1.5
+                        },
+                        "children": [
+                          {
+                            "type": "Bloom",
+                            "id": "lower-third-chapel-mist-0",
+                            "props": {
+                              "dispersion": 0,
+                              "intensity": 0,
+                              "mist": 1,
+                              "mistRadius": 0.9,
+                              "shoulder": 0,
+                              "threshold": 1,
+                              "veil": 0
+                            },
+                            "children": [
+                              {
+                                "type": "SolidColor",
+                                "id": "lower-third-chapel-fill-0",
+                                "props": {
+                                  "color": "#685D7F"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "filters": [
+                  {
+                    "type": "Saturation",
+                    "id": "lower-third-chapel-glass-0-saturation",
+                    "props": {
+                      "intensity": 0.86
+                    }
+                  },
+                  {
+                    "type": "Vibrance",
+                    "id": "lower-third-chapel-glass-0-vibrance",
+                    "props": {
+                      "intensity": -0.188
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "Glass",
+                "id": "lower-third-chapel-glass-1",
+                "props": {
+                  "blur": 10,
+                  "refraction": 0.2,
+                  "edgeSoftness": 0.16,
+                  "thickness": 0.22,
+                  "aberration": 0,
+                  "innerZoom": 1,
+                  "highlight": 0.04,
+                  "fresnel": 0.05,
+                  "fresnelSoftness": 0.18,
+                  "tintIntensity": 0.85,
+                  "tintPreserveLuminosity": false,
+                  "darken": 0,
+                  "cutout": true,
+                  "shapeSdfUrl": "52.svg",
+                  "shapeType": "svgExtrude3D",
+                  "shape": {
+                    "type": "svgExtrude3D",
+                    "depth": 0.22,
+                    "bevel": 0.03,
+                    "rotX": -10,
+                    "rotY": {
+                      "type": "auto-animate",
+                      "mode": "loop",
+                      "outputMin": 45,
+                      "outputMax": -315,
+                      "speed": 0.208333333,
+                      "easing": "linear"
+                    },
+                    "rotZ": 0
+                  },
+                  "center": {
+                    "x": 0.6,
+                    "y": 0.41
+                  },
+                  "scale": 0.13,
+                  "rotation": 30,
+                  "tintColor": "#4A6B63"
+                },
+                "children": [
+                  {
+                    "type": "FilmGrain",
+                    "id": "lower-third-chapel-grain-1",
+                    "props": {
+                      "animated": false,
+                      "bias": 0,
+                      "chroma": 0.35,
+                      "grainSize": 1,
+                      "scatter": 14,
+                      "scatterFlow": 0.7,
+                      "scatterSize": 1,
+                      "sharpness": 0.8,
+                      "strength": 2.5
+                    },
+                    "children": [
+                      {
+                        "type": "Saturation",
+                        "id": "lower-third-chapel-saturation-1",
+                        "props": {
+                          "intensity": 1.5
+                        },
+                        "children": [
+                          {
+                            "type": "Bloom",
+                            "id": "lower-third-chapel-mist-1",
+                            "props": {
+                              "dispersion": 0,
+                              "intensity": 0,
+                              "mist": 1,
+                              "mistRadius": 0.9,
+                              "shoulder": 0,
+                              "threshold": 1,
+                              "veil": 0
+                            },
+                            "children": [
+                              {
+                                "type": "SolidColor",
+                                "id": "lower-third-chapel-fill-1",
+                                "props": {
+                                  "color": "#685D7F"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "filters": [
+                  {
+                    "type": "Saturation",
+                    "id": "lower-third-chapel-glass-1-saturation",
+                    "props": {
+                      "intensity": 0.86
+                    }
+                  },
+                  {
+                    "type": "Vibrance",
+                    "id": "lower-third-chapel-glass-1-vibrance",
+                    "props": {
+                      "intensity": -0.188
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "Group",
+                "id": "lower-third-chapel-text",
+                "props": {},
+                "children": [
+                  {
+                    "type": "Text",
+                    "id": "lower-third-chapel-name",
+                    "props": {
+                      "text": "Speaker Name",
+                      "fontFamily": "Fraunces",
+                      "fontWeight": 600,
+                      "letterSpacing": -0.012,
+                      "fontSize": 0.053704,
+                      "color": "#F2EFE7",
+                      "baseline": true,
+                      "anchorX": "left",
+                      "textAlign": "left",
+                      "center": {
+                        "x": 0.30625,
+                        "y": 0.503704
+                      },
+                      "opticalSize": 144,
+                      "soft": 50,
+                      "wonk": 1
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "id": "lower-third-chapel-role",
+                    "props": {
+                      "text": "SPEAKER ROLE",
+                      "fontFamily": "Inter",
+                      "fontWeight": 600,
+                      "letterSpacing": 0.14,
+                      "fontSize": 0.02037,
+                      "color": "#F0D9A8",
+                      "baseline": true,
+                      "anchorX": "left",
+                      "textAlign": "left",
+                      "center": {
+                        "x": 0.307292,
+                        "y": 0.544444
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

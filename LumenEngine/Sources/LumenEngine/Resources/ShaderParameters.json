@@ -1,0 +1,1496 @@
+{
+  "AudioSpectrum": [
+    {
+      "name": "style",
+      "default": "bars",
+      "detail": "The drawing style: bars or wave"
+    },
+    {
+      "name": "color",
+      "default": "#ffffff",
+      "detail": "The color of the bars or the wave"
+    },
+    {
+      "name": "center",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "detail": "The center of the spectrum, 0 to 1, y down"
+    },
+    {
+      "name": "width",
+      "default": 0.8,
+      "detail": "The width as a fraction of the canvas width"
+    },
+    {
+      "name": "height",
+      "default": 0.3,
+      "detail": "The full bar height as a fraction of the canvas height"
+    },
+    {
+      "name": "bandCount",
+      "default": 48,
+      "detail": "The number of bars, 8 to 64"
+    },
+    {
+      "name": "barWidth",
+      "default": 0.55,
+      "detail": "The width of a bar as a fraction of its slot, 0 to 1"
+    },
+    {
+      "name": "roundness",
+      "default": 0.5,
+      "detail": "The corner rounding of a bar, 0 to 1"
+    },
+    {
+      "name": "mirror",
+      "default": false,
+      "detail": "Bars grow both ways from the center"
+    },
+    {
+      "name": "gain",
+      "default": 1,
+      "detail": "Multiplies each band value"
+    },
+    {
+      "name": "floor",
+      "default": 0.02,
+      "detail": "The minimum bar height as a fraction of the height"
+    },
+    {
+      "name": "glow",
+      "default": 0,
+      "detail": "The soft glow around the bars, 0 to 1"
+    }
+  ],
+  "Bleed": [
+    {
+      "name": "points",
+      "default": [],
+      "detail": "Up to 16 {x, y (uv), reach (canvas heights), amount, and any of radius, stretch, angle, level, gain, core, coreFade, coreBlur, dx, dy}; values blend by weight. coreFade (0..1) fades the dark core out downstream along the drag; coreBlur (default 1) 0 keeps the sharp ink as the core so wear stays crisp"
+    },
+    {
+      "name": "radius",
+      "default": 24,
+      "detail": "Bleed blur radius, canvas px"
+    },
+    {
+      "name": "stretch",
+      "default": 1,
+      "detail": "Blur stretch along angle"
+    },
+    {
+      "name": "angle",
+      "default": 0,
+      "detail": "Stretch axis in degrees (0 = horizontal, 90 = vertical)"
+    },
+    {
+      "name": "level",
+      "default": 0.3,
+      "detail": "Density the bled ink settles at (the GradientMap stop it lands on, e.g. orange)"
+    },
+    {
+      "name": "gain",
+      "default": 6,
+      "detail": "How quickly thin ink reaches the level (higher = flatter plateau)"
+    },
+    {
+      "name": "core",
+      "default": 0.5,
+      "detail": "How much of a less-blurred copy stays as dark ink on top (0 = all bleed)"
+    }
+  ],
+  "Bloom": [
+    {
+      "name": "intensity",
+      "default": 1.3,
+      "detail": "Additive glow strength around bright areas"
+    },
+    {
+      "name": "threshold",
+      "default": 0.45,
+      "detail": "Brightness where the glow starts (linear, brightest channel)"
+    },
+    {
+      "name": "knee",
+      "default": 0.6,
+      "detail": "Softness of the threshold, as a fraction of it (0 hard, 1 soft)"
+    },
+    {
+      "name": "radius",
+      "default": 0.6,
+      "detail": "Glow spread, 0 tight to 0.98 wide (mip-chain scatter)"
+    },
+    {
+      "name": "mist",
+      "default": 0.35,
+      "detail": "Diffusion: energy-conserving mix toward a wide blur of the whole image"
+    },
+    {
+      "name": "mistRadius",
+      "default": 0.85,
+      "detail": "Spread of the mist, 0 tight to 0.98 wide"
+    },
+    {
+      "name": "veil",
+      "default": 0.18,
+      "detail": "Milky lift of the shadows by the nearby wide light"
+    },
+    {
+      "name": "tint",
+      "default": "#fff0e0",
+      "detail": "Colour of the glow (the mist takes half of it)"
+    },
+    {
+      "name": "saturation",
+      "default": 1.15,
+      "detail": "Saturation of the glow"
+    },
+    {
+      "name": "dispersion",
+      "default": 0.3,
+      "detail": "Radial colour split of the glow (red outside, blue inside)"
+    },
+    {
+      "name": "shoulder",
+      "default": 0.5,
+      "detail": "Soft roll-off of highlights toward white (0 = off)"
+    },
+    {
+      "name": "pulse",
+      "default": 0,
+      "detail": "Glow breathing amount (0 = steady)"
+    },
+    {
+      "name": "pulseSpeed",
+      "default": 0.125,
+      "detail": "Breathing cycles per second (0.125 = one cycle in 8 s)"
+    }
+  ],
+  "Blur": [
+    {
+      "name": "sigma",
+      "default": 4,
+      "detail": "Gaussian sigma everywhere, canvas px (0 = only at points)"
+    },
+    {
+      "name": "stretch",
+      "default": 1,
+      "detail": "Motion stretch along angle (1 = round)"
+    },
+    {
+      "name": "angle",
+      "default": 0,
+      "detail": "Stretch axis in degrees"
+    },
+    {
+      "name": "points",
+      "default": [],
+      "detail": "Up to 16 {x, y (uv), reach (canvas heights), sigma, stretch, angle}; sigma is the max of the base and sigma × weight, stretch and axis blend by weight"
+    }
+  ],
+  "ChromaticAberration": [
+    {
+      "name": "strength",
+      "default": 0.2,
+      "detail": "Overall strength of the chromatic aberration effect"
+    },
+    {
+      "name": "angle",
+      "default": 0,
+      "detail": "Direction of the chromatic aberration in degrees"
+    },
+    {
+      "name": "redOffset",
+      "default": -1.0,
+      "detail": "Red channel offset multiplier"
+    },
+    {
+      "name": "greenOffset",
+      "default": 0.0,
+      "detail": "Green channel offset multiplier"
+    },
+    {
+      "name": "blueOffset",
+      "default": 1.0,
+      "detail": "Blue channel offset multiplier"
+    }
+  ],
+  "Defocus": [
+    {
+      "name": "radius",
+      "default": 20,
+      "detail": "Blur radius at `from`, canvas px"
+    },
+    {
+      "name": "toRadius",
+      "default": 0,
+      "detail": "Blur radius at `to`, canvas px"
+    },
+    {
+      "name": "from",
+      "default": {
+        "x": 0,
+        "y": 0.5
+      },
+      "detail": "Start of the focus ramp (uv)"
+    },
+    {
+      "name": "to",
+      "default": {
+        "x": 1,
+        "y": 0.5
+      },
+      "detail": "End of the focus ramp (uv)"
+    },
+    {
+      "name": "curve",
+      "default": 1,
+      "detail": "Ramp exponent"
+    },
+    {
+      "name": "stretch",
+      "default": 1,
+      "detail": "Lengthen the blur along `angle` (smear)"
+    },
+    {
+      "name": "angle",
+      "default": 0,
+      "detail": "Smear direction, degrees"
+    },
+    {
+      "name": "spots",
+      "default": [],
+      "detail": "Up to 4 {x, y, radius px, reach canvas heights}: local blur that falls off as a Gaussian"
+    }
+  ],
+  "Distress": [
+    {
+      "name": "points",
+      "default": [],
+      "detail": "Up to 16 {x, y (uv), reach (canvas heights), amount (0..1), and any of depth, grain, bias, holes, throw, angle, clump}; values blend with the base by weight"
+    },
+    {
+      "name": "amount",
+      "default": 0,
+      "detail": "Wear everywhere (0 = only at points)"
+    },
+    {
+      "name": "depth",
+      "default": 6,
+      "detail": "How far the wear reaches into and past the edge, canvas px (radius of the soft copy)"
+    },
+    {
+      "name": "grain",
+      "default": 1.5,
+      "detail": "Grain size, canvas px"
+    },
+    {
+      "name": "bias",
+      "default": 0,
+      "detail": "-1 eats the ink, +1 spreads it"
+    },
+    {
+      "name": "holes",
+      "default": 0,
+      "detail": "Pinholes inside the strokes (0 to 1)"
+    },
+    {
+      "name": "throw",
+      "default": 0,
+      "detail": "Distance specks spray off the edge along angle, canvas px"
+    },
+    {
+      "name": "angle",
+      "default": 0,
+      "detail": "Spray direction in degrees (0 = right, 90 = up)"
+    },
+    {
+      "name": "clump",
+      "default": 0.3,
+      "detail": "0 = single grains, 1 = islands four grains across"
+    },
+    {
+      "name": "seed",
+      "default": 0,
+      "detail": "Grain pattern seed"
+    }
+  ],
+  "DropShadow": [
+    {
+      "name": "color",
+      "default": "#000000",
+      "detail": "Shadow color"
+    },
+    {
+      "name": "distance",
+      "default": 0.1,
+      "detail": "How far the shadow is offset from the content"
+    },
+    {
+      "name": "angle",
+      "default": 135,
+      "detail": "Direction the shadow is cast (compass degrees: 0=up, 90=right, 135=lower-right, 180=down)"
+    },
+    {
+      "name": "blur",
+      "default": 5,
+      "detail": "Shadow softness (blur radius in pixels)"
+    },
+    {
+      "name": "intensity",
+      "default": 0.5,
+      "detail": "Shadow intensity — how strong/visible the shadow is"
+    },
+    {
+      "name": "cutout",
+      "default": false,
+      "detail": "Hide the original layer and show only the shadow"
+    }
+  ],
+  "FilmGrain": [
+    {
+      "name": "strength",
+      "default": 0.5,
+      "detail": "Intensity of the film grain noise"
+    },
+    {
+      "name": "bias",
+      "default": 2.0,
+      "detail": "Concentrates grain in darker areas. Higher values focus grain more heavily on shadows; 0 applies grain uniformly."
+    },
+    {
+      "name": "animated",
+      "default": false,
+      "detail": "When enabled, the grain pattern changes each frame for a dynamic film effect"
+    },
+    {
+      "name": "grainSize",
+      "default": 1.6,
+      "detail": "Grain size, in canvas px"
+    },
+    {
+      "name": "sharpness",
+      "default": 0,
+      "detail": "0 soft film grain, 1 hard stochastic specks (spread more evenly over tones)"
+    },
+    {
+      "name": "chroma",
+      "default": 0.28,
+      "detail": "Colour share of the grain (0 = grey only)"
+    },
+    {
+      "name": "scatter",
+      "default": 0,
+      "detail": "Diffusion: each pixel takes its colour from a random point up to this many canvas px away (stipple, airbrush)"
+    },
+    {
+      "name": "scatterSize",
+      "default": 1,
+      "detail": "Size of one scatter cell, in canvas px"
+    },
+    {
+      "name": "scatterFlow",
+      "default": 0,
+      "detail": "Coherent drift in the scatter: patches shift together and colours reach into each other (0 to 1)"
+    },
+    {
+      "name": "fibers",
+      "default": 0,
+      "detail": "Thin, curly light strands, like paper fibres (0 to 1)"
+    },
+    {
+      "name": "fiberScale",
+      "default": 6,
+      "detail": "Size of the fibre curls, in canvas px"
+    },
+    {
+      "name": "fiberColor",
+      "default": "#ffffff",
+      "detail": "Colour of the fibres"
+    },
+    {
+      "name": "mottle",
+      "default": 0,
+      "detail": "Uneven pigment density in soft blotches (watercolor wash, 0 to 1)"
+    },
+    {
+      "name": "mottleScale",
+      "default": 40,
+      "detail": "Size of the mottle blotches, in canvas px"
+    }
+  ],
+  "FilmStock": [
+    {
+      "name": "stock",
+      "default": "portrait400",
+      "detail": "Film stock — each look is a real measured film-emulation color LUT"
+    },
+    {
+      "name": "strength",
+      "default": 1,
+      "detail": "How strongly the stock's color grade is applied"
+    },
+    {
+      "name": "halation",
+      "default": 0.4,
+      "detail": "Strength of the red-orange highlight glow (film emulsion backscatter)"
+    },
+    {
+      "name": "halationRadius",
+      "default": 28,
+      "detail": "Spread of the halation glow in pixels"
+    },
+    {
+      "name": "weave",
+      "default": 0,
+      "detail": "Gate weave — subtle projector-like frame jitter and rotation"
+    }
+  ],
+  "FocusPeak": [
+    {
+      "name": "amount",
+      "default": 1,
+      "detail": "Peaking everywhere (0 = only at points)"
+    },
+    {
+      "name": "radius",
+      "default": 6,
+      "detail": "Blur radius that finds the edges, canvas px (band width)"
+    },
+    {
+      "name": "level",
+      "default": 0.3,
+      "detail": "Density the peak band takes (the GradientMap stop it lands on)"
+    },
+    {
+      "name": "gain",
+      "default": 3,
+      "detail": "How quickly the band reaches full strength"
+    },
+    {
+      "name": "curve",
+      "default": 1,
+      "detail": "Falloff exponent of the band"
+    },
+    {
+      "name": "mode",
+      "default": "outer",
+      "detail": "outer: blur denser than the image (outside edges, holes); both: also inside edges"
+    },
+    {
+      "name": "dx",
+      "default": 0,
+      "detail": "Band shift, canvas px (the band is wider on that side)"
+    },
+    {
+      "name": "dy",
+      "default": 0,
+      "detail": "Band shift, canvas px (negative = up)"
+    },
+    {
+      "name": "points",
+      "default": [],
+      "detail": "Up to 8 {x, y (uv), reach (canvas heights), amount (added, may be negative), radius}"
+    }
+  ],
+  "Glass": [
+    {
+      "name": "origin",
+      "default": "center",
+      "detail": "Reference edge the center position is measured from (center default). Lets you pin the shape relative to a corner or the canvas centre."
+    },
+    {
+      "name": "center",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "detail": "Center position of the glass shape"
+    },
+    {
+      "name": "scale",
+      "default": 1,
+      "detail": "Scale of the glass shape (1 = default size)"
+    },
+    {
+      "name": "rotation",
+      "default": 0,
+      "detail": "Rotation of the glass shape in degrees"
+    },
+    {
+      "name": "cutout",
+      "default": false,
+      "detail": "Cut out the alpha outside the glass shape"
+    },
+    {
+      "name": "blur",
+      "default": 0,
+      "detail": "Frosted blur amount — 0 = clear glass, higher = frosted/diffuse"
+    },
+    {
+      "name": "aberration",
+      "default": 0.5,
+      "detail": "Chromatic aberration — splits RGB channels along the refraction vector"
+    },
+    {
+      "name": "innerZoom",
+      "default": 1,
+      "detail": "Inner zoom level — magnifies content seen through the glass"
+    },
+    {
+      "name": "tintColor",
+      "default": "#ffffff",
+      "detail": "Color tint applied to the internal directional gradient"
+    },
+    {
+      "name": "tintIntensity",
+      "default": 0,
+      "detail": "Intensity of the color tint applied to the glass interior"
+    },
+    {
+      "name": "tintPreserveLuminosity",
+      "default": true,
+      "detail": "Preserve original brightness when tinting"
+    },
+    {
+      "name": "darken",
+      "default": 0,
+      "detail": "Share (0 to 1) of the tinted glass colour that is removed, so the glass is darker than the backdrop even under a bright one (native addition, not in the web library)"
+    },
+    {
+      "name": "shape",
+      "default": "DEFAULT_SHAPE_CONFIG",
+      "detail": "Serialized shape configuration (JSON)"
+    },
+    {
+      "name": "shapeSdfUrl",
+      "default": "",
+      "detail": "URL to a pre-generated SDF .bin file — when non-empty, activates SVG mode and triggers a shader recompile"
+    },
+    {
+      "name": "shapeType",
+      "default": "",
+      "detail": "Active SDF shape type — triggers recompile when shape is switched. When empty, derived from shape JSON at mount time."
+    },
+    {
+      "name": "refraction",
+      "default": 1,
+      "detail": "Lens refraction — how aggressively the edges warp content beneath (0 = none, 1 = max)"
+    },
+    {
+      "name": "edgeSoftness",
+      "default": 0.1,
+      "detail": "Edge softness — higher values give a wider, softer fade at the glass boundary"
+    },
+    {
+      "name": "thickness",
+      "default": 0.2,
+      "detail": "Glass depth — how far inward from the edge the refraction extends"
+    },
+    {
+      "name": "lightAngle",
+      "default": 300,
+      "detail": "Light angle in degrees"
+    },
+    {
+      "name": "highlight",
+      "default": 0.05,
+      "detail": "Directional edge highlight — bright rim on the light-facing boundary"
+    },
+    {
+      "name": "highlightColor",
+      "default": "#ffffff",
+      "detail": "Color of the directional edge highlight and specular glint"
+    },
+    {
+      "name": "highlightSoftness",
+      "default": 0.5,
+      "detail": "Specular highlight softness"
+    },
+    {
+      "name": "fresnel",
+      "default": 0.1,
+      "detail": "Fresnel rim glow — a soft luminous halo around the glass boundary"
+    },
+    {
+      "name": "fresnelSoftness",
+      "default": 0.1,
+      "detail": "Fresnel rim width — higher values spread the glow further inward"
+    },
+    {
+      "name": "fresnelColor",
+      "default": "#ffffff",
+      "detail": "Color of the fresnel rim glow"
+    }
+  ],
+  "Glow": [
+    {
+      "name": "intensity",
+      "default": 1.0,
+      "detail": "Glow intensity (brightness of the glow effect)"
+    },
+    {
+      "name": "threshold",
+      "default": 0.5,
+      "detail": "Brightness threshold for glow extraction (lower = more glow)"
+    },
+    {
+      "name": "size",
+      "default": 25,
+      "detail": "Glow spread in pixels (clean up to ~72px, mild banding above)"
+    }
+  ],
+  "GradientMap": [
+    {
+      "name": "stops",
+      "default": [
+        {
+          "position": 0,
+          "color": "#000000"
+        },
+        {
+          "position": 1,
+          "color": "#ffffff"
+        }
+      ],
+      "detail": "Up to 8 {position 0..1, color}; a luminance picks the colour between them"
+    },
+    {
+      "name": "space",
+      "default": "srgb",
+      "detail": "Interpolation: srgb (image-editor default), linear, oklab (even perceptual steps)"
+    },
+    {
+      "name": "amount",
+      "default": 1,
+      "detail": "Mix with the original (0 to 1)"
+    },
+    {
+      "name": "reverse",
+      "default": false,
+      "detail": "Flip the luminance"
+    },
+    {
+      "name": "transparent",
+      "default": false,
+      "detail": "Fade out below alphaRamp instead of mapping to the low stops (map ink as a layer, e.g. for Smudge)"
+    },
+    {
+      "name": "alphaRamp",
+      "default": 0.15,
+      "detail": "Luminance where transparent output reaches full coverage"
+    },
+    {
+      "name": "noise",
+      "default": 0,
+      "detail": "Density noise added to the luminance before the lookup (0 to 1); soft edges dither into specks of the next stops"
+    },
+    {
+      "name": "noiseSize",
+      "default": 1.5,
+      "detail": "Speck size in canvas pixels"
+    },
+    {
+      "name": "noiseClump",
+      "default": 0.35,
+      "detail": "0 = single specks, 1 = soft clumps four specks across"
+    },
+    {
+      "name": "noiseFloor",
+      "default": 0,
+      "detail": "Luminance below which there is no noise (keeps a faint glow smooth)"
+    },
+    {
+      "name": "seed",
+      "default": 0,
+      "detail": "Noise pattern seed"
+    }
+  ],
+  "Group": [],
+  "Halation": [
+    {
+      "name": "intensity",
+      "default": 0.55,
+      "detail": "Glow strength at the edge"
+    },
+    {
+      "name": "color",
+      "default": "#ff9a4d",
+      "detail": "Glow colour (one hue at every distance)"
+    },
+    {
+      "name": "size",
+      "default": 50,
+      "detail": "Falloff length in canvas px: e-fold (exponential), sigma (gaussian) or end (linear)"
+    },
+    {
+      "name": "spread",
+      "default": 0,
+      "detail": "Canvas px of full strength before the falloff starts"
+    },
+    {
+      "name": "contour",
+      "default": "exponential",
+      "detail": "Falloff shape: exponential (film), gaussian or linear"
+    },
+    {
+      "name": "tail",
+      "default": 0,
+      "detail": "Weight of a 3x wider exponential: the long, faint scatter of halation (0 to 1)"
+    },
+    {
+      "name": "softness",
+      "default": 4,
+      "detail": "Gaussian softening of the light itself, in canvas px (out of focus)"
+    },
+    {
+      "name": "placement",
+      "default": "behind",
+      "detail": "behind: the light keeps its colour (outer glow); over: the glow also lies on it"
+    },
+    {
+      "name": "echoes",
+      "default": 0,
+      "detail": "Ghost copies of the light behind it (light trails), 0 to 24"
+    },
+    {
+      "name": "echoSpacing",
+      "default": 12,
+      "detail": "Distance between ghost copies, in canvas px"
+    },
+    {
+      "name": "echoAngle",
+      "default": 222,
+      "detail": "Direction of the trail in degrees (0 right, 90 up)"
+    },
+    {
+      "name": "echoDecay",
+      "default": 0.7,
+      "detail": "Strength kept from one copy to the next"
+    },
+    {
+      "name": "echoCore",
+      "default": 0.35,
+      "detail": "Strength of the ghost copies"
+    },
+    {
+      "name": "echoTint",
+      "default": 0.5,
+      "detail": "Ghost colour: 0 the light's colour, 1 the glow colour"
+    },
+    {
+      "name": "echoGlow",
+      "default": 1,
+      "detail": "How much each copy's own glow adds"
+    },
+    {
+      "name": "nearColor",
+      "default": "",
+      "detail": "Gradient glow: the colour next to the edge, fading to color outward"
+    },
+    {
+      "name": "nearAmount",
+      "default": 1,
+      "detail": "Strength of nearColor (0 to 1)"
+    },
+    {
+      "name": "streak",
+      "default": {},
+      "detail": "Directional light: {mode: smear | extrude, source: area | edges, edgeFocus (2), amount (1), length px (40), angle deg (180), balance (1), spread px (2), ripple (0), rippleSpacing px (14), tint (0.3; in extrude: how many lengths the light's own colour reaches), taps (32)}"
+    },
+    {
+      "name": "glowOffset",
+      "default": {},
+      "detail": "Shift the round glow: {distance px, angle deg}"
+    }
+  ],
+  "ImageTexture": [
+    {
+      "name": "url",
+      "default": "https://shaders.com/sample.jpg",
+      "detail": "Upload an image or provide a URL"
+    }
+  ],
+  "InkNoise": [
+    {
+      "name": "amount",
+      "default": 0.15,
+      "detail": "Noise added to the ink density everywhere (0 = only at points)"
+    },
+    {
+      "name": "size",
+      "default": 1.5,
+      "detail": "Noise cell, canvas px (the poster's worn dots are 2 to 4 px)"
+    },
+    {
+      "name": "clump",
+      "default": 0.2,
+      "detail": "0 = single cells, 1 = clumps four cells across"
+    },
+    {
+      "name": "floor",
+      "default": 0.1,
+      "detail": "Density over which the noise fades in (bare paper stays clean)"
+    },
+    {
+      "name": "seed",
+      "default": 0,
+      "detail": "Noise pattern seed"
+    },
+    {
+      "name": "points",
+      "default": [],
+      "detail": "Up to 16 {x, y (uv), reach (canvas heights), amount, fade (multiplies the density first: thins the ink), size}"
+    }
+  ],
+  "LensDistortion": [
+    {
+      "name": "center",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "detail": "The center point of the lens effect — the focus zone, lens warp, circle crop and swirl all pivot around it"
+    },
+    {
+      "name": "spread",
+      "default": 0.6,
+      "detail": "Strength of the color split; how far the color layers are pushed apart (0 is off)"
+    },
+    {
+      "name": "angle",
+      "default": 0,
+      "detail": "Direction of the spread in degrees"
+    },
+    {
+      "name": "perspective",
+      "default": 0.1,
+      "detail": "Shapes the spread direction from a straight line (0) to a radial burst out from the centre (1)"
+    },
+    {
+      "name": "bias",
+      "default": 1,
+      "detail": "Shifts the colors toward one end of the spread; 0 spaces them evenly"
+    },
+    {
+      "name": "count",
+      "default": 35,
+      "detail": "Number of sampled color layers along the spread; higher is smoother and costlier"
+    },
+    {
+      "name": "dispersion",
+      "default": 1,
+      "detail": "Overall amount of color dispersion; 1 gives each layer its own color from the spectrum, 0 keeps the original color"
+    },
+    {
+      "name": "dispersionShift",
+      "default": 0,
+      "detail": "Balance of the dispersion between a soft circular zone at the centre and the rest; -1 keeps it in the centre only, 1 at the edges only"
+    },
+    {
+      "name": "dispersionColor",
+      "default": 0.6,
+      "detail": "Rotates the dispersion colors around the hue wheel, 0 to 1 for a full turn"
+    },
+    {
+      "name": "focusCenter",
+      "default": 0.8,
+      "detail": "Reduces the spread in a circular zone at the centre; 0 keeps it full to the centre"
+    },
+    {
+      "name": "focusEdges",
+      "default": 1,
+      "detail": "Reduces the spread toward the edges; 1 restores the original image there"
+    },
+    {
+      "name": "lensBulge",
+      "default": 0,
+      "detail": "Radial lens warp; positive bulges out like a fisheye, negative pinches in like a pincushion"
+    },
+    {
+      "name": "lensCircle",
+      "default": 0,
+      "detail": "Squeezes pixels outside the inscribed circle inward so the outline becomes a circle"
+    },
+    {
+      "name": "swirl",
+      "default": 0.35,
+      "detail": "Rotates the color layers around the centre by an angle growing along the spread; 0 is off"
+    },
+    {
+      "name": "noise",
+      "default": 0,
+      "detail": "Scatters the spread direction with noise; 0 is off"
+    },
+    {
+      "name": "noiseFrequency",
+      "default": 0.25,
+      "detail": "Frequency of the direction noise; higher is finer (no effect with noise at 0)"
+    },
+    {
+      "name": "noiseOffset",
+      "default": 0,
+      "detail": "Offsets the noise pattern for a different seed (no effect with noise at 0)"
+    },
+    {
+      "name": "grainMixer",
+      "default": 0,
+      "detail": "Scatters the spread with grain noise, breaking up the edges of the color layers"
+    },
+    {
+      "name": "grainOverlay",
+      "default": 0,
+      "detail": "Post-processing black/white grain overlay"
+    }
+  ],
+  "Line": [
+    {
+      "name": "color",
+      "default": "#ffffff",
+      "detail": "The color of the line"
+    },
+    {
+      "name": "pointA",
+      "default": {
+        "x": 0.2,
+        "y": 0.5
+      },
+      "detail": "The start point of the line"
+    },
+    {
+      "name": "pointB",
+      "default": {
+        "x": 0.8,
+        "y": 0.5
+      },
+      "detail": "The end point of the line"
+    },
+    {
+      "name": "thickness",
+      "default": 0.01,
+      "detail": "The thickness of the line. A value of one (1) matches the canvas height."
+    },
+    {
+      "name": "style",
+      "default": "solid",
+      "detail": "The line style: solid, dashed, or dotted. Dashes and dots are spaced to land exactly on both endpoints."
+    },
+    {
+      "name": "dashLength",
+      "default": 0.05,
+      "detail": "The length of each dash, including its caps"
+    },
+    {
+      "name": "gapLength",
+      "default": 0.025,
+      "detail": "The gap between dashes, or the spacing between dots"
+    },
+    {
+      "name": "capStart",
+      "default": "rounded",
+      "detail": "Cap shape at the start of the line (point A). Rounded caps center on the endpoint; square caps end flat exactly at it. Also shapes the A-facing end of each dash and dot."
+    },
+    {
+      "name": "capEnd",
+      "default": "rounded",
+      "detail": "Cap shape at the end of the line (point B). Rounded caps center on the endpoint; square caps end flat exactly at it. Also shapes the B-facing end of each dash and dot."
+    }
+  ],
+  "Paper": [
+    {
+      "name": "roughness",
+      "default": 0.3,
+      "detail": "Surface roughness — higher values create more pronounced brightness variation"
+    },
+    {
+      "name": "grainScale",
+      "default": 1,
+      "detail": "Scale of the paper grain — lower = coarser, higher = finer"
+    },
+    {
+      "name": "displacement",
+      "default": 0.15,
+      "detail": "Surface micro-roughness — shifts pixels at grain scale like real paper fiber bumps"
+    },
+    {
+      "name": "seed",
+      "default": 0,
+      "detail": "Random seed for pattern variation"
+    }
+  ],
+  "Saturation": [
+    {
+      "name": "intensity",
+      "default": 1.0,
+      "detail": "The intensity of the saturation effect (1 being no change)"
+    }
+  ],
+  "Smudge": [
+    {
+      "name": "points",
+      "default": [],
+      "detail": "Up to 8 {x, y (uv), reach (canvas heights), blur (px), dx, dy (drag px), stretch, angle (smear), stain (bright colour), stainDeep (colour for dense ink), stainAmount (0..1), core (0..0.95, fully stained part), keep (letter ink left at the centre), spread (wets the paper: thicker, wider smear), smear (0..1 smear strength; low = a light wash, e.g. on a density layer before a GradientMap), trail (0..1; 0 moves a copy by the drag, 1 wipes a streak along the whole drag)}"
+    }
+  ],
+  "SmudgeStroke": [
+    {
+      "name": "strokes",
+      "default": [],
+      "detail": "Up to 8 {from {x, y}, to {x, y} (uv), radius (px), carry (px, how far ink is dragged), strength (0..1), soften (px, smooths across the stroke), hardness (0..1, brush edge)}"
+    }
+  ],
+  "SolidColor": [
+    {
+      "name": "color",
+      "default": "#5b18ca",
+      "detail": "The solid color to display"
+    }
+  ],
+  "Text": [
+    {
+      "name": "text",
+      "default": "Hello World",
+      "detail": "The text to display (single line)"
+    },
+    {
+      "name": "fontFamily",
+      "default": "Inter",
+      "detail": "Google Fonts family name"
+    },
+    {
+      "name": "fontWeight",
+      "default": 400,
+      "detail": "Font weight (only weights published for the family render true; others are synthesized)"
+    },
+    {
+      "name": "fontWidth",
+      "default": 0,
+      "detail": "Variable-font width axis (wdth), as CSS font-stretch percent: 100 normal, lower condensed (Archivo 62...125). 0 = the font default. Only a variable face in the scene Fonts/ folder with a wdth axis uses it."
+    },
+    {
+      "name": "italic",
+      "default": false,
+      "detail": "Italic style"
+    },
+    {
+      "name": "textTransform",
+      "default": "none",
+      "detail": "Case transformation applied to the text"
+    },
+    {
+      "name": "fontSize",
+      "default": 0.07,
+      "detail": "Font size as a fraction of canvas height"
+    },
+    {
+      "name": "letterSpacing",
+      "default": 0,
+      "detail": "Letter spacing in em units"
+    },
+    {
+      "name": "lineHeight",
+      "default": 1.2,
+      "detail": "Line height as a multiple of font size (multi-line text)"
+    },
+    {
+      "name": "textAlign",
+      "default": "center",
+      "detail": "Horizontal alignment of lines within the text block"
+    },
+    {
+      "name": "width",
+      "default": 0,
+      "detail": "Wrap width — text wraps to fit; 0 = auto (hug contents, single line per explicit break). Edited via the Typography panel's Auto/Fixed width toggle and the side drag handles, not a slider."
+    },
+    {
+      "name": "color",
+      "default": "#ffffff",
+      "detail": "Text color"
+    },
+    {
+      "name": "origin",
+      "default": "center",
+      "detail": "Reference edge the center position is measured from (center default). Lets you pin the text relative to a corner or the canvas centre."
+    },
+    {
+      "name": "center",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "detail": "Center position of the text"
+    },
+    {
+      "name": "rotation",
+      "default": 0,
+      "detail": "Rotation in degrees"
+    }
+  ],
+  "TextTexture": [
+    {
+      "name": "weight",
+      "default": 0,
+      "detail": "Grow (+) or thin (−) every stroke evenly, in canvas px; corners round (ink spread)"
+    },
+    {
+      "name": "roughness",
+      "default": 0.6,
+      "detail": "Ragged edge: noise displacement of the edge, in canvas px"
+    },
+    {
+      "name": "roughnessScale",
+      "default": 4,
+      "detail": "Size of the edge noise, in canvas px"
+    },
+    {
+      "name": "softness",
+      "default": 0.6,
+      "detail": "Extra edge softness, in canvas px"
+    },
+    {
+      "name": "spread",
+      "default": 0,
+      "detail": "Blur radius (canvas px) that merges strokes and fills small counters; use with bleed"
+    },
+    {
+      "name": "bleed",
+      "default": 0,
+      "detail": "Re-cut level of the spread ink: + swells into gaps, − thins (−1 to 1)"
+    },
+    {
+      "name": "feather",
+      "default": 0.15,
+      "detail": "Faint ink wash just outside the edge (0 to 1)"
+    },
+    {
+      "name": "grain",
+      "default": 0.35,
+      "detail": "Colour grain and sparkles inside the ink (0 to 1)"
+    },
+    {
+      "name": "grainSize",
+      "default": 1,
+      "detail": "Grain cell size, in canvas px"
+    },
+    {
+      "name": "grainEdge",
+      "default": 0,
+      "detail": "Grain shakes the edge by up to this many canvas px (fuzzy rim, never outside the stroke + this)"
+    },
+    {
+      "name": "grainSmooth",
+      "default": 0,
+      "detail": "Grain shape: 0 hard per-cell specks, 1 soft toner clumps"
+    },
+    {
+      "name": "grainChroma",
+      "default": 0.4,
+      "detail": "Colour share of the grain (0 = grey only)"
+    },
+    {
+      "name": "grainColor",
+      "default": "#fff3b0",
+      "detail": "Colour of the sparkle cells in the grain"
+    },
+    {
+      "name": "dropout",
+      "default": 0.08,
+      "detail": "Holes where the background shows through the ink (0 to 1)"
+    },
+    {
+      "name": "mottle",
+      "default": 0,
+      "detail": "Toner density blotches that thin the ink (0 to 1)"
+    },
+    {
+      "name": "mottleScale",
+      "default": 8,
+      "detail": "Size of the mottle blotches, in canvas px"
+    },
+    {
+      "name": "animated",
+      "default": true,
+      "detail": "Re-seed the grain and edge noise over time (boil)"
+    },
+    {
+      "name": "fps",
+      "default": 12,
+      "detail": "Boil rate in steps per second"
+    },
+    {
+      "name": "seed",
+      "default": 0,
+      "detail": "Noise seed"
+    },
+    {
+      "name": "spatter",
+      "default": 0,
+      "detail": "Ink droplets thrown off the strokes, 0..1 (how many cells hold a droplet)"
+    },
+    {
+      "name": "spatterReach",
+      "default": 12,
+      "detail": "How far droplets fly past the edge, canvas px; also the depth of dissolve inside the edge"
+    },
+    {
+      "name": "spatterSize",
+      "default": 3,
+      "detail": "Droplet and dissolve dot size, canvas px (a second layer of specks is half this size)"
+    },
+    {
+      "name": "spatterAngle",
+      "default": 0,
+      "detail": "Flight direction in degrees (0 = right, 90 = down)"
+    },
+    {
+      "name": "spatterCone",
+      "default": 1,
+      "detail": "Spread of flight directions, 0 = one direction .. 1 = all directions"
+    },
+    {
+      "name": "dissolve",
+      "default": 0,
+      "detail": "Breaks the inside of the edge into ink dots (dry or worn print), 0..1; holes keep a fifth of the ink"
+    },
+    {
+      "name": "patches",
+      "default": 0,
+      "detail": "Keeps spatter, dissolve, dropout and mottle to worn patches: 0 = everywhere, higher = fewer patches"
+    },
+    {
+      "name": "patchScale",
+      "default": 60,
+      "detail": "Size of the worn patches, canvas px"
+    },
+    {
+      "name": "tooth",
+      "default": 0,
+      "detail": "Even fine brightness noise in the ink, as spray paint or a low-resolution print has (0 to 4; 1 = a standard deviation of 4 % in the ink's own values; the highlight shoulder of the output compresses it on light ink, which wants 2 to 3). No dots and no holes"
+    },
+    {
+      "name": "toothSize",
+      "default": 1,
+      "detail": "Size of the finest tooth cell, canvas px"
+    },
+    {
+      "name": "toothAlpha",
+      "default": 0,
+      "detail": "How much the tooth also thins the ink, so the layer behind shows through the thin spots (0 to 1)"
+    },
+    {
+      "name": "toothClump",
+      "default": 0.3,
+      "detail": "Share of coarser clumps in the tooth: 0 = fine noise only, 1 = clumps of about 2 and 6 px as well"
+    }
+  ],
+  "Vibrance": [
+    {
+      "name": "intensity",
+      "default": 0,
+      "detail": "The intensity of the vibrance effect"
+    }
+  ],
+  "Warp": [
+    {
+      "name": "style",
+      "default": "arc",
+      "detail": "arc, arch, bulge, flag, wave, rise, fish, fisheye, inflate, squeeze, twist, or none"
+    },
+    {
+      "name": "bend",
+      "default": 0.5,
+      "detail": "Bend amount (-1 to 1)"
+    },
+    {
+      "name": "horizontal",
+      "default": 0,
+      "detail": "Horizontal distortion: one side comes nearer and grows (-1 to 1)"
+    },
+    {
+      "name": "vertical",
+      "default": 0,
+      "detail": "Vertical distortion: the top or bottom comes nearer (-1 to 1)"
+    },
+    {
+      "name": "center",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "detail": "Warp box centre, canvas uv"
+    },
+    {
+      "name": "width",
+      "default": 0.8,
+      "detail": "Warp box width, canvas widths"
+    },
+    {
+      "name": "height",
+      "default": 0.3,
+      "detail": "Warp box height, canvas heights"
+    },
+    {
+      "name": "rotation",
+      "default": 0,
+      "detail": "Rotation of the warped result, degrees"
+    },
+    {
+      "name": "skew",
+      "default": 0,
+      "detail": "Slant before the warp, degrees (italic-like)"
+    },
+    {
+      "name": "stretch",
+      "default": 1,
+      "detail": "Vertical stretch before the warp"
+    },
+    {
+      "name": "top",
+      "default": [],
+      "detail": "Top edge heights, up to 8 points across the box (box heights, + up)"
+    },
+    {
+      "name": "bottom",
+      "default": [],
+      "detail": "Bottom edge heights, up to 8 points (box heights, + up)"
+    },
+    {
+      "name": "topShift",
+      "default": [],
+      "detail": "Top edge sideways shifts, up to 8 points (box heights, + right): letters lean where it differs from bottomShift"
+    },
+    {
+      "name": "bottomShift",
+      "default": [],
+      "detail": "Bottom edge sideways shifts, up to 8 points (box heights, + right)"
+    },
+    {
+      "name": "bulges",
+      "default": [],
+      "detail": "Liquify bloat / pucker: up to 4 {x, y, radius, strength}"
+    },
+    {
+      "name": "pulls",
+      "default": [],
+      "detail": "Liquify Forward Warp: up to 4 {x, y, radius, dx, dy (canvas px), twirl (deg)}; never folds"
+    },
+    {
+      "name": "flow",
+      "default": {},
+      "detail": "Noise flow: {amount, scale, stretch, angle, octaves, x, y, seed, speed, evolve}; never folds"
+    },
+    {
+      "name": "crisp",
+      "default": 1,
+      "detail": "Re-sharpen magnified edges to one pixel (0 to 1)"
+    }
+  ],
+  "Watercolor": [
+    {
+      "name": "radius",
+      "default": 3,
+      "detail": "Brush size — radius of the painterly flattening"
+    },
+    {
+      "name": "bleed",
+      "default": 1,
+      "detail": "Amount the pigment bleeds and wobbles past hard edges"
+    },
+    {
+      "name": "strength",
+      "default": 1,
+      "detail": "Blend between the original image (0) and the full watercolor effect (1)"
+    },
+    {
+      "name": "paper",
+      "default": 0.35,
+      "detail": "Strength of the paper grain the pigment settles into"
+    },
+    {
+      "name": "paperColor",
+      "default": "#fbf7ec",
+      "detail": "Tint of the paper grain"
+    }
+  ],
+  "WaveWarp": [
+    {
+      "name": "amplitude",
+      "default": 20,
+      "detail": "Wave height, in canvas px"
+    },
+    {
+      "name": "wavelength",
+      "default": 200,
+      "detail": "Distance between wave crests, in canvas px"
+    },
+    {
+      "name": "direction",
+      "default": 0,
+      "detail": "Direction the wave travels, in degrees (0 right, 90 up); pixels move across it"
+    },
+    {
+      "name": "phase",
+      "default": 0,
+      "detail": "Wave phase, in degrees"
+    },
+    {
+      "name": "shape",
+      "default": "sine",
+      "detail": "sine, triangle, square or noise"
+    },
+    {
+      "name": "speed",
+      "default": 0,
+      "detail": "Wave travel in cycles per second (0 = still)"
+    },
+    {
+      "name": "turbulence",
+      "default": 0,
+      "detail": "Irregular second wave that roughens the bend"
+    },
+    {
+      "name": "edges",
+      "default": "clamp",
+      "detail": "clamp or transparent outside the image"
+    }
+  ],
+  "InkFringe": [
+    {
+      "name": "sigmaR",
+      "default": 1.3,
+      "detail": "Blur of the red channel, canvas px"
+    },
+    {
+      "name": "sigmaG",
+      "default": 0.8,
+      "detail": "Blur of the green channel, canvas px (the sharp one)"
+    },
+    {
+      "name": "sigmaB",
+      "default": 3,
+      "detail": "Blur of the blue channel, canvas px (the wide one: reads as a glow)"
+    },
+    {
+      "name": "gainR",
+      "default": 1,
+      "detail": "Coverage gain of the red blur"
+    },
+    {
+      "name": "gainG",
+      "default": 1,
+      "detail": "Coverage gain of the green blur"
+    },
+    {
+      "name": "gainB",
+      "default": 1,
+      "detail": "Coverage gain of the blue blur (above 1 moves the blue edge outward)"
+    },
+    {
+      "name": "amount",
+      "default": 1,
+      "detail": "0 = the sharp layer, 1 = the per-channel blur"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "grain",
+  "name": "Grain",
+  "summary": "FilmGrain looks on line art",
+  "symbol": "circle.dotted",
+  "media": "image",
+  "scenes": [
+    "scenes/grain-stipple.lumen.json",
+    "scenes/grain-fibers.lumen.json",
+    "scenes/grain-spray.lumen.json"
+  ]
+}

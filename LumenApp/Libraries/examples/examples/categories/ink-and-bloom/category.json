@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "ink-and-bloom",
+  "name": "Ink and Bloom",
+  "summary": "Printed type and glow",
+  "symbol": "textformat",
+  "media": "image",
+  "scenes": [
+    "scenes/ink-print.lumen.json",
+    "scenes/best-is-yet.lumen.json",
+    "scenes/go-beyond-numbers.lumen.json",
+    "scenes/nature-is-beatiful.lumen.json"
+  ]
+}

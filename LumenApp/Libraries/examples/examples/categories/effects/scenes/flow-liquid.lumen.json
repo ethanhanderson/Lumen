@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "flow-liquid",
+  "meta": {
+    "name": "Liquid Warp",
+    "summary": "Liquify warp on ink type.",
+    "kind": "still",
+    "tags": [
+      "warp",
+      "ink"
+    ]
+  },
+  "canvas": {
+    "background": "#0e0e0e",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 1000,
+    "toneMapping": "linear",
+    "width": 700
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "id": "bg",
+        "props": {
+          "color": "#0e0e0e"
+        },
+        "type": "SolidColor"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "flow-word",
+                "props": {
+                  "center": {
+                    "x": 0.5,
+                    "y": 0.442
+                  },
+                  "color": "#f8f4ec",
+                  "fontFamily": "SFProDisplay-Black",
+                  "fontSize": 0.235,
+                  "fontWeight": 400,
+                  "letterSpacing": -0.01,
+                  "text": "FLOW"
+                },
+                "type": "Text"
+              }
+            ],
+            "id": "flow-ink",
+            "props": {
+              "animated": false,
+              "dropout": 0,
+              "feather": 0,
+              "grain": 0,
+              "roughness": 0,
+              "softness": 0,
+              "weight": 5
+            },
+            "type": "TextTexture"
+          }
+        ],
+        "id": "flow-warp",
+        "props": {
+          "bulges": [
+            {
+              "radius": 0.17,
+              "strength": 0.6,
+              "x": 0.51,
+              "y": 0.44
+            }
+          ],
+          "center": {
+            "x": 0.5,
+            "y": 0.442
+          },
+          "flow": {
+            "amount": 42,
+            "angle": 0,
+            "evolve": 0.5,
+            "octaves": 1,
+            "scale": 170,
+            "seed": 4,
+            "speed": 0.06,
+            "stretch": 0.45,
+            "x": 1,
+            "y": 0.1
+          },
+          "height": 0.33,
+          "stretch": 1.95,
+          "style": "none",
+          "width": 0.9
+        },
+        "type": "Warp"
+      }
+    ],
+    "id": "g",
+    "type": "Group"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

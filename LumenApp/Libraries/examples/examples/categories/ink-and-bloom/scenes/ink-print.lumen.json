@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "ink-print",
+  "meta": {
+    "name": "Ink Print",
+    "summary": "TextTexture ink offset and toner grain.",
+    "kind": "still",
+    "tags": [
+      "ink",
+      "type"
+    ]
+  },
+  "canvas": {
+    "background": "#b4d3e3",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 1125,
+    "toneMapping": "linear",
+    "width": 900
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "print-sky",
+            "props": {
+              "color": "#b4d3e3"
+            },
+            "type": "SolidColor"
+          },
+          {
+            "children": [
+              {
+                "id": "print-quote",
+                "props": {
+                  "anchorX": "right",
+                  "center": {
+                    "x": 0.89,
+                    "y": 0.53
+                  },
+                  "color": "#ff1238",
+                  "fontFamily": "Inter",
+                  "fontSize": 0.055,
+                  "fontWeight": 800,
+                  "letterSpacing": -0.04,
+                  "lineHeight": 0.95,
+                  "text": "WHAT IS\nMY WORSHIP\nIF IT’S LOST IN\nPERFORMANCE?",
+                  "textAlign": "right"
+                },
+                "type": "Text"
+              }
+            ],
+            "id": "print-ink",
+            "props": {
+              "animated": true,
+              "bleed": 0,
+              "dropout": 0.12,
+              "feather": 0.1,
+              "fps": 12,
+              "grain": 0.6,
+              "grainColor": "#fff3b0",
+              "grainSize": 1,
+              "roughness": 0.5,
+              "roughnessScale": 2.5,
+              "seed": 0,
+              "softness": 0.8,
+              "spread": 0,
+              "weight": 1.2
+            },
+            "type": "TextTexture"
+          }
+        ],
+        "id": "print-plate",
+        "props": {},
+        "type": "Group"
+      }
+    ],
+    "id": "print-grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "strength": 0.9
+    },
+    "type": "FilmGrain"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

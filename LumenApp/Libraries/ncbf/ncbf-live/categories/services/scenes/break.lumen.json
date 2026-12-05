@@ -1,0 +1,917 @@
+{
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 225,
+    "fps" : 30,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "export" : {
+
+  },
+  "id" : "break",
+  "meta" : {
+    "kind" : "timed",
+    "name" : "Break",
+    "summary" : "Plate for a break.",
+    "tags" : [
+      "service",
+      "loop",
+      "ncbf"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "break-photo-0",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : -0.08
+                                                  },
+                                                  "url" : "twin-green-hills.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "break-stock-0",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "chrome64",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "break-lens-0",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.48,
+                                            "y" : 0.64
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.34,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.11,
+                                          "swirl" : 0.08,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "break-photo-layer-0",
+                                    "props" : {
+                                      "opacity" : 1
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "break-photo-1",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0.04
+                                                  },
+                                                  "url" : "rocky-coastal-headland.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "break-stock-1",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "everyday400",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "break-lens-1",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.4,
+                                            "y" : 0.36
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.36,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.1,
+                                          "swirl" : 0.07,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "break-photo-layer-1",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "break-photo-2",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0
+                                                  },
+                                                  "url" : "desert-rock-formations.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "break-stock-2",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "velvet50",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "break-lens-2",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.66,
+                                            "y" : 0.5
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.28,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.14,
+                                          "swirl" : 0.04,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "break-photo-layer-2",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "break-photo-3",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0.08
+                                                  },
+                                                  "url" : "rocky-seaside-cliffs.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "break-stock-3",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "slide100",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "break-lens-3",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.34,
+                                            "y" : 0.58
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.4,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.08,
+                                          "swirl" : 0.1,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "break-photo-layer-3",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  },
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+
+                                                ],
+                                                "id" : "break-photo-4",
+                                                "props" : {
+                                                  "objectFit" : "cover",
+                                                  "transform" : {
+                                                    "edges" : "stretch",
+                                                    "offsetX" : 0,
+                                                    "offsetY" : 0.04
+                                                  },
+                                                  "url" : "alpine-mountain-lake.jpg"
+                                                },
+                                                "type" : "ImageTexture"
+                                              }
+                                            ],
+                                            "id" : "break-stock-4",
+                                            "props" : {
+                                              "halation" : 0.12,
+                                              "halationRadius" : 20,
+                                              "stock" : "warm200",
+                                              "strength" : 0.8,
+                                              "weave" : 0
+                                            },
+                                            "type" : "FilmStock"
+                                          }
+                                        ],
+                                        "id" : "break-lens-4",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.56,
+                                            "y" : 0.42
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : -0.32,
+                                          "lensCircle" : 0,
+                                          "noise" : 0,
+                                          "perspective" : 0.35,
+                                          "spread" : 0.12,
+                                          "swirl" : 0.06,
+                                          "transform" : {
+                                            "edges" : "stretch",
+                                            "scale" : 1.08
+                                          }
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "break-photo-layer-4",
+                                    "props" : {
+                                      "opacity" : 0
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "id" : "break-photos",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              }
+                            ],
+                            "filters" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "break-glass-0-saturation",
+                                "props" : {
+                                  "intensity" : 0.86
+                                },
+                                "type" : "Saturation"
+                              },
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "break-glass-0-vibrance",
+                                "props" : {
+                                  "intensity" : -0.188
+                                },
+                                "type" : "Vibrance"
+                              }
+                            ],
+                            "id" : "break-glass-0",
+                            "props" : {
+                              "aberration" : 0,
+                              "blur" : 10,
+                              "center" : {
+                                "x" : 0,
+                                "y" : 0.12
+                              },
+                              "cutout" : false,
+                              "darken" : 0.55,
+                              "edgeSoftness" : 0.16,
+                              "fresnel" : 0.05,
+                              "fresnelSoftness" : 0.18,
+                              "highlight" : 0.04,
+                              "innerZoom" : 1,
+                              "refraction" : 0.2,
+                              "rotation" : 348,
+                              "scale" : 1.16,
+                              "shape" : {
+                                "bevel" : 0.03,
+                                "depth" : 0.22,
+                                "rotX" : {
+                                  "easing" : "soft",
+                                  "mode" : "ping-pong",
+                                  "outputMax" : -0.5,
+                                  "outputMin" : -15.5,
+                                  "speed" : 0.066666667,
+                                  "type" : "auto-animate"
+                                },
+                                "rotY" : {
+                                  "easing" : "soft",
+                                  "mode" : "ping-pong",
+                                  "outputMax" : -0.5,
+                                  "outputMin" : -23.5,
+                                  "speed" : 0.066666667,
+                                  "type" : "auto-animate"
+                                },
+                                "rotZ" : 0,
+                                "type" : "svgExtrude3D"
+                              },
+                              "shapeSdfUrl" : "75.svg",
+                              "shapeType" : "svgExtrude3D",
+                              "thickness" : 0.22,
+                              "tintColor" : "#B8873A",
+                              "tintIntensity" : 0.65,
+                              "tintPreserveLuminosity" : true
+                            },
+                            "type" : "Glass"
+                          }
+                        ],
+                        "filters" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "break-glass-1-saturation",
+                            "props" : {
+                              "intensity" : 0.86
+                            },
+                            "type" : "Saturation"
+                          },
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "break-glass-1-vibrance",
+                            "props" : {
+                              "intensity" : -0.188
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "break-glass-1",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 1,
+                            "y" : 0.94
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 8,
+                          "scale" : 1.08,
+                          "shape" : {
+                            "bevel" : 0.03,
+                            "depth" : 0.22,
+                            "rotX" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : 2.5,
+                              "outputMin" : 17.5,
+                              "speed" : 0.066666667,
+                              "type" : "auto-animate"
+                            },
+                            "rotY" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : 2,
+                              "outputMin" : 26,
+                              "speed" : 0.066666667,
+                              "type" : "auto-animate"
+                            },
+                            "rotZ" : 0,
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "101.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.22,
+                          "tintColor" : "#4A6B63",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
+                      }
+                    ],
+                    "filters" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "break-glass-2-saturation",
+                        "props" : {
+                          "intensity" : 0.86
+                        },
+                        "type" : "Saturation"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "break-glass-2-vibrance",
+                        "props" : {
+                          "intensity" : -0.188
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "break-glass-2",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 0.18,
+                        "y" : 0.78
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 350,
+                      "scale" : 0.66,
+                      "shape" : {
+                        "bevel" : 0.03,
+                        "depth" : 0.22,
+                        "rotX" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : 13.5,
+                          "outputMin" : -1.5,
+                          "speed" : 0.066666667,
+                          "type" : "auto-animate"
+                        },
+                        "rotY" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : -0.5,
+                          "outputMin" : -15.5,
+                          "speed" : 0.066666667,
+                          "type" : "auto-animate"
+                        },
+                        "rotZ" : 0,
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "seal.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.22,
+                      "tintColor" : "#6B5B8E",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "break-title",
+                                "props" : {
+                                  "baseline" : true,
+                                  "center" : {
+                                    "x" : 0.499781,
+                                    "y" : 0.54599
+                                  },
+                                  "color" : "#F2EFE7",
+                                  "fontFamily" : "Fraunces",
+                                  "fontSize" : 0.131556,
+                                  "fontWeight" : 560,
+                                  "letterSpacing" : -0.03,
+                                  "text" : "Break"
+                                },
+                                "type" : "Text"
+                              }
+                            ],
+                            "id" : "break-title-shadow-near",
+                            "props" : {
+                              "angle" : 180,
+                              "blur" : 0.4,
+                              "color" : "#2A2733",
+                              "distance" : 0.004629629629629629,
+                              "intensity" : 1
+                            },
+                            "type" : "DropShadow"
+                          }
+                        ],
+                        "id" : "break-title-shadow-far",
+                        "props" : {
+                          "angle" : 180,
+                          "blur" : 2.8,
+                          "color" : "#2A2733",
+                          "distance" : 0.018518518518518517,
+                          "intensity" : 1
+                        },
+                        "type" : "DropShadow"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "break-mark-title",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.426511,
+                            "y" : 0.6334
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.049074,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.028,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "break-mark-sub",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.420624,
+                            "y" : 0.690849
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.043185,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.018,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "break-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "break-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "break-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 0.8,
+              "strength" : 0.735
+            },
+            "type" : "FilmGrain"
+          }
+        ],
+        "id" : "break-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
+      }
+    ],
+    "id" : "break-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1,
+  "timeline" : {
+    "tracks" : [
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 215,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 1
+          }
+        ],
+        "loop" : 225,
+        "target" : "break-photo-layer-0.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 35,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "break-photo-layer-1.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 80,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "break-photo-layer-2.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 125,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 180,
+            "v" : 0
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "break-photo-layer-3.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 170,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 180,
+            "v" : 1
+          },
+          {
+            "ease" : "smooth",
+            "t" : 215,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 0
+          }
+        ],
+        "loop" : 225,
+        "target" : "break-photo-layer-4.opacity"
+      }
+    ]
+  }
+}

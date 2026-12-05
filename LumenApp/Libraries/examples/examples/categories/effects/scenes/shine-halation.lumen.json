@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "shine-halation",
+  "meta": {
+    "name": "Shine Halation",
+    "summary": "Halation glow and streak on warped type.",
+    "kind": "still",
+    "tags": [
+      "halation",
+      "warp",
+      "poster"
+    ]
+  },
+  "canvas": {
+    "background": "#2e2a25",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 919,
+    "toneMapping": "linear",
+    "width": 736
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "night",
+            "props": {
+              "color": "#2e2a25"
+            },
+            "type": "SolidColor"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "shine-word",
+                    "props": {
+                      "center": {
+                        "x": 0.51592603625,
+                        "y": 0.45355
+                      },
+                      "color": "#ecc398",
+                      "fontFamily": "SF Pro Expanded Black",
+                      "fontSize": 0.1583,
+                      "fontWeight": 400,
+                      "letterSpacing": -0.0224,
+                      "text": "SHINE"
+                    },
+                    "type": "Text"
+                  }
+                ],
+                "id": "shine-warp",
+                "props": {
+                  "bend": 0.281,
+                  "bottom": [
+                    0.0124,
+                    0.051,
+                    -0.0055,
+                    -0.1423,
+                    -0.1856
+                  ],
+                  "center": {
+                    "x": 0.51592603625,
+                    "y": 0.45355
+                  },
+                  "height": 0.3964,
+                  "horizontal": -0.3753,
+                  "rotation": 43.261,
+                  "skew": 13.965,
+                  "stretch": 1.2313,
+                  "style": "flag",
+                  "top": [
+                    0.0,
+                    -0.0368,
+                    0.0102,
+                    0.0445,
+                    -0.0368
+                  ],
+                  "topShift": [
+                    -0.04,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.1593
+                  ],
+                  "vertical": 0.7342,
+                  "width": 0.7513
+                },
+                "type": "Warp"
+              }
+            ],
+            "id": "shine-halation",
+            "props": {
+              "color": "#ff8640",
+              "contour": "exponential",
+              "intensity": 0.76,
+              "nearAmount": 0.2,
+              "nearColor": "#ffe6a3",
+              "size": 10,
+              "softness": 3.8,
+              "streak": {
+                "amount": 0.975,
+                "angle": 134.68,
+                "balance": 0.5,
+                "length": 33,
+                "mode": "smear",
+                "source": "area",
+                "spread": 4.6,
+                "taps": 48,
+                "tint": 0.242
+              },
+              "tail": 0.2
+            },
+            "type": "Halation"
+          }
+        ],
+        "id": "plate",
+        "props": {},
+        "type": "Group"
+      }
+    ],
+    "id": "shine-grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "chroma": 0.05,
+      "grainSize": 1.0,
+      "sharpness": 0.6,
+      "strength": 1.05
+    },
+    "type": "FilmGrain"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

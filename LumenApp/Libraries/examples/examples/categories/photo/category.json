@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "photo",
+  "name": "Photo and Glass",
+  "summary": "Photo scenes with bloom, film stock and glass",
+  "symbol": "photo",
+  "media": "image",
+  "scenes": [
+    "scenes/ink-bloom.lumen.json",
+    "scenes/bloom-haze.lumen.json"
+  ]
+}

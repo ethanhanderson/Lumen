@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "effects",
+  "name": "Effects",
+  "summary": "Warps, halation, gradient maps and glass",
+  "symbol": "wand.and.stars",
+  "media": "image",
+  "scenes": [
+    "scenes/shine-halation.lumen.json",
+    "scenes/illusion-envelope.lumen.json",
+    "scenes/flow-liquid.lumen.json",
+    "scenes/gradient-maps.lumen.json"
+  ]
+}

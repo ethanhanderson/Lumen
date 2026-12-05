@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "go-beyond-numbers",
+  "meta": {
+    "name": "Go Beyond Numbers",
+    "summary": "Poster type with ink texture.",
+    "kind": "still",
+    "tags": [
+      "ink",
+      "type",
+      "poster"
+    ]
+  },
+  "canvas": {
+    "background": "#5b7891",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 0,
+    "fps": 1,
+    "height": 1060,
+    "toneMapping": "linear",
+    "width": 900
+  },
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "root": {
+    "children": [
+      {
+        "id": "backdrop",
+        "props": {
+          "color": "#5b7891"
+        },
+        "type": "SolidColor"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "main-0",
+                "props": {
+                  "anchorX": "left",
+                  "baseline": true,
+                  "center": {
+                    "x": 0.3678,
+                    "y": 0.384
+                  },
+                  "color": "#f7f5f0",
+                  "fontFamily": "SFProDisplay-Medium",
+                  "fontSize": 0.148,
+                  "fontWeight": 400,
+                  "letterSpacing": 0.005,
+                  "text": "Go",
+                  "textAlign": "left"
+                },
+                "type": "Text"
+              },
+              {
+                "id": "main-1",
+                "props": {
+                  "anchorX": "left",
+                  "baseline": true,
+                  "center": {
+                    "x": 0.0522,
+                    "y": 0.516
+                  },
+                  "color": "#f7f5f0",
+                  "fontFamily": "SFProDisplay-Medium",
+                  "fontSize": 0.148,
+                  "fontWeight": 400,
+                  "letterSpacing": 0.005,
+                  "text": "beyond",
+                  "textAlign": "left"
+                },
+                "type": "Text"
+              },
+              {
+                "id": "main-2",
+                "props": {
+                  "anchorX": "left",
+                  "baseline": true,
+                  "center": {
+                    "x": 0.2444,
+                    "y": 0.6387
+                  },
+                  "color": "#f7f5f0",
+                  "fontFamily": "SFProDisplay-Medium",
+                  "fontSize": 0.148,
+                  "fontWeight": 400,
+                  "letterSpacing": 0.005,
+                  "text": "numbers",
+                  "textAlign": "left"
+                },
+                "type": "Text"
+              }
+            ],
+            "id": "main",
+            "props": {},
+            "type": "Group"
+          }
+        ],
+        "id": "main-ink",
+        "props": {
+          "animated": true,
+          "bleed": 0,
+          "dropout": 0.015,
+          "feather": 0.03,
+          "fps": 12,
+          "grain": 0.05,
+          "grainColor": "#ffffff",
+          "grainSize": 1,
+          "roughness": 1.6,
+          "roughnessScale": 2.5,
+          "seed": 0,
+          "softness": 0.15,
+          "spread": 0,
+          "weight": 1.3
+        },
+        "type": "TextTexture"
+      }
+    ],
+    "id": "stamp-text",
+    "props": {},
+    "type": "Group"
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 500,
+    "toneMapping" : "linear",
+    "width" : 1500
+  },
+  "export" : {
+
+  },
+  "id" : "x",
+  "meta" : {
+    "kind" : "still",
+    "name" : "X Header",
+    "summary" : "X profile header, 1500 x 500.",
+    "tags" : [
+      "social",
+      "banner",
+      "ncbf"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+
+                                        ],
+                                        "id" : "x-ground",
+                                        "props" : {
+                                          "color" : "#425D75"
+                                        },
+                                        "type" : "SolidColor"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "x-photo",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : 0.062499999999999986
+                                              },
+                                              "url" : "milky-turquoise-lake.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "x-lens",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "bias" : 0,
+                                          "center" : {
+                                            "x" : 0.5,
+                                            "y" : 0.5
+                                          },
+                                          "count" : 24,
+                                          "dispersion" : 0.28,
+                                          "dispersionColor" : 0.55,
+                                          "dispersionShift" : 0,
+                                          "focusCenter" : 0.62,
+                                          "focusEdges" : 0.85,
+                                          "grainMixer" : 0,
+                                          "grainOverlay" : 0,
+                                          "lensBulge" : 0,
+                                          "lensCircle" : 0,
+                                          "mask" : {
+                                            "placement" : {
+                                              "grow" : 1.08,
+                                              "mode" : "ink",
+                                              "rotation" : 0
+                                            },
+                                            "source" : {
+                                              "svg" : "<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\">\n  <polygon points=\"450 250 370.92 291.31 411.8 373.61 324.69 358.12 311.81 450 250 383.61 188.19 450 175.31 358.12 88.2 373.61 129.08 291.31 50 250 129.08 208.69 88.2 126.39 175.31 141.88 188.19 50 250 116.39 311.81 50 324.69 141.88 411.8 126.39 370.92 208.69 450 250\"/>\n</svg>"
+                                            },
+                                            "type" : "alpha"
+                                          },
+                                          "noise" : 0,
+                                          "perspective" : 0,
+                                          "spread" : 0.4,
+                                          "swirl" : 0.12
+                                        },
+                                        "type" : "LensDistortion"
+                                      }
+                                    ],
+                                    "id" : "x-plate",
+                                    "props" : {
+
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "filters" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "x-glass-0-saturation",
+                                    "props" : {
+                                      "intensity" : 0.82
+                                    },
+                                    "type" : "Saturation"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "x-glass-0-vibrance",
+                                    "props" : {
+                                      "intensity" : -0.24
+                                    },
+                                    "type" : "Vibrance"
+                                  }
+                                ],
+                                "id" : "x-glass-0",
+                                "props" : {
+                                  "aberration" : 0,
+                                  "blur" : 10,
+                                  "center" : {
+                                    "x" : 0.05333333333333334,
+                                    "y" : 0.72
+                                  },
+                                  "cutout" : false,
+                                  "darken" : 0.55,
+                                  "edgeSoftness" : 0.16,
+                                  "fresnel" : 0.05,
+                                  "fresnelSoftness" : 0.18,
+                                  "highlight" : 0.04,
+                                  "innerZoom" : 1,
+                                  "refraction" : 0.2,
+                                  "rotation" : 342,
+                                  "scale" : 1.45,
+                                  "shape" : {
+                                    "bevel" : 0.02,
+                                    "depth" : 0.5,
+                                    "rotX" : 3,
+                                    "rotY" : -7,
+                                    "rotZ" : -0.1,
+                                    "type" : "svgExtrude3D"
+                                  },
+                                  "shapeSdfUrl" : "60.svg",
+                                  "shapeType" : "svgExtrude3D",
+                                  "thickness" : 0.45,
+                                  "tintColor" : "#6B5B8E",
+                                  "tintIntensity" : 0.65,
+                                  "tintPreserveLuminosity" : true
+                                },
+                                "type" : "Glass"
+                              }
+                            ],
+                            "filters" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "x-glass-1-saturation",
+                                "props" : {
+                                  "intensity" : 0.82
+                                },
+                                "type" : "Saturation"
+                              },
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "x-glass-1-vibrance",
+                                "props" : {
+                                  "intensity" : -0.24
+                                },
+                                "type" : "Vibrance"
+                              }
+                            ],
+                            "id" : "x-glass-1",
+                            "props" : {
+                              "aberration" : 0,
+                              "blur" : 10,
+                              "center" : {
+                                "x" : 0.12166666666666667,
+                                "y" : 0.12499383201599124
+                              },
+                              "cutout" : false,
+                              "darken" : 0.55,
+                              "edgeSoftness" : 0.16,
+                              "fresnel" : 0.05,
+                              "fresnelSoftness" : 0.18,
+                              "highlight" : 0.04,
+                              "innerZoom" : 1,
+                              "refraction" : 0.2,
+                              "rotation" : 16,
+                              "scale" : 0.4625,
+                              "shape" : {
+                                "bevel" : 0.02,
+                                "depth" : 0.5,
+                                "rotX" : -4,
+                                "rotY" : -6,
+                                "rotZ" : -0.1,
+                                "type" : "svgExtrude3D"
+                              },
+                              "shapeSdfUrl" : "25.svg",
+                              "shapeType" : "svgExtrude3D",
+                              "thickness" : 0.45,
+                              "tintColor" : "#B8873A",
+                              "tintIntensity" : 0.65,
+                              "tintPreserveLuminosity" : true
+                            },
+                            "type" : "Glass"
+                          }
+                        ],
+                        "filters" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "x-glass-2-saturation",
+                            "props" : {
+                              "intensity" : 0.82
+                            },
+                            "type" : "Saturation"
+                          },
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "x-glass-2-vibrance",
+                            "props" : {
+                              "intensity" : -0.24
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "x-glass-2",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 0.9533333333333334,
+                            "y" : 0.2
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 12,
+                          "scale" : 1.35,
+                          "shape" : {
+                            "bevel" : 0.02,
+                            "depth" : 0.5,
+                            "rotX" : -3,
+                            "rotY" : 7,
+                            "rotZ" : -0.1,
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "100.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.45,
+                          "tintColor" : "#4A6B63",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
+                      }
+                    ],
+                    "filters" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "x-glass-3-saturation",
+                        "props" : {
+                          "intensity" : 0.82
+                        },
+                        "type" : "Saturation"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "x-glass-3-vibrance",
+                        "props" : {
+                          "intensity" : -0.24
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "x-glass-3",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 0.8799999959309895,
+                        "y" : 0.6587280059814453
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 342,
+                      "scale" : 0.4,
+                      "shape" : {
+                        "bevel" : 0.02,
+                        "depth" : 0.5,
+                        "rotX" : 2,
+                        "rotY" : 6,
+                        "rotZ" : -0.1,
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "71.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.45,
+                      "tintColor" : "#853732",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "x-title",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.388259,
+                            "y" : 0.475863
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.125099,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.028,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "x-subtitle",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.379365,
+                            "y" : 0.622313
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.110088,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.018,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "x-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "x-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "x-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 0.625,
+              "strength" : 1.589
+            },
+            "type" : "FilmGrain"
+          }
+        ],
+        "id" : "x-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
+      }
+    ],
+    "id" : "x-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

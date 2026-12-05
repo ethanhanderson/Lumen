@@ -1,0 +1,14 @@
+{
+  "assets" : "assets",
+  "categories" : [
+    "categories/covers/category.json",
+    "categories/thumbnails-sorting-2014/category.json",
+    "categories/thumbnails-sorting-2023/category.json"
+  ],
+  "id" : "ncbf-sermons",
+  "name" : "Sermon Series",
+  "order" : 2,
+  "schemaVersion" : 1,
+  "summary" : "Series covers and sermon thumbnails.",
+  "symbol" : "book"
+}

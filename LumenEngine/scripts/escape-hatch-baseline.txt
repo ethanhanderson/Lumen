@@ -1,0 +1,11 @@
+Sources/LumenEngine/Metal/MediaByteCache.swift:final class MediaByteCache: @unchecked Sendable {
+Sources/LumenEngine/Metal/MetalContext.swift:final class MetalContext: @unchecked Sendable {
+Sources/LumenEngine/Metal/PipelineCache.swift:final class PipelineCache: @unchecked Sendable {
+Sources/LumenEngine/Metal/MediaTextureCache.swift:final class MediaTextureCache: @unchecked Sendable {
+Sources/LumenEngine/Output/OutputTransform.swift:public final class OutputTransform: @unchecked Sendable {
+Sources/LumenEngine/Scene/FontCatalog.swift:    nonisolated(unsafe) private static var registered = false
+Sources/LumenEngine/Scene/FontCatalog.swift:    nonisolated(unsafe) private static var descriptors: [String: CTFontDescriptor] = [:]
+Sources/LumenEngine/Vector/SDFFile.swift:public final class SDFCache: @unchecked Sendable {
+Sources/LumenEngine/Vector/VectorShape.swift:public struct VectorShape: @unchecked Sendable {
+Sources/LumenEngine/Vector/SDFCompiler.swift:public struct SDFField: @unchecked Sendable {
+Sources/LumenEngine/Vector/SDFCompiler.swift:public final class SDFCompiler: @unchecked Sendable {

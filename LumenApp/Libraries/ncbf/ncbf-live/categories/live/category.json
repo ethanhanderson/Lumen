@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "live",
+  "name": "Live",
+  "summary": "Stream titles and loops",
+  "symbol": "video",
+  "media": "video",
+  "scenes": [
+    "scenes/welcome.lumen.json",
+    "scenes/starting.lumen.json",
+    "scenes/countdown.lumen.json",
+    "scenes/ending.lumen.json"
+  ]
+}

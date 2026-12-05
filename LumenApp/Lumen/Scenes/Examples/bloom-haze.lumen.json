@@ -1,0 +1,102 @@
+{
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "canvas": {
+    "background": "#000000",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 8,
+    "fps": 30,
+    "height": 1080,
+    "toneMapping": "linear",
+    "width": 1620
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  },
+  "id": "bloom-haze",
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "haze-photo",
+                    "props": {
+                      "objectFit": "cover",
+                      "url": "purple-twilight-mountain-peaks.jpg"
+                    },
+                    "type": "ImageTexture"
+                  }
+                ],
+                "id": "haze-stock",
+                "props": {
+                  "halation": 0.3,
+                  "halationRadius": 28,
+                  "stock": "warm200",
+                  "strength": 1,
+                  "weave": 0
+                },
+                "type": "FilmStock"
+              },
+              {
+                "id": "haze-title",
+                "props": {
+                  "center": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "color": "#fbf6ee",
+                  "fontFamily": "Fraunces",
+                  "fontSize": 0.16,
+                  "fontWeight": 500,
+                  "text": "Superbloom"
+                },
+                "type": "Text"
+              }
+            ],
+            "id": "haze-plate",
+            "props": {},
+            "type": "Group"
+          }
+        ],
+        "id": "haze-bloom",
+        "props": {
+          "dispersion": 0.3,
+          "intensity": 1.3,
+          "knee": 0.6,
+          "mist": 0.35,
+          "mistRadius": 0.85,
+          "pulse": 0.3,
+          "pulseSpeed": 0.125,
+          "radius": 0.6,
+          "saturation": 1.15,
+          "shoulder": 0.5,
+          "threshold": 0.45,
+          "tint": "#fff0e0",
+          "veil": 0.18
+        },
+        "type": "Bloom"
+      }
+    ],
+    "id": "haze-grain",
+    "props": {
+      "animated": true,
+      "bias": 0,
+      "strength": 0.55
+    },
+    "type": "FilmGrain"
+  },
+  "schemaVersion": 1
+}

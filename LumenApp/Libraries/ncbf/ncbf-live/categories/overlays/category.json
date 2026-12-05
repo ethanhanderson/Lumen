@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "overlays",
+  "name": "Live Overlays",
+  "summary": "Lower thirds over the stream",
+  "symbol": "inset.filled.bottomthird.rectangle",
+  "media": "video",
+  "scenes": [
+    "scenes/lower-third-lapis.lumen.json",
+    "scenes/lower-third-madder.lumen.json",
+    "scenes/lower-third-verdigris.lumen.json",
+    "scenes/lower-third-chapel.lumen.json"
+  ]
+}

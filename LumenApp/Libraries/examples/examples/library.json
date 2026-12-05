@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "examples",
+  "name": "Examples",
+  "summary": "Engine feature demos: grain, ink, bloom, warps and other effects.",
+  "symbol": "sparkles",
+  "assets": "assets",
+  "order": 10,
+  "categories": [
+    "categories/grain/category.json",
+    "categories/ink-and-bloom/category.json",
+    "categories/effects/category.json",
+    "categories/photo/category.json"
+  ]
+}

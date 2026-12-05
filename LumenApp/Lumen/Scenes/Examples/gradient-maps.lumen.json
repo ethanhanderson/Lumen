@@ -1,0 +1,791 @@
+{
+  "assets": {
+    "fonts": {},
+    "photos": {},
+    "sdf": {}
+  },
+  "canvas": {
+    "background": "#9dc0ab",
+    "colorSpace": "p3-linear",
+    "durationSeconds": 4,
+    "fps": 24,
+    "height": 1200,
+    "toneMapping": "linear",
+    "width": 1200
+  },
+  "export": {
+    "still": {
+      "enabled": true,
+      "mime": "image/png"
+    },
+    "video": {
+      "enabled": true
+    }
+  },
+  "id": "gradient-maps",
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "id": "paper",
+                                    "props": {
+                                      "color": "#000000"
+                                    },
+                                    "type": "SolidColor"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "children": [
+                                          {
+                                            "id": "gradient",
+                                            "props": {
+                                              "anchorX": "left",
+                                              "center": {
+                                                "x": 0.076,
+                                                "y": 0.4485
+                                              },
+                                              "color": "#ffffff",
+                                              "fontFamily": "SFPro-ExpandedBlack",
+                                              "fontSize": 0.133,
+                                              "fontWeight": 400,
+                                              "letterSpacing": -0.02,
+                                              "text": "GRADIENT",
+                                              "textAlign": "left"
+                                            },
+                                            "type": "Text"
+                                          }
+                                        ],
+                                        "id": "gradient-squash",
+                                        "props": {
+                                          "center": {
+                                            "x": 0.5,
+                                            "y": 0.5
+                                          },
+                                          "crisp": 1,
+                                          "height": 1,
+                                          "stretch": 0.97,
+                                          "style": "none",
+                                          "width": 1
+                                        },
+                                        "type": "Warp"
+                                      },
+                                      {
+                                        "children": [
+                                          {
+                                            "id": "maps",
+                                            "props": {
+                                              "anchorX": "left",
+                                              "center": {
+                                                "x": 0.333,
+                                                "y": 0.555
+                                              },
+                                              "color": "#ffffff",
+                                              "fontFamily": "SFPro-ExpandedRegular",
+                                              "fontSize": 0.106,
+                                              "fontWeight": 400,
+                                              "letterSpacing": 0.0,
+                                              "text": "MAPS",
+                                              "textAlign": "left"
+                                            },
+                                            "type": "Text"
+                                          }
+                                        ],
+                                        "id": "maps-squash",
+                                        "props": {
+                                          "center": {
+                                            "x": 0.5,
+                                            "y": 0.5
+                                          },
+                                          "crisp": 1,
+                                          "height": 1,
+                                          "stretch": 0.95,
+                                          "style": "none",
+                                          "width": 1
+                                        },
+                                        "type": "Warp"
+                                      },
+                                      {
+                                        "children": [
+                                          {
+                                            "id": "star-l-arm0",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.24699999999999997,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.31899999999999995,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-l-arm1",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.25754415587728424,
+                                                "y": 0.4734558441227157
+                                              },
+                                              "pointB": {
+                                                "x": 0.3084558441227157,
+                                                "y": 0.4225441558772842
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-l-arm2",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.283,
+                                                "y": 0.48399999999999993
+                                              },
+                                              "pointB": {
+                                                "x": 0.283,
+                                                "y": 0.412
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-l-arm3",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.3084558441227157,
+                                                "y": 0.4734558441227157
+                                              },
+                                              "pointB": {
+                                                "x": 0.25754415587728424,
+                                                "y": 0.4225441558772842
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-l-streak0",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#ffffff",
+                                              "pointA": {
+                                                "x": 0.283,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.2547,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0078
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-l-streak1",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#ffffff",
+                                              "pointA": {
+                                                "x": 0.283,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.2582512626584708,
+                                                "y": 0.4232512626584708
+                                              },
+                                              "thickness": 0.0065
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-l-dot",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#ffffff",
+                                              "pointA": {
+                                                "x": 0.2825,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.2835,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0284
+                                            },
+                                            "type": "Line"
+                                          }
+                                        ],
+                                        "id": "star-l",
+                                        "type": "Group"
+                                      },
+                                      {
+                                        "children": [
+                                          {
+                                            "id": "star-r-arm0",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.704,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.776,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-r-arm1",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.7145441558772843,
+                                                "y": 0.4734558441227157
+                                              },
+                                              "pointB": {
+                                                "x": 0.7654558441227157,
+                                                "y": 0.4225441558772842
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-r-arm2",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.74,
+                                                "y": 0.48399999999999993
+                                              },
+                                              "pointB": {
+                                                "x": 0.74,
+                                                "y": 0.412
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-r-arm3",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#909090",
+                                              "pointA": {
+                                                "x": 0.7654558441227157,
+                                                "y": 0.4734558441227157
+                                              },
+                                              "pointB": {
+                                                "x": 0.7145441558772843,
+                                                "y": 0.4225441558772842
+                                              },
+                                              "thickness": 0.0057
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-r-streak0",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#c8c8c8",
+                                              "pointA": {
+                                                "x": 0.74,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.7578,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0039
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-r-streak1",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#c8c8c8",
+                                              "pointA": {
+                                                "x": 0.74,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.7065,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0039
+                                            },
+                                            "type": "Line"
+                                          },
+                                          {
+                                            "id": "star-r-dot",
+                                            "props": {
+                                              "capEnd": "round",
+                                              "capStart": "round",
+                                              "color": "#ffffff",
+                                              "pointA": {
+                                                "x": 0.7395,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "pointB": {
+                                                "x": 0.7404999999999999,
+                                                "y": 0.44799999999999995
+                                              },
+                                              "thickness": 0.0284
+                                            },
+                                            "type": "Line"
+                                          }
+                                        ],
+                                        "id": "star-r",
+                                        "type": "Group"
+                                      }
+                                    ],
+                                    "id": "ink",
+                                    "type": "Group"
+                                  }
+                                ],
+                                "id": "density",
+                                "type": "Group"
+                              }
+                            ],
+                            "id": "blur",
+                            "props": {
+                              "points": [
+                                {
+                                  "reach": 0.0917,
+                                  "sigma": 3.6544,
+                                  "x": 0.5083,
+                                  "y": 0.5542
+                                },
+                                {
+                                  "reach": 0.0375,
+                                  "sigma": 6.25,
+                                  "x": 0.2833,
+                                  "y": 0.5517
+                                },
+                                {
+                                  "reach": 0.0375,
+                                  "sigma": 10.368,
+                                  "x": 0.74,
+                                  "y": 0.5533
+                                },
+                                {
+                                  "reach": 0.0417,
+                                  "sigma": 8.75,
+                                  "x": 0.2875,
+                                  "y": 0.4375
+                                },
+                                {
+                                  "reach": 0.0333,
+                                  "sigma": 4.8,
+                                  "x": 0.3458,
+                                  "y": 0.4417
+                                },
+                                {
+                                  "reach": 0.0417,
+                                  "sigma": 5.6,
+                                  "x": 0.725,
+                                  "y": 0.4583
+                                },
+                                {
+                                  "reach": 0.0333,
+                                  "sigma": 13.6719,
+                                  "x": 0.9125,
+                                  "y": 0.4208
+                                },
+                                {
+                                  "reach": 0.0333,
+                                  "sigma": 4.48,
+                                  "x": 0.85,
+                                  "y": 0.4792
+                                },
+                                {
+                                  "angle": 0,
+                                  "reach": 0.0458,
+                                  "sigma": 3.4346,
+                                  "stretch": 3,
+                                  "x": 0.65,
+                                  "y": 0.4542
+                                }
+                              ],
+                              "sigma": 3.9302
+                            },
+                            "type": "Blur"
+                          }
+                        ],
+                        "id": "smudge-pre",
+                        "props": {
+                          "strokes": [
+                            {
+                              "carry": 17.1026,
+                              "from": {
+                                "x": 0.25,
+                                "y": 0.5516666666666666
+                              },
+                              "hardness": 0.3,
+                              "radius": 16,
+                              "soften": 1,
+                              "strength": 0.08,
+                              "to": {
+                                "x": 0.2125,
+                                "y": 0.5516666666666666
+                              }
+                            }
+                          ]
+                        },
+                        "type": "SmudgeStroke"
+                      }
+                    ],
+                    "id": "noise",
+                    "props": {
+                      "amount": 0.0,
+                      "clump": 0.2,
+                      "floor": 0.1,
+                      "points": [
+                        {
+                          "amount": 0.3069,
+                          "fade": 0.85,
+                          "reach": 0.0458,
+                          "size": 1.792,
+                          "x": 0.2875,
+                          "y": 0.4375
+                        },
+                        {
+                          "amount": 0.2071,
+                          "fade": 1.15,
+                          "reach": 0.0375,
+                          "size": 1.792,
+                          "x": 0.3458,
+                          "y": 0.4417
+                        },
+                        {
+                          "amount": 0.0724,
+                          "fade": 0.75,
+                          "reach": 0.0458,
+                          "size": 6,
+                          "x": 0.725,
+                          "y": 0.4583
+                        },
+                        {
+                          "amount": 0.8,
+                          "fade": 1.3,
+                          "reach": 0.0375,
+                          "size": 3.9131,
+                          "x": 0.9125,
+                          "y": 0.4208
+                        },
+                        {
+                          "amount": 0.3499,
+                          "fade": 0.45,
+                          "reach": 0.0333,
+                          "size": 4.375,
+                          "x": 0.85,
+                          "y": 0.4792
+                        },
+                        {
+                          "amount": 0.3499,
+                          "fade": 1.05,
+                          "reach": 0.0333,
+                          "size": 1.2823,
+                          "x": 0.4667,
+                          "y": 0.4542
+                        },
+                        {
+                          "amount": 0.1197,
+                          "fade": 1.3,
+                          "reach": 0.0333,
+                          "size": 2.5,
+                          "x": 0.6917,
+                          "y": 0.4333
+                        },
+                        {
+                          "amount": 0.0709,
+                          "fade": 0.85,
+                          "reach": 0.0333,
+                          "size": 2.0,
+                          "x": 0.7875,
+                          "y": 0.4583
+                        },
+                        {
+                          "amount": 0,
+                          "fade": 0.5,
+                          "reach": 0.0486,
+                          "size": 2,
+                          "x": 0.1207,
+                          "y": 0.4375
+                        },
+                        {
+                          "amount": 0,
+                          "fade": 0.71,
+                          "reach": 0.044,
+                          "size": 2,
+                          "x": 0.3458,
+                          "y": 0.5875
+                        },
+                        {
+                          "amount": 0.4472,
+                          "fade": 1,
+                          "reach": 0.0292,
+                          "size": 2.5,
+                          "x": 0.225,
+                          "y": 0.55
+                        },
+                        {
+                          "amount": 0,
+                          "fade": 0.46,
+                          "reach": 0.0382,
+                          "size": 2,
+                          "x": 0.4167,
+                          "y": 0.5675
+                        },
+                        {
+                          "amount": 0,
+                          "fade": 0.97,
+                          "reach": 0.019,
+                          "size": 2,
+                          "x": 0.1792,
+                          "y": 0.4417
+                        }
+                      ],
+                      "seed": 5,
+                      "size": 2.8
+                    },
+                    "type": "InkNoise"
+                  }
+                ],
+                "id": "after-blur",
+                "props": {
+                  "points": [
+                    {
+                      "angle": 0,
+                      "reach": 0.0659,
+                      "sigma": 23.6318,
+                      "stretch": 2.2,
+                      "x": 0.0958,
+                      "y": 0.4128
+                    },
+                    {
+                      "angle": 90,
+                      "reach": 0.0304,
+                      "sigma": 24.4139,
+                      "stretch": 2,
+                      "x": 0.3458,
+                      "y": 0.5933
+                    },
+                    {
+                      "angle": 90,
+                      "reach": 0.0375,
+                      "sigma": 18.59,
+                      "stretch": 1.6,
+                      "x": 0.6583,
+                      "y": 0.5983
+                    },
+                    {
+                      "angle": 90,
+                      "reach": 0.025,
+                      "sigma": 7.0164,
+                      "stretch": 1.6,
+                      "x": 0.475,
+                      "y": 0.5933
+                    },
+                    {
+                      "angle": 0,
+                      "reach": 0.0417,
+                      "sigma": 1.1723,
+                      "stretch": 1.5,
+                      "x": 0.1458,
+                      "y": 0.4333
+                    },
+                    {
+                      "angle": 90,
+                      "reach": 0.0283,
+                      "sigma": 21.8365,
+                      "stretch": 2,
+                      "x": 0.4167,
+                      "y": 0.5933
+                    }
+                  ],
+                  "sigma": 0.7453
+                },
+                "type": "Blur"
+              }
+            ],
+            "id": "smudge",
+            "props": {
+              "strokes": [
+                {
+                  "carry": 110,
+                  "from": {
+                    "x": 0.175,
+                    "y": 0.43333333333333335
+                  },
+                  "hardness": 0,
+                  "radius": 90,
+                  "soften": 24,
+                  "strength": 0.0,
+                  "to": {
+                    "x": 0.05,
+                    "y": 0.4166666666666667
+                  }
+                },
+                {
+                  "carry": 25.35,
+                  "from": {
+                    "x": 0.38,
+                    "y": 0.58
+                  },
+                  "hardness": 0.2,
+                  "radius": 70,
+                  "soften": 6,
+                  "strength": 0.05,
+                  "to": {
+                    "x": 0.38,
+                    "y": 0.64
+                  }
+                },
+                {
+                  "carry": 8.7532,
+                  "from": {
+                    "x": 0.6583333333333333,
+                    "y": 0.5875
+                  },
+                  "hardness": 0,
+                  "radius": 18.432,
+                  "soften": 16,
+                  "strength": 0.025,
+                  "to": {
+                    "x": 0.6583333333333333,
+                    "y": 0.6125
+                  }
+                },
+                {
+                  "carry": 20,
+                  "from": {
+                    "x": 0.4708333333333333,
+                    "y": 0.5875
+                  },
+                  "hardness": 0,
+                  "radius": 35,
+                  "soften": 16,
+                  "strength": 0.175,
+                  "to": {
+                    "x": 0.4708333333333333,
+                    "y": 0.6083333333333333
+                  }
+                },
+                {
+                  "carry": 30,
+                  "from": {
+                    "x": 0.2833333333333333,
+                    "y": 0.5516666666666666
+                  },
+                  "hardness": 0.3,
+                  "radius": 12,
+                  "soften": 2,
+                  "strength": 0.0,
+                  "to": {
+                    "x": 0.24166666666666667,
+                    "y": 0.5516666666666666
+                  }
+                }
+              ]
+            },
+            "type": "SmudgeStroke"
+          }
+        ],
+        "id": "map",
+        "props": {
+          "stops": [
+            {
+              "color": "#9dc0ab",
+              "position": 0
+            },
+            {
+              "color": "#c6a56f",
+              "position": 0.06
+            },
+            {
+              "color": "#e8802a",
+              "position": 0.15
+            },
+            {
+              "color": "#fe5a00",
+              "position": 0.28
+            },
+            {
+              "color": "#ee3d12",
+              "position": 0.42
+            },
+            {
+              "color": "#c03215",
+              "position": 0.55
+            },
+            {
+              "color": "#7a2618",
+              "position": 0.68
+            },
+            {
+              "color": "#2b1a1b",
+              "position": 0.85
+            }
+          ]
+        },
+        "type": "GradientMap"
+      }
+    ],
+    "id": "grain",
+    "props": {
+      "animated": false,
+      "bias": 0,
+      "chroma": 0.05,
+      "grainSize": 1.0,
+      "sharpness": 0.5,
+      "strength": 0.6339
+    },
+    "type": "FilmGrain"
+  },
+  "schemaVersion": 1
+}
