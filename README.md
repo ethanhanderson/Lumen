@@ -15,6 +15,12 @@ Each folder has a `REPO_MAP.md` (structure, data flow, tests), an `INVARIANTS.md
 The projects need macOS 27 and Xcode 27.
 
 ```bash
+./scripts/verify.sh
+```
+
+The root `verify.sh` runs the verifier of each project. To build or test one project:
+
+```bash
 cd LumenApp && xcodebuild -project Lumen.xcodeproj -scheme Lumen -configuration Debug build
 ```
 

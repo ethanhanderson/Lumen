@@ -77,8 +77,8 @@
                               "angle" : 0,
                               "bias" : 0,
                               "center" : {
-                                "x" : 0.58,
-                                "y" : 0.48
+                                "x" : 0.5,
+                                "y" : 0.42
                               },
                               "count" : 40,
                               "dispersion" : 1,
@@ -88,12 +88,14 @@
                               "focusEdges" : 0,
                               "grainMixer" : 0,
                               "grainOverlay" : 0,
-                              "lensBulge" : 0,
+                              "lensBulge" : 0.35,
                               "lensCircle" : 0,
                               "noise" : 0,
+                              "noiseFrequency" : 0.25,
+                              "noiseOffset" : 0,
                               "perspective" : 0.9,
-                              "spread" : 0.15,
-                              "swirl" : 0.22,
+                              "spread" : 0.12,
+                              "swirl" : 0.08,
                               "transform" : {
                                 "edges" : "mirror",
                                 "offsetX" : 0,

@@ -4,7 +4,7 @@
   "meta": {
     "name": "Lower Third Madder",
     "summary": "Speaker name and role on a madder card; brass burst and lapis cup.",
-    "kind": "timed",
+    "kind": "still",
     "tags": [
       "live",
       "overlay",
@@ -17,8 +17,8 @@
     "height": 1080,
     "colorSpace": "p3-linear",
     "toneMapping": "linear",
-    "fps": 30,
-    "durationSeconds": 24.0
+    "fps": 1,
+    "durationSeconds": 0
   },
   "root": {
     "type": "Group",
@@ -126,14 +126,7 @@
                     "depth": 0.22,
                     "bevel": 0.03,
                     "rotX": 14,
-                    "rotY": {
-                      "type": "auto-animate",
-                      "mode": "loop",
-                      "outputMin": 45,
-                      "outputMax": -315,
-                      "speed": 0.208333333,
-                      "easing": "linear"
-                    },
+                    "rotY": 45,
                     "rotZ": 0
                   },
                   "center": {
@@ -235,14 +228,7 @@
                     "depth": 0.22,
                     "bevel": 0.03,
                     "rotX": -12,
-                    "rotY": {
-                      "type": "auto-animate",
-                      "mode": "loop",
-                      "outputMin": 45,
-                      "outputMax": 405,
-                      "speed": 0.208333333,
-                      "easing": "linear"
-                    },
+                    "rotY": 45,
                     "rotZ": 0
                   },
                   "center": {

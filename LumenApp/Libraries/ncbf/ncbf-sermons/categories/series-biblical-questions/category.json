@@ -1,0 +1,11 @@
+{
+  "id" : "series-biblical-questions",
+  "media" : "image",
+  "name" : "Biblical Questions (2023)",
+  "scenes" : [
+
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

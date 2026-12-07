@@ -1,9 +1,11 @@
 #include <metal_stdlib>
+#include "Shaders/Core/VectorOutline.h"
 using namespace metal;
 
 // UV origin is the top-left of the texture. y grows downward.
 // A pass samples child textures. It never writes the texture it samples.
-// shapeSdfUrl is not sampled. Glass uses an analytic SDF and records the URL on the CPU.
+// Glass measures its shape three ways: an analytic SDF, a sampled field (.bin at texture(2)), or the live outline of an
+// SVG (buffer(2...4), `kGlassVectorShape`, I-VEC-LIVE).
 
 struct FSIn {
     float4 position [[position]];
@@ -348,7 +350,8 @@ fragment float4 fragment_ToneMapAces(
         float3(-0.53108, 1.10813, -0.07276),
         float3(-0.07367, -0.00605, 1.07602));
     float4 c = toStraight(sampleLayer(child, samp, in.uv)).c;
-    float3 v = acesInput * (c.rgb / 0.6);
+    // v5: negatives clamp first. The numerator of the fit is positive for a large negative channel, so it came out bright.
+    float3 v = acesInput * (max(c.rgb, float3(0.0)) / 0.6);
     float3 a = v * (v + 0.0245786) - 0.000090537;
     float3 b = v * (v + 0.4329510) * 0.983729 + 0.238081;
     float3 mapped = acesOutput * (a / b);
@@ -1155,8 +1158,31 @@ float4 glassComposite(
     return float4(composited.rgb, composited.a * cutoutAlpha);
 }
 
-// Explicit LOD so the march can sample inside a data-dependent loop.
-float glassReadSdf(texture2d<float> sdfTex, sampler samp, float2 uv) {
+// I-VEC-LIVE: function constant 0 selects how Glass measures its shape. false (also when the host sets nothing):
+// the sampled field at texture(2). true: the live outline of an SVG at buffer(2...4), measured by outlineDistance.
+// Each variant binds only its own arguments (function_constant on the entry arguments and on the helper parameters).
+constant bool kGlassVectorShapeSet [[function_constant(0)]];
+constant bool kGlassVectorShape = is_function_constant_defined(kGlassVectorShapeSet) ? kGlassVectorShapeSet : false;
+constant bool kGlassFieldTexture = !kGlassVectorShape;
+
+// The outline buffers of one VectorShapeBuffers (valid only when kGlassVectorShape).
+struct GlassOutline {
+    constant OutlineInfo* info;
+    device const GridCell* cells;
+    device const float4* cellSegments;
+};
+
+// `exactBand`: (outside, inside) distances up to which the caller needs the exact value and normal (see outlineDistance).
+OutlineHit glassOutlineHit(GlassOutline outline, float2 uv, float2 exactBand) {
+    return outlineDistance(uv, *outline.info, outline.cells, outline.cellSegments, exactBand);
+}
+
+// Explicit LOD so the march can sample inside a data-dependent loop. The outline is not clamped to the unit
+// square: outside it `outlineDistance` gives a positive lower bound that grows with the distance (safe to march).
+float glassReadSdf(texture2d<float> sdfTex [[function_constant(kGlassFieldTexture)]], GlassOutline outline, sampler samp, float2 uv, float2 exactBand) {
+    if (kGlassVectorShape) {
+        return glassOutlineHit(outline, uv, exactBand).distance;
+    }
     return sdfTex.sample(samp, clamp(uv, float2(0.0), float2(1.0)), level(0.0)).r;
 }
 
@@ -1177,8 +1203,8 @@ float3 glassRotateZXY(float3 v, float4 rot0, float4 rot1) {
 }
 
 // svgExtrude3D: 2D field extruded on z, then rounded by the bevel (sdf3d.ts).
-float glassExtrudeSdf(float3 p, texture2d<float> sdfTex, sampler samp, float halfDepth, float bevel) {
-    float field2d = glassReadSdf(sdfTex, samp, float2(p.x + 0.5, 0.5 - p.y));
+float glassExtrudeSdf(float3 p, texture2d<float> sdfTex [[function_constant(kGlassFieldTexture)]], GlassOutline outline, sampler samp, float halfDepth, float bevel, float2 band) {
+    float field2d = glassReadSdf(sdfTex, outline, samp, float2(p.x + 0.5, 0.5 - p.y), band);
     float d2 = field2d + bevel;
     float wz = abs(p.z) - halfDepth + bevel;
     float inner = min(max(d2, wz), 0.0);
@@ -1210,15 +1236,23 @@ constant float2 kGlassEdgeTaps[4] = {
 // z away from the viewer), or a point just behind the shape on a miss. The surface normal comes from
 // the positions of neighbouring rays, never from the thickness: thickness is the same seen from the
 // front and from the back, so its gradient cannot tell which face looks at the viewer.
+// `clearance`: the deepest the centre ray went into the solid (0 for a miss). The field is 1-Lipschitz, so every point
+// within `clearance` of that point is inside too (the coverage taps use it, vector shapes only).
 struct GlassHit {
     float field;
     float3 pos;
+    float clearance;
 };
+
+// Steps of the root refinement inside an entry or exit bracket (glassMarchField).
+constant int kGlassRefineSteps = 4;
 
 // First-lobe march. Camera distance `g.rot1.w` > 0 gives a pinhole camera that sits on the screen z
 // axis and looks at the shape centre, with rays that cross the z = 0 plane where the orthographic ray
 // would (so the silhouette scale at the shape centre does not change). 0 gives the orthographic ray.
-GlassHit glassMarchField(float2 fuv, texture2d<float> sdfTex, sampler samp, constant GlassExtra& g) {
+// `needsExit` false skips the walk through the solid and the exit crossing: the hit then has `pos` (the entry) only, and
+// `field` is not the half chord. The two gradient rays and the coverage taps read only `pos` and the sign of `field`.
+GlassHit glassMarchField(float2 fuv, texture2d<float> sdfTex [[function_constant(kGlassFieldTexture)]], GlassOutline outline, sampler samp, constant GlassExtra& g, bool needsExit, float2 band) {
     float halfDepth = g.march.y;
     float bevel = g.march.z;
     float rBound = g.march.w;
@@ -1234,50 +1268,103 @@ GlassHit glassMarchField(float2 fuv, texture2d<float> sdfTex, sampler samp, cons
     float b = dot(ro, rd);
     float perp = sqrt(max(dot(ro, ro) - b * b, 0.0));
     if (perp > rBound + 0.02) {
-        return GlassHit{perp - rBound, oS + dS * (-b + 0.4)};
+        return GlassHit{perp - rBound, oS + dS * (-b + 0.4), 0.0};
     }
     float halfSpan = sqrt(max(rBound * rBound - perp * perp, 0.0));
     float tStart = max(-b - halfSpan, 0.0);
     float tEnd = -b + halfSpan + 0.01;
     float t = tStart;
     float tPrev = tStart;
+    // The extrude distance at tPrev (the bracket ends below reuse the values the march already has).
+    float dPrev = 0.0;
+    float dHit = 0.0;
     float minD = 10.0;
     bool hit = false;
     for (int i = 0; i < steps; i++) {
-        float dd = glassExtrudeSdf(ro + rd * t, sdfTex, samp, halfDepth, bevel);
+        float dd = glassExtrudeSdf(ro + rd * t, sdfTex, outline, samp, halfDepth, bevel, band);
         minD = min(minD, dd);
+        if (i == 0) {
+            dPrev = dd;
+        }
         if (dd < 0.0) {
             hit = true;
+            dHit = dd;
             break;
         }
         if (t > tEnd) {
             break;
         }
         tPrev = t;
+        dPrev = dd;
         t = t + max(dd, 0.002);
     }
     if (!hit) {
-        return GlassHit{minD, oS + dS * (tEnd + 0.4)};
+        return GlassHit{minD, oS + dS * (tEnd + 0.4), 0.0};
     }
+    // Bisection narrows the entry bracket, then one secant step through its field values finds the zero crossing
+    // (v5). Bisection alone leaves bracket/1024 of error, which differentiates into per-texel normal noise.
     float eLo = tPrev;
     float eHi = t;
-    for (int i = 0; i < 10; i++) {
-        float mid = (eLo + eHi) * 0.5;
-        float dm = glassExtrudeSdf(ro + rd * mid, sdfTex, samp, halfDepth, bevel);
-        if (dm > 0.0) {
-            eLo = mid;
-        } else {
-            eHi = mid;
+    float dLo = dPrev;
+    float dHi = dHit;
+    if (!kGlassVectorShape) {
+        // The sampled field: bisection (the same pixels as before vector shapes).
+        for (int i = 0; i < 10; i++) {
+            float mid = (eLo + eHi) * 0.5;
+            float dm = glassExtrudeSdf(ro + rd * mid, sdfTex, outline, samp, halfDepth, bevel, band);
+            if (dm > 0.0) {
+                eLo = mid;
+                dLo = dm;
+            } else {
+                eHi = mid;
+                dHi = dm;
+            }
+        }
+    } else
+    {
+        // Illinois (regula falsi that halves the value of an end kept twice): superlinear, and the sign change stays in
+        // [eLo, eHi]. wLo and wHi are the weighted values the secant reads; dLo and dHi stay the true ones.
+        float wLo = dLo;
+        float wHi = dHi;
+        int kept = 0;
+        for (int i = 0; i < kGlassRefineSteps; i++) {
+            float tm = (eLo * wHi - eHi * wLo) / min(wHi - wLo, -0.000000001);
+            float dm = glassExtrudeSdf(ro + rd * tm, sdfTex, outline, samp, halfDepth, bevel, band);
+            if (dm > 0.0) {
+                eLo = tm;
+                dLo = dm;
+                wLo = dm;
+                if (kept == -1) { wHi *= 0.5; }
+                kept = -1;
+            } else {
+                eHi = tm;
+                dHi = dm;
+                wHi = dm;
+                if (kept == 1) { wLo *= 0.5; }
+                kept = 1;
+            }
         }
     }
+    float tEnter = eLo + (eHi - eLo) * clamp(dLo / max(dLo - dHi, 0.000000001), 0.0, 1.0);
+    if (!needsExit) {
+        return GlassHit{-0.0001, oS + dS * tEnter, 0.0};
+    }
     float sInPrev = eHi;
+    float gPrev = dHi;
     float sIn = eHi + 0.002;
+    float gOut = 0.0;
+    bool outKnown = false;
+    float deepest = 0.0;
     for (int i = 0; i < steps; i++) {
-        float dd = glassExtrudeSdf(ro + rd * sIn, sdfTex, samp, halfDepth, bevel);
+        float dd = glassExtrudeSdf(ro + rd * sIn, sdfTex, outline, samp, halfDepth, bevel, band);
         if (dd >= 0.0) {
+            gOut = dd;
+            outKnown = true;
             break;
         }
+        deepest = max(deepest, -dd);
         sInPrev = sIn;
+        gPrev = dd;
         sIn = sIn + max(-dd, 0.002);
         if (sIn > tEnd) {
             break;
@@ -1285,18 +1372,61 @@ GlassHit glassMarchField(float2 fuv, texture2d<float> sdfTex, sampler samp, cons
     }
     float fLo = sInPrev;
     float fHi = sIn;
-    for (int i = 0; i < 10; i++) {
-        float mid = (fLo + fHi) * 0.5;
-        float dm = glassExtrudeSdf(ro + rd * mid, sdfTex, samp, halfDepth, bevel);
-        if (dm < 0.0) {
-            fLo = mid;
-        } else {
-            fHi = mid;
+    float gLo = gPrev;
+    float gHi = outKnown ? gOut : glassExtrudeSdf(ro + rd * fHi, sdfTex, outline, samp, halfDepth, bevel, band);
+    if (!kGlassVectorShape) {
+        for (int i = 0; i < 10; i++) {
+            float mid = (fLo + fHi) * 0.5;
+            float dm = glassExtrudeSdf(ro + rd * mid, sdfTex, outline, samp, halfDepth, bevel, band);
+            if (dm < 0.0) {
+                fLo = mid;
+                gLo = dm;
+            } else {
+                fHi = mid;
+                gHi = dm;
+            }
+        }
+    } else
+    {
+        // The same refinement for the exit bracket (fLo inside, fHi outside).
+        float wLo = gLo;
+        float wHi = gHi;
+        int kept = 0;
+        for (int i = 0; i < kGlassRefineSteps; i++) {
+            float tm = (fLo * wHi - fHi * wLo) / max(wHi - wLo, 0.000000001);
+            float dm = glassExtrudeSdf(ro + rd * tm, sdfTex, outline, samp, halfDepth, bevel, band);
+            if (dm < 0.0) {
+                fLo = tm;
+                gLo = dm;
+                wLo = dm;
+                if (kept == -1) { wHi *= 0.5; }
+                kept = -1;
+            } else {
+                fHi = tm;
+                gHi = dm;
+                wHi = dm;
+                if (kept == 1) { wLo *= 0.5; }
+                kept = 1;
+            }
         }
     }
-    float tExit = (fLo + fHi) * 0.5;
-    float tEnter = (eLo + eHi) * 0.5;
-    return GlassHit{-max(tExit - tEnter, 0.0) * 0.5, oS + dS * tEnter};
+    // Secant through the exit bracket (fLo inside, fHi outside), as for the entry.
+    float tExit = fLo + (fHi - fLo) * clamp(gLo / min(gLo - gHi, -0.000000001), 0.0, 1.0);
+    return GlassHit{-max(tExit - tEnter, 0.0) * 0.5, oS + dS * tEnter, deepest};
+}
+
+// The depth below the surface (field units) beyond which flat Glass (mode 1) reads neither the distance nor the normal:
+// every ramp that reads the distance (the edge ramp rb1, the refraction strength, the border highlight, the fresnel
+// rim) has clamped to its end by then, and the specular and refraction terms are multiplied by a ramp that is 0.
+// The widths are the ones glassLensUVs and glassComposite compute from the same uniforms.
+float glassFlatBand(constant ShaderUniforms& u, constant GlassExtra& g, float scale) {
+    float sharp = max(u.p1.y * 0.5, 0.001);
+    float pxH = 1.0 / u.viewport.y;
+    float w1 = max(sharp * 0.03125, pxH * 1.5);
+    float w2 = max(sharp * 0.0625, pxH * 1.5) + pxH * u.frame.x;
+    float thicknessRange = max(u.p1.z * 0.3, 0.005);
+    float fresnel = max(g.params.z * 0.06, 0.001);
+    return max(max(w1, w2), max(thicknessRange, fresnel)) * scale * 1.05;
 }
 
 Premul glassShade(
@@ -1305,7 +1435,8 @@ Premul glassShade(
     constant GlassExtra& g,
     layer2d child,
     layer2d frost,
-    texture2d<float> sdfField,
+    texture2d<float> sdfField [[function_constant(kGlassFieldTexture)]],
+    GlassOutline outline,
     sampler samp,
     bool layer
 ) {
@@ -1319,6 +1450,14 @@ Premul glassShade(
     float radius = u.p2.y;
 
     float2 sdfUV = glassSdfSpaceUV(center, scale, u.p0.w, uv, aspect);
+    // One render pixel in field units.
+    float pxField = 1.0 / max(u.viewport.y * scale, 1e-6);
+    // Exact bands for a vector shape (I-VEC-LIVE, outlineDistance): a sample farther from the outline than its band gets
+    // the lower bound of its grid cell, with the right sign.
+    // March band: a ray hits the side wall and the bevel where the field is in [-bevel, 0], and a cap where the field is
+    // below 0; below -bevel the extrude distance does not read the field except as a step bound, so the sign is
+    // enough there. The margin (2 px) keeps the 1.5 px miss test on exact values.
+    float2 marchBand = float2(2.0 * pxField, g.march.z + 2.0 * pxField);
     float sdfRaw;
     float gradX;
     float gradY;
@@ -1329,23 +1468,32 @@ Premul glassShade(
     float coverage = 1.0;
     float2 shadeUV = uv;
     if (mode > 1.5) {
-        GlassHit hit0 = glassMarchField(sdfUV, sdfField, samp, g);
+        GlassHit hit0 = glassMarchField(sdfUV, sdfField, outline, samp, g, true, marchBand);
         // The thickness ramp (rb1) does not anti-alias a marched silhouette: seen face-on, the chord jumps
         // from 0 to the full depth inside one pixel, so one ray per pixel gave a stair-stepped edge. Near
         // the shape, 4 rotated-grid rays and the centre ray measure the pixel's coverage. A pixel more than
         // 1.5 px outside (the miss distance of the centre ray) keeps the single cheap ray.
-        float pxField = 1.0 / max(u.viewport.y * scale, 1e-6);
         if (hit0.field >= 1.5 * pxField) { return layer ? clearLayer() : outside; }
         int hits = hit0.field < 0.0 ? 1 : 0;
         float2 shadeSdf = sdfUV;
         GlassHit shadeHit = hit0;
-        for (int k = 0; k < 4; k++) {
+        // A centre ray that went deep into a vector shape (exact distance, 1-Lipschitz) has all four taps inside: the
+        // taps are at most 0.4 px from it, and the clearance is more than 4 px (a perspective camera widens the tap
+        // offset at depth, which the margin covers). They would all hit, so skip them. A sampled field is not exact.
+        bool taps = !(kGlassVectorShape && hits == 1 && hit0.clearance > 4.0 * pxField);
+        if (!taps) { hits = 5; }
+        for (int k = 0; k < (taps ? 4 : 0); k++) {
             float2 tapUV = uv + kGlassEdgeTaps[k] / u.viewport;
             float2 tapSdf = glassSdfSpaceUV(center, scale, u.p0.w, tapUV, aspect);
-            GlassHit tap = glassMarchField(tapSdf, sdfField, samp, g);
+            // A tap only has to say whether it hits: the walk through the solid is for the one that shades the pixel.
+            GlassHit tap = glassMarchField(tapSdf, sdfField, outline, samp, g, false, marchBand);
             if (tap.field < 0.0) {
                 // A pixel whose centre misses is shaded from its first covered tap.
-                if (hits == 0) { shadeHit = tap; shadeSdf = tapSdf; shadeUV = tapUV; }
+                if (hits == 0) {
+                    shadeHit = glassMarchField(tapSdf, sdfField, outline, samp, g, true, marchBand);
+                    shadeSdf = tapSdf;
+                    shadeUV = tapUV;
+                }
                 hits += 1;
             }
         }
@@ -1359,8 +1507,8 @@ Premul glassShade(
         // 0.03 to 0.05 levels from the web; central cost 2 more marches). The old fixed
         // 0.01 step was 10 to 17 px wide: it smeared refraction across slab edges and doubled them.
         float texel = glassFieldTexel(g.rot1.z, scale, u.viewport.y / max(u.frame.x, 1e-3));
-        GlassHit hitX = glassMarchField(sdfUV + float2(texel, 0.0), sdfField, samp, g);
-        GlassHit hitY = glassMarchField(sdfUV + float2(0.0, texel), sdfField, samp, g);
+        GlassHit hitX = glassMarchField(sdfUV + float2(texel, 0.0), sdfField, outline, samp, g, false, marchBand);
+        GlassHit hitY = glassMarchField(sdfUV + float2(0.0, texel), sdfField, outline, samp, g, false, marchBand);
         // Surface normal from the front-surface positions of the three rays (facing the viewer, which
         // looks along +z). A miss neighbour sits behind the shape, so a silhouette pixel gets a normal
         // that points out of the shape. gradX/gradY are the slope (n.xy / -n.z) in the y-down field
@@ -1376,12 +1524,21 @@ Premul glassShade(
         gradX = slope.x;
         gradY = slope.y;
     } else if (mode > 0.5) {
-        sdfRaw = glassReadSdf(sdfField, samp, sdfUV);
-        if (sdfRaw >= 0.0) { return layer ? clearLayer() : outside; }
-        float sdfX = glassReadSdf(sdfField, samp, sdfUV + float2(0.01, 0.0));
-        float sdfY = glassReadSdf(sdfField, samp, sdfUV + float2(0.0, 0.01));
-        gradX = (sdfX - sdfRaw) / 0.01;
-        gradY = (sdfY - sdfRaw) / 0.01;
+        if (kGlassVectorShape) {
+            // The unit outward normal is the gradient of the distance: no finite difference.
+            OutlineHit hit = glassOutlineHit(outline, sdfUV, float2(0.0, glassFlatBand(u, g, scale)));
+            sdfRaw = hit.distance;
+            if (sdfRaw >= 0.0) { return layer ? clearLayer() : outside; }
+            gradX = hit.normal.x;
+            gradY = hit.normal.y;
+        } else {
+            sdfRaw = glassReadSdf(sdfField, outline, samp, sdfUV, float2(0.0));
+            if (sdfRaw >= 0.0) { return layer ? clearLayer() : outside; }
+            float sdfX = glassReadSdf(sdfField, outline, samp, sdfUV + float2(0.01, 0.0), float2(0.0));
+            float sdfY = glassReadSdf(sdfField, outline, samp, sdfUV + float2(0.0, 0.01), float2(0.0));
+            gradX = (sdfX - sdfRaw) / 0.01;
+            gradY = (sdfY - sdfRaw) / 0.01;
+        }
     } else {
         sdfRaw = glassAnalyticSdf(sdfUV, kind, radius, g.shape.x, g.shape.y, g.shape.z);
         if (sdfRaw >= 0.0) { return layer ? clearLayer() : outside; }
@@ -1436,10 +1593,14 @@ fragment float4 fragment_Glass(
     constant GlassExtra& g [[buffer(1)]],
     layer2d child [[texture(0)]],
     layer2d frost [[texture(1)]],
-    texture2d<float> sdfField [[texture(2)]],
+    texture2d<float> sdfField [[texture(2), function_constant(kGlassFieldTexture)]],
+    constant OutlineInfo& outlineInfo [[buffer(2), function_constant(kGlassVectorShape)]],
+    device const GridCell* outlineCells [[buffer(3), function_constant(kGlassVectorShape)]],
+    device const float4* outlineSegments [[buffer(4), function_constant(kGlassVectorShape)]],
     sampler samp [[sampler(0)]]
 ) {
-    return writeLayer(glassShade(in, u, g, child, frost, sdfField, samp, false));
+    GlassOutline outline = GlassOutline{&outlineInfo, outlineCells, outlineSegments};
+    return writeLayer(glassShade(in, u, g, child, frost, sdfField, outline, samp, false));
 }
 
 // The glass as a layer: lit colour where the shape is, coverage in alpha, nothing outside it (premultiplied).
@@ -1449,10 +1610,14 @@ fragment float4 fragment_GlassLayer(
     constant GlassExtra& g [[buffer(1)]],
     layer2d child [[texture(0)]],
     layer2d frost [[texture(1)]],
-    texture2d<float> sdfField [[texture(2)]],
+    texture2d<float> sdfField [[texture(2), function_constant(kGlassFieldTexture)]],
+    constant OutlineInfo& outlineInfo [[buffer(2), function_constant(kGlassVectorShape)]],
+    device const GridCell* outlineCells [[buffer(3), function_constant(kGlassVectorShape)]],
+    device const float4* outlineSegments [[buffer(4), function_constant(kGlassVectorShape)]],
     sampler samp [[sampler(0)]]
 ) {
-    return writeLayer(glassShade(in, u, g, child, frost, sdfField, samp, true));
+    GlassOutline outline = GlassOutline{&outlineInfo, outlineCells, outlineSegments};
+    return writeLayer(glassShade(in, u, g, child, frost, sdfField, outline, samp, true));
 }
 
 // Puts a (filtered) glass layer on its backdrop. p0.x = 1 for a cutout glass: only the shape stays.
@@ -1668,58 +1833,6 @@ fragment float4 fragment_LensDistortion(
     return writeLayer(Premul{outColor});
 }
 
-kernel void kernelGaussianHorizontal(
-    texture2d<float, access::read> src [[texture(0)]],
-    texture2d<float, access::write> dst [[texture(1)]],
-    constant float4& params [[buffer(0)]],
-    uint2 gid [[thread_position_in_grid]]
-) {
-    if (gid.x >= src.get_width() || gid.y >= src.get_height()) { return; }
-    int radius = int(clamp(params.x, 0.0, 32.0));
-    if (radius <= 0) {
-        dst.write(src.read(gid), gid);
-        return;
-    }
-    float sigma = max(float(radius) * 0.5, 0.5);
-    float4 acc = float4(0.0);
-    float weight = 0.0;
-    int width = int(src.get_width());
-    for (int i = -32; i <= 32; i++) {
-        if (abs(i) > radius) { continue; }
-        int x = clamp(int(gid.x) + i, 0, width - 1);
-        float w = exp(-float(i * i) / (2.0 * sigma * sigma));
-        acc += src.read(uint2(uint(x), gid.y)) * w;
-        weight += w;
-    }
-    dst.write(acc / max(weight, 1e-5), gid);
-}
-
-kernel void kernelGaussianVertical(
-    texture2d<float, access::read> src [[texture(0)]],
-    texture2d<float, access::write> dst [[texture(1)]],
-    constant float4& params [[buffer(0)]],
-    uint2 gid [[thread_position_in_grid]]
-) {
-    if (gid.x >= src.get_width() || gid.y >= src.get_height()) { return; }
-    int radius = int(clamp(params.x, 0.0, 32.0));
-    if (radius <= 0) {
-        dst.write(src.read(gid), gid);
-        return;
-    }
-    float sigma = max(float(radius) * 0.5, 0.5);
-    float4 acc = float4(0.0);
-    float weight = 0.0;
-    int height = int(src.get_height());
-    for (int i = -32; i <= 32; i++) {
-        if (abs(i) > radius) { continue; }
-        int y = clamp(int(gid.y) + i, 0, height - 1);
-        float w = exp(-float(i * i) / (2.0 * sigma * sigma));
-        acc += src.read(uint2(gid.x, uint(y))) * w;
-        weight += w;
-    }
-    dst.write(acc / max(weight, 1e-5), gid);
-}
-
 kernel void kernelAlignProbe(device uint* out [[buffer(0)]], constant AlignProbe& probe [[buffer(1)]]) {
     out[0] = (uint)sizeof(AlignProbe);
     constant char* base = (constant char*)&probe;
@@ -1737,6 +1850,7 @@ kernel void kernelAlignProbe(device uint* out [[buffer(0)]], constant AlignProbe
 
 constant int kBlurHalfKernel = 24; // DEFAULT_HALF_KERNEL
 constant float kBlurPassthrough = 0.5; // PASSTHROUGH_THRESHOLD
+constant float kBlurMaxTapSpan = 8.0; // MAX_TAP_SPAN: the widest run (texels) one spread-out fixed-blur tap covers
 
 struct BlurKitParams {
     float inputWidth;
@@ -1748,7 +1862,7 @@ struct BlurKitParams {
     float scaleY;      // variable blur V: inputHeight / computeHeight
     float threshold;   // bloom extract
     int activeHalf;    // fixed blur: active half-kernel for this pass
-    int pad0;
+    float stride;      // fixed blur: tap spacing in the pass's own units (1 = unit taps, above 1 = area-weighted taps)
     int pad1;
     int pad2;
 };
@@ -1861,11 +1975,39 @@ kernel void kernelGaussianFixedH(
     int inputCyI = clamp(int(rint(inputCy)), 0, inputHm1);
     int ah = p.activeHalf;
     int count = ah * 2 + 1;
+    float stride = p.stride;
     float4 sum = float4(0.0);
-    for (int i = 0; i < count; i++) {
-        int off = i - ah;
-        int sampleX = clamp(inputCxI + off, 0, inputWm1);
-        sum += input.read(uint2(uint(sampleX), uint(inputCyI))) * weights[off + kBlurHalfKernel];
+    if (stride <= 1.0) {
+        for (int i = 0; i < count; i++) {
+            int off = i - ah;
+            int sampleX = clamp(inputCxI + off, 0, inputWm1);
+            sum += input.read(uint2(uint(sampleX), uint(inputCyI))) * weights[off + kBlurHalfKernel];
+        }
+    } else {
+        // Area-weighted taps: each tap stands for the `stride`-wide run of input centred on it and takes every texel
+        // that run overlaps by the overlap, so the runs tile the row with no gaps. Past kBlurMaxTapSpan the run stops
+        // growing (bounded cost per tap).
+        float centerX = float(inputCxI);
+        float width = min(stride, kBlurMaxTapSpan);
+        float halfSpan = width * 0.5;
+        float invWidth = 1.0 / width;
+        int texels = int(ceil(width)) + 1;
+        for (int i = 0; i < count; i++) {
+            int off = i - ah;
+            float x = centerX + float(off) * stride;
+            float lo = x - halfSpan;
+            float hi = x + halfSpan;
+            int first = int(floor(lo + 0.5));
+            float4 run = float4(0.0);
+            for (int j = 0; j < texels; j++) {
+                int k = first + j;
+                float kf = float(k);
+                float cover = max(min(hi, kf + 0.5) - max(lo, kf - 0.5), 0.0);
+                int sx = clamp(k, 0, inputWm1);
+                run += input.read(uint2(uint(sx), uint(inputCyI))) * cover;
+            }
+            sum += run * (weights[off + kBlurHalfKernel] * invWidth);
+        }
     }
     intermediate.write(sum, gid);
 }
@@ -1883,11 +2025,37 @@ kernel void kernelGaussianFixedV(
     int count = av * 2 + 1;
     int cyi = int(gid.y);
     int computeHm1 = int(p.computeHeight) - 1;
+    float stride = p.stride;
     float4 sum = float4(0.0);
-    for (int i = 0; i < count; i++) {
-        int off = i - av;
-        int sampleY = clamp(cyi + off, 0, computeHm1);
-        sum += src.read(uint2(gid.x, uint(sampleY))) * weights[off + kBlurHalfKernel];
+    if (stride <= 1.0) {
+        for (int i = 0; i < count; i++) {
+            int off = i - av;
+            int sampleY = clamp(cyi + off, 0, computeHm1);
+            sum += src.read(uint2(gid.x, uint(sampleY))) * weights[off + kBlurHalfKernel];
+        }
+    } else {
+        // Area-weighted taps, as in the H pass.
+        float centerY = float(cyi);
+        float width = min(stride, kBlurMaxTapSpan);
+        float halfSpan = width * 0.5;
+        float invWidth = 1.0 / width;
+        int texels = int(ceil(width)) + 1;
+        for (int i = 0; i < count; i++) {
+            int off = i - av;
+            float y = centerY + float(off) * stride;
+            float lo = y - halfSpan;
+            float hi = y + halfSpan;
+            int first = int(floor(lo + 0.5));
+            float4 run = float4(0.0);
+            for (int j = 0; j < texels; j++) {
+                int k = first + j;
+                float kf = float(k);
+                float cover = max(min(hi, kf + 0.5) - max(lo, kf - 0.5), 0.0);
+                int sy = clamp(k, 0, computeHm1);
+                run += src.read(uint2(gid.x, uint(sy))) * cover;
+            }
+            sum += run * (weights[off + kBlurHalfKernel] * invWidth);
+        }
     }
     output.write(sum, gid);
 }

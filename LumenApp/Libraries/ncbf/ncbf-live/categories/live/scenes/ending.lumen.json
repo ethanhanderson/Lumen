@@ -1,748 +1,999 @@
 {
-  "schemaVersion": 1,
-  "id": "ending",
-  "meta": {
-    "name": "Ending",
-    "summary": "Closing loop after the stream.",
-    "kind": "timed",
-    "tags": [
+  "assets" : {
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 180,
+    "fps" : 30,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "export" : {
+
+  },
+  "id" : "ending",
+  "meta" : {
+    "kind" : "timed",
+    "name" : "Ending",
+    "summary" : "Closing loop after the stream.",
+    "tags" : [
       "live",
       "stream",
       "loop",
       "ncbf"
     ]
   },
-  "canvas": {
-    "width": 1920,
-    "height": 1080,
-    "colorSpace": "p3-linear",
-    "toneMapping": "aces",
-    "fps": 30,
-    "durationSeconds": 180.0
-  },
-  "root": {
-    "type": "Group",
-    "id": "ending-root",
-    "props": {},
-    "children": [
+  "root" : {
+    "children" : [
       {
-        "type": "Paper",
-        "id": "ending-paper",
-        "props": {
-          "roughness": 0.62,
-          "grainScale": 0.62,
-          "displacement": 0.34,
-          "seed": 4
-        },
-        "children": [
+        "children" : [
           {
-            "type": "FilmGrain",
-            "id": "ending-grain",
-            "props": {
-              "animated": false,
-              "bias": 0,
-              "chroma": 0,
-              "grainSize": 0.8,
-              "strength": 0.735
-            },
-            "children": [
+            "children" : [
               {
-                "type": "Group",
-                "id": "ending-stack",
-                "props": {},
-                "children": [
+                "children" : [
                   {
-                    "type": "Glass",
-                    "id": "ending-glass-1",
-                    "props": {
-                      "cutout": false,
-                      "blur": 10,
-                      "refraction": 0.2,
-                      "edgeSoftness": 0.16,
-                      "thickness": 0.22,
-                      "aberration": 0,
-                      "innerZoom": 1,
-                      "highlight": 0.04,
-                      "fresnel": 0.05,
-                      "fresnelSoftness": 0.18,
-                      "tintIntensity": 0.65,
-                      "tintPreserveLuminosity": true,
-                      "shapeSdfUrl": "burst.svg",
-                      "shapeType": "svgExtrude3D",
-                      "shape": {
-                        "type": "svgExtrude3D",
-                        "depth": 0.22,
-                        "bevel": 0.03,
-                        "rotX": {
-                          "type": "auto-animate",
-                          "mode": "ping-pong",
-                          "outputMin": 2.5,
-                          "outputMax": 17.5,
-                          "speed": 0.083333333,
-                          "easing": "soft"
-                        },
-                        "rotY": {
-                          "type": "auto-animate",
-                          "mode": "ping-pong",
-                          "outputMin": 0.5,
-                          "outputMax": 27.5,
-                          "speed": 0.083333333,
-                          "easing": "soft"
-                        },
-                        "rotZ": 0
-                      },
-                      "center": {
-                        "x": 1.0,
-                        "y": 1.0
-                      },
-                      "scale": 1.16,
-                      "rotation": 352.0,
-                      "tintColor": "#425D75",
-                      "darken": 0.55
-                    },
-                    "children": [
+                    "children" : [
                       {
-                        "type": "Glass",
-                        "id": "ending-glass-0",
-                        "props": {
-                          "cutout": false,
-                          "blur": 10,
-                          "refraction": 0.2,
-                          "edgeSoftness": 0.16,
-                          "thickness": 0.22,
-                          "aberration": 0,
-                          "innerZoom": 1,
-                          "highlight": 0.04,
-                          "fresnel": 0.05,
-                          "fresnelSoftness": 0.18,
-                          "tintIntensity": 0.65,
-                          "tintPreserveLuminosity": true,
-                          "shapeSdfUrl": "seal.svg",
-                          "shapeType": "svgExtrude3D",
-                          "shape": {
-                            "type": "svgExtrude3D",
-                            "depth": 0.22,
-                            "bevel": 0.03,
-                            "rotX": {
-                              "type": "auto-animate",
-                              "mode": "ping-pong",
-                              "outputMin": -0.5,
-                              "outputMax": -15.5,
-                              "speed": 0.083333333,
-                              "easing": "soft"
-                            },
-                            "rotY": {
-                              "type": "auto-animate",
-                              "mode": "ping-pong",
-                              "outputMin": -0.5,
-                              "outputMax": -23.5,
-                              "speed": 0.083333333,
-                              "easing": "soft"
-                            },
-                            "rotZ": 0
-                          },
-                          "center": {
-                            "x": 0.0,
-                            "y": 0.06
-                          },
-                          "scale": 1.1,
-                          "rotation": 14.0,
-                          "tintColor": "#B8873A",
-                          "darken": 0.55
-                        },
-                        "children": [
+                        "children" : [
                           {
-                            "type": "Group",
-                            "id": "ending-photos",
-                            "props": {},
-                            "children": [
+                            "children" : [
                               {
-                                "type": "Group",
-                                "id": "ending-photo-layer-0",
-                                "props": {
-                                  "opacity": 1
-                                },
-                                "children": [
+                                "children" : [
                                   {
-                                    "type": "LensDistortion",
-                                    "id": "ending-lens-0",
-                                    "props": {
-                                      "spread": 0.08,
-                                      "angle": 0,
-                                      "perspective": 0.35,
-                                      "bias": 0,
-                                      "count": 24,
-                                      "dispersion": 0.28,
-                                      "dispersionShift": 0,
-                                      "dispersionColor": 0.55,
-                                      "focusCenter": 0.62,
-                                      "focusEdges": 0.85,
-                                      "lensBulge": -0.28,
-                                      "lensCircle": 0,
-                                      "swirl": 0.04,
-                                      "noise": 0,
-                                      "grainMixer": 0,
-                                      "grainOverlay": 0,
-                                      "center": {
-                                        "x": 0.46,
-                                        "y": 0.6
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "ending-photo-0",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : 0.04
+                                              },
+                                              "url" : "snow-capped-range.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "ending-stock-0",
+                                        "props" : {
+                                          "halation" : 0.12,
+                                          "halationRadius" : 20,
+                                          "stock" : "chrome64",
+                                          "strength" : 0.8,
+                                          "weave" : 0
+                                        },
+                                        "type" : "FilmStock"
+                                      }
+                                    ],
+                                    "id" : "ending-lens-0",
+                                    "props" : {
+                                      "angle" : 0,
+                                      "bias" : 0,
+                                      "center" : {
+                                        "x" : 0.46,
+                                        "y" : 0.6
                                       },
-                                      "transform": {
-                                        "scale": 1.08,
-                                        "edges": "stretch"
+                                      "count" : 24,
+                                      "dispersion" : 0.28,
+                                      "dispersionColor" : 0.55,
+                                      "dispersionShift" : 0,
+                                      "focusCenter" : 0.62,
+                                      "focusEdges" : 0.85,
+                                      "grainMixer" : 0,
+                                      "grainOverlay" : 0,
+                                      "lensBulge" : -0.28,
+                                      "lensCircle" : 0,
+                                      "noise" : 0,
+                                      "perspective" : 0.35,
+                                      "spread" : 0.08,
+                                      "swirl" : 0.04,
+                                      "transform" : {
+                                        "edges" : "stretch",
+                                        "scale" : 1.08
                                       }
                                     },
-                                    "children": [
-                                      {
-                                        "type": "FilmStock",
-                                        "id": "ending-stock-0",
-                                        "props": {
-                                          "stock": "chrome64",
-                                          "strength": 0.8,
-                                          "halation": 0.12,
-                                          "halationRadius": 20,
-                                          "weave": 0
-                                        },
-                                        "children": [
-                                          {
-                                            "type": "ImageTexture",
-                                            "id": "ending-photo-0",
-                                            "props": {
-                                              "url": "snow-capped-range.jpg",
-                                              "objectFit": "cover",
-                                              "transform": {
-                                                "offsetX": 0,
-                                                "offsetY": 0.04,
-                                                "edges": "stretch"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    ]
+                                    "type" : "LensDistortion"
                                   }
-                                ]
+                                ],
+                                "id" : "ending-photo-layer-0",
+                                "props" : {
+                                  "opacity" : 1
+                                },
+                                "type" : "Group"
                               },
                               {
-                                "type": "Group",
-                                "id": "ending-photo-layer-1",
-                                "props": {
-                                  "opacity": 0
-                                },
-                                "children": [
+                                "children" : [
                                   {
-                                    "type": "LensDistortion",
-                                    "id": "ending-lens-1",
-                                    "props": {
-                                      "spread": 0.11,
-                                      "angle": 0,
-                                      "perspective": 0.35,
-                                      "bias": 0,
-                                      "count": 24,
-                                      "dispersion": 0.28,
-                                      "dispersionShift": 0,
-                                      "dispersionColor": 0.55,
-                                      "focusCenter": 0.62,
-                                      "focusEdges": 0.85,
-                                      "lensBulge": -0.32,
-                                      "lensCircle": 0,
-                                      "swirl": 0.06,
-                                      "noise": 0,
-                                      "grainMixer": 0,
-                                      "grainOverlay": 0,
-                                      "center": {
-                                        "x": 0.38,
-                                        "y": 0.44
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "ending-photo-1",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : 0.08
+                                              },
+                                              "url" : "lighthouse-sea-island.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "ending-stock-1",
+                                        "props" : {
+                                          "halation" : 0.12,
+                                          "halationRadius" : 20,
+                                          "stock" : "everyday400",
+                                          "strength" : 0.8,
+                                          "weave" : 0
+                                        },
+                                        "type" : "FilmStock"
+                                      }
+                                    ],
+                                    "id" : "ending-lens-1",
+                                    "props" : {
+                                      "angle" : 0,
+                                      "bias" : 0,
+                                      "center" : {
+                                        "x" : 0.38,
+                                        "y" : 0.44
                                       },
-                                      "transform": {
-                                        "scale": 1.08,
-                                        "edges": "stretch"
+                                      "count" : 24,
+                                      "dispersion" : 0.28,
+                                      "dispersionColor" : 0.55,
+                                      "dispersionShift" : 0,
+                                      "focusCenter" : 0.62,
+                                      "focusEdges" : 0.85,
+                                      "grainMixer" : 0,
+                                      "grainOverlay" : 0,
+                                      "lensBulge" : -0.32,
+                                      "lensCircle" : 0,
+                                      "noise" : 0,
+                                      "perspective" : 0.35,
+                                      "spread" : 0.11,
+                                      "swirl" : 0.06,
+                                      "transform" : {
+                                        "edges" : "stretch",
+                                        "scale" : 1.08
                                       }
                                     },
-                                    "children": [
-                                      {
-                                        "type": "FilmStock",
-                                        "id": "ending-stock-1",
-                                        "props": {
-                                          "stock": "everyday400",
-                                          "strength": 0.8,
-                                          "halation": 0.12,
-                                          "halationRadius": 20,
-                                          "weave": 0
-                                        },
-                                        "children": [
-                                          {
-                                            "type": "ImageTexture",
-                                            "id": "ending-photo-1",
-                                            "props": {
-                                              "url": "lighthouse-sea-island.jpg",
-                                              "objectFit": "cover",
-                                              "transform": {
-                                                "offsetX": 0,
-                                                "offsetY": 0.08,
-                                                "edges": "stretch"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    ]
+                                    "type" : "LensDistortion"
                                   }
-                                ]
+                                ],
+                                "id" : "ending-photo-layer-1",
+                                "props" : {
+                                  "opacity" : 0
+                                },
+                                "type" : "Group"
                               },
                               {
-                                "type": "Group",
-                                "id": "ending-photo-layer-2",
-                                "props": {
-                                  "opacity": 0
-                                },
-                                "children": [
+                                "children" : [
                                   {
-                                    "type": "LensDistortion",
-                                    "id": "ending-lens-2",
-                                    "props": {
-                                      "spread": 0.14,
-                                      "angle": 0,
-                                      "perspective": 0.35,
-                                      "bias": 0,
-                                      "count": 24,
-                                      "dispersion": 0.28,
-                                      "dispersionShift": 0,
-                                      "dispersionColor": 0.55,
-                                      "focusCenter": 0.62,
-                                      "focusEdges": 0.85,
-                                      "lensBulge": -0.38,
-                                      "lensCircle": 0,
-                                      "swirl": 0.09,
-                                      "noise": 0,
-                                      "grainMixer": 0,
-                                      "grainOverlay": 0,
-                                      "center": {
-                                        "x": 0.64,
-                                        "y": 0.36
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "ending-photo-2",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : 0.08
+                                              },
+                                              "url" : "rugged-mountain-valley.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "ending-stock-2",
+                                        "props" : {
+                                          "halation" : 0.12,
+                                          "halationRadius" : 20,
+                                          "stock" : "velvet50",
+                                          "strength" : 0.8,
+                                          "weave" : 0
+                                        },
+                                        "type" : "FilmStock"
+                                      }
+                                    ],
+                                    "id" : "ending-lens-2",
+                                    "props" : {
+                                      "angle" : 0,
+                                      "bias" : 0,
+                                      "center" : {
+                                        "x" : 0.64,
+                                        "y" : 0.36
                                       },
-                                      "transform": {
-                                        "scale": 1.08,
-                                        "edges": "stretch"
+                                      "count" : 24,
+                                      "dispersion" : 0.28,
+                                      "dispersionColor" : 0.55,
+                                      "dispersionShift" : 0,
+                                      "focusCenter" : 0.62,
+                                      "focusEdges" : 0.85,
+                                      "grainMixer" : 0,
+                                      "grainOverlay" : 0,
+                                      "lensBulge" : -0.38,
+                                      "lensCircle" : 0,
+                                      "noise" : 0,
+                                      "perspective" : 0.35,
+                                      "spread" : 0.14,
+                                      "swirl" : 0.09,
+                                      "transform" : {
+                                        "edges" : "stretch",
+                                        "scale" : 1.08
                                       }
                                     },
-                                    "children": [
-                                      {
-                                        "type": "FilmStock",
-                                        "id": "ending-stock-2",
-                                        "props": {
-                                          "stock": "velvet50",
-                                          "strength": 0.8,
-                                          "halation": 0.12,
-                                          "halationRadius": 20,
-                                          "weave": 0
-                                        },
-                                        "children": [
-                                          {
-                                            "type": "ImageTexture",
-                                            "id": "ending-photo-2",
-                                            "props": {
-                                              "url": "rugged-mountain-valley.jpg",
-                                              "objectFit": "cover",
-                                              "transform": {
-                                                "offsetX": 0,
-                                                "offsetY": 0.08,
-                                                "edges": "stretch"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    ]
+                                    "type" : "LensDistortion"
                                   }
-                                ]
+                                ],
+                                "id" : "ending-photo-layer-2",
+                                "props" : {
+                                  "opacity" : 0
+                                },
+                                "type" : "Group"
                               },
                               {
-                                "type": "Group",
-                                "id": "ending-photo-layer-3",
-                                "props": {
-                                  "opacity": 0
-                                },
-                                "children": [
+                                "children" : [
                                   {
-                                    "type": "LensDistortion",
-                                    "id": "ending-lens-3",
-                                    "props": {
-                                      "spread": 0.15,
-                                      "angle": 0,
-                                      "perspective": 0.35,
-                                      "bias": 0,
-                                      "count": 24,
-                                      "dispersion": 0.28,
-                                      "dispersionShift": 0,
-                                      "dispersionColor": 0.55,
-                                      "focusCenter": 0.62,
-                                      "focusEdges": 0.85,
-                                      "lensBulge": -0.4,
-                                      "lensCircle": 0,
-                                      "swirl": 0.1,
-                                      "noise": 0,
-                                      "grainMixer": 0,
-                                      "grainOverlay": 0,
-                                      "center": {
-                                        "x": 0.52,
-                                        "y": 0.48
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+
+                                            ],
+                                            "id" : "ending-photo-3",
+                                            "props" : {
+                                              "objectFit" : "cover",
+                                              "transform" : {
+                                                "edges" : "stretch",
+                                                "offsetX" : 0,
+                                                "offsetY" : 0
+                                              },
+                                              "url" : "dunes-ocean-beach.jpg"
+                                            },
+                                            "type" : "ImageTexture"
+                                          }
+                                        ],
+                                        "id" : "ending-stock-3",
+                                        "props" : {
+                                          "halation" : 0.12,
+                                          "halationRadius" : 20,
+                                          "stock" : "slide100",
+                                          "strength" : 0.8,
+                                          "weave" : 0
+                                        },
+                                        "type" : "FilmStock"
+                                      }
+                                    ],
+                                    "id" : "ending-lens-3",
+                                    "props" : {
+                                      "angle" : 0,
+                                      "bias" : 0,
+                                      "center" : {
+                                        "x" : 0.52,
+                                        "y" : 0.48
                                       },
-                                      "transform": {
-                                        "scale": 1.08,
-                                        "edges": "stretch"
+                                      "count" : 24,
+                                      "dispersion" : 0.28,
+                                      "dispersionColor" : 0.55,
+                                      "dispersionShift" : 0,
+                                      "focusCenter" : 0.62,
+                                      "focusEdges" : 0.85,
+                                      "grainMixer" : 0,
+                                      "grainOverlay" : 0,
+                                      "lensBulge" : -0.4,
+                                      "lensCircle" : 0,
+                                      "noise" : 0,
+                                      "perspective" : 0.35,
+                                      "spread" : 0.15,
+                                      "swirl" : 0.1,
+                                      "transform" : {
+                                        "edges" : "stretch",
+                                        "scale" : 1.08
                                       }
                                     },
-                                    "children": [
-                                      {
-                                        "type": "FilmStock",
-                                        "id": "ending-stock-3",
-                                        "props": {
-                                          "stock": "slide100",
-                                          "strength": 0.8,
-                                          "halation": 0.12,
-                                          "halationRadius": 20,
-                                          "weave": 0
-                                        },
-                                        "children": [
-                                          {
-                                            "type": "ImageTexture",
-                                            "id": "ending-photo-3",
-                                            "props": {
-                                              "url": "dunes-ocean-beach.jpg",
-                                              "objectFit": "cover",
-                                              "transform": {
-                                                "offsetX": 0,
-                                                "offsetY": 0.0,
-                                                "edges": "stretch"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    ]
+                                    "type" : "LensDistortion"
                                   }
-                                ]
+                                ],
+                                "id" : "ending-photo-layer-3",
+                                "props" : {
+                                  "opacity" : 0
+                                },
+                                "type" : "Group"
                               }
-                            ]
+                            ],
+                            "id" : "ending-photos",
+                            "props" : {
+
+                            },
+                            "type" : "Group"
                           }
                         ],
-                        "filters": [
+                        "filters" : [
                           {
-                            "type": "Saturation",
-                            "id": "ending-glass-0-saturation",
-                            "props": {
-                              "intensity": 0.85
-                            }
+                            "children" : [
+
+                            ],
+                            "id" : "ending-glass-0-saturation",
+                            "props" : {
+                              "intensity" : 0.85
+                            },
+                            "type" : "Saturation"
                           },
                           {
-                            "type": "Vibrance",
-                            "id": "ending-glass-0-vibrance",
-                            "props": {
-                              "intensity": -0.2
-                            }
+                            "children" : [
+
+                            ],
+                            "id" : "ending-glass-0-vibrance",
+                            "props" : {
+                              "intensity" : -0.2
+                            },
+                            "type" : "Vibrance"
                           }
-                        ]
+                        ],
+                        "id" : "ending-glass-0",
+                        "props" : {
+                          "aberration" : 0,
+                          "blur" : 10,
+                          "center" : {
+                            "x" : 0,
+                            "y" : 0.06
+                          },
+                          "cutout" : false,
+                          "darken" : 0.55,
+                          "edgeSoftness" : 0.16,
+                          "fresnel" : 0.05,
+                          "fresnelSoftness" : 0.18,
+                          "highlight" : 0.04,
+                          "innerZoom" : 1,
+                          "refraction" : 0.2,
+                          "rotation" : 14,
+                          "scale" : 1.1,
+                          "shape" : {
+                            "bevel" : 0.03,
+                            "depth" : 0.22,
+                            "rotX" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : -15.5,
+                              "outputMin" : -0.5,
+                              "speed" : 0.083333333,
+                              "type" : "auto-animate"
+                            },
+                            "rotY" : {
+                              "easing" : "soft",
+                              "mode" : "ping-pong",
+                              "outputMax" : -23.5,
+                              "outputMin" : -0.5,
+                              "speed" : 0.083333333,
+                              "type" : "auto-animate"
+                            },
+                            "rotZ" : 0,
+                            "type" : "svgExtrude3D"
+                          },
+                          "shapeSdfUrl" : "seal.svg",
+                          "shapeType" : "svgExtrude3D",
+                          "thickness" : 0.22,
+                          "tintColor" : "#B8873A",
+                          "tintIntensity" : 0.65,
+                          "tintPreserveLuminosity" : true
+                        },
+                        "type" : "Glass"
                       }
                     ],
-                    "filters": [
+                    "filters" : [
                       {
-                        "type": "Saturation",
-                        "id": "ending-glass-1-saturation",
-                        "props": {
-                          "intensity": 0.85
-                        }
+                        "children" : [
+
+                        ],
+                        "id" : "ending-glass-1-saturation",
+                        "props" : {
+                          "intensity" : 0.85
+                        },
+                        "type" : "Saturation"
                       },
                       {
-                        "type": "Vibrance",
-                        "id": "ending-glass-1-vibrance",
-                        "props": {
-                          "intensity": -0.2
-                        }
+                        "children" : [
+
+                        ],
+                        "id" : "ending-glass-1-vibrance",
+                        "props" : {
+                          "intensity" : -0.2
+                        },
+                        "type" : "Vibrance"
                       }
-                    ]
+                    ],
+                    "id" : "ending-glass-1",
+                    "props" : {
+                      "aberration" : 0,
+                      "blur" : 10,
+                      "center" : {
+                        "x" : 1,
+                        "y" : 1
+                      },
+                      "cutout" : false,
+                      "darken" : 0.55,
+                      "edgeSoftness" : 0.16,
+                      "fresnel" : 0.05,
+                      "fresnelSoftness" : 0.18,
+                      "highlight" : 0.04,
+                      "innerZoom" : 1,
+                      "refraction" : 0.2,
+                      "rotation" : 352,
+                      "scale" : 1.16,
+                      "shape" : {
+                        "bevel" : 0.03,
+                        "depth" : 0.22,
+                        "rotX" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : 17.5,
+                          "outputMin" : 2.5,
+                          "speed" : 0.083333333,
+                          "type" : "auto-animate"
+                        },
+                        "rotY" : {
+                          "easing" : "soft",
+                          "mode" : "ping-pong",
+                          "outputMax" : 27.5,
+                          "outputMin" : 0.5,
+                          "speed" : 0.083333333,
+                          "type" : "auto-animate"
+                        },
+                        "rotZ" : 0,
+                        "type" : "svgExtrude3D"
+                      },
+                      "shapeSdfUrl" : "burst.svg",
+                      "shapeType" : "svgExtrude3D",
+                      "thickness" : 0.22,
+                      "tintColor" : "#425D75",
+                      "tintIntensity" : 0.65,
+                      "tintPreserveLuminosity" : true
+                    },
+                    "type" : "Glass"
                   },
                   {
-                    "type": "Group",
-                    "id": "ending-text",
-                    "props": {},
-                    "children": [
+                    "children" : [
                       {
-                        "type": "Text",
-                        "id": "ending-kicker",
-                        "props": {
-                          "text": "THANK YOU",
-                          "fontFamily": "Inter",
-                          "fontWeight": 600,
-                          "letterSpacing": 0.14,
-                          "fontSize": 0.039111,
-                          "color": "#2A2733",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.500167,
-                            "y": 0.388858
-                          }
-                        }
-                      },
-                      {
-                        "type": "Text",
-                        "id": "ending-word0",
-                        "props": {
-                          "text": "New",
-                          "fontFamily": "Fraunces",
-                          "fontWeight": 600,
-                          "letterSpacing": -0.012,
-                          "fontSize": 0.052622,
-                          "color": "#2A2733",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.314025,
-                            "y": 0.682633
+                        "children" : [
+
+                        ],
+                        "id" : "ending-kicker",
+                        "props" : {
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.500167,
+                            "y" : 0.388858
                           },
-                          "anchorX": "left",
-                          "textAlign": "left",
-                          "italic": true,
-                          "opticalSize": 144,
-                          "soft": 50,
-                          "wonk": 1
-                        }
-                      },
-                      {
-                        "type": "Text",
-                        "id": "ending-word1",
-                        "props": {
-                          "text": "Covenant",
-                          "fontFamily": "Fraunces",
-                          "fontWeight": 600,
-                          "letterSpacing": -0.012,
-                          "fontSize": 0.052622,
-                          "color": "#2A2733",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.372171,
-                            "y": 0.682642
-                          },
-                          "anchorX": "left",
-                          "textAlign": "left",
-                          "italic": true,
-                          "opticalSize": 144,
-                          "soft": 50,
-                          "wonk": 1
-                        }
-                      },
-                      {
-                        "type": "Text",
-                        "id": "ending-word2",
-                        "props": {
-                          "text": "Bible",
-                          "fontFamily": "Fraunces",
-                          "fontWeight": 700,
-                          "letterSpacing": -0.012,
-                          "fontSize": 0.052622,
-                          "color": "#2A2733",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.488019,
-                            "y": 0.682661
-                          },
-                          "anchorX": "left",
-                          "textAlign": "left",
-                          "opticalSize": 144,
-                          "soft": 0,
-                          "wonk": 0
-                        }
-                      },
-                      {
-                        "type": "Text",
-                        "id": "ending-word3",
-                        "props": {
-                          "text": "Fellowship",
-                          "fontFamily": "Fraunces",
-                          "fontWeight": 700,
-                          "letterSpacing": -0.012,
-                          "fontSize": 0.052622,
-                          "color": "#2A2733",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.557576,
-                            "y": 0.682633
-                          },
-                          "anchorX": "left",
-                          "textAlign": "left",
-                          "opticalSize": 144,
-                          "soft": 0,
-                          "wonk": 0
-                        }
-                      },
-                      {
-                        "type": "DropShadow",
-                        "id": "ending-title-shadow-far",
-                        "props": {
-                          "color": "#2A2733",
-                          "distance": 0.018518518518518517,
-                          "angle": 180,
-                          "blur": 2.8,
-                          "intensity": 1.0
+                          "color" : "#2A2733",
+                          "fontFamily" : "Inter",
+                          "fontSize" : 0.039111,
+                          "fontWeight" : 600,
+                          "letterSpacing" : 0.14,
+                          "text" : "THANK YOU"
                         },
-                        "children": [
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "ending-word0",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.314025,
+                            "y" : 0.682633
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.052622,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.012,
+                          "opticalSize" : 144,
+                          "soft" : 50,
+                          "text" : "New",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "ending-word1",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.372171,
+                            "y" : 0.682642
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.052622,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.012,
+                          "opticalSize" : 144,
+                          "soft" : 50,
+                          "text" : "Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "ending-word2",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.488019,
+                            "y" : 0.682661
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.052622,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.012,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible",
+                          "textAlign" : "left",
+                          "wonk" : 0
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "ending-word3",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.557576,
+                            "y" : 0.682633
+                          },
+                          "color" : "#2A2733",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.052622,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.012,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 0
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
                           {
-                            "type": "DropShadow",
-                            "id": "ending-title-shadow-near",
-                            "props": {
-                              "color": "#2A2733",
-                              "distance": 0.004629629629629629,
-                              "angle": 180,
-                              "blur": 0.4,
-                              "intensity": 1.0
-                            },
-                            "children": [
+                            "children" : [
                               {
-                                "type": "Text",
-                                "id": "ending-title",
-                                "props": {
-                                  "text": "See you Sunday",
-                                  "fontFamily": "Fraunces",
-                                  "fontWeight": 560,
-                                  "letterSpacing": -0.03,
-                                  "fontSize": 0.131556,
-                                  "color": "#F2EFE7",
-                                  "baseline": true,
-                                  "center": {
-                                    "x": 0.500621,
-                                    "y": 0.54586
-                                  }
-                                }
+                                "children" : [
+
+                                ],
+                                "id" : "ending-title",
+                                "props" : {
+                                  "baseline" : true,
+                                  "center" : {
+                                    "x" : 0.500621,
+                                    "y" : 0.54586
+                                  },
+                                  "color" : "#F2EFE7",
+                                  "fontFamily" : "Fraunces",
+                                  "fontSize" : 0.131556,
+                                  "fontWeight" : 560,
+                                  "letterSpacing" : -0.03,
+                                  "text" : "See you Sunday"
+                                },
+                                "type" : "Text"
                               }
-                            ]
+                            ],
+                            "id" : "ending-title-shadow-near",
+                            "props" : {
+                              "angle" : 180,
+                              "blur" : 0.4,
+                              "color" : "#2A2733",
+                              "distance" : 0.004629629629629629,
+                              "intensity" : 1
+                            },
+                            "type" : "DropShadow"
                           }
-                        ]
+                        ],
+                        "id" : "ending-title-shadow-far",
+                        "props" : {
+                          "angle" : 180,
+                          "blur" : 2.8,
+                          "color" : "#2A2733",
+                          "distance" : 0.018518518518518517,
+                          "intensity" : 1
+                        },
+                        "type" : "DropShadow"
+                      },
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "ending-word0-light",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.314025,
+                                        "y" : 0.682633
+                                      },
+                                      "color" : "#F2EFE7",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.052622,
+                                      "fontWeight" : 600,
+                                      "italic" : true,
+                                      "letterSpacing" : -0.012,
+                                      "opticalSize" : 144,
+                                      "soft" : 50,
+                                      "text" : "New",
+                                      "textAlign" : "left",
+                                      "wonk" : 1
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "ending-word1-light",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.372171,
+                                        "y" : 0.682642
+                                      },
+                                      "color" : "#F2EFE7",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.052622,
+                                      "fontWeight" : 600,
+                                      "italic" : true,
+                                      "letterSpacing" : -0.012,
+                                      "opticalSize" : 144,
+                                      "soft" : 50,
+                                      "text" : "Covenant",
+                                      "textAlign" : "left",
+                                      "wonk" : 1
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "ending-word2-light",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.488019,
+                                        "y" : 0.682661
+                                      },
+                                      "color" : "#F2EFE7",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.052622,
+                                      "fontWeight" : 700,
+                                      "letterSpacing" : -0.012,
+                                      "opticalSize" : 144,
+                                      "soft" : 0,
+                                      "text" : "Bible",
+                                      "textAlign" : "left",
+                                      "wonk" : 0
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "ending-word3-light",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.557576,
+                                        "y" : 0.682633
+                                      },
+                                      "color" : "#F2EFE7",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.052622,
+                                      "fontWeight" : 700,
+                                      "letterSpacing" : -0.012,
+                                      "opticalSize" : 144,
+                                      "soft" : 0,
+                                      "text" : "Fellowship",
+                                      "textAlign" : "left",
+                                      "wonk" : 0
+                                    },
+                                    "type" : "Text"
+                                  }
+                                ],
+                                "id" : "ending-logo-light-shadow-near",
+                                "props" : {
+                                  "angle" : 180,
+                                  "blur" : 0.16000000000000003,
+                                  "color" : "#2A2733",
+                                  "distance" : 0.001851851851851852,
+                                  "intensity" : 1
+                                },
+                                "type" : "DropShadow"
+                              }
+                            ],
+                            "id" : "ending-logo-light-shadow-far",
+                            "props" : {
+                              "angle" : 180,
+                              "blur" : 1.1199999999999999,
+                              "color" : "#2A2733",
+                              "distance" : 0.007407407407407408,
+                              "intensity" : 1
+                            },
+                            "type" : "DropShadow"
+                          }
+                        ],
+                        "id" : "ending-logo-light",
+                        "props" : {
+                          "opacity" : 0
+                        },
+                        "type" : "Group"
                       }
-                    ]
+                    ],
+                    "id" : "ending-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
                   }
-                ]
+                ],
+                "id" : "ending-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
               }
-            ]
+            ],
+            "id" : "ending-grain",
+            "props" : {
+              "animated" : false,
+              "bias" : 0,
+              "chroma" : 0,
+              "grainSize" : 0.8,
+              "strength" : 0.735
+            },
+            "type" : "FilmGrain"
           }
-        ]
+        ],
+        "id" : "ending-paper",
+        "props" : {
+          "displacement" : 0.34,
+          "grainScale" : 0.62,
+          "roughness" : 0.62,
+          "seed" : 4
+        },
+        "type" : "Paper"
       }
-    ]
+    ],
+    "id" : "ending-root",
+    "props" : {
+
+    },
+    "type" : "Group"
   },
-  "timeline": {
-    "tracks": [
+  "schemaVersion" : 1,
+  "timeline" : {
+    "tracks" : [
       {
-        "target": "ending-photo-layer-0.opacity",
-        "loop": 180.0,
-        "keys": [
+        "keys" : [
           {
-            "t": 0,
-            "v": 1,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 1
           },
           {
-            "t": 45.0,
-            "v": 0,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 0
           },
           {
-            "t": 170.0,
-            "v": 1,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 170,
+            "v" : 1
           },
           {
-            "t": 180.0,
-            "v": 1
+            "t" : 180,
+            "v" : 1
           }
-        ]
+        ],
+        "loop" : 180,
+        "target" : "ending-photo-layer-0.opacity"
       },
       {
-        "target": "ending-photo-layer-1.opacity",
-        "loop": 180.0,
-        "keys": [
+        "keys" : [
           {
-            "t": 0,
-            "v": 0,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
           },
           {
-            "t": 35.0,
-            "v": 0,
-            "ease": "smooth"
+            "ease" : "smooth",
+            "t" : 35,
+            "v" : 0
           },
           {
-            "t": 45.0,
-            "v": 1,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 1
           },
           {
-            "t": 90.0,
-            "v": 0,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 0
           },
           {
-            "t": 180.0,
-            "v": 0
+            "t" : 180,
+            "v" : 0
           }
-        ]
+        ],
+        "loop" : 180,
+        "target" : "ending-photo-layer-1.opacity"
       },
       {
-        "target": "ending-photo-layer-2.opacity",
-        "loop": 180.0,
-        "keys": [
+        "keys" : [
           {
-            "t": 0,
-            "v": 0,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
           },
           {
-            "t": 80.0,
-            "v": 0,
-            "ease": "smooth"
+            "ease" : "smooth",
+            "t" : 80,
+            "v" : 0
           },
           {
-            "t": 90.0,
-            "v": 1,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 1
           },
           {
-            "t": 135.0,
-            "v": 0,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 0
           },
           {
-            "t": 180.0,
-            "v": 0
+            "t" : 180,
+            "v" : 0
           }
-        ]
+        ],
+        "loop" : 180,
+        "target" : "ending-photo-layer-2.opacity"
       },
       {
-        "target": "ending-photo-layer-3.opacity",
-        "loop": 180.0,
-        "keys": [
+        "keys" : [
           {
-            "t": 0,
-            "v": 0,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
           },
           {
-            "t": 125.0,
-            "v": 0,
-            "ease": "smooth"
+            "ease" : "smooth",
+            "t" : 125,
+            "v" : 0
           },
           {
-            "t": 135.0,
-            "v": 1,
-            "ease": "hold"
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 1
           },
           {
-            "t": 170.0,
-            "v": 1,
-            "ease": "smooth"
+            "ease" : "smooth",
+            "t" : 170,
+            "v" : 1
           },
           {
-            "t": 180.0,
-            "v": 0
+            "t" : 180,
+            "v" : 0
           }
-        ]
+        ],
+        "loop" : 180,
+        "target" : "ending-photo-layer-3.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 35,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 1
+          },
+          {
+            "ease" : "smooth",
+            "t" : 80,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 125,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 135,
+            "v" : 1
+          },
+          {
+            "ease" : "smooth",
+            "t" : 170,
+            "v" : 1
+          },
+          {
+            "t" : 180,
+            "v" : 0
+          }
+        ],
+        "loop" : 180,
+        "target" : "ending-logo-light.opacity"
       }
     ]
   }

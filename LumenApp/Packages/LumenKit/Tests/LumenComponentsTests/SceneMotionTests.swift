@@ -97,7 +97,9 @@ struct SceneMotionTests {
     }
 
     /// The facts of 2026-12-03 (each scene rendered at 0.37 s and 1.91 s and compared), as rules that hold when scenes are added.
-    @Test("shipped scenes: live, overlays, services move; brand and sermons do not; examples move except gradient-maps")
+    /// On 2026-12-04 the lower thirds of `ncbf-live/overlays` became still assets: no prop of them moves.
+    /// On 2026-12-06 the image page `ncbf-live/thumbnails` got the still `live-thumbnail`.
+    @Test("shipped scenes: live and services move; overlays, thumbnails, brand and sermons do not; examples move except gradient-maps")
     func shippedScenes() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         var counts: [String: Int] = [:]
@@ -108,7 +110,7 @@ struct SceneMotionTests {
                 for item in category.scenes {
                     let expected: Bool
                     switch library.id {
-                    case "ncbf-live": expected = true
+                    case "ncbf-live": expected = !["overlays", "thumbnails"].contains(category.manifest.id)
                     case "ncbf-brand", "ncbf-sermons": expected = false
                     default: expected = item.sceneID != "gradient-maps"
                     }

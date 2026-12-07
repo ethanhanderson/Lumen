@@ -1,5 +1,6 @@
 import Synchronization
 import Foundation
+import Metal
 import simd
 
 struct DrawCall: Equatable {
@@ -17,18 +18,14 @@ struct DrawCall: Equatable {
     /// When set, the pass writes a result that depends only on this key and the canvas size (not on
     /// any input). The executor draws it once and reuses the texture until the key or size changes.
     var cacheKey: String?
+    /// Media key of the live outline a vector Glass reads (`MediaJob.vector`, I-VEC-LIVE). The executor binds its buffers
+    /// at `[[buffer(2...6)]]` and uses the vector pipeline variant. nil: the draw has no outline.
+    var vectorKey: String?
 }
 
 struct BlendCall: Equatable {
     var targetKey: String?
     var sources: [String]
-    var label: String
-}
-
-struct BlurCall: Equatable {
-    var sourceKey: String
-    var targetKey: String
-    var radius: Float
     var label: String
 }
 
@@ -98,7 +95,6 @@ struct HaloFieldCall: Equatable {
 enum IRStep: Equatable {
     case draw(DrawCall)
     case blend(BlendCall)
-    case blur(BlurCall)
     case bloom(BloomCall)
     case bloomChain(BloomChainCall)
     case inkField(InkFieldCall)
@@ -108,7 +104,6 @@ enum IRStep: Equatable {
         switch self {
         case .draw(let call): return call.reads
         case .blend(let call): return call.sources
-        case .blur(let call): return [call.sourceKey]
         case .bloom(let call): return [call.sourceKey]
         case .bloomChain(let call): return [call.sourceKey]
         case .inkField(let call): return [call.sourceKey]
@@ -120,12 +115,73 @@ enum IRStep: Equatable {
         switch self {
         case .draw(let call): return call.targetKey
         case .blend(let call): return call.targetKey
-        case .blur(let call): return call.targetKey
         case .bloom(let call): return call.targetKey
         case .bloomChain(let call): return call.targetKey
         case .inkField(let call): return call.targetKey
         case .haloField(let call): return call.glowKey
         }
+    }
+}
+
+extension IRStep {
+    /// The pipelines `PassExecutor.encode` asks the `PipelineCache` for when it runs this step. `PipelineCache.prewarm`
+    /// compiles them when a scene loads. A pass that has a target key draws into a pooled texture of `rttFormat`.
+    /// A pass without one draws into the destination, whose format the scene does not know: `destinationFormats` lists the candidates.
+    /// A key that the executor does not request costs one compile. A key that is missing costs one compile on the render
+    /// thread, so `PipelinePrewarmTests` renders library scenes and counts those.
+    func pipelineKeys(rttFormat: MTLPixelFormat, destinationFormats: [MTLPixelFormat]) -> [PipelineKey] {
+        func fragments(entry: String, targetKey: String?, blend: Bool, vectorShape: Bool = false) -> [PipelineKey] {
+            let formats = targetKey == nil ? destinationFormats : [rttFormat]
+            return formats.map { .render(entry: entry, format: $0, blend: blend, vectorShape: vectorShape) }
+        }
+        switch self {
+        case .draw(let call):
+            var keys = fragments(entry: call.entry, targetKey: call.targetKey, blend: false, vectorShape: call.vectorKey != nil)
+            if SimulationHistory.catalog[call.component] != nil {
+                keys += Self.kernelKeys(["kernelHistory_\(call.component)", "kernelClearTexture"])
+            }
+            return keys
+        case .blend(let call):
+            return fragments(entry: "fragment_Blit", targetKey: call.targetKey, blend: true)
+        case .bloom(let call):
+            return Self.kernelKeys(call.mode == .variableShape
+                ? ["kernelBloomExtractSoftKnee", "kernelVariableBlurH", "kernelVariableBlurV"]
+                : ["kernelGaussianFixedH", "kernelGaussianFixedV"])
+        case .bloomChain:
+            return Self.kernelKeys(["kernelBloomPrefilter", "kernelBloomDownsample", "kernelBloomUpsample"])
+        case .inkField(let call):
+            return Self.kernelKeys(Self.inkKernels(call))
+        case .haloField:
+            return Self.kernelKeys(["kernelInkBlur", "kernelInkSeed", "kernelInkJumpFlood", "kernelHaloGlow"])
+        }
+    }
+
+    private static func kernelKeys(_ names: [String]) -> [PipelineKey] {
+        names.map { .compute(name: $0) }
+    }
+
+    /// The kernels `PassExecutor.encodeInkField` dispatches: the offset chain when a distance is asked for, then the blur.
+    private static func inkKernels(_ call: InkFieldCall) -> [String] {
+        var names: [String] = []
+        if call.weight != 0 || call.roughness > 0 || call.grainEdge > 0 || call.softness > 0 {
+            names += ["kernelInkSeed", "kernelInkJumpFlood", "kernelInkOffset"]
+        }
+        if call.spread > 0 { names.append("kernelInkBlur") }
+        return names
+    }
+}
+
+extension CompositionIR {
+    /// Every pipeline the steps need, each once, in step order. Pure: it reads the steps only.
+    func pipelineKeys(rttFormat: MTLPixelFormat, destinationFormats: [MTLPixelFormat]) -> [PipelineKey] {
+        var seen: Set<PipelineKey> = []
+        var keys: [PipelineKey] = []
+        for step in steps {
+            for key in step.pipelineKeys(rttFormat: rttFormat, destinationFormats: destinationFormats) where seen.insert(key).inserted {
+                keys.append(key)
+            }
+        }
+        return keys
     }
 }
 
@@ -136,6 +192,8 @@ enum MediaJob {
     case clearPixel(key: String)
     /// A 512×512 SVG signed-distance field (.bin). An empty url is a 1×1 outside value.
     case sdf(key: String, url: String)
+    /// The live outline of an `.svg` Glass shape (I-VEC-LIVE): no texture, `VectorShapeBuffers` bound as buffers.
+    case vector(key: String, url: String)
     /// Alpha raster of an inline SVG placed by the banner ink rule, at canvas size (`BannerMask`).
     case bannerMask(key: String, markup: String, grow: Double, rotation: Double)
 }
@@ -489,6 +547,7 @@ enum SceneComposer {
         }
         var uniforms = NodeUniforms()
         var extended: [SIMD4<Float>] = []
+        var glassVectorKey: String?
         var entry = entryName(drawKind)
         switch drawKind {
         case .solid:
@@ -552,9 +611,8 @@ enum SceneComposer {
         case .glass:
             let shape = glassShape(props, state: &state)
             let blur = props.number("blur", 0)
-            let sdfURL = props.string("shapeSdfUrl", "")
-            let sdfKey = sdfURL.isEmpty ? "media:sdf-empty" : "sdf:\(id)"
-            state.media.append(.sdf(key: sdfKey, url: sdfURL))
+            let shapeMedia = glassShapeMedia(shape, id: id, state: &state)
+            glassVectorKey = shapeMedia.vectorKey
             var hasFrost = false
             if let input, blur > 0 {
                 // Glass/index.ts frostBlurCompute: createGaussianBlurCompute defaults, radius = blur × 2.
@@ -567,11 +625,11 @@ enum SceneComposer {
                     mode: .truncatedGaussian,
                     label: "GlassFrost:\(id)"
                 )))
-                reads = [input, frost, sdfKey]
+                reads = [input, frost] + shapeMedia.fieldReads
                 hasFrost = true
             } else if let input {
                 // texture(1) must be bound. The fragment reads it only when hasFrost is 1.
-                reads = [input, input, sdfKey]
+                reads = [input, input] + shapeMedia.fieldReads
             }
             uniforms = glassUniforms(props, shape: shape)
             extended = glassExtended(props, shape: shape, hasFrost: hasFrost)
@@ -581,7 +639,8 @@ enum SceneComposer {
             if let filters = node.filters, !filters.isEmpty, let backdrop = input {
                 let layer = appendDraw(
                     entry: "fragment_GlassLayer", isRoot: false, id: "\(id):layer", reads: reads,
-                    uniforms: uniforms, label: "GlassLayer", component: node.type, extended: extended, state: &state
+                    uniforms: uniforms, label: "GlassLayer", component: node.type, extended: extended,
+                    vectorKey: glassVectorKey, state: &state
                 )
                 let filtered = applyFilters(filters, to: layer, state: &state) ?? layer ?? backdrop
                 var over = NodeUniforms()
@@ -1068,6 +1127,7 @@ enum SceneComposer {
             label: node.type,
             component: node.type,
             extended: extended,
+            vectorKey: glassVectorKey,
             state: &state
         )
     }
@@ -1143,6 +1203,7 @@ enum SceneComposer {
         label: String,
         component: String = "",
         extended: [SIMD4<Float>] = [],
+        vectorKey: String? = nil,
         state: inout ComposeState
     ) -> String? {
         let target = isRoot ? nil : "rtt:\(id)"
@@ -1154,7 +1215,8 @@ enum SceneComposer {
             label: label,
             component: component,
             nodeID: id,
-            extended: extended
+            extended: extended,
+            vectorKey: vectorKey
         )))
         return target
     }
@@ -1428,11 +1490,25 @@ enum SceneComposer {
         ]
     }
 
+    /// Registers the media job of a Glass shape and names what the draw reads for it. An `.svg` source is measured live from
+    /// its outline (I-VEC-LIVE): a `vector` job, an outline key, and no texture slot. Any other source is a sampled field at
+    /// texture slot 2 (an empty source reads the shared empty field).
+    private static func glassShapeMedia(_ shape: GlassShape, id: String, state: inout ComposeState) -> (fieldReads: [String], vectorKey: String?) {
+        guard !shape.isVector else {
+            state.media.append(.vector(key: "vec:\(id)", url: shape.sourceURL))
+            return ([], "vec:\(id)")
+        }
+        let key = shape.sourceURL.isEmpty ? "media:sdf-empty" : "sdf:\(id)"
+        state.media.append(.sdf(key: key, url: shape.sourceURL))
+        return ([key], nil)
+    }
+
     /// resolveShapeType (utilities/shapeEffectBounds.ts): `shapeType` prop, else the shape JSON
     /// `type`, else circleSDF. Glass default shape is `{"type":"sphere3D","radius":0.35}`.
     private static func glassShape(_ props: Props, state: inout ComposeState) -> GlassShape {
-        let url = props.string("shapeSdfUrl", "")
         let object = props.object("shape") ?? decodedShape(props.string("shape", #"{"type":"sphere3D","radius":0.35}"#))
+        // The shape source: `shapeSdfUrl`, else the `svgUrl` inside `shape` (web v5 `isSvgShape`/`svgShapeBoundsUrl`).
+        let url = firstNonEmpty(props.string("shapeSdfUrl", ""), stringField(object?["svgUrl"]))
         var type = props.string("shapeType", "")
         if type.isEmpty {
             type = stringField(object?["type"])
@@ -1471,6 +1547,7 @@ enum SceneComposer {
         if let value = numberField(object?["rotZ"]) {
             shape.rotZ = value
         }
+        shape.sourceURL = url
         if !url.isEmpty {
             // svgExtrude3D raymarches the uploaded field. Any other url is the flat SVG field.
             if type == "svgExtrude3D" || type.lowercased().hasSuffix("3d") {
@@ -1554,6 +1631,10 @@ private struct GlassShape {
     var rotZ: Float = 0
     /// 0 analytic, 1 flat SVG field, 2 extruded SVG field.
     var sdfMode: Float = 0
+    /// The SVG or `.bin` file the shape is measured from (empty for an analytic shape).
+    var sourceURL = ""
+    /// True for an `.svg` source: Glass reads its outline live (I-VEC-LIVE). A `.bin` source is a sampled field.
+    var isVector: Bool { sourceURL.lowercased().hasSuffix(".svg") }
 }
 
 private struct ComposeState {
@@ -1575,6 +1656,10 @@ private func decodedShape(_ json: String) -> [String: JSONValue]? {
         return nil
     }
     return object
+}
+
+private func firstNonEmpty(_ first: String, _ second: String) -> String {
+    first.isEmpty ? second : first
 }
 
 private func stringField(_ value: JSONValue?) -> String {

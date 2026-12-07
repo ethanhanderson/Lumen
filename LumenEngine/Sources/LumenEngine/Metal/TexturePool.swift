@@ -13,6 +13,11 @@ final class TexturePool {
     private var freeTargets: [MTLTexture] = []
     /// Keys that keep their texture across frames (their draw is cached).
     var pinned: Set<String> = []
+    /// Keys whose render target carries a mip chain (set per frame by the executor). Only keys whose every reader
+    /// samples them through `mippedCopy` or `mipLevelView` qualify, so no other pass ever samples the chain.
+    var mipKeys: Set<String> = []
+    /// The textures `renderTarget` made with a mip chain. `mippedCopy` generates a chain in place only for these.
+    private var chainTargets: Set<ObjectIdentifier> = []
     /// Most render targets that existed at once, since the last `resetStats`.
     private(set) var peakTargets = 0
     private(set) var createdTargets = 0
@@ -30,7 +35,9 @@ final class TexturePool {
         if width != self.width || height != self.height {
             renderTargets.removeAll()
             freeTargets.removeAll()
+        chainTargets.removeAll()
             mipped.removeAll()
+            levelViews.removeAll()
         }
         self.width = width
         self.height = height
@@ -40,14 +47,18 @@ final class TexturePool {
     func releaseTargets() {
         renderTargets.removeAll()
         freeTargets.removeAll()
+        chainTargets.removeAll()
         mipped.removeAll()
+        levelViews.removeAll()
         computeTargets.removeAll()
     }
 
     func reset() {
         renderTargets.removeAll()
         freeTargets.removeAll()
+        chainTargets.removeAll()
         mipped.removeAll()
+        levelViews.removeAll()
         media.removeAll()
         computeTargets.removeAll()
     }
@@ -92,24 +103,31 @@ final class TexturePool {
     }
 
     func renderTarget(key: String, shaderWrite: Bool = false) throws -> MTLTexture {
+        // A compute-written target never carries a chain (generateMipmaps needs a render target).
+        let withMips = !shaderWrite && mipKeys.contains(key)
         if let existing = renderTargets[key],
            existing.width == width,
-           existing.height == height {
+           existing.height == height,
+           (existing.mipmapLevelCount > 1) == withMips {
             if !shaderWrite || existing.usage.contains(.shaderWrite) {
                 return existing
             }
         }
         let usage: MTLTextureUsage = shaderWrite ? [.shaderRead, .shaderWrite] : [.renderTarget, .shaderRead]
         if let existing = renderTargets[key] {
-            // Same key, wrong usage or size: replace it.
+            // Same key, wrong usage, size or mip chain: replace it.
             renderTargets[key] = nil
             freeTargets.append(existing)
         }
         let texture: MTLTexture
-        if let index = freeTargets.firstIndex(where: { $0.width == width && $0.height == height && $0.usage == usage }) {
+        if let index = freeTargets.firstIndex(where: {
+            $0.width == width && $0.height == height && $0.usage == usage && ($0.mipmapLevelCount > 1) == withMips
+        }) {
             texture = freeTargets.remove(at: index)
         } else {
-            texture = try makeTexture(width: width, height: height, format: context.rttPixelFormat, usage: usage, label: key)
+            texture = try makeTexture(
+                width: width, height: height, format: context.rttPixelFormat, usage: usage, label: key, mipmapped: withMips)
+            if withMips { chainTargets.insert(ObjectIdentifier(texture)) }
             createdTargets += 1
         }
         renderTargets[key] = texture
@@ -119,27 +137,42 @@ final class TexturePool {
 
     private var mipped: [String: MTLTexture] = [:]
 
-    /// Level `level` of a mip copy, copied into a plain texture of that size (`computeTarget`), so a compute pass
-    /// reads it without a texture view.
-    func mipLevelCopy(of mip: MTLTexture, level: Int, key: String, commandBuffer: MTLCommandBuffer) throws -> MTLTexture {
-        let width = max(1, mip.width >> level), height = max(1, mip.height >> level)
-        let target = try computeTarget(key: key, width: width, height: height)
-        guard let blit = commandBuffer.makeBlitCommandEncoder() else {
-            throw LumenEngineError.commandBuffer("Mip level blit encoder was not created.")
-        }
-        blit.copy(from: mip, sourceSlice: 0, sourceLevel: level, sourceOrigin: MTLOrigin(x: 0, y: 0, z: 0),
-                  sourceSize: MTLSize(width: width, height: height, depth: 1),
-                  to: target, destinationSlice: 0, destinationLevel: 0, destinationOrigin: MTLOrigin(x: 0, y: 0, z: 0))
-        blit.endEncoding()
-        return target
+    private struct LevelViewKey: Hashable {
+        var texture: ObjectIdentifier
+        var level: Int
     }
 
-    /// A mip-chained copy of `source` (the lens samples its input at a level that matches its tap spacing,
-    /// so a long fan needs few taps). Encodes the copy and the chain on `commandBuffer`. One texture serves
-    /// every caller of the same size and format: each consumer encodes right after its copy, and the passes
-    /// are ordered by hazard tracking, so a copy never overwrites a mip that an earlier pass still reads.
-    /// `key` only labels the texture.
+    private var levelViews: [LevelViewKey: MTLTexture] = [:]
+
+    /// Level `level` of a mip chain as a texture of its own size (a view of the same storage, no copy), so a
+    /// compute pass reads it with `read(gid)` like a plain texture.
+    func mipLevelView(of mip: MTLTexture, level: Int) throws -> MTLTexture {
+        let key = LevelViewKey(texture: ObjectIdentifier(mip), level: level)
+        if let view = levelViews[key] { return view }
+        guard let view = mip.makeTextureView(
+            pixelFormat: mip.pixelFormat, textureType: .type2D, levels: level..<(level + 1), slices: 0..<1) else {
+            throw LumenEngineError.commandBuffer("Mip level view \(level) was not created.")
+        }
+        view.label = "\(mip.label ?? "mip").level\(level)"
+        levelViews[key] = view
+        return view
+    }
+
+    /// A mip-chained version of `source` (the lens samples its input at a level that matches its tap spacing,
+    /// so a long fan needs few taps). Encodes the chain on `commandBuffer`. When `source` is a render target that
+    /// the pool made with a chain (`mipKeys`), the chain is generated in place and `source` is returned: no copy.
+    /// Otherwise level 0 is copied into a texture shared by every caller of the same size and format: each consumer
+    /// encodes right after its copy, and the passes are ordered by hazard tracking, so a copy never overwrites a mip
+    /// that an earlier pass still reads. `key` only labels the texture.
     func mippedCopy(of source: MTLTexture, key: String, commandBuffer: MTLCommandBuffer) throws -> MTLTexture {
+        if chainTargets.contains(ObjectIdentifier(source)) {
+            guard let blit = commandBuffer.makeBlitCommandEncoder() else {
+                throw LumenEngineError.commandBuffer("Mip blit encoder was not created.")
+            }
+            blit.generateMipmaps(for: source)
+            blit.endEncoding()
+            return source
+        }
         // One texture per size, format and kind of caller (draw passes or the frost), so a frost never shares a
         // chain with a lens that reads it in another encoder.
         let kind = key.hasPrefix("mip:") ? "draw" : "frost"
@@ -227,13 +260,14 @@ final class TexturePool {
         format: MTLPixelFormat,
         usage: MTLTextureUsage,
         label: String,
-        storage: MTLStorageMode = .private
+        storage: MTLStorageMode = .private,
+        mipmapped: Bool = false
     ) throws -> MTLTexture {
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: format,
             width: max(width, 1),
             height: max(height, 1),
-            mipmapped: false
+            mipmapped: mipmapped
         )
         descriptor.usage = usage
         descriptor.storageMode = storage

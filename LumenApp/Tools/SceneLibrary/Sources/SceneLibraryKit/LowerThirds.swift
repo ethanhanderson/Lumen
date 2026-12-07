@@ -2,10 +2,11 @@ import Foundation
 
 /// The speaker lower thirds in the Live Overlays category of the NCBF Live library (`ncbf-live`).
 ///
-/// Each scene is a 1920 x 1080 overlay with a transparent background. Only the card and its marks draw:
+/// Each scene is a still 1920 x 1080 overlay with a transparent background (`meta.kind` still, page media image): no prop
+/// is animated, so an export is one picture. Only the card and its marks draw:
 /// - a solid fill under the colour film grain of the Examples `grain-spray` scene (FilmGrain > Saturation > Bloom mist),
 ///   with the grain held still,
-/// - two NCBF marks as Glass `svgExtrude3D` shapes that turn once per loop about the vertical axis. They are not
+/// - two NCBF marks as Glass `svgExtrude3D` shapes, each held at a fixed angle about the vertical axis. They are not
 ///   clipped to the card: each is a `cutout` Glass over its own uncut copy of the grained fill,
 /// - the name (Fraunces) over the role (Inter caps) on the left. Both are placeholders.
 ///
@@ -17,8 +18,7 @@ public enum LowerThirds {
     static let category = "overlays"
     static let prefix = "lower-third"
     static let width = 1920.0, height = 1080.0
-    static let duration = 24.0              // one full turn of each mark
-    static let startAngle = 45               // rotY of both marks at time 0
+    static let markAngle = 45                // rotY of both marks: the angle that the first frame of the old loop had
 
     // Card in pixels: size, left edge, and the gap under it (title-safe on a 1080p frame).
     static let cardWidth = 840.0, cardHeight = 176.0, cardLeft = 112.0, cardBottom = 120.0
@@ -46,7 +46,7 @@ public enum LowerThirds {
     struct Mark {
         var shape: String, tint: String
         var x: Double, y: Double, scale: Double
-        var rotation: Int, rotX: Int, direction: Int
+        var rotation: Int, rotX: Int
     }
 
     struct Variant {
@@ -59,24 +59,24 @@ public enum LowerThirds {
     static let variants: [Variant] = [
         // star over the top edge, drop off the right edge
         Variant(name: "lapis", fill: lapis, role: lightBrass, marks: [
-            Mark(shape: "75.svg", tint: brass, x: 0.598, y: 0.4, scale: 0.18, rotation: 350, rotX: 12, direction: 1),
-            Mark(shape: "65.svg", tint: verdigris, x: 0.724, y: 0.528, scale: 0.215, rotation: 24, rotX: -10, direction: -1),
+            Mark(shape: "75.svg", tint: brass, x: 0.598, y: 0.4, scale: 0.18, rotation: 350, rotX: 12),
+            Mark(shape: "65.svg", tint: verdigris, x: 0.724, y: 0.528, scale: 0.215, rotation: 24, rotX: -10),
         ], meta: ("Lower Third Lapis", "Speaker name and role on a lapis card; brass star and verdigris drop.")),
         // burst on the top right corner, cup under the bottom edge
         Variant(name: "madder", fill: madder, role: lightBrass, marks: [
-            Mark(shape: "42.svg", tint: brass, x: 0.712, y: 0.418, scale: 0.2, rotation: 15, rotX: 14, direction: -1),
-            Mark(shape: "101.svg", tint: lapis, x: 0.55, y: 0.588, scale: 0.15, rotation: 0, rotX: -12, direction: 1),
+            Mark(shape: "42.svg", tint: brass, x: 0.712, y: 0.418, scale: 0.2, rotation: 15, rotX: 14),
+            Mark(shape: "101.svg", tint: lapis, x: 0.55, y: 0.588, scale: 0.15, rotation: 0, rotX: -12),
         ], meta: ("Lower Third Madder", "Speaker name and role on a madder card; brass burst and lapis cup.")),
         // small seal over the top edge after the name, large S over the bottom right.
         // Chapel, not madder: a red S on the green card read as a Christmas palette.
         Variant(name: "verdigris", fill: verdigris, role: lightBrass, marks: [
-            Mark(shape: "seal.svg", tint: brass, x: 0.515, y: 0.405, scale: 0.12, rotation: 8, rotX: 10, direction: 1),
-            Mark(shape: "96.svg", tint: chapel, x: 0.665, y: 0.57, scale: 0.22, rotation: 348, rotX: -8, direction: -1),
+            Mark(shape: "seal.svg", tint: brass, x: 0.515, y: 0.405, scale: 0.12, rotation: 8, rotX: 10),
+            Mark(shape: "96.svg", tint: chapel, x: 0.665, y: 0.57, scale: 0.22, rotation: 348, rotX: -8),
         ], meta: ("Lower Third Verdigris", "Speaker name and role on a verdigris card; brass seal and chapel S.")),
         // arches across the right end, quarter arcs over the top edge
         Variant(name: "chapel", fill: chapel, role: "#F0D9A8", marks: [
-            Mark(shape: "67.svg", tint: brass, x: 0.716, y: 0.505, scale: 0.2, rotation: 0, rotX: 8, direction: 1),
-            Mark(shape: "52.svg", tint: verdigris, x: 0.6, y: 0.41, scale: 0.13, rotation: 30, rotX: -10, direction: -1),
+            Mark(shape: "67.svg", tint: brass, x: 0.716, y: 0.505, scale: 0.2, rotation: 0, rotX: 8),
+            Mark(shape: "52.svg", tint: verdigris, x: 0.6, y: 0.41, scale: 0.13, rotation: 30, rotX: -10),
         ], meta: ("Lower Third Chapel", "Speaker name and role on a chapel card; brass arches and verdigris arcs.")),
     ]
 
@@ -109,14 +109,9 @@ public enum LowerThirds {
         var props = glassLook
         props["shapeSdfUrl"] = .string(mark.shape)
         props["shapeType"] = "svgExtrude3D"
-        // `loop` phase = time x speed x 0.2, so speed 5 / duration is one turn per loop. The two marks start at
-        // 45 degrees and turn in opposite directions, so their angles add up to 90: one is wide when the other is
-        // edge-on, and the first frame shows both at an angle.
+        // A plain number, not an `auto-animate` value: the scene is a still asset and no prop moves.
         props["shape"] = ["type": "svgExtrude3D", "depth": 0.22, "bevel": 0.03, "rotX": .int(mark.rotX),
-                          "rotY": ["type": "auto-animate", "mode": "loop", "outputMin": .int(startAngle),
-                                   "outputMax": .int(startAngle + 360 * mark.direction),
-                                   "speed": .double(pythonRound(5 / duration, 9)), "easing": "linear"],
-                          "rotZ": 0]
+                          "rotY": .int(markAngle), "rotZ": 0]
         props["center"] = ["x": .double(mark.x), "y": .double(mark.y)]
         props["scale"] = .double(mark.scale)
         props["rotation"] = .int(mark.rotation)
@@ -176,10 +171,10 @@ public enum LowerThirds {
         let sceneID = "\(prefix)-\(variant.name)"
         return [
             "schemaVersion": 1, "id": .string(sceneID),
-            "meta": ["name": .string(variant.meta.name), "summary": .string(variant.meta.summary), "kind": "timed",
+            "meta": ["name": .string(variant.meta.name), "summary": .string(variant.meta.summary), "kind": "still",
                      "tags": .array(tags.map(JSON.string))],
             "canvas": ["width": .int(Int(width)), "height": .int(Int(height)), "colorSpace": "p3-linear",
-                       "toneMapping": "linear", "fps": 30, "durationSeconds": .double(duration)],
+                       "toneMapping": "linear", "fps": 1, "durationSeconds": 0],
             "root": root(sceneID, variant),
         ]
     }
@@ -192,9 +187,12 @@ public enum LowerThirds {
             plan.write(folders.scene(library: library, category: category, id: scene["id"]!.string!), json: .object(scene))
         }
         // The lower thirds come first in Live Overlays, in table order. Other scenes of the category follow.
-        plan.write(folders.category(library: library, category), json: try categoryManifest(folders.category(library: library, category)) { scenes in
+        guard case .object(var manifest) = try categoryManifest(folders.category(library: library, category), scenes: { scenes in
             scenes = ids.map { "scenes/\($0)\(SceneFile.suffix)" } + scenes.filter { !$0.hasPrefix("scenes/\(prefix)") }
-        })
+        }) else { fatalError() }
+        // Still scenes belong on an image page (`CategoryManifest.Media.accepts`).
+        manifest["media"] = "image"
+        plan.write(folders.category(library: library, category), json: .object(manifest))
         // A lower third that the table no longer lists loses its scene file and its asset folder.
         for url in sceneFiles(in: folders.libraryFolder(id: library)) where url.lastPathComponent.hasPrefix(prefix)
             && !ids.contains(String(url.lastPathComponent.dropLast(SceneFile.suffix.count))) {

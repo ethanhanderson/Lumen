@@ -2,8 +2,23 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// Draws a Text layer into an RGBA8 bitmap at canvas size (straight alpha, row 0 on top).
+/// Draws a Text layer into an RGBA8 bitmap at canvas size (premultiplied alpha, row 0 on top).
 enum TextRaster {
+    /// Edge contrast of the web `shaders` Text component (v5.0.1, `TEXT_EDGE_GAMMA`): Core Graphics blends
+    /// coverage in linear light, where dark text gets thin grey edges and light text heavy ones. 1 is off.
+    static let edgeGamma: Float = 1.8
+
+    /// Reshapes glyph coverage `a` (0...1) by the text colour's linear lightness: dark text gets
+    /// 1 - (1 - a)^gamma (fuller), light text a^gamma (leaner), mid tones mix between the two.
+    /// `rgb` is the linear working-space colour; the luma weights are the ones of web v5.0.1.
+    static func shapeCoverage(_ a: Float, rgb: SIMD3<Float>) -> Float {
+        let luma = min(max(0.2126 * rgb.x + 0.7152 * rgb.y + 0.0722 * rgb.z, 0), 1)
+        let lightness = powf(luma, 1 / 2.2)
+        let fuller = 1 - powf(1 - a, edgeGamma)
+        let leaner = powf(a, edgeGamma)
+        return fuller + (leaner - fuller) * lightness
+    }
+
     /// Where each line of a text goes, in Core Graphics coordinates (y up, from the bottom edge).
     private struct Layout {
         var lines: [(line: CTLine, x: CGFloat, baseline: CGFloat, width: CGFloat)]
@@ -23,7 +38,7 @@ enum TextRaster {
             srgbRed: CGFloat(WorkingColor.linearToSRGB(spec.color.x)),
             green: CGFloat(WorkingColor.linearToSRGB(spec.color.y)),
             blue: CGFloat(WorkingColor.linearToSRGB(spec.color.z)),
-            alpha: CGFloat(spec.color.w))
+            alpha: 1)  // Opaque: the colour alpha applies after the edge shaping (see `bytes`).
         let size = CGFloat(max(spec.fontSize <= 4 ? spec.fontSize * Float(height) : spec.fontSize, 1))
         let pixelScale = designHeight > 0 ? Double(height) / Double(designHeight) : 1
         var font = FontCatalog.font(family: spec.fontFamily, weight: spec.weight, width: spec.fontWidth, italic: spec.italic, size: size,
@@ -168,7 +183,9 @@ enum TextRaster {
 
     /// `designHeight` is the canvas height in pixels (0 = unknown). Automatic optical size follows the size at
     /// the canvas height, not the render size, so a 4K export or a supersample draws the same glyph shapes.
-    static func bytes(_ spec: TextSpec, width: Int, height: Int, designHeight: Float = 0) -> [UInt8]? {
+    /// Glyph coverage is shaped once here (the raster is cached), then the colour and its alpha are applied.
+    /// `shapeEdges` false keeps the plain Core Graphics coverage (for tests).
+    static func bytes(_ spec: TextSpec, width: Int, height: Int, designHeight: Float = 0, shapeEdges: Bool = true) -> [UInt8]? {
         let rowBytes = width * 4
         var bytes = [UInt8](repeating: 0, count: rowBytes * height)
         let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
@@ -185,7 +202,28 @@ enum TextRaster {
             context.textPosition = CGPoint(x: entry.x, y: entry.baseline)
             CTLineDraw(entry.line, context)
         }
-        // Premultiplied, like every layer (I-REN-7).
+        // The glyphs were drawn opaque, so the alpha channel is the coverage. Shape it, then apply the colour
+        // and its alpha. The colour is written from the exact encoded values, premultiplied (I-REN-7).
+        let rgb = SIMD3(spec.color.x, spec.color.y, spec.color.z)
+        let encoded = [spec.color.x, spec.color.y, spec.color.z].map { WorkingColor.linearToSRGB($0) }
+        let colorAlpha = min(max(spec.color.w, 0), 1)
+        var table = [Float](repeating: 0, count: 256)
+        for value in 1..<256 {
+            let coverage = Float(value) / 255
+            table[value] = (shapeEdges ? shapeCoverage(coverage, rgb: rgb) : coverage) * colorAlpha
+        }
+        bytes.withUnsafeMutableBufferPointer { buffer in
+            for pixel in 0..<(width * height) {
+                let base = pixel * 4
+                let value = Int(buffer[base + 3])
+                guard value > 0 else { continue }
+                let alpha = table[value]
+                for channel in 0..<3 {
+                    buffer[base + channel] = UInt8(min(max((encoded[channel] * alpha * 255).rounded(), 0), 255))
+                }
+                buffer[base + 3] = UInt8(min(max((alpha * 255).rounded(), 0), 255))
+            }
+        }
         return bytes
     }
 }

@@ -35,7 +35,7 @@ Enforced by: type (one `rttPixelFormat` constant); test (`testTransferCurves`, `
 ## I-REN-2 — ACES runs exactly once
 WHEN `appliesSceneToneMap` is true THE composer SHALL add `fragment_ToneMapAces` as the last pass; WHEN false THE output transform SHALL apply it.
 Participants: `ShaderRenderer.appliesSceneToneMap`, `SceneComposer.compose(_:appliesToneMap:)`, `OutputTransform`, exporters
-Enforced by: test (`testAcesSceneEndsWithTheToneMapPass`, `testSceneToneMapInOutputStageMatchesBakedCurve`). LumenExport does not set the flag (CAVEATS C8).
+Enforced by: test (`testAcesSceneEndsWithTheToneMapPass`, `testSceneToneMapInOutputStageMatchesBakedCurve`). LumenExport does not set the flag.
 
 ## I-REN-3 — A pass never reads its own target, and every `rtt:` read has an earlier writer
 Participants: `SceneComposer` (private `validate`), `IRStep.reads` and `.target`, `TexturePool`
@@ -81,6 +81,11 @@ For any valid scene JSON, after `updateScene(json:)` the next `render` gives the
 Participants: `ShaderRenderer` (`updateScene`, `setScene`), `PassExecutor` (`planFrame`, `invalidateStepCache`, `resetSimulations`)
 Enforced by: test (`SceneUpdateTests.testUpdateSceneEqualsSetSceneForAnEditedText`, `testUpdateSceneEqualsSetSceneForARenamedNode`, `testUpdateSceneEqualsSetSceneForACanvasSizeChange`, `testUpdateSceneEqualsSetSceneForARemovedNode`, `testUnchangedDocumentReusesEveryStep`: only the destination step runs, as in any steady frame)
 
+## I-REN-12 — A scene change compiles its pipelines off the render thread
+`setScene`, `updateScene` and a change of `appliesSceneToneMap` call `PipelineCache.prewarm` with `CompositionIR.pipelineKeys`: every fragment pipeline (for the pooled `rgba16Float` target, and for the destination formats `rgba16Float` and `bgra8Unorm_srgb`) and every compute kernel that the steps request. An animated scene also composes the moments of `TimelineEvaluator.warmupTimes` on a background queue and prewarms them. `prewarm` returns at once. A lookup that finds a key still compiling compiles it itself, and the first result is kept. Pixels do not depend on it. A pass that the executor adds needs its key in `IRStep.pipelineKeys`.
+Participants: `PipelineCache` (`prewarm`), `IRStep.pipelineKeys`, `ShaderRenderer` (`adopt`), `PassExecutor` (the requests)
+Enforced by: test (`PipelinePrewarmTests.testPrewarmCoversEveryPipelineOfLibrarySceneFrames`: no render-thread compile for any library scene after the prewarm, `testPrewarmDoesNotBlock`)
+
 ## Audio
 
 ## I-AUD-1 — Audio bands enter a frame through the extended block, never through a recompose; evaluation is a pure function of (document, time, audio)
@@ -114,11 +119,17 @@ Participants: `ShaderRenderer.assetDirectory`, `MediaByteCache.resolve`, `SceneF
 Enforced by: test (`testBareNamesResolveInTheSceneAssetFolder`, `testRendersASceneFileWithItsAssetFolder`); no scene ids in Sources: prose only (CAVEATS C6)
 
 ## I-SCN-3 — An `.svg` shape compiles to the same field as the web `.bin`
-Participants: `SVGParser`, `SDFCompiler` (`.webCompatible`), `SDFFile`, `MediaByteCache.decodeVectorField`
+Participants: `SVGParser`, `SDFCompiler` (`.webCompatible`), `SDFFile`, `MediaByteCache.decodeVectorField` (the banner mask `sdf` source only; Glass reads the outline, I-VEC-LIVE)
 Enforced by: test (`testGoldenBinsMatchCompiledSVG`, `testWebBinRoundTrip`, `testCacheRoundTripAndDeterminism`)
 
+## I-VEC-LIVE — An SVG shape reaches Glass as its outline, never as a raster
+WHEN a Glass shape source is an `.svg` (`shapeSdfUrl`, else `shape.svgUrl`; `shapeSdfUrl` wins) THE engine SHALL build a `VectorOutline` (the exact union boundary, field space) and its `OutlineGrid` once per SVG content (`MediaByteCache.fetchVector`), upload them once per device as `VectorShapeBuffers` (immutable after init, `VectorBufferCache`), and measure the signed distance and normal live in the shader (`outlineDistance`). Inside the unit square the distance equals the CPU reference; outside it is the distance to the outline bounds. A `.bin` source keeps the sampled field. The vector variant is the pipeline built with function constant 0 (`kGlassVectorShape`) true: it binds the outline at `[[buffer(2...4)]]` (`OutlineInfo`, the cells, the segments of each cell) and no texture at slot 2 (`PipelineKey.render(vectorShape:)`, in `IRStep.pipelineKeys`). A shape that is loading or did not load binds the placeholder (no glass), so no frame draws with another pipeline.
+Each grid cell keeps `lowerBound`, the distance from the cell box to the outline (0 if a segment is within 1e-5 of it); a cell with `lowerBound > 0` has one sign, that of its centre. `outlineDistance(..., exactBand)` takes `exactBand = (outside, inside)`: a sample whose true distance is within the band of its side is exact (value and normal); beyond it the result may be `+-lowerBound` with the sign of the true distance, so `|value| <= |true distance|` (a safe sphere-tracing step) and the normal is `(0, 1)`, not the gradient. Each caller passes a band that covers everything it reads. The march (`glassExtrudeSdf`): (2 px, bevel + 2 px), because the surface needs the field only in `[-bevel, 0]`, the miss test reads 1.5 px outside, and a sample deeper than the bevel needs only its sign. Flat mode (`glassFlatBand`): (0, the depth at which every ramp that reads the distance has clamped), because an outside sample returns early and a deeper one reads neither the distance nor the normal. A `.bin` source and the other Glass paths are unchanged.
+Participants: `VectorOutline`, `OutlineGrid`, `VectorShapeBuffers`, `VectorBufferCache`, `MediaByteCache` (`fetchVector`), `MediaJob.vector`, `DrawCall.vectorKey`, `PassExecutor` (`prepareVector`, `FragmentResources.vector`), `PipelineCache`, `Shaders/Core/VectorOutline.h`, Glass in `Shaders.metal`, `SceneComposer.glassShape`
+Enforced by: test (`VectorOutlineTests`: exact circle, union, holes and even-odd, placement against the baked field, grid against brute force, the `exactBand` contract on the CPU and on the GPU, GPU against CPU, buffer and cell layout; `VectorGlassTests`: no field and no texture for an `.svg` source, `shape.svgUrl`, the `.bin` route, the bindings of both pipeline variants, the live circle against the analytic circle and the sampled field, the lower thirds and their GPU time against the sampled field)
+
 ## Export
-Stills and video moved to LumenExport (2026-11-08). Its I1–I4 and I9–I11 hold the export rules.
+Stills and video are in LumenExport. Its I1–I4 and I9–I11 hold the export rules.
 
 ## Structure
 
@@ -142,3 +153,8 @@ Enforced by: verifier (`scripts/check-swift-structure.sh` fails on a new one)
 `FontCatalog.font` scans the scene's `Fonts/` folder once (`.ttf`, `.otf`, `.ttc`), indexes the faces by family name (case-insensitive), and picks the face by weight and italic (a variable `wght` axis is set instead). A Text `fontWidth` above 0 sets the face's `wdth` axis too, clamped to its range; 0 leaves the face default, and a face without `wdth` ignores it. That font wins over a system font of the same family. The fonts use descriptors only: no process-wide registration. The Fraunces, Inter, and IBM Plex special cases run first; any other family falls back to Core Text.
 Participants: `FontCatalog`, `TextRaster`, `TextSpec.fontDirectory`
 Enforced by: test (`FontCatalogTests`)
+
+## I-REN-13 — A frame encoded into a host buffer gives the pixels of `render(to: .texture)`
+`ShaderRenderer.encode(to:in:)` encodes the frame into the caller's command buffer and does not commit or wait. The pixels equal `render(to: .texture)` at the same scene, props, time and size. Frames in buffers of one queue keep their order, so the host needs no wait between two frames, as long as its own textures (work textures, outputs) are not rewritten while the GPU reads them. `commandQueue` is the queue of the photo uploads, which are committed without a wait because that queue orders them before the frame. A buffer of another queue makes `encode` drain `commandQueue` once, after the media is prepared. The GPU time of the frame is recorded when the buffer completes, and a GPU error appears in the next `render` or `encode` call.
+Participants: `ShaderRenderer` (`encode(to:in:)`, `commandQueue`, `render(to:)`), `PassExecutor` (`encode`, `encodeFrame`, `render`)
+Enforced by: test (`EncodeFrameTests`: encode equals render for two scenes, three frames without a wait, a buffer of another queue, the recorded GPU time); prose only for the host's texture lifetimes (LumenExport I6)

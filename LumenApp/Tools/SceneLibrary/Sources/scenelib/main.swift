@@ -12,9 +12,6 @@ usage: swift run --package-path Tools/SceneLibrary scenelib <command> [--check] 
   fixtures          the engine test fixtures (LumenEngine/Tests/LumenEngineTests/Fixtures) from the NCBF libraries
   check             --check of examples, lower-thirds and fixtures, and the logo props of every library scene (I-APP-LOGO-1)
   logo-check        render each NCBF logo lockup and compare it with Fixtures/logo (I-APP-LOGO-1)
-  logo-ops FILE...  print the lumen scene.edit operations that set the logos of library scene files to the spec
-  logo-migrate FILE...  set the logos of scenelib-owned scene files to the spec, in place
-  format <file>...  rewrites hand-edited library JSON files in the library byte format (the round-trip test)
 
   --check   compares with the files on disk, prints "up to date" or "out of date", and writes nothing.
 
@@ -96,46 +93,6 @@ guard let command = arguments.first else {
     return all
 }
 
-/// One JSON line per scene file: the lumen scene.edit operations that set its logos to the spec (I-APP-LOGO-1).
-@MainActor func logoOps() throws {
-    let fonts = NCBFLogo.measuringFonts(folders)
-    for path in arguments.dropFirst() {
-        let url = URL(fileURLWithPath: path)
-        let scene = try SceneFile.read(url)
-        let ops = NCBFLogo.operations(try NCBFLogo.replacements(in: scene, fonts: fonts), in: scene)
-        let line: JSON = ["ref": .string("\(AppFolders.libraryID(ofScene: url))/\(scene["id"]?.string ?? "?")"), "ops": .array(ops)]
-        print(JSONText.encode(line))
-        fflush(stdout)
-    }
-}
-
-/// Sets the logos of scene files that scenelib owns, in place.
-@MainActor func logoMigrate() throws {
-    let fonts = NCBFLogo.measuringFonts(folders)
-    for path in arguments.dropFirst() {
-        let url = URL(fileURLWithPath: path)
-        let scene = try NCBFLogo.migrated(try SceneFile.read(url), fonts: fonts)
-        try JSONText.file(.object(scene)).write(to: url, atomically: true, encoding: .utf8)
-        print("logo-migrate: \(relative(url))")
-    }
-}
-
-/// Rewrites hand-edited library JSON files in the library byte format (I-APP-SCN-5 round trip).
-@MainActor func format() throws {
-    var changed = 0
-    for path in arguments.dropFirst() {
-        let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
-        let data = try Data(contentsOf: url)
-        let text = JSONText.file(try JSONText.parse(data))
-        if text != String(decoding: data, as: UTF8.self) {
-            try Data(text.utf8).write(to: url, options: .atomic)
-            changed += 1
-            print("format: \(relative(url))")
-        }
-    }
-    print("format: \(changed) changed")
-}
-
 do {
     let ok: Bool
     switch command {
@@ -144,9 +101,6 @@ do {
     case "fixtures": ok = try fixtures()
     case "check": ok = try checkAll()
     case "logo-check": ok = try logoCheck()
-    case "logo-ops": try logoOps(); ok = true
-    case "logo-migrate": try logoMigrate(); ok = true
-    case "format": try format(); ok = true
     default:
         print(usage)
         exit(2)

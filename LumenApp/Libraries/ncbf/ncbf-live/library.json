@@ -3,7 +3,8 @@
   "categories" : [
     "categories/live/category.json",
     "categories/overlays/category.json",
-    "categories/services/category.json"
+    "categories/services/category.json",
+    "categories/thumbnails/category.json"
   ],
   "id" : "ncbf-live",
   "name" : "Live and Services",

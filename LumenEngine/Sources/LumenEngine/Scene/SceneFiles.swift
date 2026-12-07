@@ -16,6 +16,11 @@ extension SceneDocument {
             for key in ["shapeSdfUrl", "url"] {
                 if case .string(let name)? = props[key], let path = file(name, in: folder) { props[key] = .string(path) }
             }
+            // The `svgUrl` of a Glass `shape` object is a shape source too (I-VEC-LIVE).
+            if case .object(var shape)? = props["shape"], case .string(let name)? = shape["svgUrl"], let path = file(name, in: folder) {
+                shape["svgUrl"] = .string(path)
+                props["shape"] = .object(shape)
+            }
             if node.type == "Text" { props["fontDirectory"] = .string(folder.appendingPathComponent("Fonts").path) }
             node.props = props
         }

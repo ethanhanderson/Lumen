@@ -133,7 +133,7 @@ final class AppModel {
     @ObservationIgnored var pageShowToken = 0
     /// The wait before the canvas size is saved for the next launch (a resize in between starts it again).
     @ObservationIgnored var canvasSizeTask: Task<Void, Never>?
-    /// True once the first picture is on screen: the sidebar rows and the canvas dock build then, not before (I-APP-RUN-3, CAVEATS C32).
+    /// True once the first picture is on screen: the sidebar rows and the canvas dock build then, not before (I-APP-RUN-3).
     var chromeReady = false
     /// The frame that Delete asks about (`confirmationDialog(item:)` in `ContentView`). nil: no question.
     var pendingDelete: SceneRef?

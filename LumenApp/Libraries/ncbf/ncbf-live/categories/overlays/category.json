@@ -4,7 +4,7 @@
   "name": "Live Overlays",
   "summary": "Lower thirds over the stream",
   "symbol": "inset.filled.bottomthird.rectangle",
-  "media": "video",
+  "media": "image",
   "scenes": [
     "scenes/lower-third-lapis.lumen.json",
     "scenes/lower-third-madder.lumen.json",

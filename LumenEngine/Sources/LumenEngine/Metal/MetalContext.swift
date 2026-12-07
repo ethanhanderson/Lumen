@@ -45,6 +45,8 @@ final class MetalContext: @unchecked Sendable {
     let pipelines: PipelineCache
     /// Photos, rasters and shape fields on the GPU, shared by every renderer on this device.
     let mediaTextures = MediaTextureCache()
+    /// Outline buffers of the `.svg` Glass shapes (I-VEC-LIVE), shared by every renderer on this device.
+    let vectorShapes = VectorBufferCache()
     let linearClamp: MTLSamplerState
     let nearestClamp: MTLSamplerState
     let linearRepeat: MTLSamplerState

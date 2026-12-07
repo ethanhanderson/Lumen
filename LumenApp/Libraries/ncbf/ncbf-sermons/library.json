@@ -3,7 +3,9 @@
   "categories" : [
     "categories/covers/category.json",
     "categories/thumbnails-sorting-2014/category.json",
-    "categories/thumbnails-sorting-2023/category.json"
+    "categories/thumbnails-sorting-2023/category.json",
+    "categories/series-conflict-resolution/category.json",
+    "categories/series-biblical-questions/category.json"
   ],
   "id" : "ncbf-sermons",
   "name" : "Sermon Series",

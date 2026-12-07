@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The sidebar: folders of design files (a folder opens and closes; its files are the libraries), the scenes on disk, and the library problems.
 ///
-/// Launch (I-APP-RUN-3, CAVEATS C32): the column is in the first layout, but empty. The `List` builds after the first picture
+/// Launch (I-APP-RUN-3): the column is in the first layout, but empty. The `List` builds after the first picture
 /// (`AppModel.chromeReady`), because a sidebar `List` in the first layout cost about 90 ms of launch time.
 /// The selected row is derived from the shown page (`AppModel.sidebarSelection`): there is no second selection to keep true.
 /// It reads plain values (`AppModel.designIndex`, `sidebarFiles`), not `libraries`, so a stored edit does not run its body.

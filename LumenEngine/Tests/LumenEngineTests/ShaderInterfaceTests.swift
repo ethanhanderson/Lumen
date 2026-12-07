@@ -40,7 +40,12 @@ struct ShaderInterfaceTests {
         return try context.library.functionNames.filter { $0.hasPrefix("fragment_") }.sorted().map { entry in
             let descriptor = MTLRenderPipelineDescriptor()
             descriptor.vertexFunction = vertex
-            descriptor.fragmentFunction = context.library.makeFunction(name: entry)
+            // A function that declares a function constant (Glass: `kGlassVectorShape`, I-VEC-LIVE) builds only when specialized;
+            // the value is ignored by every other entry. This is the sampled-field variant, as `PipelineCache` builds it.
+            let constants = MTLFunctionConstantValues()
+            var vectorShape = false
+            constants.setConstantValue(&vectorShape, type: .bool, index: 0)
+            descriptor.fragmentFunction = try context.library.makeFunction(name: entry, constantValues: constants)
             descriptor.colorAttachments[0].pixelFormat = context.rttPixelFormat
             var reflection: MTLRenderPipelineReflection?
             _ = try context.device.makeRenderPipelineState(

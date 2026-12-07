@@ -3,7 +3,7 @@
 // Usage: node render-scene.mjs --scene scene.json --width 1920 --height 1080 --time 0 --frames 6 [--tone aces] --out out.png
 //   --frames N  extra settle frames. The web runs compute (frost blur) before render passes, so stacked
 //               frosted glass needs 2+ frames, or it renders black or dark. Use 6.
-//   --tone      needs the presetRenderer toneMapping patch in the LumenEngine CLAUDE.md command.
+//   --tone      needs the presetRenderer toneMapping patch (reference.sh applies it).
 //   File paths in the scene (photos, .bin shapes) are served from a local route and rewritten to URLs.
 //   Compare with: lumenexport still --scene scene.json --color displayP3 --format png8 (numbers equal the web canvas).
 

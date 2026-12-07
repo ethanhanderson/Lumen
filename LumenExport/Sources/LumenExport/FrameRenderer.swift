@@ -9,7 +9,6 @@ import LumenEngine
 /// touched here; everything that leaves the actor is a `Sendable` value (a `CGImage` or a finished frame token).
 actor FrameRenderer {
     nonisolated let device: MTLDevice
-    private let queue: MTLCommandQueue
     private let renderer: ShaderRenderer
     private let transform: OutputTransform
     private let width: Int
@@ -29,12 +28,10 @@ actor FrameRenderer {
     /// - Throws: `ExportError.scene` if the scene does not load or an edit names an unknown node; `render` otherwise.
     init(scene: LoadedScene, width: Int, height: Int, supersample: Int = 1, ringSize: Int = 3, edits: [SceneEdit] = [],
          appliesSceneToneMap: Bool = true, audio: AudioAnalysis? = nil) async throws {
-        guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
+        guard let device = MTLCreateSystemDefaultDevice() else {
             throw ExportError.render("no Metal device")
         }
         self.device = device
-        self.queue = queue
-        queue.label = "LumenExport.output"
         self.width = width
         self.height = height
         self.supersample = max(1, supersample)
@@ -70,13 +67,16 @@ actor FrameRenderer {
         }
     }
 
-    /// Render the scene at `time` into the next work texture. The engine commits and waits, so the texture is final.
-    private func renderFrame(at time: Double) throws -> MTLTexture {
+    /// Encode the scene at `time` into `commandBuffer`, ending with the next work texture written. Nothing is committed
+    /// or waited for here: the frame and its output transform share one buffer on the engine queue, so the queue orders
+    /// the work textures and the engine's own textures between frames.
+    /// - Throws: `ExportError.scene` if photos or fields are missing (I7). This is checked before the buffer is committed.
+    private func encodeFrame(at time: Double, in commandBuffer: MTLCommandBuffer) throws -> MTLTexture {
         let target = work[cursor]
         cursor = (cursor + 1) % work.count
         do {
             renderer.setTime(time)
-            try renderer.render(to: .texture(target))
+            try renderer.encode(to: target, in: commandBuffer)
         } catch {
             throw ExportError.render("frame at \(time) s: \(error)")
         }
@@ -88,16 +88,16 @@ actor FrameRenderer {
         return target
     }
 
-    /// One still frame, encoded by `encoding` and laid out as `layout` asks. Waits for the GPU.
+    /// One still frame, encoded by `encoding` and laid out as `layout` asks. Commits one command buffer and waits for it.
     /// - Ensures: the image is the output size, in the pixel layout and color space of `layout` (I4).
     func stillImage(at time: Double, encoding: OutputEncoding, layout: StillLayout) throws -> CGImage {
-        let source = try renderFrame(at: time)
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: layout.pixelFormat, width: width, height: height, mipmapped: false)
         descriptor.usage = [.shaderWrite, .shaderRead]
         descriptor.storageMode = .shared
-        guard let destination = device.makeTexture(descriptor: descriptor), let commandBuffer = queue.makeCommandBuffer() else {
+        guard let destination = device.makeTexture(descriptor: descriptor), let commandBuffer = renderer.commandQueue.makeCommandBuffer() else {
             throw ExportError.render("cannot allocate the output texture")
         }
+        let source = try encodeFrame(at: time, in: commandBuffer)
         do {
             try transform.encode(source: source, destination: destination, encoding: encoding, supersample: supersample,
                                  commandBuffer: commandBuffer)
@@ -126,12 +126,11 @@ actor FrameRenderer {
 
     private var textureCache: CVMetalTextureCache?
 
-    /// Render the scene at `time`, then write the color-managed frame into `buffer` on the GPU. Returns once the
-    /// output transform is committed, not when it has finished, so the next frame can render while this one finishes.
+    /// Encode the scene at `time` and the color-managed write into `buffer` in one command buffer. Returns once it is
+    /// committed, not when it has finished, so the CPU encodes the next frame while the GPU renders this one.
     /// The buffer's color tags are set here; the pixels are final when `wait()` returns.
     func submit(time: Double, frameIndex: Int, into buffer: CVReadOnlyPixelBuffer, format: MTLPixelFormat,
                 encoding: OutputEncoding) throws -> Submitted {
-        let source = try renderFrame(at: time)
         if textureCache == nil {
             CVMetalTextureCacheCreate(nil, nil, device, nil, &textureCache)
         }
@@ -145,11 +144,12 @@ actor FrameRenderer {
             guard status == kCVReturnSuccess, let cvTexture, let texture = CVMetalTextureGetTexture(cvTexture) else { return nil }
             return WrappedTexture(texture: texture, cvTexture: cvTexture)
         }
-        guard let wrapped, let commandBuffer = queue.makeCommandBuffer() else {
+        guard let wrapped, let commandBuffer = renderer.commandQueue.makeCommandBuffer() else {
             throw ExportError.encode("cannot wrap the pixel buffer as a Metal texture")
         }
         let target = wrapped.texture
         commandBuffer.label = "LumenExport.frame.\(frameIndex)"
+        let source = try encodeFrame(at: time, in: commandBuffer)
         do {
             try transform.encode(source: source, destination: target, encoding: encoding, supersample: supersample,
                                  frameIndex: frameIndex, commandBuffer: commandBuffer)

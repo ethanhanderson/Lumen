@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage: node render.mjs --shader Glass --time 1.0 --size 256 --out "$W/Glass-ref.png" [--props '{"blur":2}']
-// --out is required. Write it into a temp folder that the caller deletes (see LumenEngine CLAUDE.md).
+// --out is required. reference.sh runs it in a temporary folder that it deletes.
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'

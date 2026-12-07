@@ -36,6 +36,14 @@ enum BlurKit {
         return (weights.map { Float($0 / total) }, activeHalf)
     }
 
+    /// buildFixedBlurPassPlan: while 3σ fits in `halfKernel` unit-spaced taps, stride is 1. Past that, the same taps spread
+    /// out (stride = 3σ / halfKernel) and the weights describe the Gaussian at tap spacing (σ / stride).
+    static func fixedPassPlan(halfKernel: Int = halfKernel, sigma: Double) -> (weights: [Float], activeHalf: Int, stride: Double) {
+        let stride = max(1, sigma * 3 / Double(halfKernel))
+        let plan = truncatedWeights(halfKernel: halfKernel, sigma: sigma / stride)
+        return (plan.weights, plan.activeHalf, stride)
+    }
+
     /// aspectAwareComputeRes: the long edge is max(1024, 640); the other edge follows the aspect.
     static func aspectAwareComputeRes(width: Int, height: Int) -> (width: Int, height: Int) {
         let longEdge = Double(max(defaultComputeWidth, defaultComputeHeight))

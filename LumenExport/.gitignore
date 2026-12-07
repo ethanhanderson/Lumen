@@ -1,6 +1,0 @@
-.build/
-.swiftpm/
-*.xcodeproj
-.DS_Store
-xcuserdata/
-Exports/

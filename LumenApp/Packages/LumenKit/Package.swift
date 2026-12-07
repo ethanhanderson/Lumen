@@ -24,7 +24,7 @@ let package = Package(
     targets: [
         // The scene model: document, timeline, manifests, component catalog, validation. Foundation only
         // (I-APP-STR-1). The app and the tools compile this one copy.
-        .target(name: "LumenComponents", exclude: ["LumenComponents.docc"], swiftSettings: [.swiftLanguageMode(.v5)]),
+        .target(name: "LumenComponents", swiftSettings: [.swiftLanguageMode(.v5)]),
         // Typed scene edits: operations, digest, outline. Pure functions on the model.
         .target(
             name: "LumenEdit",

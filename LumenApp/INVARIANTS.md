@@ -1,5 +1,7 @@
 # INVARIANTS
 
+IDs are not reused: a rule that goes is deleted, and its ID stays retired.
+
 ## Scene files
 
 ## I-APP-SCN-1 — Every scene file is schema version 1 and validates against `Schemas/scene.v1.schema.json`
@@ -27,12 +29,6 @@ The import marks these scenes `generated` (`GeneratedScenes.generators(inLibrary
 Participants: `scenelib`, `Libraries/`, `../LumenEngine/Tests/LumenEngineTests/Fixtures`, `GeneratedScenes`, `LocalSceneService`
 Enforced by: test (`generatedScenesAreUpToDate`, `libraryFilesRoundTrip`, `writesPythonFloats`, `objectKeysKeepTheirPlace`; `GeneratedSceneTests.theShippedFoldersMapTheScenesThatScenelibBuilds_I_APP_SCN_5`, `GeneratedSceneTests.anEditOfAnImportedGeneratedSceneReturnsTheWarning_I_APP_SCN_5`); `scenelib check`
 
-## I-APP-THUMB-1 — Removed 2026-12-03: the thumbnail scenes are deleted
-The user deleted the NCBF page `thumbnails` and the generator `SeriesThumbnails`, so no rule about the thumbnail slots remains. The number stays so that other records keep their references.
-
-## I-APP-PLAYLIST-1 — Removed 2026-12-03: the playlist covers are deleted
-The user deleted the NCBF page `playlists` and the generator `SeriesPlaylists`, so no rule about the playlist covers remains. The number stays so that other records keep their references.
-
 ## I-APP-SCN-6 — The scene format is closed
 Every node has an id that is unique in its scene, a `type` that is in the component catalog, and only props that the catalog has for that type or as common props. Every track target and `export.hide` id names a node. `SceneIssue.Code` lists the rules: `invalidSceneID`, `missingMetaKind`, `unknownType`, `unknownProp`, `wrongPropType`, `missingNodeID`, `invalidNodeID`, `duplicateNodeID`, `unresolvedTarget`, `duplicateTarget`, `unsortedKeys`, `nonFiniteNumber`, `unknownHideID`, `invalidAssetFolder`; `SceneEditor` adds `unknownNode`, `invalidIndex`, `invalidMove`. Checked on 2026-11-30 by a scan: all 192 library scenes (4788 nodes, 24 types) pass. The 21 prop names that the engine parameter list lacks (the common props such as `opacity`, `transform`, `mask`, `wipe`, and some Text and ImageTexture props) are in `EngineCatalog` (`commonProps`, `overrides`).
 Participants: `ComponentCatalog`, `SceneValidator`, `SceneEditor.apply`, `SceneDatabase` (`commit`, `create`, import), `EngineCatalog` (`lumen`), `components.v1.json`
@@ -51,12 +47,12 @@ Enforced by: tests (`SceneEditorTests.inverseRestoresDocument`, `SceneEditorTest
 ## I-APP-EDIT-3 — An edit applies whole, or not at all, and is one undo step
 One edit is one revision. Undo is a revert to a revision, stored as a new revision (`SceneDatabase.undo`, `revert`). The Edit menu of the app registers one step for each edit (`AppModel.applyStored`) and runs `LocalSceneService.run(.undo)` with the revision before it.
 Participants: `SceneEditor.apply`, `SceneDatabase.commit`, `undo`, `revert`, `AppModel+Store` (`StoreUndoStep`)
-Enforced by: tests (`SceneEditorTests.failingBatchIsAllOrNothing`, `SceneDatabaseTests.commitAddsRevisionAndBumpsDigest`, `StoreWriteTests.aCommitThatFailsValidationChangesNothingAndTheNextCommitHasTheNextRevision`); the Edit-menu step: prose only (CAVEATS C4, C41, C46)
+Enforced by: tests (`SceneEditorTests.failingBatchIsAllOrNothing`, `SceneDatabaseTests.commitAddsRevisionAndBumpsDigest`, `StoreWriteTests.aCommitThatFailsValidationChangesNothingAndTheNextCommitHasTheNextRevision`); the Edit-menu step: prose only (CAVEATS C4, C41)
 
 ## I-APP-EDIT-4 — The store commit comes before the canvas; the canvas never holds a change that the store does not
 One `EditGate` for each process orders commit, canvas and event for each scene. A page has its own turn (`LocalSceneService.pageGateKey`): the store change comes first, then `LiveCanvas.pageChanged`, then the event. A request that holds a scene turn takes the page turn inside it (scene turn, then page turn). The app's own edits, its moves of frames and its Edit menu undo use the same `SceneService` path as the agent tools.
 Participants: `LocalSceneService` (`inPageTurns`, `announcePage`), `EditGate`, `LiveCanvas`, `AppCanvas` (`apply`, `pageChanged`), `AppModel.applyStored(_:ref:label:revision:)`, `PageModel` (`apply`, `frameChanged`), `SceneHost`
-Enforced by: tests (`LocalSceneServiceTests.canvasGetsTheBaseDigest`, `LocalSceneServiceTests.persistedAndLiveWithCanvas`, `LocalSceneServiceTests.storeConflictConflicts`, `ControlReviewTests.concurrentEditsKeepOrder`, `ControlReviewTests.gateKeysByScene`, `PageCommandTests.arrangeOrder`, `PageCommandTests.rejectedDragChangesNothing`, `PageCommandTests.concurrentPageChangesKeepOrder`, `PageDecodingTests.moveAcrossPages`, `PageDecodingTests.moveInsideOnePage` (no hang)); the lock order is stated in `EditGate` and checked only by that no-hang test; the app side (`AppCanvas`, `applyStored`, `PageModel`, the UI commit): prose only (CAVEATS C4, C40, C46)
+Enforced by: tests (`LocalSceneServiceTests.canvasGetsTheBaseDigest`, `LocalSceneServiceTests.persistedAndLiveWithCanvas`, `LocalSceneServiceTests.storeConflictConflicts`, `ControlReviewTests.concurrentEditsKeepOrder`, `ControlReviewTests.gateKeysByScene`, `PageCommandTests.arrangeOrder`, `PageCommandTests.rejectedDragChangesNothing`, `PageCommandTests.concurrentPageChangesKeepOrder`, `PageDecodingTests.moveAcrossPages`, `PageDecodingTests.moveInsideOnePage` (no hang)); the lock order is stated in `EditGate` and checked only by that no-hang test; the app side (`AppCanvas`, `applyStored`, `PageModel`, the UI commit): prose only (CAVEATS C4, C40)
 
 ## I-APP-DB-1 — Only `LumenStore` imports SwiftData, and only `Sendable` snapshots leave `SceneDatabase`
 Participants: `SceneDatabase`, `LumenSchemaV4` (no record type is public), `StoreTypes.swift`
@@ -87,14 +83,11 @@ Enforced by: structure (both read `CommandTable.all`); tests (`CommandTableTests
 Participants: `LocalSceneService`, `EditReport`, `LiveCanvas`
 Enforced by: tests (`LocalSceneServiceTests.dryRunStoresNothing`, `persistedAndLiveWithCanvas`, `persistedWithoutCanvas`, `canvasOnAnotherScene`)
 
-## Pages and frames (CAVEATS C48)
+## Pages and frames
 
 ## I-APP-PAGE-1 — No frame covers another on a page
 Participants: `PageLayout` (`automatic(_:aspect:)`, `overlaps`), `SceneDatabase.page` and `pages(in:)`
 Enforced by: construction (`PageLayout.automatic` puts the frames in rows, and nothing else gives a frame a place); tests (`PageLayoutTests.automaticPlacesEveryFrameWithoutOverlap`, `PageLayoutTests.automaticIsInReadingOrder`, `StorePageTests.automaticPage`, `StorePageTests.mixedSizesPage`, `StorePageTests.shippedLibraries`)
-
-## I-APP-PAGE-2 — Removed 2026-12-03: places are not stored
-No frame has a stored place, so no rule about stored places remains (see I-APP-PAGE-1 and I-APP-UI-4). The number stays so that other records keep their references.
 
 ## I-APP-PAGE-3 — The cached picture of a frame has its on-screen pixel size at the fitted scale (capped at native), and the frame cache stays within its budget
 Participants: `FrameCachePolicy.plan`, `PageModel.cacheRequests`, `FrameCache` (`update`, `budget(for:)`), `FrameRenderPool`
@@ -103,7 +96,7 @@ Enforced by: tests for the plan (`FrameCachePolicyTests.focusedFrameGetsScreenSi
 ## I-APP-PAGE-4 — A STILL frame whose scene digest and texture size did not change is not rendered again; a page with no dynamic frame redraws only when something visible changed
 A STILL frame is a frame whose scene is not dynamic (`SceneMotion.isDynamic` is false). The cache renders it once and keeps the picture. A page with no dynamic frame renders nothing after its fill and does not redraw until a frame, the selection or the view changes. The pictures of dynamic frames come from the motion loop (I-APP-PAGE-5) and cover the cached picture only while the motion runs.
 Participants: `FrameCachePolicy` (`stale`, `evictable`), `FrameCache`, `PageModel.frameChanged`, `PageCanvasView`, `CanvasCompositor` (engine)
-Enforced by: tests for the pure part (`FrameCachePolicyTests.staleMissing`, `staleOtherDigest`, `staleSmaller`, `staleCurrentOrLarger`, `oversizedIsStaleAndEvictable`, `evictableOutsideThePlan`); the cache, the redraw rule and "one edit gives one frame render": prose only (CAVEATS C4, C48). `LUMEN_MOTION_LOG=1` prints each draw and each pool submit, so a page with no dynamic frame shows no line after its fill (CAVEATS C69).
+Enforced by: tests for the pure part (`FrameCachePolicyTests.staleMissing`, `staleOtherDigest`, `staleSmaller`, `staleCurrentOrLarger`, `oversizedIsStaleAndEvictable`, `evictableOutsideThePlan`); the cache, the redraw rule and "one edit gives one frame render": prose only (CAVEATS C4). `LUMEN_MOTION_LOG=1` prints each draw and each pool submit, so a page with no dynamic frame shows no line after its fill (CAVEATS C69).
 
 ## I-APP-PAGE-5 — Every frame of the shown page whose scene has a dynamic property plays its animation in the page view; under load all moving frames slow down together and none stops (user decision, 2026-12-03)
 A scene is dynamic (`SceneMotion.isDynamic`) when a timeline track changes its value, an `auto-animate` prop moves, a `Text` has a `clock`, or a component reads the clock through a prop that is on (`FilmGrain.animated`, `TextTexture`, `Bloom.pulse`, `FilmStock.weave`, `WaveWarp.speed`, `Warp.flow.speed`, `Watercolor`). `meta.kind` is not the rule. An `audio` track alone and `drivers` are not dynamic. The motion starts only after the first complete picture of the page is on screen, and it stops when a frame is focused, the page changes, the window is hidden, minimised or fully occluded, or Reduce Motion is on: the frames then show their still picture. All moving frames draw at ONE rate from `FrameMotionPolicy.rate` (30, 24, 20, 15, 12, 10, 8 or 6 frames per second, never 0).
@@ -127,7 +120,7 @@ Enforced by: code (no drag, nudge or arrange path exists: a press only selects, 
 
 ## I-APP-UI-2 — The sidebar selection and the page control are derived from the shown page; a control that writes the value it already shows does not show the page again
 Participants: `AppModel+Chrome` (`sidebarSelection`, `selectSidebar`, `choosePage`, `showDesignFilePage`), `PageControl`, `DesignSidebar`
-Enforced by: prose only (CAVEATS C4). It was a real defect: a frame selection cleared itself about a second after a click (found 2026-12-02 in a test copy).
+Enforced by: prose only (CAVEATS C4).
 
 ## I-APP-UI-5 — The sidebar shows folders of design files; a folder only groups, and it is never a page target
 A folder row opens or closes. It cannot be selected, and no page, frame or stored address names it. The design file rows inside it are the selectable rows. The folder that holds the selected design file opens when the selection moves into it.
@@ -136,7 +129,7 @@ Enforced by: code (only `DesignFileLink` rows have a `SidebarItem` tag, and `Sid
 
 ## I-APP-LOGO-1 — Every NCBF logo in a scene is live Fraunces text set as the Logo Package sets it (user rule, 2026-12-03)
 No scene shows the logo as an image. A logo Text ("New Covenant", "Bible Fellowship", "NCBF", "NC", "BF") uses Fraunces with opsz 144, SOFT 0, WONK 1, the spec weight and italic, and the spec tracking; `NCBFLogo.nodes` sets each lockup centred on its ink as `Tools/SceneLibrary/Fixtures/logo/Specifications.txt` says, and the pictures in that folder are the reference.
-Participants: `NCBFLogo` (`runs`, `nodes`, `issues`, `libraryIssues`, `renderCheck`, `replacements`), `scenelib` (`check`, `logo-check`, `logo-ops`, `logo-migrate`), `Libraries/`
+Participants: `NCBFLogo` (`runs`, `nodes`, `issues`, `libraryIssues`, `renderCheck`), `scenelib` (`check`, `logo-check`), `Libraries/`
 Enforced by: tests (`logoRunsAreTheSpecTable`, `logoIssuesFindWrongTextAndImages`, `everyLibraryLogoFollowsTheSpec`, `logoNodesPlaceTheInk`); `scenelib check` (face props of every library logo); `scenelib logo-check` (renders the five lockups and compares them with the reference pictures: ink box within 2 px and at most 0.4 % of the ink different away from the letter edges; about 1 minute; not in `verify.sh`). The places of the logos in each scene are checked only for the lockups, not per scene.
 
 ## Libraries
@@ -158,7 +151,7 @@ Enforced by: prose only (CAVEATS C4)
 
 ## I-APP-EXP-2 — An export can be cancelled
 Participants: `AppModel.cancelExport()`, `LumenEngineExport.ExportCancellation`
-Enforced by: test in LumenExport (`ExportTests.cancellingLeavesNoFile`); the app path is prose only (CAVEATS C8)
+Enforced by: test in LumenExport (`ExportTests.cancellingLeavesNoFile`); the app path is prose only (CAVEATS C4)
 
 ## I-APP-SUB-1 — Subtitle cues are in video time, and a video export writes them as an SRT sidecar cut to the video
 Participants: `SubtitleTrack` (`clipped(to:)`, `srt()`), `SubtitleModel.transcribe` (audio time − trim start), `AppExport.writeSubtitleSidecar`, `ExportCommand`
@@ -171,19 +164,19 @@ Participants: `FrameRenderPool`, `FrameCache`, `PageCanvasView`, `MetalCanvasVie
 Enforced by: prose only; 3 escape hatches exist, 2 in the baseline wait for reasons (CAVEATS C1)
 
 ## I-APP-RUN-3 — A launch opens the store and reads the libraries, the stored view and its page off the main thread, and the first frame is on screen within the launch budget
-`main()` starts `LaunchPipeline.begin()`, off the main thread, in parallel with the window. It opens the store (`SceneHost.open()`), reads all libraries from the store (`SceneHost.discover()`), reads the stored view (`PageModel.storedView()`) and the page snapshot (`SceneDatabase.page`), and starts the frame renders or the renderer of the focused scene. The mark `live frame` is the first frame picture on screen for a page view, and the first live frame for a focused view. Budget: 450 ms median from process start on a warm relaunch of a seeded store. The split view is in the first layout. The sidebar rows, the toolbar items and the dock are added after the first frame picture (`AppModel.chromeReady`). Measured on 2026-12-02 with `./scripts/launch-time.sh` (Release): medians 431.6, 443.9 and 347.2 ms against the budget of 450 ms. Other work loaded the machine in every run (CAVEATS C32, C49). Before the page canvas (2026-11-30, a test copy) the first live frame took 344 to 423 ms. The first launch with an empty store imports the seed first: about 1.1 to 2.2 s (mark `store seeded`), outside the budget (CAVEATS C38).
+`main()` starts `LaunchPipeline.begin()`, off the main thread, in parallel with the window. It opens the store (`SceneHost.open()`), reads all libraries from the store (`SceneHost.discover()`), reads the stored view (`PageModel.storedView()`) and the page snapshot (`SceneDatabase.page`), and starts the frame renders or the renderer of the focused scene. The mark `live frame` is the first frame picture on screen for a page view, and the first live frame for a focused view. Budget: 450 ms median from process start on a warm relaunch of a seeded store. The split view is in the first layout. The sidebar rows, the toolbar items and the dock are added after the first frame picture (`AppModel.chromeReady`). The first launch with an empty store imports the seed first, outside the budget (CAVEATS C38).
 Participants: `LaunchPipeline`, `FramePrewarm`, `PageModel.storedView()`, `SceneHost`, `LibraryStore`, `AppModel.start()` and `chromeReady`, `DesignSidebar`, `ContentView`, `LaunchProfile`
 Enforced by: verifier (`scripts/launch-time.sh`, run by hand: it opens the app window six times, so it is not in `verify.sh`; it uses its own `LUMEN_STORE`); code (`AppModel.start()` takes the launch read with `LibraryStore.applyLaunchRead()`; it waits for a read that is still running, it does not read; Reload Libraries uses `LibraryStore.reload() async`); `SceneDatabase.open` runs off the main thread: prose only (CAVEATS C43)
 
 ## I-APP-RUN-4 — One store owns every renderer that no canvas draws
-`SceneWarmup` holds each renderer from the start of its load until a canvas claims it, and each parked renderer. A load needs no view, and its result reaches the render thread without a hop through the main thread. The frame pool (`FrameRenderPool`) keeps no renderer between fills: `releaseRenderers()` drops them, because one kept renderer costs 280 to 440 MB. The motion loop (`FrameMotion`) keeps one renderer for each dynamic frame of the shown page, and only for them: `stop()` drops them all when the motion stops (I-APP-PAGE-5). No stored picture stands in for a scene or a frame (user decision, 2026-11-29, kept on 2026-12-02).
+`SceneWarmup` holds each renderer from the start of its load until a canvas claims it, and each parked renderer. A load needs no view, and its result reaches the render thread without a hop through the main thread. The frame pool (`FrameRenderPool`) keeps no renderer between fills: `releaseRenderers()` drops them, because one kept renderer costs 280 to 440 MB. The motion loop (`FrameMotion`) keeps one renderer for each dynamic frame of the shown page, and only for them: `stop()` drops them all when the motion stops (I-APP-PAGE-5). No stored picture stands in for a scene or a frame (user decision).
 Participants: `SceneWarmup`, `WarmupRequest`, `WarmRenderer`, `FrameRenderPool`, `FrameMotion`, `FrameCache`, `PageCanvasView`, `MetalCanvasView.Coordinator`, `LaunchPipeline`, `AppModel.focusFrame`, `AppModel.openLibrary`
-Enforced by: code (`MetalCanvasView` has no load queue and no renderer cache of its own; the pool calls `releaseRenderers()` when a fill ends; `PosterCache`, `PreviewStore` and the preview files were removed on 2026-12-02); no test, the app target has none (CAVEATS C4, C31, C48)
+Enforced by: code (`MetalCanvasView` has no load queue and no renderer cache of its own; the pool calls `releaseRenderers()` when a fill ends); no test, the app target has none (CAVEATS C4, C31)
 
 ## I-APP-RUN-5 — The canvas shows the clock's time for the frame it presents; audio drift is corrected on the clock, never by jumping the audio
 A video scene's render callback sets the renderer time to `PlaybackClock.time(atHost: update.targetPresentationTimestamp)` and draws with delta 0. Every 1 s the model compares the audio player with the clock and moves the clock anchor (`resync`) when they differ by more than 20 ms.
 Participants: `PlaybackClock`, `PlaybackModel`, `MetalCanvasView` (`Coordinator.draw`), `EngineAdapter`
-Enforced by: prose only. `PlaybackClock` has no test in the project (it needs `Synchronization`, so it cannot go into `LumenComponents`; the app has no test target, CAVEATS C4, C16). A one-off script checked its time, play, pause, seek, resync, and drop-count rules.
+Enforced by: prose only. `PlaybackClock` has no test in the project (it needs `Synchronization`, so it cannot go into `LumenComponents`; the app has no test target, CAVEATS C4).
 
 ## Structure
 

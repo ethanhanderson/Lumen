@@ -1,8 +1,6 @@
 .DS_Store
 xcuserdata/
+*.xcuserstate
 DerivedData/
 .build/
-.build-batch/
 .swiftpm/
-*.xcuserstate
-LumenExport/Exports/

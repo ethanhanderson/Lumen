@@ -6,7 +6,15 @@
 set -e
 budget=${1:-450}
 runs=${2:-5}
-derived=${LUMEN_LAUNCH_DERIVED:-/tmp/lumen-launch-time}
+# The folder name ends in .noindex, so Spotlight does not list this Release copy of the app. The trap removes the build
+# and its Launch Services record, so no extra Lumen.app stays on the Mac after the check.
+derived=${LUMEN_LAUNCH_DERIVED:-/tmp/lumen-launch-time.noindex}
+lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+cleanup() {
+    "$lsregister" -u "$derived/Build/Products/Release/Lumen.app" 2>/dev/null || true
+    rm -rf "$derived"
+}
+trap cleanup EXIT
 xcodebuild -project Lumen.xcodeproj -scheme Lumen -configuration Release -derivedDataPath "$derived" -quiet build
 app="$derived/Build/Products/Release/Lumen.app/Contents/MacOS/Lumen"
 # A store of its own, so the check never touches the user's store. The uncounted first launch seeds it (it imports the

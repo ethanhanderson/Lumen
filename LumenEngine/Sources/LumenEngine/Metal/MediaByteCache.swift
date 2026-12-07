@@ -34,7 +34,24 @@ final class MediaByteCache: @unchecked Sendable {
         }
     }
 
+    /// The outline and grid of an `.svg` Glass shape (I-VEC-LIVE), by SVG content hash. Device free: the buffers are
+    /// made per device from it (`MetalContext.vectorShapes`).
+    final class VectorGeometry: Sendable {
+        let contentHash: String
+        let outline: VectorOutline
+        let grid: OutlineGrid
+
+        init(contentHash: String, outline: VectorOutline, grid: OutlineGrid) {
+            self.contentHash = contentHash
+            self.outline = outline
+            self.grid = grid
+        }
+    }
+
     private let lock = NSLock()
+    private var vectors: [String: VectorGeometry] = [:]
+    private var vectorOrder: [String] = []
+    private var contentVectors: [String: VectorGeometry] = [:]
     private var images: [String: ImageBytes] = [:]
     private var imageOrder: [String] = []
     private var imageBytes = 0
@@ -71,6 +88,107 @@ final class MediaByteCache: @unchecked Sendable {
     func fieldKey(urlString: String) -> String? {
         guard let file = Self.file(urlString) else { return nil }
         return "sdf|\(file.path)|\(file.stamp)"
+    }
+
+    /// The key of an `.svg` shape: file path and stamp, so a file edit is a new key.
+    func vectorKey(urlString: String) -> String? {
+        guard let file = Self.file(urlString) else { return nil }
+        return "vec|\(file.path)|\(file.stamp)"
+    }
+
+    func preloadVector(urlString: String) {
+        _ = fetchVector(urlString: urlString, wait: true)
+    }
+
+    /// True when the decoded field of this key (`fieldKey`) is in memory (tests: an `.svg` Glass source decodes none).
+    func hasField(key: String) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return fields[key] != nil
+    }
+
+    /// True when the geometry of this key is in memory.
+    func hasVector(key: String) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return vectors[key] != nil
+    }
+
+    func isFailedVector(urlString: String) -> Bool {
+        guard let key = vectorKey(urlString: urlString) else { return true }
+        return isFailed(key)
+    }
+
+    /// The outline and grid of an `.svg` shape. Same wait and pending rules as `fetchField`.
+    /// - Ensures: two paths with the same SVG bytes share one geometry; nothing is written to disk (I-VEC-LIVE).
+    func fetchVector(urlString: String, wait: Bool) -> Fetch<VectorGeometry> {
+        guard let key = vectorKey(urlString: urlString) else { return .missing }
+        if let cached = cachedVector(key) { return .ready(cached) }
+        if isFailed(key) { return .missing }
+        let started = start(key)
+        let build: @Sendable () -> Void = {
+            self.storeVector(key, Self.resolve(urlString).flatMap { self.buildVector(at: $0) })
+        }
+        if started {
+            if wait {
+                build()
+            } else {
+                DispatchQueue.global(qos: .userInitiated).async(execute: build)
+                return .pending
+            }
+        } else if isFailed(key) {
+            return .missing
+        } else if let cached = cachedVector(key) {
+            return .ready(cached)
+        } else if wait {
+            waitFor(key)
+        } else {
+            return .pending
+        }
+        if let cached = cachedVector(key) { return .ready(cached) }
+        return isFailed(key) ? .missing : .pending
+    }
+
+    private func cachedVector(_ key: String) -> VectorGeometry? {
+        lock.lock()
+        let hit = vectors[key]
+        if hit != nil { touch(&vectorOrder, key) }
+        lock.unlock()
+        return hit
+    }
+
+    private func buildVector(at url: URL) -> VectorGeometry? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        let hash = MediaDiskCache.hash(data)
+        lock.lock()
+        let shared = contentVectors[hash]
+        lock.unlock()
+        if let shared { return shared }
+        guard let shape = try? SVGParser.parse(data: data),
+              let outline = try? VectorOutline.make(shape) else { return nil }
+        let geometry = VectorGeometry(contentHash: hash, outline: outline, grid: OutlineGrid.build(outline))
+        lock.lock()
+        if contentVectors.count >= 64 { contentVectors.removeAll() }
+        contentVectors[hash] = geometry
+        lock.unlock()
+        return geometry
+    }
+
+    private func storeVector(_ key: String, _ value: VectorGeometry?) {
+        lock.lock()
+        if let value {
+            vectors[key] = value
+            failed.remove(key)
+            touch(&vectorOrder, key)
+            while vectorOrder.count > 64, let oldest = vectorOrder.first, oldest != key {
+                vectorOrder.removeFirst()
+                vectors.removeValue(forKey: oldest)
+            }
+        } else {
+            failed.insert(key)
+        }
+        release(key)
+        lock.unlock()
     }
 
     /// True when the decode of this photo failed (a bad path or file), so callers stop waiting on it.
@@ -166,7 +284,7 @@ final class MediaByteCache: @unchecked Sendable {
     /// True when this caller must decode the key.
     private func start(_ key: String) -> Bool {
         lock.lock()
-        if owners.contains(key) || images[key] != nil || fields[key] != nil || failed.contains(key) {
+        if owners.contains(key) || images[key] != nil || fields[key] != nil || vectors[key] != nil || failed.contains(key) {
             lock.unlock()
             return false
         }
@@ -429,6 +547,8 @@ final class MediaByteCache: @unchecked Sendable {
     }
 
     private static func decodeField(at url: URL) -> FieldBytes? {
+        // An .svg Glass shape is not a field: it reaches Glass as an outline (`fetchVector`, I-VEC-LIVE).
+        // `decodeVectorField` stays for the banner mask `sdf` source (`MaskSpec`), the only field reader of an .svg left.
         if url.pathExtension.lowercased() == "svg" { return decodeVectorField(at: url) }
         let size = 512
         let count = size * size

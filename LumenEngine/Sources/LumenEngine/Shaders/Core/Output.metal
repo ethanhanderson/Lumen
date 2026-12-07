@@ -53,9 +53,9 @@ static float3 acesToneMap(float3 color) {
         float3(1.60475, -0.10208, -0.00327),
         float3(-0.53108, 1.10813, -0.07276),
         float3(-0.07367, -0.00605, 1.07602));
-    // No clamp on the input: the curve's matrices mix a slightly negative (out-of-gamut) channel into the
-    // others, as the library and the baked `fragment_ToneMapAces` do, so the two paths give the same look.
-    float3 v = acesInput * (color / 0.6);
+    // v5: negatives clamp first, as in the baked `fragment_ToneMapAces`. The numerator of the fit is positive for a
+    // large negative channel, so an unclamped one came out bright.
+    float3 v = acesInput * (max(color, float3(0.0)) / 0.6);
     float3 a = v * (v + 0.0245786) - 0.000090537;
     float3 b = v * (v + 0.4329510) * 0.983729 + 0.238081;
     return clamp(acesOutput * (a / b), float3(0.0), float3(1.0));

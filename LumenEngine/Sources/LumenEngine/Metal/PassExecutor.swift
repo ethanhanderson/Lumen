@@ -36,6 +36,9 @@ struct FragmentResources {
     var uniforms: Data
     var extended: [SIMD4<Float>] = []
     var textures: [(slot: BindSlot, texture: MTLTexture)] = []
+    /// The outline of a vector Glass (I-VEC-LIVE): `OutlineInfo` bytes at buffer 2, then the cells and
+    /// their segments at buffers 3 and 4 (`fragment_Glass` with `kGlassVectorShape`).
+    var vector: VectorShapeBuffers?
 }
 
 /// `BloomChainParams` in Shaders.metal (16 bytes).
@@ -79,7 +82,7 @@ private struct BlurKitParams {
     var scaleY: Float = 1
     var threshold: Float = 0
     var activeHalf: Int32 = 0
-    var pad0: Int32 = 0
+    var stride: Float = 1
     var pad1: Int32 = 0
     var pad2: Int32 = 0
 }
@@ -153,7 +156,12 @@ final class PassExecutor {
     private var previousStepByTarget: [String: IRStep] = [:]
     private var previousMedia: [String: ObjectIdentifier] = [:]
     /// Holds the textures of `previousMedia`, so a freed texture cannot give its identity to a new one (a scene edit replaces a raster under the same key).
-    private var previousMediaTextures: [any MTLTexture] = []
+    private var previousMediaTextures: [AnyObject] = []
+    /// The outline buffers of the vector Glass draws of this frame, by media key (`MediaJob.vector`). A step whose draw names
+    /// one is dirty when the buffers change, as for a media texture (`previousMedia`, `trackedKeys`).
+    private var vectorShapes: [String: VectorShapeBuffers] = [:]
+    /// How many vector shapes of the last frame had their real outline (not the placeholder). Tests read it.
+    private(set) var lastFrameVectorShapes = 0
     /// Keys whose texture holds last frame's result: retained render targets and finished compute targets.
     private var validKeys: Set<String> = []
     /// Whether the step that wrote each key was dirty in the last frame.
@@ -163,7 +171,14 @@ final class PassExecutor {
     private(set) var lastFrameExecutedSteps = 0
     private(set) var lastFrameSkippedSteps = 0
     /// CPU and GPU milliseconds of the last frame: media, encode, GPU (offscreen frames only; a live frame is not waited for).
-    private(set) var lastFrameMs: (media: Double, encode: Double, gpu: Double) = (0, 0, 0)
+    /// The GPU time of a frame from `encode` arrives when its buffer completes, so it can lag the media and encode times.
+    var lastFrameMs: (media: Double, encode: Double, gpu: Double) { completion.stats.withLock { $0 } }
+    /// What the completion handler of an encoded buffer writes, read from the render thread (I-REN-6: the handler runs on a Metal thread).
+    private final class Completion: Sendable {
+        let stats = Mutex<(media: Double, encode: Double, gpu: Double)>((0, 0, 0))
+        let error = Mutex<(any Error)?>(nil)
+    }
+    private let completion = Completion()
 
     /// A box of target pixels (x0, y0 inclusive; x1, y1 exclusive) outside which a texture is empty.
     struct PixelBox: Equatable {
@@ -213,6 +228,19 @@ final class PassExecutor {
         }
     }
 
+    /// What a step reads that can change between frames without its call changing: its inputs, and the outline buffers of a
+    /// vector Glass draw.
+    private func trackedKeys(_ step: IRStep) -> [String] {
+        guard case .draw(let call) = step, let key = call.vectorKey else { return step.reads }
+        return step.reads + [key]
+    }
+
+    /// The media object under `key` (a photo, a raster, a compute texture, or outline buffers), kept alive by the step cache so
+    /// that a freed object cannot give its identity to a new one.
+    private func heldMedia(_ key: String) -> AnyObject? {
+        (pool.mediaTexture(key: key) ?? pool.computeTexture(key: key)) as AnyObject? ?? vectorShapes[key]
+    }
+
     /// Texture keys a step writes (the halo field writes two).
     private func writtenKeys(_ step: IRStep) -> [String] {
         if case .haloField(let call) = step { return [call.coreKey, call.glowKey] }
@@ -250,12 +278,12 @@ final class PassExecutor {
             }
         }
         var media: [String: ObjectIdentifier] = [:]
-        var mediaTextures: [any MTLTexture] = []
+        var mediaTextures: [AnyObject] = []
         for step in steps {
-            for key in step.reads where producer[key] == nil {
-                if let texture = pool.mediaTexture(key: key) ?? pool.computeTexture(key: key) {
-                    media[key] = ObjectIdentifier(texture)
-                    mediaTextures.append(texture)
+            for key in trackedKeys(step) where producer[key] == nil {
+                if let held = heldMedia(key) {
+                    media[key] = ObjectIdentifier(held)
+                    mediaTextures.append(held)
                 }
             }
         }
@@ -270,7 +298,7 @@ final class PassExecutor {
                 continue
             }
             var changed = false
-            for read in step.reads {
+            for read in trackedKeys(step) {
                 if let source = producer[read] {
                     if dirty[source] { changed = true; break }
                 } else if media[read] != previousMedia[read] {
@@ -320,7 +348,6 @@ final class PassExecutor {
                 switch step {
                 case .draw(let call): label = "draw \(call.entry) \(call.nodeID)"
                 case .blend(let call): label = "blend \(call.label)"
-                case .blur(let call): label = "blur \(call.label)"
                 case .bloom(let call): label = "bloom \(call.label)"
                 case .bloomChain(let call): label = "bloomChain \(call.label)"
                 case .inkField(let call): label = "inkField \(call.label)"
@@ -393,12 +420,109 @@ final class PassExecutor {
 
     private static let mipInputEntries: Set<String> = ["fragment_LensDistortion", "fragment_DropShadowH", "fragment_DropShadow", "fragment_Defocus", "fragment_Smudge", "fragment_Distress", "fragment_FocusPeak", "fragment_Bleed", "fragment_Blur", "fragment_SmudgeStroke"]
 
+    /// Keys that only mip consumers read: their render target carries the chain itself, so `mippedCopy` needs no
+    /// copy. A key that any other step reads keeps a plain texture, so no other pass samples a chain.
+    private func mipSourceKeys(_ steps: [IRStep]) -> Set<String> {
+        var mipReads: [String: Int] = [:]
+        var allReads: [String: Int] = [:]
+        for step in steps {
+            for key in step.reads { allReads[key, default: 0] += 1 }
+            switch step {
+            case .draw(let call):
+                if Self.mipInputEntries.contains(call.entry), let key = call.reads.first { mipReads[key, default: 0] += 1 }
+                if call.entry == "fragment_Halation", call.reads.count > 1, call.extended.first.map({ $0.x > 0 }) == true {
+                    mipReads[call.reads[1], default: 0] += 1
+                }
+            case .bloom(let call):
+                if call.mode == .truncatedGaussian, pixelScale >= 1.5 { mipReads[call.sourceKey, default: 0] += 1 }
+            default:
+                break
+            }
+        }
+        return Set(mipReads.filter { $0.value == allReads[$0.key] }.keys)
+    }
+
+    /// A key that gains or loses its chain gets another texture, so a reused (skipped) producer would leave the
+    /// reader a stale one: run every step this frame.
+    private func applyMipKeys(_ steps: [IRStep]) {
+        let keys = mipSourceKeys(steps)
+        if keys != pool.mipKeys { invalidateStepCache() }
+        pool.mipKeys = keys
+    }
+
+    /// Throws the GPU error that an earlier `encode` frame reported when its buffer completed, once.
+    private func throwPendingGPUError() throws {
+        let pending = completion.error.withLock { value -> (any Error)? in
+            defer { value = nil }
+            return value
+        }
+        if let pending { throw LumenEngineError.commandBuffer(pending.localizedDescription) }
+    }
+
+    /// A frame into the drawable (queued, not waited for) or into a texture (committed and waited for).
     func render(
         ir: CompositionIR,
         time: Float,
         target: MTLTexture,
         present: MTLDrawable? = nil
     ) throws -> [String] {
+        try throwPendingGPUError()
+        guard let commandBuffer = context.commandQueue.makeCommandBuffer() else {
+            throw LumenEngineError.commandBuffer("The queue did not make a command buffer.")
+        }
+        let (mediaMs, encodeStart) = try encodeFrame(ir: ir, time: time, target: target, commandBuffer: commandBuffer, present: present)
+        if let present {
+            // Live frames are pipelined: the CPU does not wait for the GPU. Up to `maxFramesInFlight`
+            // frames are queued, so the next frame's timeline, composition and encoding overlap this
+            // frame's GPU work. The queue keeps resource order (tracked hazards).
+            commandBuffer.present(present)
+            framesInFlight.wait()
+            commandBuffer.addCompletedHandler { [framesInFlight] _ in framesInFlight.signal() }
+            commandBuffer.commit()
+            return mediaWarnings
+        }
+        let encodeMs = Date().timeIntervalSince(encodeStart) * 1000
+        commandBuffer.commit()
+        commandBuffer.waitUntilCompleted()
+        if let error = commandBuffer.error {
+            throw LumenEngineError.commandBuffer(error.localizedDescription)
+        }
+        completion.stats.withLock { $0 = (mediaMs, encodeMs, (commandBuffer.gpuEndTime - commandBuffer.gpuStartTime) * 1000) }
+        return mediaWarnings
+    }
+
+    /// A frame into `target`, encoded into the caller's buffer. The caller commits it and decides whether to wait.
+    /// - Ensures: media is resolved before encoding; the GPU time and a GPU error of the buffer are recorded when it
+    ///   completes (`lastFrameMs`, and the next `render` or `encode` call throws the error).
+    func encode(ir: CompositionIR, time: Float, target: MTLTexture, commandBuffer: MTLCommandBuffer) throws -> [String] {
+        try throwPendingGPUError()
+        let (mediaMs, encodeStart) = try encodeFrame(ir: ir, time: time, target: target, commandBuffer: commandBuffer, present: nil,
+                                                     drainsEngineQueue: commandBuffer.commandQueue !== context.commandQueue)
+        let encodeMs = Date().timeIntervalSince(encodeStart) * 1000
+        let completion = completion
+        completion.stats.withLock { $0 = (mediaMs, encodeMs, $0.gpu) }
+        commandBuffer.addCompletedHandler { finished in
+            if let error = finished.error {
+                completion.error.withLock { if $0 == nil { $0 = error } }
+            } else {
+                completion.stats.withLock { $0.gpu = (finished.gpuEndTime - finished.gpuStartTime) * 1000 }
+            }
+        }
+        return mediaWarnings
+    }
+
+    /// Media, plan and every step of the frame, encoded into `commandBuffer`. Does not commit.
+    /// - `drainsEngineQueue`: the buffer is on a queue other than the engine queue. Photo uploads are committed on the
+    ///   engine queue without a wait (`MediaUploads.uploadMipped`) because that queue orders them before the frame, so
+    ///   here the engine queue is drained once the media is prepared.
+    private func encodeFrame(
+        ir: CompositionIR,
+        time: Float,
+        target: MTLTexture,
+        commandBuffer: MTLCommandBuffer,
+        present: MTLDrawable?,
+        drainsEngineQueue: Bool = false
+    ) throws -> (mediaMs: Double, encodeStart: Date) {
         guard target.width > 0, target.height > 0 else {
             throw LumenEngineError.invalidSize(target.width, target.height)
         }
@@ -406,21 +530,30 @@ final class PassExecutor {
         canvasLongEdge = max(target.width, target.height)
         pixelScale = designHeight > 0 ? Float(target.height) / designHeight : 1
         pool.beginFrame(width: target.width, height: target.height)
+        applyMipKeys(ir.steps)
         let mediaStart = Date()
         try prepareMedia(ir.media, width: target.width, height: target.height)
         let mediaMs = Date().timeIntervalSince(mediaStart) * 1000
         if PassExecutor.profileMode != nil {
             FileHandle.standardError.write(Data(String(format: "%7.1f ms  prepareMedia (CPU)\n", Date().timeIntervalSince(mediaStart) * 1000).utf8))
         }
+        if drainsEngineQueue, let drain = context.commandQueue.makeCommandBuffer() {
+            drain.commit()
+            drain.waitUntilCompleted()
+        }
         let plan = planFrame(ir.steps, target: target)
         if PassExecutor.profileMode != nil, present == nil {
             try profile(ir: ir, run: plan.run, time: time, target: target)
         }
-        guard let commandBuffer = context.commandQueue.makeCommandBuffer() else {
-            throw LumenEngineError.commandBuffer("The queue did not make a command buffer.")
-        }
-        commandBuffer.label = "LumenEngine.frame"
+        if commandBuffer.label == nil { commandBuffer.label = "LumenEngine.frame" }
         let encodeStart = Date()
+        try encodeSteps(ir: ir, plan: plan, time: time, target: target, commandBuffer: commandBuffer, encodeStart: encodeStart)
+        return (mediaMs, encodeStart)
+    }
+
+    /// The steps of `plan` that run, in order, with each render target released after its last use.
+    private func encodeSteps(ir: CompositionIR, plan: (run: [Bool], retain: Set<String>, boxes: [PixelBox?]), time: Float, target: MTLTexture,
+                             commandBuffer: MTLCommandBuffer, encodeStart: Date) throws {
         lastFrameExecutedSteps = plan.run.filter { $0 }.count
         lastFrameSkippedSteps = ir.steps.count - lastFrameExecutedSteps
         // Each render target lives from its first step to its last: release it then, so the next target
@@ -445,24 +578,6 @@ final class PassExecutor {
         if PassExecutor.profileMode != nil {
             FileHandle.standardError.write(Data(String(format: "%7.2f ms  encode (CPU, %d steps)\n", Date().timeIntervalSince(encodeStart) * 1000, ir.steps.count).utf8))
         }
-        if let present {
-            // Live frames are pipelined: the CPU does not wait for the GPU. Up to `maxFramesInFlight`
-            // frames are queued, so the next frame's timeline, composition and encoding overlap this
-            // frame's GPU work. The queue keeps resource order (tracked hazards).
-            commandBuffer.present(present)
-            framesInFlight.wait()
-            commandBuffer.addCompletedHandler { [framesInFlight] _ in framesInFlight.signal() }
-            commandBuffer.commit()
-            return mediaWarnings
-        }
-        let encodeMs = Date().timeIntervalSince(encodeStart) * 1000
-        commandBuffer.commit()
-        commandBuffer.waitUntilCompleted()
-        if let error = commandBuffer.error {
-            throw LumenEngineError.commandBuffer(error.localizedDescription)
-        }
-        lastFrameMs = (mediaMs, encodeMs, (commandBuffer.gpuEndTime - commandBuffer.gpuStartTime) * 1000)
-        return mediaWarnings
     }
 
     /// Development aid (`SHADER_PROFILE=1`): runs the frame once to warm up, then once with one
@@ -479,7 +594,6 @@ final class PassExecutor {
                 switch step {
                 case .draw(let call): name = "draw \(call.entry) \(call.nodeID)"
                 case .blend(let call): name = "blend \(call.label)"
-                case .blur(let call): name = "blur \(call.label)"
                 case .bloom(let call): name = "bloom \(call.label)"
                 case .bloomChain(let call): name = "bloomChain \(call.label)"
                 case .inkField(let call): name = "inkField \(call.label)"
@@ -574,8 +688,6 @@ final class PassExecutor {
                 bindFragmentResources(resources, encoder: encoder)
                 encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
             }
-        case .blur(let call):
-            try encodeBlur(call, commandBuffer: commandBuffer)
         case .bloom(let call):
             try encodeBloom(call, commandBuffer: commandBuffer)
         case .bloomChain(let call):
@@ -586,6 +698,9 @@ final class PassExecutor {
             try encodeHaloField(call, commandBuffer: commandBuffer)
         }
     }
+
+    /// First fragment buffer slot of a vector Glass outline (after `BindSlot.uniforms` 0 and `.extendedUniforms` 1).
+    static let outlineBufferBase = 2
 
     /// The one bind path for every fullscreen draw (see `BindSlot`).
     func bindFragmentResources(_ resources: FragmentResources, encoder: MTLRenderCommandEncoder) {
@@ -602,6 +717,12 @@ final class PassExecutor {
         }
         for entry in resources.textures {
             encoder.setFragmentTexture(entry.texture, index: entry.slot.index)
+        }
+        if let shape = resources.vector {
+            var info = shape.info
+            encoder.setFragmentBytes(&info, length: MemoryLayout<OutlineInfo>.stride, index: Self.outlineBufferBase)
+            encoder.setFragmentBuffer(shape.cells, offset: 0, index: Self.outlineBufferBase + 1)
+            encoder.setFragmentBuffer(shape.cellSegments, offset: 0, index: Self.outlineBufferBase + 2)
         }
         encoder.setFragmentSamplerState(context.linearClamp, index: BindSlot.linearClamp.index)
     }
@@ -625,6 +746,13 @@ final class PassExecutor {
         let x0 = min(max(box.x0, 0), target.width - 1), y0 = min(max(box.y0, 0), target.height - 1)
         let x1 = min(max(box.x1, x0 + 1), target.width), y1 = min(max(box.y1, y0 + 1), target.height)
         encoder.setScissorRect(MTLScissorRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0))
+    }
+
+    /// The outline buffers of a vector Glass draw: what `prepareVector` stored for this frame (the shape, or the placeholder).
+    /// nil for a draw without an outline.
+    private func outlineBuffers(for call: DrawCall) throws -> VectorShapeBuffers? {
+        guard let key = call.vectorKey else { return nil }
+        return try vectorShapes[key] ?? context.vectorShapes.placeholder(device: context.device)
     }
 
     private func encodeDraw(_ call: DrawCall, time: Float, destination: MTLTexture, commandBuffer: MTLCommandBuffer, box: PixelBox? = nil) throws {
@@ -681,13 +809,15 @@ final class PassExecutor {
         guard let encoder = renderEncoder(target: target, commandBuffer: commandBuffer, clear: true) else {
             throw LumenEngineError.commandBuffer("Draw encoder was not created.")
         }
-        let pipeline = try pipelines.pipeline(entry: call.entry, format: target.pixelFormat, blend: false)
+        let pipeline = try pipelines.pipeline(entry: call.entry, format: target.pixelFormat, blend: false, vectorShape: call.vectorKey != nil)
         encoder.setRenderPipelineState(pipeline)
         limit(encoder, to: box, target: target)
+        let vector = try outlineBuffers(for: call)
         let resources = FragmentResources(
             uniforms: block.pack(time: time, viewport: viewport, pixelScale: pixelScale),
             extended: call.extended,
-            textures: textures
+            textures: textures,
+            vector: vector
         )
         bindFragmentResources(resources, encoder: encoder)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
@@ -786,18 +916,20 @@ final class PassExecutor {
             extract.computeWidth = Float(res.width)
             extract.computeHeight = Float(res.height)
             extract.threshold = call.threshold
-            try dispatchKit("kernelBloomExtractSoftKnee", textures: [source, bright], weights: nil, params: extract, commandBuffer: commandBuffer)
-            var blur = BlurKitParams()
-            blur.inputWidth = Float(res.width)
-            blur.inputHeight = Float(res.height)
-            blur.computeWidth = Float(res.width)
-            blur.computeHeight = Float(res.height)
-            blur.radius = call.radius
-            blur.jitter = BlurKit.bloomJitter
-            blur.scaleY = 1
-            let weights = BlurKit.fixedWeights()
-            try dispatchKit("kernelVariableBlurH", textures: [bright, intermediate], weights: weights, params: blur, commandBuffer: commandBuffer)
-            try dispatchKit("kernelVariableBlurV", textures: [intermediate, output], weights: weights, params: blur, commandBuffer: commandBuffer)
+            try withComputeEncoder(commandBuffer, "Bloom") { encoder in
+                try dispatchKit("kernelBloomExtractSoftKnee", textures: [source, bright], weights: nil, params: extract, encoder: encoder)
+                var blur = BlurKitParams()
+                blur.inputWidth = Float(res.width)
+                blur.inputHeight = Float(res.height)
+                blur.computeWidth = Float(res.width)
+                blur.computeHeight = Float(res.height)
+                blur.radius = call.radius
+                blur.jitter = BlurKit.bloomJitter
+                blur.scaleY = 1
+                let weights = BlurKit.fixedWeights()
+                try dispatchKit("kernelVariableBlurH", textures: [bright, intermediate], weights: weights, params: blur, encoder: encoder)
+                try dispatchKit("kernelVariableBlurV", textures: [intermediate, output], weights: weights, params: blur, encoder: encoder)
+            }
         case .truncatedGaussian:
             // createGaussianBlurCompute defaults: fixed 1024x640, H taps in input pixels,
             // V taps in compute pixels with sigma / scaleY.
@@ -805,34 +937,38 @@ final class PassExecutor {
             let height = BlurKit.defaultComputeHeight
             let intermediate = try pool.computeTarget(key: call.targetKey + ":h", width: width, height: height)
             let output = try pool.computeTarget(key: call.targetKey, width: width, height: height)
-            // Sigma is in input pixels and the kernel holds at most 24 taps, so a larger render reads a mip level
-            // of the source (a box prefilter) and scales the radius to that level. At pixelScale < 2 it reads
+            // Sigma is in input pixels. The plan keeps 24 taps and spreads them with a stride when 3 sigma is wider (v5), so
+            // a larger render reads a mip level of the source (a box prefilter) and scales the radius to that level. At pixelScale < 2 it reads
             // level 0 with the radius scaled; at 1 nothing changes.
             var kitSource = source
             var levelScale = 1.0
             if pixelScale >= 1.5 {
-                // Round the level up, so the radius scale (ps / 2^level) stays at or below 1 and the 24-tap
-                // kernel covers as much of the canvas as it does at the canvas size.
+                // Round the level up, so the radius scale (ps / 2^level) stays at or below 1, so the sigma
+                // (and the stride) at the mip level are never larger than at the canvas size.
                 let level = min(Int(log2(Double(pixelScale)).rounded(.up)), 4)
                 let mip = try pool.mippedCopy(of: source, key: call.targetKey + ":mip", commandBuffer: commandBuffer)
-                kitSource = try pool.mipLevelCopy(of: mip, level: level, key: call.targetKey + ":src", commandBuffer: commandBuffer)
+                kitSource = try pool.mipLevelView(of: mip, level: level)
                 levelScale = Double(1 << level)
             }
             let kitWidth = kitSource.width
             let kitHeight = kitSource.height
             let radius = Double(call.radius) * Double(pixelScale) / levelScale
             let sigmas = BlurKit.truncatedSigmas(radius: radius, inputHeight: kitHeight, computeHeight: height)
-            let h = BlurKit.truncatedWeights(sigma: sigmas.h)
-            let v = BlurKit.truncatedWeights(sigma: sigmas.v)
+            let h = BlurKit.fixedPassPlan(sigma: sigmas.h)
+            let v = BlurKit.fixedPassPlan(sigma: sigmas.v)
             var params = BlurKitParams()
             params.inputWidth = Float(kitWidth)
             params.inputHeight = Float(kitHeight)
             params.computeWidth = Float(width)
             params.computeHeight = Float(height)
             params.activeHalf = Int32(h.activeHalf)
-            try dispatchKit("kernelGaussianFixedH", textures: [kitSource, intermediate], weights: h.weights, params: params, commandBuffer: commandBuffer)
-            params.activeHalf = Int32(v.activeHalf)
-            try dispatchKit("kernelGaussianFixedV", textures: [intermediate, output], weights: v.weights, params: params, commandBuffer: commandBuffer)
+            params.stride = Float(h.stride)
+            try withComputeEncoder(commandBuffer, "Blur kit") { encoder in
+                try dispatchKit("kernelGaussianFixedH", textures: [kitSource, intermediate], weights: h.weights, params: params, encoder: encoder)
+                params.activeHalf = Int32(v.activeHalf)
+                params.stride = Float(v.stride)
+                try dispatchKit("kernelGaussianFixedV", textures: [intermediate, output], weights: v.weights, params: params, encoder: encoder)
+            }
         }
     }
 
@@ -861,38 +997,40 @@ final class PassExecutor {
             karis: call.karis ? 1 : 0
         )
 
-        var input = source
-        var step = 0
-        while Float(input.width) > Float(sizes[0].0) * 2.5 {
-            let pre = try pool.computeTarget(
-                key: call.targetKey + ":pre\(step)",
-                width: max(1, (input.width + 1) / 2),
-                height: max(1, (input.height + 1) / 2)
-            )
-            try dispatchBloom("kernelBloomDownsample", textures: [input, pre], params: &params, commandBuffer: commandBuffer)
-            input = pre
-            step += 1
-        }
+        try withComputeEncoder(commandBuffer, "Bloom chain") { encoder in
+            var input = source
+            var step = 0
+            while Float(input.width) > Float(sizes[0].0) * 2.5 {
+                let pre = try pool.computeTarget(
+                    key: call.targetKey + ":pre\(step)",
+                    width: max(1, (input.width + 1) / 2),
+                    height: max(1, (input.height + 1) / 2)
+                )
+                try dispatchBloom("kernelBloomDownsample", textures: [input, pre], params: &params, encoder: encoder)
+                input = pre
+                step += 1
+            }
 
-        var down: [MTLTexture] = []
-        for (index, size) in sizes.enumerated() {
-            let level = try pool.computeTarget(key: call.targetKey + ":d\(index)", width: size.0, height: size.1)
-            let kernel = index == 0 ? "kernelBloomPrefilter" : "kernelBloomDownsample"
-            try dispatchBloom(kernel, textures: [index == 0 ? input : down[index - 1], level], params: &params, commandBuffer: commandBuffer)
-            down.append(level)
-        }
+            var down: [MTLTexture] = []
+            for (index, size) in sizes.enumerated() {
+                let level = try pool.computeTarget(key: call.targetKey + ":d\(index)", width: size.0, height: size.1)
+                let kernel = index == 0 ? "kernelBloomPrefilter" : "kernelBloomDownsample"
+                try dispatchBloom(kernel, textures: [index == 0 ? input : down[index - 1], level], params: &params, encoder: encoder)
+                down.append(level)
+            }
 
-        // Up: u[last] = d[last]; u[i] = mix(d[i], tent(u[i + 1]), scatter). u[0] is the target key.
-        var coarse = down[down.count - 1]
-        for index in stride(from: down.count - 2, through: 0, by: -1) {
-            let key = index == 0 ? call.targetKey : call.targetKey + ":u\(index)"
-            let up = try pool.computeTarget(key: key, width: sizes[index].0, height: sizes[index].1)
-            try dispatchBloom("kernelBloomUpsample", textures: [coarse, down[index], up], params: &params, commandBuffer: commandBuffer)
-            coarse = up
-        }
-        if down.count == 1 {
-            let only = try pool.computeTarget(key: call.targetKey, width: sizes[0].0, height: sizes[0].1)
-            try dispatchBloom("kernelBloomDownsample", textures: [down[0], only], params: &params, commandBuffer: commandBuffer)
+            // Up: u[last] = d[last]; u[i] = mix(d[i], tent(u[i + 1]), scatter). u[0] is the target key.
+            var coarse = down[down.count - 1]
+            for index in stride(from: down.count - 2, through: 0, by: -1) {
+                let key = index == 0 ? call.targetKey : call.targetKey + ":u\(index)"
+                let up = try pool.computeTarget(key: key, width: sizes[index].0, height: sizes[index].1)
+                try dispatchBloom("kernelBloomUpsample", textures: [coarse, down[index], up], params: &params, encoder: encoder)
+                coarse = up
+            }
+            if down.count == 1 {
+                let only = try pool.computeTarget(key: call.targetKey, width: sizes[0].0, height: sizes[0].1)
+                try dispatchBloom("kernelBloomDownsample", textures: [down[0], only], params: &params, encoder: encoder)
+            }
         }
     }
 
@@ -904,49 +1042,51 @@ final class PassExecutor {
         let width = pool.width
         let height = pool.height
         var field = source
-        if call.weight != 0 || call.roughness > 0 || call.grainEdge > 0 || call.softness > 0 {
-            let seedA = try pool.computeTarget(key: call.targetKey + ":jfa0", width: width, height: height, format: .rg32Float)
-            let seedB = try pool.computeTarget(key: call.targetKey + ":jfa1", width: width, height: height, format: .rg32Float)
-            try dispatchInk("kernelInkSeed", textures: [source, seedA], bytes: nil, commandBuffer: commandBuffer)
-            let reach = (abs(call.weight) + call.roughness + call.grainEdge + call.softness) * pixelScale + 2
-            var step = 1
-            while Float(step) < reach, step < max(width, height) { step *= 2 }
-            var steps: [Int] = []
-            while step >= 1 { steps.append(step); step /= 2 }
-            steps.append(1)
-            var read = seedA
-            var write = seedB
-            for jump in steps {
-                var value = Int32(jump)
-                try dispatchInk("kernelInkJumpFlood", textures: [read, write], bytes: Data(bytes: &value, count: 4), commandBuffer: commandBuffer)
-                swap(&read, &write)
+        try withComputeEncoder(commandBuffer, "Ink field") { encoder in
+            if call.weight != 0 || call.roughness > 0 || call.grainEdge > 0 || call.softness > 0 {
+                let seedA = try pool.computeTarget(key: call.targetKey + ":jfa0", width: width, height: height, format: .rg32Float)
+                let seedB = try pool.computeTarget(key: call.targetKey + ":jfa1", width: width, height: height, format: .rg32Float)
+                try dispatchInk("kernelInkSeed", textures: [source, seedA], bytes: nil, encoder: encoder)
+                let reach = (abs(call.weight) + call.roughness + call.grainEdge + call.softness) * pixelScale + 2
+                var step = 1
+                while Float(step) < reach, step < max(width, height) { step *= 2 }
+                var steps: [Int] = []
+                while step >= 1 { steps.append(step); step /= 2 }
+                steps.append(1)
+                var read = seedA
+                var write = seedB
+                for jump in steps {
+                    var value = Int32(jump)
+                    try dispatchInk("kernelInkJumpFlood", textures: [read, write], bytes: Data(bytes: &value, count: 4), encoder: encoder)
+                    swap(&read, &write)
+                }
+                let offset = try pool.computeTarget(key: call.targetKey + (call.spread > 0 ? ":offset" : ""), width: width, height: height)
+                let frame = call.animated ? (time * max(call.fps, 0)).rounded(.down) : 0
+                var params = InkOffsetParams(
+                    weight: call.weight * pixelScale,
+                    roughness: call.roughness * pixelScale,
+                    roughnessScale: call.roughnessScale,
+                    pixelScale: pixelScale,
+                    seed: call.seed + frame,
+                    softness: call.softness * pixelScale,
+                    grainEdge: call.grainEdge * pixelScale,
+                    grainSize: call.grainSize
+                )
+                try dispatchInk("kernelInkOffset", textures: [source, read, offset], bytes: Data(bytes: &params, count: MemoryLayout<InkOffsetParams>.stride), encoder: encoder)
+                field = offset
             }
-            let offset = try pool.computeTarget(key: call.targetKey + (call.spread > 0 ? ":offset" : ""), width: width, height: height)
-            let frame = call.animated ? (time * max(call.fps, 0)).rounded(.down) : 0
-            var params = InkOffsetParams(
-                weight: call.weight * pixelScale,
-                roughness: call.roughness * pixelScale,
-                roughnessScale: call.roughnessScale,
-                pixelScale: pixelScale,
-                seed: call.seed + frame,
-                softness: call.softness * pixelScale,
-                grainEdge: call.grainEdge * pixelScale,
-                grainSize: call.grainSize
-            )
-            try dispatchInk("kernelInkOffset", textures: [source, read, offset], bytes: Data(bytes: &params, count: MemoryLayout<InkOffsetParams>.stride), commandBuffer: commandBuffer)
-            field = offset
-        }
-        if call.spread > 0 {
-            let horizontal = try pool.computeTarget(key: call.targetKey + ":h", width: width, height: height)
-            let output = try pool.computeTarget(key: call.targetKey, width: width, height: height)
-            var params = InkBlurParams(sigma: call.spread * pixelScale, horizontal: 1)
-            // `box` is the plan's result box (the source's box widened by the taps' reach): the passes write zeros outside it.
-            if let box, call.weight == 0, call.roughness <= 0, call.grainEdge <= 0, call.softness <= 0 {
-                params.box = SIMD4(Float(box.x0), Float(box.y0), Float(box.x1), Float(box.y1))
+            if call.spread > 0 {
+                let horizontal = try pool.computeTarget(key: call.targetKey + ":h", width: width, height: height)
+                let output = try pool.computeTarget(key: call.targetKey, width: width, height: height)
+                var params = InkBlurParams(sigma: call.spread * pixelScale, horizontal: 1)
+                // `box` is the plan's result box (the source's box widened by the taps' reach): the passes write zeros outside it.
+                if let box, call.weight == 0, call.roughness <= 0, call.grainEdge <= 0, call.softness <= 0 {
+                    params.box = SIMD4(Float(box.x0), Float(box.y0), Float(box.x1), Float(box.y1))
+                }
+                try dispatchInk("kernelInkBlur", textures: [field, horizontal], bytes: Data(bytes: &params, count: MemoryLayout<InkBlurParams>.stride), encoder: encoder)
+                params.horizontal = 0
+                try dispatchInk("kernelInkBlur", textures: [horizontal, output], bytes: Data(bytes: &params, count: MemoryLayout<InkBlurParams>.stride), encoder: encoder)
             }
-            try dispatchInk("kernelInkBlur", textures: [field, horizontal], bytes: Data(bytes: &params, count: MemoryLayout<InkBlurParams>.stride), commandBuffer: commandBuffer)
-            params.horizontal = 0
-            try dispatchInk("kernelInkBlur", textures: [horizontal, output], bytes: Data(bytes: &params, count: MemoryLayout<InkBlurParams>.stride), commandBuffer: commandBuffer)
         }
     }
 
@@ -959,40 +1099,41 @@ final class PassExecutor {
         let height = pool.height
         let horizontal = try pool.computeTarget(key: call.coreKey + ":h", width: width, height: height)
         let core = try pool.computeTarget(key: call.coreKey, width: width, height: height)
-        var blur = InkBlurParams(sigma: max(call.softness, 0.01) * pixelScale, horizontal: 1)
-        try dispatchInk("kernelInkBlur", textures: [source, horizontal], bytes: Data(bytes: &blur, count: MemoryLayout<InkBlurParams>.stride), commandBuffer: commandBuffer)
-        blur.horizontal = 0
-        try dispatchInk("kernelInkBlur", textures: [horizontal, core], bytes: Data(bytes: &blur, count: MemoryLayout<InkBlurParams>.stride), commandBuffer: commandBuffer)
+        try withComputeEncoder(commandBuffer, "Halo field") { encoder in
+            var blur = InkBlurParams(sigma: max(call.softness, 0.01) * pixelScale, horizontal: 1)
+            try dispatchInk("kernelInkBlur", textures: [source, horizontal], bytes: Data(bytes: &blur, count: MemoryLayout<InkBlurParams>.stride), encoder: encoder)
+            blur.horizontal = 0
+            try dispatchInk("kernelInkBlur", textures: [horizontal, core], bytes: Data(bytes: &blur, count: MemoryLayout<InkBlurParams>.stride), encoder: encoder)
 
-        let seedA = try pool.computeTarget(key: call.glowKey + ":jfa0", width: width, height: height, format: .rg32Float)
-        let seedB = try pool.computeTarget(key: call.glowKey + ":jfa1", width: width, height: height, format: .rg32Float)
-        try dispatchInk("kernelInkSeed", textures: [core, seedA], bytes: nil, commandBuffer: commandBuffer)
-        // Reach: where the falloff is spent (6 e-folds, 3.5 sigmas or the linear end; the tail is 3x wider).
-        let extent: Float = (call.contour == 1 ? 3.5 : (call.contour == 2 ? 1 : 6)) * (call.tail > 0 ? 3 : 1)
-        let reach = (call.size * extent + call.spread) * pixelScale + 2
-        var step = 1
-        while Float(step) < reach, step < max(width, height) { step *= 2 }
-        var steps: [Int] = []
-        while step >= 1 { steps.append(step); step /= 2 }
-        steps.append(1)
-        var read = seedA
-        var write = seedB
-        for jump in steps {
-            var value = Int32(jump)
-            try dispatchInk("kernelInkJumpFlood", textures: [read, write], bytes: Data(bytes: &value, count: 4), commandBuffer: commandBuffer)
-            swap(&read, &write)
+            let seedA = try pool.computeTarget(key: call.glowKey + ":jfa0", width: width, height: height, format: .rg32Float)
+            let seedB = try pool.computeTarget(key: call.glowKey + ":jfa1", width: width, height: height, format: .rg32Float)
+            try dispatchInk("kernelInkSeed", textures: [core, seedA], bytes: nil, encoder: encoder)
+            // Reach: where the falloff is spent (6 e-folds, 3.5 sigmas or the linear end; the tail is 3x wider).
+            let extent: Float = (call.contour == 1 ? 3.5 : (call.contour == 2 ? 1 : 6)) * (call.tail > 0 ? 3 : 1)
+            let reach = (call.size * extent + call.spread) * pixelScale + 2
+            var step = 1
+            while Float(step) < reach, step < max(width, height) { step *= 2 }
+            var steps: [Int] = []
+            while step >= 1 { steps.append(step); step /= 2 }
+            steps.append(1)
+            var read = seedA
+            var write = seedB
+            for jump in steps {
+                var value = Int32(jump)
+                try dispatchInk("kernelInkJumpFlood", textures: [read, write], bytes: Data(bytes: &value, count: 4), encoder: encoder)
+                swap(&read, &write)
+            }
+            let glow = try pool.computeTarget(key: call.glowKey, width: width, height: height)
+            var params = SIMD4<Float>(call.size * pixelScale, call.spread * pixelScale, call.contour, call.tail)
+            try dispatchInk("kernelHaloGlow", textures: [core, read, glow], bytes: Data(bytes: &params, count: 16), encoder: encoder)
         }
-        let glow = try pool.computeTarget(key: call.glowKey, width: width, height: height)
-        var params = SIMD4<Float>(call.size * pixelScale, call.spread * pixelScale, call.contour, call.tail)
-        try dispatchInk("kernelHaloGlow", textures: [core, read, glow], bytes: Data(bytes: &params, count: 16), commandBuffer: commandBuffer)
     }
 
     /// One ink-field dispatch: textures in order, `bytes` at buffer(0), grid = the last texture.
-    private func dispatchInk(_ name: String, textures: [MTLTexture], bytes: Data?, commandBuffer: MTLCommandBuffer) throws {
-        guard let encoder = commandBuffer.makeComputeCommandEncoder(), let destination = textures.last else {
-            throw LumenEngineError.commandBuffer("Ink field encoder was not created.")
+    private func dispatchInk(_ name: String, textures: [MTLTexture], bytes: Data?, encoder: MTLComputeCommandEncoder) throws {
+        guard let destination = textures.last else {
+            throw LumenEngineError.commandBuffer("Ink field dispatch has no texture.")
         }
-        defer { encoder.endEncoding() }
         encoder.setComputePipelineState(try pipelines.compute(name: name))
         for (index, texture) in textures.enumerated() {
             encoder.setTexture(texture, index: index)
@@ -1010,12 +1151,11 @@ final class PassExecutor {
         _ name: String,
         textures: [MTLTexture],
         params: inout BloomChainParams,
-        commandBuffer: MTLCommandBuffer
+        encoder: MTLComputeCommandEncoder
     ) throws {
-        guard let encoder = commandBuffer.makeComputeCommandEncoder(), let destination = textures.last else {
-            throw LumenEngineError.commandBuffer("Bloom chain encoder was not created.")
+        guard let destination = textures.last else {
+            throw LumenEngineError.commandBuffer("Bloom chain dispatch has no texture.")
         }
-        defer { encoder.endEncoding() }
         encoder.setComputePipelineState(try pipelines.compute(name: name))
         for (index, texture) in textures.enumerated() {
             encoder.setTexture(texture, index: index)
@@ -1031,12 +1171,11 @@ final class PassExecutor {
         textures: [MTLTexture],
         weights: [Float]?,
         params: BlurKitParams,
-        commandBuffer: MTLCommandBuffer
+        encoder: MTLComputeCommandEncoder
     ) throws {
-        guard let encoder = commandBuffer.makeComputeCommandEncoder(), let destination = textures.last else {
-            throw LumenEngineError.commandBuffer("Blur kit encoder was not created.")
+        guard let destination = textures.last else {
+            throw LumenEngineError.commandBuffer("Blur kit dispatch has no texture.")
         }
-        defer { encoder.endEncoding() }
         encoder.setComputePipelineState(try pipelines.compute(name: name))
         for (index, texture) in textures.enumerated() {
             encoder.setTexture(texture, index: index)
@@ -1051,38 +1190,27 @@ final class PassExecutor {
         dispatchGrid(encoder, width: destination.width, height: destination.height)
     }
 
+    /// One grid thread per texel. Non-uniform threadgroups cut the edge groups to fit, so no thread falls outside.
     private func dispatchGrid(_ encoder: MTLComputeCommandEncoder, width: Int, height: Int) {
-        let threads = MTLSize(width: 16, height: 16, depth: 1)
-        let groups = MTLSize(width: (width + 15) / 16, height: (height + 15) / 16, depth: 1)
-        encoder.dispatchThreadgroups(groups, threadsPerThreadgroup: threads)
+        encoder.dispatchThreads(
+            MTLSize(width: width, height: height, depth: 1),
+            threadsPerThreadgroup: MTLSize(width: 16, height: 16, depth: 1)
+        )
     }
 
-    private func encodeBlur(_ call: BlurCall, commandBuffer: MTLCommandBuffer) throws {
-        let source = try textureForRead(call.sourceKey, shaderWrite: false)
-        let horizontal = try pool.renderTarget(key: call.targetKey + ":h", shaderWrite: true)
-        let vertical = try pool.renderTarget(key: call.targetKey, shaderWrite: true)
-        try dispatchBlur(function: "kernelGaussianHorizontal", source: source, destination: horizontal, radius: call.radius, commandBuffer: commandBuffer)
-        try dispatchBlur(function: "kernelGaussianVertical", source: horizontal, destination: vertical, radius: call.radius, commandBuffer: commandBuffer)
-    }
-
-    private func dispatchBlur(
-        function: String,
-        source: MTLTexture,
-        destination: MTLTexture,
-        radius: Float,
-        commandBuffer: MTLCommandBuffer
+    /// One compute encoder for a run of dependent dispatches (the jump flood, the blur passes). The default
+    /// dispatch type is serial, and the pool's textures are hazard-tracked, so each dispatch sees the writes of
+    /// the one before it.
+    private func withComputeEncoder(
+        _ commandBuffer: MTLCommandBuffer,
+        _ label: String,
+        _ body: (MTLComputeCommandEncoder) throws -> Void
     ) throws {
         guard let encoder = commandBuffer.makeComputeCommandEncoder() else {
-            throw LumenEngineError.commandBuffer("Compute encoder was not created.")
+            throw LumenEngineError.commandBuffer("\(label) encoder was not created.")
         }
         defer { encoder.endEncoding() }
-        let pipeline = try pipelines.compute(name: function)
-        encoder.setComputePipelineState(pipeline)
-        encoder.setTexture(source, index: 0)
-        encoder.setTexture(destination, index: 1)
-        var params = SIMD4<Float>(radius, 0, 0, 0)
-        encoder.setBytes(&params, length: MemoryLayout<SIMD4<Float>>.stride, index: 0)
-        dispatchGrid(encoder, width: destination.width, height: destination.height)
+        try body(encoder)
     }
 
     private func resolveTarget(_ key: String?, destination: MTLTexture, shaderWrite: Bool) throws -> MTLTexture {
@@ -1113,6 +1241,8 @@ final class PassExecutor {
 
     private func prepareMedia(_ jobs: [MediaJob], width: Int, height: Int) throws {
         frameMediaPending = false
+        lastFrameVectorShapes = 0
+        vectorShapes = [:]
         textBoxByKey = [:]
         if waitsForMedia {
             try prepareTogether(jobs, width: width, height: height)
@@ -1143,6 +1273,8 @@ final class PassExecutor {
             pool.storeMedia(try sharedClear(), key: key)
         case .sdf(let key, let url):
             try prepareField(key: key, url: url)
+        case .vector(let key, let url):
+            try prepareVector(key: key, url: url)
         }
     }
 
@@ -1193,6 +1325,22 @@ final class PassExecutor {
         } else {
             mediaWarnings.append("Mask \(key) did not rasterize.")
             pool.storeMedia(try sharedClear(), key: key)
+        }
+    }
+
+    /// Puts the outline buffers of an `.svg` Glass shape under the job's key (I-VEC-LIVE). While the shape loads, or when it
+    /// did not load, the placeholder (no glass) stands in, so the same pipeline variant draws in every state.
+    private func prepareVector(key: String, url: String) throws {
+        switch MediaByteCache.shared.fetchVector(urlString: url, wait: waitsForMedia) {
+        case .ready(let geometry):
+            vectorShapes[key] = try context.vectorShapes.buffers(for: geometry, device: context.device)
+            lastFrameVectorShapes += 1
+        case .pending:
+            frameMediaPending = true
+            vectorShapes[key] = try context.vectorShapes.placeholder(device: context.device)
+        case .missing:
+            mediaWarnings.append("Vector shape \(key) did not load \(url).")
+            vectorShapes[key] = try context.vectorShapes.placeholder(device: context.device)
         }
     }
 
@@ -1256,6 +1404,11 @@ final class PassExecutor {
         return imageTexture(token) == nil
     }
 
+    private func needsVector(_ url: String) -> Bool {
+        guard !url.isEmpty, let key = MediaByteCache.shared.vectorKey(urlString: url) else { return false }
+        return !MediaByteCache.shared.hasVector(key: key)
+    }
+
     private func needsField(_ url: String) -> Bool {
         guard !url.isEmpty, let token = MediaByteCache.shared.fieldKey(urlString: url) else { return false }
         return context.mediaTextures.texture("sdf|\(token)") == nil
@@ -1265,16 +1418,21 @@ final class PassExecutor {
     /// The fields share one GPU compiler, so they run one after another, beside the photos and rasters.
     private func pendingDecodes(_ jobs: [MediaJob]) -> [@Sendable () -> Void] {
         let maxEdge = effectiveMaxEdge
-        var photos: Set<String> = [], fields: Set<String> = []
+        var photos: Set<String> = [], fields: Set<String> = [], vectors: Set<String> = []
         for job in jobs {
             switch job {
             case .image(_, let url) where needsPhoto(url, maxEdge: maxEdge): photos.insert(url)
             case .sdf(_, let url) where needsField(url): fields.insert(url)
+            case .vector(_, let url) where needsVector(url): vectors.insert(url)
             default: break
             }
         }
         var work = photos.sorted().map { url in
             { MediaByteCache.shared.preloadImage(urlString: url, maxEdge: maxEdge) } as @Sendable () -> Void
+        }
+        // An outline is built on the CPU from the SVG: each one runs beside the photos.
+        for url in vectors.sorted() {
+            work.append { MediaByteCache.shared.preloadVector(urlString: url) }
         }
         let ordered = fields.sorted()
         if !ordered.isEmpty {
@@ -1523,6 +1681,7 @@ private extension MediaJob {
         case .filmLut(let key): return "filmLut \(key)"
         case .clearPixel(let key): return "clear \(key)"
         case .sdf(let key, _): return "sdf \(key)"
+        case .vector(let key, _): return "vector \(key)"
         case .bannerMask(let key, _, _, _): return "mask \(key)"
         }
     }

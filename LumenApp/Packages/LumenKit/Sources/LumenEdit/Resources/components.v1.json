@@ -976,7 +976,7 @@
         },
         {
           "defaultValue" : "",
-          "detail" : "URL to a pre-generated SDF .bin file — when non-empty, activates SVG mode and triggers a shader recompile",
+          "detail" : "URL of the SVG shape (.svg: the glass reads its vector outline live) or of a pre-generated SDF .bin file (a sampled field). When non-empty, activates SVG mode and triggers a shader recompile",
           "name" : "shapeSdfUrl",
           "types" : [
             "string"

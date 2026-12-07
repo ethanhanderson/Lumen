@@ -32,8 +32,8 @@ Enforced by: prose only (CAVEATS C6). `GPUFence.wait()` ignores task cancellatio
 
 ## I7 — A missing photo or shape field fails the export
 `FrameRenderer` throws `ExportError.scene` if `ShaderRenderer.mediaWarnings` is not empty after a frame, so no file looks complete while it is not.
-Participants: `FrameRenderer.renderFrame(at:)`, `ShaderRenderer.mediaWarnings` (LumenEngine)
-Enforced by: runtime check (`FrameRenderer.renderFrame`); no test
+Participants: `FrameRenderer.encodeFrame(at:in:)`, `ShaderRenderer.mediaWarnings` (LumenEngine)
+Enforced by: runtime check (`FrameRenderer.encodeFrame`, before the command buffer is committed); no test
 
 ## I8 — Concurrency escape hatches carry an invariant ID
 Each `@unchecked Sendable`, `nonisolated(unsafe)`, or `@preconcurrency` has `// I<n>` on the same line, and that invariant explains why it is safe.

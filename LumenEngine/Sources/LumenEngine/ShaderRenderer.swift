@@ -33,6 +33,7 @@ public final class ShaderRenderer {
         didSet {
             guard oldValue != appliesSceneToneMap, let document else { return }
             ir = try? SceneComposer.compose(document, appliesToneMap: appliesSceneToneMap)
+            if let ir { prewarmPipelines(for: document, composed: ir) }
             evaluatedDocument = nil
             evaluatedIR = nil
         }
@@ -52,6 +53,8 @@ public final class ShaderRenderer {
     /// Milliseconds of the last offscreen frame: media upload, encoding, GPU.
     public var lastFrameMilliseconds: (media: Double, encode: Double, gpu: Double) { executor.lastFrameMs }
     /// Steps encoded and reused in the last frame.
+    /// Vector Glass shapes of the last frame that were bound with their real outline (tests).
+    var lastFrameVectorShapes: Int { executor.lastFrameVectorShapes }
     var lastFrameStepCounts: (executed: Int, skipped: Int) { (executor.lastFrameExecutedSteps, executor.lastFrameSkippedSteps) }
     /// True when the scene has a timeline or `auto-animate` props: each frame recomposes.
     private var animated = false
@@ -65,8 +68,12 @@ public final class ShaderRenderer {
     /// False while a photo or shape field is still decoding for the last frame.
     public private(set) var lastFrameReady = false
 
-    public init(device: MTLDevice? = nil) throws {
-        let context = try MetalContext.shared(device: device)
+    public convenience init(device: MTLDevice? = nil) throws {
+        try self.init(context: MetalContext.shared(device: device))
+    }
+
+    /// A renderer on its own context (tests that need a pipeline cache nobody else has filled).
+    init(context: MetalContext) throws {
         self.context = context
         self.executor = PassExecutor(context: context)
         self.workingSpace = context.workingSpace
@@ -100,6 +107,36 @@ public final class ShaderRenderer {
         preloadsLaterMedia = animated
         unknownComponents = composed.unknownComponents
         sdfGaps = composed.sdfGaps
+        prewarmPipelines(for: document, composed: composed)
+    }
+
+    /// Formats a pass without a target key can draw into: a texture of the render format (offscreen, export) or a view drawable.
+    private var destinationFormats: [MTLPixelFormat] { [context.rttPixelFormat, context.previewPixelFormat] }
+    private let prewarmQueue = DispatchQueue(label: "LumenEngine.pipelinePrewarm", qos: .userInitiated)
+
+    /// Starts the compile of the pipelines the scene needs, off the render thread (I-REN-12). The pipelines of the first
+    /// composition start now. An animated scene also composes the moments of `warmupTimes` in the background, because a layer
+    /// or an effect that a timeline turns on later needs pipelines that the first composition does not have.
+    private func prewarmPipelines(for document: SceneDocument, composed: CompositionIR) {
+        let pipelines = context.pipelines
+        let rtt = context.rttPixelFormat
+        let destinations = destinationFormats
+        pipelines.prewarm(composed.pipelineKeys(rttFormat: rtt, destinationFormats: destinations))
+        guard animated else { return }
+        let tone = appliesSceneToneMap
+        prewarmQueue.async {
+            for moment in TimelineEvaluator.warmupTimes(document) {
+                let evaluated = TimelineEvaluator.evaluate(document, at: moment)
+                guard let later = try? SceneComposer.compose(evaluated, appliesToneMap: tone) else { continue }
+                pipelines.prewarm(later.pipelineKeys(rttFormat: rtt, destinationFormats: destinations))
+            }
+        }
+    }
+
+    /// Blocks until the compiles that the last scene change started have finished (tests).
+    func waitForPrewarm() {
+        prewarmQueue.sync {}
+        context.pipelines.waitForPrewarm()
     }
 
     /// The analysis that drives audio-reactive tracks and `AudioSpectrum` layers. nil = silence.
@@ -215,6 +252,7 @@ public final class ShaderRenderer {
     /// Draw one frame into the destination. The destination pixel size is the render size.
     /// - Ensures: the pixels depend only on scene, props, time, and size (I-REN-4); a `.texture` target holds
     ///   linear Display P3 (I-REN-1); `mediaWarnings` lists each photo or field that is still missing.
+    ///   A GPU error of a frame from `encode(to:in:)` is thrown here once.
     public func render(to target: RenderDestination) throws {
         let composeStart = Date()
         guard let ir = try frameIR() else {
@@ -231,6 +269,36 @@ public final class ShaderRenderer {
             texture = drawable.texture
             present = drawable
         }
+        prepareFrame(for: texture)
+        mediaWarnings = try executor.render(ir: ir, time: Float(time), target: texture, present: present)
+        finishFrame(of: texture)
+    }
+
+    /// The queue that `render` uses and that holds the photo uploads of this renderer. A host that calls
+    /// `encode(to:in:)` makes its command buffers here, so the frames and the uploads keep their order.
+    public var commandQueue: any MTLCommandQueue { context.commandQueue }
+
+    /// Encodes one frame of the current scene into `commandBuffer`, ending with `target` written. The caller commits
+    /// the buffer and decides whether to wait. Frames encoded into buffers of one queue keep their order.
+    /// - Requires: `commandBuffer` belongs to a queue of the renderer's device (`commandQueue` is the cheapest: a buffer
+    ///   of another queue makes this call wait once for the uploads on `commandQueue`); `target` is a render target on
+    ///   that device. The buffer is not committed yet, and the frames in flight stay within what the host's textures allow.
+    /// - Ensures: media that the frame needs is resolved before encoding (same rules and `mediaWarnings` as `render`);
+    ///   the GPU time of the frame is recorded when the buffer completes (`lastFrameMilliseconds`); a GPU error appears
+    ///   in the next `render` or `encode` call or in the buffer's own `error`.
+    public func encode(to target: any MTLTexture, in commandBuffer: any MTLCommandBuffer) throws {
+        let composeStart = Date()
+        guard let ir = try frameIR() else {
+            throw LumenEngineError.scene("Call setScene before encode.")
+        }
+        lastComposeMs = Date().timeIntervalSince(composeStart) * 1000
+        prepareFrame(for: target)
+        mediaWarnings = try executor.encode(ir: ir, time: Float(time), target: target, commandBuffer: commandBuffer)
+        finishFrame(of: target)
+    }
+
+    /// What `render` and `encode` set before a frame.
+    private func prepareFrame(for texture: MTLTexture) {
         executor.sourceImageMaxEdge = sourceImageMaxEdge
         if preloadsLaterMedia, let root = document?.root {
             // Here, not in `setScene`: only now is the frame size known. A preload at another size fills a cache
@@ -241,7 +309,10 @@ public final class ShaderRenderer {
         }
         executor.designHeight = Float(document?.canvas?.height ?? 0)
         executor.waitsForMedia = waitsForMedia
-        mediaWarnings = try executor.render(ir: ir, time: Float(time), target: texture, present: present)
+    }
+
+    /// What `render` and `encode` do after a frame.
+    private func finishFrame(of texture: MTLTexture) {
         lastFrameReady = !executor.frameMediaPending
         size = RenderSize(width: texture.width, height: texture.height)
         prefetchNextSecond(width: texture.width, height: texture.height)
@@ -325,25 +396,32 @@ public final class ShaderRenderer {
 
     /// The asset folder of the scene to render: `Fonts/`, `Shapes/`, `Photos/`. Bare file names in the
     /// scene, such as `46.svg` or `alpine-cliff-lake.jpg`, and the scene's font files are found there.
-    /// An `.svg` shape is compiled to a distance field when the scene loads. Set it before `setScene`.
+    /// An `.svg` Glass shape is read as its outline (I-VEC-LIVE) when the scene loads; a `.bin` shape is a sampled field.
+    /// Set it before `setScene`.
     public var assetDirectory: URL?
 
     /// Decode every photo and shape field in a node tree on a background queue.
     static func preloadMedia(in root: SceneNode, maxEdge: Int) {
         var images: [String] = []
         var fields: [String] = []
+        var vectors: [String] = []
         func walk(_ node: SceneNode) {
             if node.type == "ImageTexture", case .string(let url) = node.props?["url"], !url.isEmpty { images.append(url) }
-            if case .string(let url) = node.props?["shapeSdfUrl"], !url.isEmpty { fields.append(url) }
+            if case .string(let url) = node.props?["shapeSdfUrl"], !url.isEmpty {
+                if url.lowercased().hasSuffix(".svg") { vectors.append(url) } else { fields.append(url) }
+            } else if case .object(let shape)? = node.props?["shape"], case .string(let url)? = shape["svgUrl"], !url.isEmpty {
+                vectors.append(url)
+            }
             node.children?.forEach(walk)
             node.filters?.forEach(walk)
         }
         walk(root)
-        guard !images.isEmpty || !fields.isEmpty else { return }
-        let imageURLs = Set(images), fieldURLs = Set(fields)
+        guard !images.isEmpty || !fields.isEmpty || !vectors.isEmpty else { return }
+        let imageURLs = Set(images), fieldURLs = Set(fields), vectorURLs = Set(vectors)
         DispatchQueue.global(qos: .utility).async {
             MediaByteCache.shared.preloadImages(urlStrings: Array(imageURLs), maxEdge: maxEdge)
             for url in fieldURLs { MediaByteCache.shared.preloadSDF(urlString: url) }
+            for url in vectorURLs { MediaByteCache.shared.preloadVector(urlString: url) }
         }
     }
 
@@ -357,16 +435,18 @@ public final class ShaderRenderer {
         let document = assetDirectory.map { document.resolvingFiles(in: $0) } ?? document
         guard let composed = try? SceneComposer.compose(document) else { return }
         let maxEdge = MediaDecodeSize.maxEdge(requested: 0, canvasLongEdge: max(renderSize.width, renderSize.height))
-        var images: [String] = [], fields: [String] = []
+        var images: [String] = [], fields: [String] = [], vectors: [String] = []
         for job in composed.media {
             switch job {
             case .image(_, let url) where !url.isEmpty: images.append(url)
             case .sdf(_, let url) where !url.isEmpty: fields.append(url)
+            case .vector(_, let url) where !url.isEmpty: vectors.append(url)
             default: break
             }
         }
         MediaByteCache.shared.preloadImages(urlStrings: images, maxEdge: maxEdge)
         Set(fields).forEach { MediaByteCache.shared.preloadSDF(urlString: $0) }
+        Set(vectors).forEach { MediaByteCache.shared.preloadVector(urlString: $0) }
     }
 
     /// Decode the scene photos and shape fields into the shared media cache before the first frame.
@@ -380,6 +460,8 @@ public final class ShaderRenderer {
                 MediaByteCache.shared.preloadImage(urlString: url, maxEdge: 0)
             case .sdf(_, let url) where !url.isEmpty:
                 MediaByteCache.shared.preloadSDF(urlString: url)
+            case .vector(_, let url) where !url.isEmpty:
+                MediaByteCache.shared.preloadVector(urlString: url)
             default:
                 break
             }

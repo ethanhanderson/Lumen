@@ -74,7 +74,7 @@ struct ContentView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         // All toolbar items are added in one step after the first picture (`AppModel.chromeReady`). In the first layout they cost about
-        // 50 ms of launch time (CAVEATS C32, measured 2026-12-02: median 441 ms against 493 ms, 9 interleaved runs).
+        // 50 ms of launch time (I-APP-RUN-3).
         if model.chromeReady {
             toolbarItems
         }

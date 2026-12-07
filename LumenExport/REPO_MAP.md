@@ -45,6 +45,7 @@ Inside the package:
 - SceneSource -> LoopAnalyzer : SceneDocument
 - SceneSource -> FrameRenderer : LoadedScene (Sendable, crosses into the actor)
 - FrameClock -> VideoExporter : CMTime and scene seconds per frame index
+- FrameRenderer -> ShaderRenderer : `encode(to:in:)` of each frame and its `OutputTransform` go into one command buffer from `ShaderRenderer.commandQueue`; stills commit and wait, video commits and hands back the fence
 - FrameRenderer -> VideoExporter : FrameRenderer.Submitted (Sendable fence token)
 - FrameRenderer -> StillExporter : CGImage
 - VideoExporter -> AVAssetWriter : CVReadOnlyPixelBuffer (64RGBALE, or 32BGRA for H.264 and HEVC with alpha; color tags from VideoSettings); silent AAC CMReadySampleBuffer when `silentAudio`

@@ -721,6 +721,94 @@
                           "wonk" : 1
                         },
                         "type" : "Text"
+                      },
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "sharing-mark-title-light",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.425847,
+                                        "y" : 0.669828
+                                      },
+                                      "color" : "#F2EFE7",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.049516,
+                                      "fontWeight" : 600,
+                                      "italic" : true,
+                                      "letterSpacing" : -0.028,
+                                      "lineHeight" : 1,
+                                      "opticalSize" : 144,
+                                      "soft" : 0,
+                                      "text" : "New Covenant",
+                                      "textAlign" : "left",
+                                      "wonk" : 1
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "sharing-mark-sub-light",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.419907,
+                                        "y" : 0.727796
+                                      },
+                                      "color" : "#F2EFE7",
+                                      "fontFamily" : "Fraunces",
+                                      "fontSize" : 0.043574,
+                                      "fontWeight" : 700,
+                                      "letterSpacing" : -0.018,
+                                      "lineHeight" : 1,
+                                      "opticalSize" : 144,
+                                      "soft" : 0,
+                                      "text" : "Bible Fellowship",
+                                      "textAlign" : "left",
+                                      "wonk" : 1
+                                    },
+                                    "type" : "Text"
+                                  }
+                                ],
+                                "id" : "sharing-logo-light-shadow-near",
+                                "props" : {
+                                  "angle" : 180,
+                                  "blur" : 0.16000000000000003,
+                                  "color" : "#2A2733",
+                                  "distance" : 0.001851851851851852,
+                                  "intensity" : 1
+                                },
+                                "type" : "DropShadow"
+                              }
+                            ],
+                            "id" : "sharing-logo-light-shadow-far",
+                            "props" : {
+                              "angle" : 180,
+                              "blur" : 1.1199999999999999,
+                              "color" : "#2A2733",
+                              "distance" : 0.007407407407407408,
+                              "intensity" : 1
+                            },
+                            "type" : "DropShadow"
+                          }
+                        ],
+                        "id" : "sharing-logo-light",
+                        "props" : {
+                          "opacity" : 1
+                        },
+                        "type" : "Group"
                       }
                     ],
                     "id" : "sharing-text",
@@ -911,6 +999,41 @@
         ],
         "loop" : 225,
         "target" : "sharing-photo-layer-4.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "ease" : "hold",
+            "t" : 0,
+            "v" : 1
+          },
+          {
+            "ease" : "smooth",
+            "t" : 35,
+            "v" : 1
+          },
+          {
+            "ease" : "hold",
+            "t" : 45,
+            "v" : 0
+          },
+          {
+            "ease" : "smooth",
+            "t" : 80,
+            "v" : 0
+          },
+          {
+            "ease" : "hold",
+            "t" : 90,
+            "v" : 1
+          },
+          {
+            "t" : 225,
+            "v" : 1
+          }
+        ],
+        "loop" : 225,
+        "target" : "sharing-logo-light.opacity"
       }
     ]
   }

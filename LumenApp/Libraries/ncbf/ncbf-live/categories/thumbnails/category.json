@@ -1,0 +1,12 @@
+{
+  "id" : "thumbnails",
+  "media" : "image",
+  "name" : "Thumbnails",
+  "scenes" : [
+    "scenes/live-thumbnail.lumen.json",
+    "scenes/live-thumbnail-geoff.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "Live stream thumbnails",
+  "symbol" : "photo"
+}
