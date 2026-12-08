@@ -14,12 +14,17 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
 
 ## Tests
 
-- C4 — The app target has no test target. Nothing tests `AppExport` (I-APP-EXP-1), export cancel from the app,
-  `SceneHost`, `AppCanvas`, `AppModel+Store` (UI commit, Edit-menu undo), `SceneWarmup`, `PlaybackClock`, `PlaybackBar`,
+- C4 — The UI test target `LumenUITests` covers three flows (`E2EFlow`): launch, page and focus, edit and undo. Nothing tests `AppExport` (I-APP-EXP-1), export cancel from the app,
+  `SceneHost`, `AppCanvas`, the rest of `AppModel+Store` (a UI edit that meets an agent edit, C40 to C42), `SceneWarmup`, `PlaybackClock`, `PlaybackBar`,
   playback sync and drift correction, or the page canvas (`PageModel`, `PageCanvasView`, `FrameCache`, `FrameRenderPool`,
   `FramePrewarm`). The pure parts of the page canvas are tested in the package (`FrameCachePolicy`, `PageLayout`,
-  `CanvasViewport`). Proposal: a `LumenApp` test target; `PlaybackClock` can move to the package only if
-  `LumenComponents` may import `Synchronization` (I-APP-STR-1).
+  `CanvasViewport`). `PlaybackClock` can move to the package only if `LumenComponents` may import `Synchronization`
+  (I-APP-STR-1).
+- C72 — The rule that a flow checks its result with `StoreOracle` (I-APP-E2E-2) is prose only.
+- C73 — An export flow would write to `~/Pictures/Lumen` and `~/Movies/Lumen` (`AppPaths`):
+  the test copy has no export folder of its own yet.
+- C74 — `TimelinePanel` makes one accessibility element for every key of every shown track (`KeyAccessibilityLayer`), not
+  only the keys in view: a scene with many keys rebuilds all of them when the selection changes.
 - C5 — `Schemas/*.json` serve editors; no test validates against them (user decision: decoder parity tests instead).
   A schema edit must match `SceneFormatTests`.
 - C35 — `./scripts/pixel-check.sh` fails today: its baseline (`scripts/baseline/`) predates the current `ncbf-live`

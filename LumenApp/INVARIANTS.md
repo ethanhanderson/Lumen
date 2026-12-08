@@ -47,7 +47,7 @@ Enforced by: tests (`SceneEditorTests.inverseRestoresDocument`, `SceneEditorTest
 ## I-APP-EDIT-3 — An edit applies whole, or not at all, and is one undo step
 One edit is one revision. Undo is a revert to a revision, stored as a new revision (`SceneDatabase.undo`, `revert`). The Edit menu of the app registers one step for each edit (`AppModel.applyStored`) and runs `LocalSceneService.run(.undo)` with the revision before it.
 Participants: `SceneEditor.apply`, `SceneDatabase.commit`, `undo`, `revert`, `AppModel+Store` (`StoreUndoStep`)
-Enforced by: tests (`SceneEditorTests.failingBatchIsAllOrNothing`, `SceneDatabaseTests.commitAddsRevisionAndBumpsDigest`, `StoreWriteTests.aCommitThatFailsValidationChangesNothingAndTheNextCommitHasTheNextRevision`); the Edit-menu step: prose only (CAVEATS C4, C41)
+Enforced by: tests (`SceneEditorTests.failingBatchIsAllOrNothing`, `SceneDatabaseTests.commitAddsRevisionAndBumpsDigest`, `StoreWriteTests.aCommitThatFailsValidationChangesNothingAndTheNextCommitHasTheNextRevision`); the Edit-menu step of a UI edit: end-to-end test `FlowTests.testEditAndUndo` (`./scripts/e2e.sh`; it fails when the step is not registered); a UI edit while another waits: prose only (CAVEATS C41)
 
 ## I-APP-EDIT-4 — The store commit comes before the canvas; the canvas never holds a change that the store does not
 One `EditGate` for each process orders commit, canvas and event for each scene. A page has its own turn (`LocalSceneService.pageGateKey`): the store change comes first, then `LiveCanvas.pageChanged`, then the event. A request that holds a scene turn takes the page turn inside it (scene turn, then page turn). The app's own edits, its moves of frames and its Edit menu undo use the same `SceneService` path as the agent tools.
@@ -177,6 +177,17 @@ Enforced by: code (`MetalCanvasView` has no load queue and no renderer cache of 
 A video scene's render callback sets the renderer time to `PlaybackClock.time(atHost: update.targetPresentationTimestamp)` and draws with delta 0. Every 1 s the model compares the audio player with the clock and moves the clock anchor (`resync`) when they differ by more than 20 ms.
 Participants: `PlaybackClock`, `PlaybackModel`, `MetalCanvasView` (`Coordinator.draw`), `EngineAdapter`
 Enforced by: prose only. `PlaybackClock` has no test in the project (it needs `Synchronization`, so it cannot go into `LumenComponents`; the app has no test target, CAVEATS C4).
+
+## End-to-end tests
+
+## I-APP-E2E-1 — A UI test drives only the test copy (`org.ncbf.LumenTest`) with its own store and defaults, never the user's Lumen
+`XCUIApplication.launch()` quits a running app with the same bundle identifier. `scripts/e2e.sh` builds the test copy with `LUMEN_APP_BUNDLE_ID=org.ncbf.LumenTest` into `/tmp/lumen-e2e.noindex`, stops when the built app has another bundle identifier, and at the end removes the copy, its Launch Services record and its defaults. Each launch gets a new store in the container of the test runner (`TestCopy.storeRoot`), never the user's store.
+Participants: `LumenUITests/TestCopy.swift`, `scripts/e2e.sh`, the `LUMEN_APP_BUNDLE_ID` build setting of the target `Lumen`
+Enforced by: verifier (`scripts/check-swift-structure.sh`: in `LumenUITests/`, an `XCUIApplication` initializer only as `XCUIApplication(url:)` in `TestCopy.swift`, and no string `"org.ncbf.Lumen"`); the bundle-identifier check in `scripts/e2e.sh`; `TestCopy.launch` starts only the app path that `scripts/e2e.sh` passes (`TEST_RUNNER_LUMEN_E2E_APP`)
+
+## I-APP-E2E-2 — A flow finds a view by an identifier from `LumenComponents/AccessibilityIDs.swift` and judges its result with the oracle (`StoreOracle`), not from the accessibility tree alone
+Participants: `Packages/LumenKit/Sources/LumenComponents/AccessibilityIDs.swift`, the app views that set the identifiers, `LumenUITests/`
+Enforced by: the compiler (the app and the tests use the same constants); the oracle rule is prose only (CAVEATS C72)
 
 ## Structure
 

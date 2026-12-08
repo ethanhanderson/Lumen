@@ -381,7 +381,9 @@ private struct HeaderStrip: View {
                     .offset(x: Double(index) * tileWidth - viewport.scrollX)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        // minWidth 0: without it the strip takes the 1024-point width of a tile as its minimum, and the window grows to
+        // fit the timeline when the inspector opens.
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .topLeading)
         .frame(height: TimelineGeometry.rulerHeight + TimelineGeometry.waveformHeight, alignment: .top)
         .clipped()
         .contentShape(Rectangle())
@@ -401,6 +403,34 @@ private struct RowsTile: View {
             TimelinePainter.rows(context, size: size, input: input)
         }
         .frame(height: Double(input.rows.count) * TimelineGeometry.rowHeight)
+    }
+}
+
+/// One accessibility element for each key of a track row, where `TimelinePainter` draws it. The tiles draw keys as pixels, so
+/// without these elements VoiceOver and the UI tests (`TimelineID.key`, I-APP-E2E-2) cannot find a key. They take no clicks:
+/// a click goes to the gesture overlay above them, as it does for a user.
+private struct KeyAccessibilityLayer: View {
+    var rows: [TimelineRow]
+    var timeline: SceneTimeline?
+    var secondsPerPoint: Double
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                if case .track(let target) = row.kind {
+                    ForEach(timeline?.track(for: target)?.keys ?? [], id: \.t) { key in
+                        Color.clear
+                            .frame(width: 14, height: 14)
+                            .accessibilityElement()
+                            .accessibilityLabel("Key at \(key.t.formatted()) s, value \(key.v.formatted())")
+                            .accessibilityIdentifier(TimelineID.key(target: target, time: key.t))
+                            .position(x: key.t / secondsPerPoint, y: (Double(index) + 0.5) * TimelineGeometry.rowHeight)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .allowsHitTesting(false)
     }
 }
 
@@ -752,8 +782,11 @@ struct TimelinePanel: View {
                 return RowsTile(input: tile)
             }
             .overlay {
-                Color.clear.contentShape(Rectangle())
-                    .gesture(keyGesture(rows: rows, timeline: timeline, secondsPerPoint: spp))
+                ZStack {
+                    KeyAccessibilityLayer(rows: rows, timeline: timeline, secondsPerPoint: spp)
+                    Color.clear.contentShape(Rectangle())
+                        .gesture(keyGesture(rows: rows, timeline: timeline, secondsPerPoint: spp))
+                }
             }
         }
         .frame(height: max(Double(rows.count) * TimelineGeometry.rowHeight, 1))

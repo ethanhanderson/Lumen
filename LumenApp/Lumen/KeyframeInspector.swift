@@ -31,12 +31,15 @@ private struct KeyframeForm: View {
                         .help(target)
                 }
                 TextField("Time", value: timeBinding, format: .number.precision(.fractionLength(0...3)))
+                    .accessibilityIdentifier(KeyframeID.time)
                 TextField("Value", value: valueBinding, format: .number.precision(.fractionLength(0...4)))
+                    .accessibilityIdentifier(KeyframeID.value)
                 Picker("Ease", selection: easeBinding) {
                     ForEach(TimelineKey.Ease.allCases, id: \.self) { ease in
                         Text(Self.easeName(ease)).tag(ease)
                     }
                 }
+                .accessibilityIdentifier(KeyframeID.ease)
             }
             if key.ease == .bezier {
                 Section("Curve") {

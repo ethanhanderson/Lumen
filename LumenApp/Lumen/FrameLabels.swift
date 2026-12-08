@@ -3,15 +3,10 @@ import LumenComponents
 import LumenStore
 import SwiftUI
 
-/// The accessibility identifiers of the page canvas (UI tests find the views by them).
-enum CanvasID {
-    static let root = "canvas.root"
-    static let pagePicker = "canvas.pagePicker"
-    static let back = "canvas.back"
-
-    /// `canvas.frame.<library>/<scene>`.
+extension CanvasID {
+    /// `canvas.frame.<library>/<scene>` (`CanvasID.frame(_:)` in `LumenComponents`, which the UI tests share).
     static func frame(_ ref: SceneRef) -> String {
-        "canvas.frame.\(ref)"
+        frame(ref.description)
     }
 }
 

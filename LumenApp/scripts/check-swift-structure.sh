@@ -37,4 +37,10 @@ done
 hatches=$(grep -rnE --include='*.swift' '@unchecked Sendable|nonisolated\(unsafe\)|@preconcurrency' Lumen $K Tools/SceneLibrary/Sources | grep -vE '// I[-A-Z0-9]+' | sed -E 's/:[0-9]+:/:/')
 new=$(printf '%s\n' "$hatches" | grep -vxFf scripts/escape-hatch-baseline.txt | grep .)
 if [ -n "$new" ]; then echo "Concurrency escape hatch without an invariant reference:"; echo "$new"; fail=1; fi
+# A UI test drives only the test copy: XCUIApplication.launch() quits a running app of the same bundle identifier, so only
+# TestCopy.launch creates an XCUIApplication (from the path that scripts/e2e.sh built), and no test names the user's bundle
+# identifier. See I-APP-E2E-1.
+if grep -rnE --include='*.swift' 'XCUIApplication\(|"org\.ncbf\.Lumen"' LumenUITests | grep -vE '^LumenUITests/TestCopy\.swift:[0-9]+:.*XCUIApplication\(url:'; then
+  echo "LumenUITests starts an app outside TestCopy.launch, or names the user's bundle identifier"; fail=1
+fi
 exit $fail
