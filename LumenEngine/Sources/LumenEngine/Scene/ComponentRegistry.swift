@@ -41,6 +41,10 @@ enum DrawKind: String, Sendable {
     case focusPeak
     case line
     case audioSpectrum
+    case analogSignal
+    case vhsTape
+    case crt
+    case dither
     case stub
 }
 
@@ -60,15 +64,18 @@ public struct ComponentRecord: Sendable, Equatable {
 }
 
 enum ComponentRegistry {
-    /// Shaders drawn by the social, live, and service scenes, plus Line from the core file and the native AudioSpectrum (audio bars, no web reference), Bloom, TextTexture, Halation, Warp, WaveWarp, GradientMap, Defocus, Smudge, Distress, FocusPeak, Bleed, Blur, InkNoise and SmudgeStroke.
+    /// Shaders drawn by the social, live, and service scenes, plus Line from the core file and the native AudioSpectrum (audio bars, no web reference), Bloom, TextTexture, Halation, Warp, WaveWarp, GradientMap, Defocus, Smudge, Distress, FocusPeak, Bleed, Blur, InkNoise and SmudgeStroke, and the analogue video passes ported from VHS Productions (MIT, Dmitry Kurash): AnalogSignal, VHSTape, CRT and Dither.
     static let records: [ComponentRecord] = [
+        ComponentRecord(name: "AnalogSignal", status: .ported),
         ComponentRecord(name: "AudioSpectrum", status: .ported),
         ComponentRecord(name: "Bleed", status: .ported),
         ComponentRecord(name: "Bloom", status: .ported),
+        ComponentRecord(name: "CRT", status: .ported),
         ComponentRecord(name: "Blur", status: .ported),
         ComponentRecord(name: "ChromaticAberration", status: .ported),
         ComponentRecord(name: "Defocus", status: .ported),
         ComponentRecord(name: "Distress", status: .ported),
+        ComponentRecord(name: "Dither", status: .ported),
         ComponentRecord(name: "DropShadow", status: .ported),
         ComponentRecord(name: "FilmGrain", status: .ported),
         ComponentRecord(name: "FilmStock", status: .ported),
@@ -89,6 +96,7 @@ enum ComponentRegistry {
         ComponentRecord(name: "SmudgeStroke", status: .ported),
         ComponentRecord(name: "SolidColor", status: .ported),
         ComponentRecord(name: "Text", status: .ported),
+        ComponentRecord(name: "VHSTape", status: .ported),
         ComponentRecord(name: "TextTexture", status: .ported),
         ComponentRecord(name: "Vibrance", status: .ported),
         ComponentRecord(name: "Warp", status: .ported),
@@ -97,13 +105,16 @@ enum ComponentRegistry {
     ]
 
     static let kindByName: [String: DrawKind] = [
+        "AnalogSignal": .analogSignal,
         "AudioSpectrum": .audioSpectrum,
         "Bleed": .bleed,
         "Bloom": .bloom,
+        "CRT": .crt,
         "Blur": .blur,
         "ChromaticAberration": .chromatic,
         "Defocus": .defocus,
         "Distress": .distress,
+        "Dither": .dither,
         "DropShadow": .dropShadow,
         "FilmGrain": .filmGrain,
         "FilmStock": .filmStock,
@@ -125,6 +136,7 @@ enum ComponentRegistry {
         "SolidColor": .solid,
         "Text": .text,
         "TextTexture": .textTexture,
+        "VHSTape": .vhsTape,
         "Vibrance": .vibrance,
         "Warp": .warp,
         "Watercolor": .watercolor,

@@ -4193,3 +4193,542 @@ fragment float4 fragmentCompositeQuad(
     }
     return writeLayer(scaleLayer(c, q.params.z));
 }
+
+// ── Analogue video ─────────────────────────────────────────────────────────────────────────────────
+// Ported from VHS Productions (https://github.com/dmitrykurash/vhs-productions): the look of its WebGL 2 signal and
+// tube passes, rebuilt for Metal. The hashes `analogH11`, `analogH21`, `analogH22` and `crtHash` are Dave Hoskins'
+// "Hash without Sine" (MIT), as the source uses them. The source's licence:
+//
+//   MIT License
+//
+//   Copyright (c) 2026 Dmitry Kurash
+//
+//   Permission is hereby granted, free of charge, to any person obtaining a copy
+//   of this software and associated documentation files (the "Software"), to deal
+//   in the Software without restriction, including without limitation the rights
+//   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+//   copies of the Software, and to permit persons to whom the Software is
+//   furnished to do so, subject to the following conditions:
+//
+//   The above copyright notice and this permission notice shall be included in all
+//   copies or substantial portions of the Software.
+//
+//   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+//   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+//   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+//   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+//   SOFTWARE.
+//
+// Uniform layouts: `AnalogVideo.swift`. Pixel props are canvas pixels times `u.frame.x` (I-REN-4). Noise seeds come
+// from the frame number, so a frame depends only on time.
+
+/// The frame number at `time`. The bias keeps an exact frame time (k / fps, rounded to float) from landing on frame k - 1.
+float analogFrame(float time, float fps) {
+    return floor(time * fps + 1e-3);
+}
+
+/// `[[buffer(1)]]` of `fragment_AnalogSignal` (I-SHADER-3).
+struct AnalogSignalExtra {
+    float4 timing;   // (fps, glitchHold frames, lines, seed)
+    float4 settle;   // (degaussSettle frames, 0, 0, 0)
+};
+
+// Hashes of the source (no sine, so the pattern does not drift with the GPU).
+float analogH11(float p) {
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
+float analogH21(float2 p) {
+    float3 q = fract(float3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+
+float2 analogH22(float2 p) {
+    float3 q = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.xx + q.yz) * q.zy);
+}
+
+float analogLum(float3 c) {
+    return dot(c, float3(0.299, 0.587, 0.114));
+}
+
+/// The picture at `p` as encoded straight colour (xyz) and its alpha (w). Outside the picture it is transparent.
+/// `wrap` is the horizontal hold: the picture repeats, with the black of the blanking between the copies.
+float4 analogSrc(layer2d child, sampler samp, float2 p, bool wrap) {
+    float blank = 1.0;
+    if (wrap) {
+        float e = abs(fract(p.x) - 0.5);
+        blank = 1.0 - smoothstep(0.455, 0.47, e);
+        p.x = fract(p.x);
+    }
+    if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return float4(0.0);
+    // An explicit level: these reads run in branches, where implicit derivatives are undefined and change from run to run.
+    Straight s = toStraight(sampleLayerLevel(child, samp, p, 0.0));
+    return float4(linearToSrgb3(clamp(s.c.rgb, float3(0.0), float3(1.0))) * blank, s.c.a);
+}
+
+/// Bandwidth: the line cannot change faster than `soft` px, and colour lags brightness by `chroma` px (red early,
+/// blue late). Seven taps, weighted by alpha so a transparent neighbour does not darken the colour.
+float3 analogBandwidth(layer2d child, sampler samp, float2 p, float soft, float chroma, float2 cres, bool wrap) {
+    float s = max(soft, 0.35);
+    float cs = chroma / s;
+    float3 acc = float3(0.0);
+    float3 wsum = float3(0.0);
+    for (int i = -3; i <= 3; i++) {
+        float fi = float(i);
+        float4 c = analogSrc(child, samp, p + float2(fi * s / cres.x, 0.0), wrap);
+        float3 w = exp(-0.5 * float3((fi + cs) * (fi + cs), fi * fi, (fi - cs) * (fi - cs)) / 1.4) * c.a;
+        acc += c.rgb * w;
+        wsum += w;
+    }
+    return acc / max(wsum, float3(1e-5));
+}
+
+/// One slice row of the digital fault: slices slide sideways, some smear from one column, in some the colours part.
+void analogGlitchSlice(thread float2& p, thread float& split, thread float& inv, thread float& stripe,
+                       float glitch, float gs, float i, float rows, float prob, float shift) {
+    float b = floor(p.y * rows + analogH11(gs * 1.3 + i) * 5.0);
+    float r = analogH21(float2(b, gs + i * 11.0));
+    if (r < glitch * prob) {
+        p.x += (analogH21(float2(b, gs * 1.7 + 3.0)) - 0.5) * shift * glitch;
+        float kind = analogH21(float2(b, gs * 2.3 + 5.0));
+        if (kind < 0.22) p.x = min(p.x, 0.15 + 0.7 * analogH21(float2(b, gs + 7.0)));
+        else if (kind < 0.5) split += (analogH21(float2(b, gs + 9.0)) - 0.5) * 0.09 * glitch;
+        else if (kind > 0.9) inv = 1.0;
+        else if (kind > 0.78) stripe = 1.0;
+    }
+}
+
+/// An empty channel: short dashes of noise, every line its own. 0..1.
+float analogStatic(float2 uv, float2 cres, float line, float t) {
+    float sd = line * 1.37 + t * 23.9;
+    float sx = uv.x * cres.x / 3.4 + analogH11(sd * 0.71) * 53.0;
+    float si = floor(sx);
+    float sf = fract(sx);
+    float v = mix(analogH21(float2(si, sd)), analogH21(float2(si + 1.0, sd)), sf * sf * (3.0 - 2.0 * sf));
+    v = smoothstep(0.2, 0.86, v);
+    v *= v;
+    // Now and then a spark: a dash far brighter than the rest.
+    v += 0.5 * step(0.988, analogH21(float2(floor(uv.x * cres.x / 17.0 + analogH11(sd) * 9.0), sd * 1.9)));
+    // The level is not even down the picture, and the unevenness drifts.
+    v *= 0.8 + 0.2 * sin(uv.y * 8.0 + t * 2.1) + 0.1 * sin(uv.y * 31.0 - t * 4.7);
+    return clamp(v, 0.0, 1.0);
+}
+
+/// Where the tape bends the line: the geometry half of the tape look. xy = new p, z = torn band, w = head switch.
+float4 analogTapeGeometry(float2 p, float line, float tape, float track, float ts) {
+    float tb = analogH21(float2(line, ts * 1.7)) - 0.5;
+    // No vertical is straight, and the top lines lean like a flag.
+    p.x += tape * (tb * 0.0022 + 0.0035 * sin(p.y * 23.0 + ts * 0.9) + 0.002 * sin(p.y * 61.0 - ts * 1.3));
+    p.x += tape * 0.045 * exp(-p.y * 26.0) * (0.6 + 0.4 * sin(ts * 2.1));
+    // The bottom lines were recorded while the heads changed over: they are sheared.
+    float heads = smoothstep(0.962, 0.972, p.y);
+    p.x += tape * heads * (0.035 + 0.05 * analogH11(ts * 3.3) + 0.012 * tb);
+    // Where the heads lose the track, a band of lines tears sideways and climbs the picture.
+    float by = fract(0.83 - ts * 0.061);
+    float bh = 0.02 + 0.1 * track;
+    float tband = (1.0 - smoothstep(bh * 0.35, bh, abs(p.y - by))) * step(0.02, track);
+    p.x += tband * track * (0.05 * (analogH21(float2(line, ts)) - 0.5) + 0.06 * sin((p.y - by) / bh * 3.0));
+    return float4(p, tband, heads);
+}
+
+/// The colour half of the tape look, laid over `col` by `tape`.
+float3 analogTapeColour(layer2d child, sampler samp, float2 uv, float2 p, float3 col, float line, float tape, float track,
+                        float ts, float2 cres, float tband, float heads) {
+    // Colour is recorded far more coarsely than brightness and lands late: red on one side of an edge, blue on the other.
+    float wpx = 5.5 / cres.x;
+    float3 cl = analogSrc(child, samp, p - float2(wpx * 1.6, 0.0), false).rgb;
+    float3 cr = analogSrc(child, samp, p + float2(wpx * 1.6, 0.0), false).rgb;
+    float3 cw = (analogSrc(child, samp, p - float2(wpx * 3.5, 0.0), false).rgb + cl + cr
+                 + analogSrc(child, samp, p + float2(wpx * 3.5, 0.0), false).rgb) * 0.25;
+    float y0 = analogLum(col);
+    float3 mixed = float3(cl.r, cw.g, cr.b);
+    float3 chroma = mixed - analogLum(mixed);
+    float3 taped = float3(y0 + 0.35 * (y0 - analogLum(cw))) + chroma * 1.25;
+    // Highlights smear to the right.
+    taped += max(analogLum(analogSrc(child, samp, p - float2(0.012, 0.0), false).rgb) - 0.75, 0.0) * 0.5;
+    // Slow blotches of false colour, wide along the lines.
+    float fc = sin(uv.y * 37.0 + ts * 0.7 + sin(uv.x * 2.3 + ts)) * sin(uv.y * 5.0 - ts * 0.3);
+    taped += 0.035 * fc * float3(1.0, -0.4, -0.9);
+    // Streaks along the lines, drop-outs, and the torn band full of snow.
+    float st = analogH21(float2(floor(uv.x * cres.x / 14.0), line + ts * 7.0)) - 0.5;
+    taped += st * (0.05 + 0.5 * tband * track + 0.3 * heads);
+    float dropLine = step(0.9965 - 0.004 * track, analogH21(float2(line, ts * 5.1)));
+    float dropAt = analogH21(float2(line, ts * 9.7));
+    taped += dropLine * smoothstep(0.0, 0.01, uv.x - dropAt) * (1.0 - smoothstep(0.02, 0.16, uv.x - dropAt)) * 0.8;
+    // Coarse speckle of false colour along the lines, and blotches where the oxide is worn.
+    float2 cn = float2(floor(uv.x * cres.x / 26.0), floor(line / 2.0));
+    taped += (float3(analogH21(cn + ts * 3.1), analogH21(cn + ts * 4.7), analogH21(cn + ts * 6.3)) - 0.5) * float3(0.055, 0.025, 0.07);
+    float2 sq = float2(uv.x * 5.0, uv.y * 21.0) + ts * 0.37;
+    float2 si = floor(sq);
+    float2 sf = fract(sq);
+    sf = sf * sf * (3.0 - 2.0 * sf);
+    float blot = mix(mix(analogH21(si), analogH21(si + float2(1.0, 0.0)), sf.x),
+                     mix(analogH21(si + float2(0.0, 1.0)), analogH21(si + float2(1.0, 1.0)), sf.x), sf.y);
+    taped += smoothstep(0.74, 0.92, blot) * (analogH21(float2(floor(uv.x * cres.x / 5.0), line + ts)) - 0.35) * 0.2 * (0.3 + track);
+    // The hue of the whole picture wanders.
+    float hw = 0.07 * sin(ts * 0.53 + uv.y * 3.0);
+    taped = mix(taped, taped.gbr, max(hw, 0.0));
+    taped = mix(taped, taped.brg, max(-hw, 0.0));
+    // The blacks of a tape are never black, and they are cold; the level pumps.
+    taped = taped * (0.93 + 0.07 * sin(ts * 1.9)) + float3(0.03, 0.032, 0.055);
+    return mix(col, taped, tape);
+}
+
+fragment float4 fragment_AnalogSignal(
+    FSIn in [[stage_in]],
+    constant ShaderUniforms& u [[buffer(0)]],
+    constant AnalogSignalExtra& extra [[buffer(1)]],
+    layer2d child [[texture(0)]],
+    sampler samp [[sampler(0)]]
+) {
+    float fps = extra.timing.x;
+    float lines = extra.timing.z;
+    float seed = extra.timing.w;
+    // Every noise seed comes from the frame number, so a frame depends only on time. The seed prop shifts them all.
+    float frame = analogFrame(u.time, fps);
+    float t = frame + seed * 131.0;
+    float2 cres = u.viewport / max(u.frame.x, 1e-3);
+    float2 uv = in.uv;
+
+    float smear = u.p0.x, colorLag = u.p0.y, tear = u.p0.w;
+    float rollSpeed = u.p1.x, hook = u.p1.z, hookAt = u.p1.w;
+    float stat = u.p2.x, snow = u.p2.y, ghost = u.p2.z, sway = u.p2.w;
+    float slip = u.p3.x, glitch = u.p3.z, raster = u.p3.w;
+    bool wrap = abs(slip) > 0.0001;
+
+    // The degaussing coil thumps about every two seconds, and settles within `degaussSettle` frames.
+    float settle = extra.settle.x;
+    float period = max(60.0, settle + 30.0);
+    float k = clamp(1.0 - fmod(frame, period) / settle, 0.0, 1.0);
+    float thump = u.p3.y > 0.0 ? k * k : 0.0;
+    float degauss = u.p3.y * thump;
+    float jitter = u.p0.z + 2.0 * thump;
+    snow += 0.1 * thump;
+
+    float2 p = uv;
+    float line = floor(p.y * lines);
+
+    // Vertical hold. A frame is two fields a sixtieth of a second apart, and a rolling picture has moved by the second.
+    float roll = fract(rollSpeed * u.time);
+    float roll2 = u.p1.y > 0.5 ? fract(rollSpeed * (u.time + 0.5 / fps)) : roll;
+    if (hook != 0.0) {
+        // The picture is held part-way through a roll, so the bend under its top edge shows.
+        roll = fract(roll + 1.0 - hookAt);
+        roll2 = fract(roll2 + 1.0 - hookAt);
+    }
+    float lineRoll = fmod(line, 2.0) < 0.5 ? roll : roll2;
+    float rolled = p.y + lineRoll;
+    float bar = smoothstep(0.0, 0.012, abs(fract(rolled) - 0.5) - 0.465);
+    p.y = fract(rolled);
+
+    // Each line starts a little early or late; in a tear whole bands of lines let go.
+    float n = analogH21(float2(line, t)) - 0.5;
+    float band = 0.0;
+    for (int i = 0; i < 3; i++) {
+        float c = analogH11(t * 1.31 + float(i) * 7.7);
+        float w = 0.02 + 0.07 * analogH11(t * 0.77 + float(i) * 3.1);
+        band += (1.0 - smoothstep(0.0, w, abs(p.y - c))) * (analogH11(t + float(i) * 5.3) - 0.35);
+    }
+    p.x += (jitter * n + sway * sin(p.y * 9.0 + t * 0.9)) / cres.x;
+    p.x += tear * band * 0.22 + tear * n * 0.012;
+    p.x += slip * (1.0 + 2.6 * (p.y - 0.5));
+    // After the bar between two pictures the lines start late, and catch up within a few dozen of them.
+    p.x += hook * exp(-p.y * 11.0);
+
+    // A digital fault: slices slide, blocks jump, and in some slices the colours part or turn over.
+    float gSplit = 0.0, gInv = 0.0, gStripe = 0.0;
+    float gs = floor(frame / extra.timing.y) + 0.5 + seed * 7.3;
+    if (glitch > 0.0) {
+        analogGlitchSlice(p, gSplit, gInv, gStripe, glitch, gs, 0.0, 9.0, 0.5, 0.42);
+        analogGlitchSlice(p, gSplit, gInv, gStripe, glitch, gs, 1.0, 37.0, 0.28, 0.16);
+        float2 g = floor(p * float2(11.0, 8.0));
+        if (analogH21(g + gs * 3.3) < glitch * 0.16) p += (analogH22(g + gs) - 0.5) * float2(0.34, 0.2);
+    }
+    if (degauss > 0.0) {
+        float2 c0 = p - 0.5;
+        p += degauss * 0.03 * float2(sin(c0.y * 9.0 + t * 2.3), cos(c0.x * 7.0 + t * 1.9)) * (0.35 + length(c0));
+    }
+
+    float3 col = analogBandwidth(child, samp, p, smear, colorLag, cres, wrap);
+    if (ghost > 0.0) col += ghost * analogSrc(child, samp, p - float2(0.021, 0.0), wrap).rgb;
+
+    // Snow, and the noise that fills a tear.
+    float sn = analogH21(floor(uv * cres * float2(0.5, 1.0)) + t * 13.7);
+    col += snow * (sn - 0.42) * (0.6 + 0.8 * abs(band) * tear);
+    col += tear * abs(band) * (analogH21(float2(floor(uv.x * 90.0), line + t)) - 0.3) * 0.5;
+    col *= 1.0 - bar * step(0.001, abs(lineRoll));
+
+    // The centre tap gives the alpha, at the place the line was bent to.
+    float alpha = analogSrc(child, samp, p, wrap).a;
+    if (stat > 0.0) {
+        // No picture and no sync, only the noise of the receiver with its gain right up.
+        col = mix(col, float3(0.93, 0.97, 1.03) * analogStatic(uv, cres, line, t) * 0.74, stat);
+        alpha = mix(alpha, 1.0, stat);
+    }
+    if (glitch > 0.0) {
+        if (abs(gSplit) > 0.0005) {
+            col.r = analogSrc(child, samp, p + float2(gSplit, 0.0), wrap).r;
+            col.b = analogSrc(child, samp, p - float2(gSplit, 0.0), wrap).b;
+        }
+        // A slice that carries no picture, only the noise of the fault.
+        col = mix(col, float3(0.1 + 0.3 * analogH21(float2(floor(uv.x * cres.x / 9.0), line + gs))) * float3(0.8, 0.9, 1.0), gInv * 0.8);
+        // A slice that has lost every other pair of lines.
+        col *= 1.0 - gStripe * step(0.5, fract(uv.y * cres.y / 6.0));
+    }
+    if (degauss > 0.0) {
+        // The beams land on the wrong phosphors: patches of false colour that drift and die away.
+        float ph = sin(uv.x * 4.1 + t * 0.9) + sin(uv.y * 5.3 - t * 1.3) + sin((uv.x + uv.y) * 3.1 + t * 0.5);
+        float3 tint = 0.5 + 0.5 * cos(6.2832 * (ph * 0.33 + float3(0.0, 0.33, 0.67)));
+        col *= mix(float3(1.0), tint * 1.7, clamp(degauss, 0.0, 1.0));
+    }
+    col += raster * float3(0.9, 0.95, 1.0);
+    float3 rgb = linearSampleRGB(clamp(col, float3(0.0), float3(1.0)));
+    return writeLayer(toPremul(straightColor(rgb, alpha)));
+}
+
+fragment float4 fragment_VHSTape(
+    FSIn in [[stage_in]],
+    constant ShaderUniforms& u [[buffer(0)]],
+    layer2d child [[texture(0)]],
+    sampler samp [[sampler(0)]]
+) {
+    float tape = u.p0.x, track = u.p0.y, hold = u.p0.z, fps = u.p0.w;
+    float lines = u.p1.x, seed = u.p1.y;
+    float frame = analogFrame(u.time, fps);
+    float t = frame + seed * 131.0;
+    // The pattern of faults is held for `hold` frames before a new one.
+    float ts = floor(frame / hold) + seed * 7.0;
+    float2 cres = u.viewport / max(u.frame.x, 1e-3);
+    float2 uv = in.uv;
+    float line = floor(uv.y * lines);
+
+    // Lumen uv is y-down like the source: the flag lean is at the top (small y), the head switch at the bottom.
+    float2 p = uv;
+    float tband = 0.0;
+    float heads = 0.0;
+    if (tape > 0.0) {
+        float4 geo = analogTapeGeometry(p, line, tape, track, ts);
+        p = geo.xy;
+        tband = geo.z;
+        heads = geo.w;
+    }
+
+    float3 col = analogBandwidth(child, samp, p, u.p1.z, u.p1.w, cres, false);
+    // The clean signal still has a little snow.
+    float sn = analogH21(floor(uv * cres * float2(0.5, 1.0)) + t * 13.7);
+    col += 0.03 * (sn - 0.42) * 0.6;
+    if (tape > 0.0) col = analogTapeColour(child, samp, uv, p, col, line, tape, track, ts, cres, tband, heads);
+
+    float alpha = analogSrc(child, samp, p, false).a;
+    float3 rgb = linearSampleRGB(clamp(col, float3(0.0), float3(1.0)));
+    return writeLayer(toPremul(straightColor(rgb, alpha)));
+}
+
+// Fixed tube look from the source's TUBE defaults (look.ts): the settings the components do not expose.
+constant float crtRow = 1.05;          // height of one cell, in triads
+constant float2 crtFill = float2(0.7, 0.78);   // part of a stripe and of a row that is phosphor
+constant float crtCore = 0.8;          // how much hotter the middle of a cell is
+constant float2 crtSkirt = float2(0.2, 0.13);  // glow round a cell: strength, reach in triads
+constant float3 crtBlack = float3(0.0004, 0.0005, 0.0009);  // a tube that is on is never quite dark
+constant float3 crtPR = float3(1.0, 0.13, 0.03);
+constant float3 crtPG = float3(0.16, 1.0, 0.12);
+constant float3 crtPB = float3(0.05, 0.08, 1.0);
+constant float3 crtWhite = float3(0.95, 1.0, 1.12);
+
+/// The picture the beam draws: straight linear colour plus the black of a lit raster. The layer is already linear.
+float3 crtSig(layer2d child, sampler samp, float2 uv, float lod) {
+    return toStraight(sampleLayerLevel(child, samp, uv, lod)).c.rgb + crtBlack;
+}
+
+/// What one phosphor triad shows for a beam colour.
+float3 crtGlow(float3 c) {
+    return (c.r * crtPR + c.g * crtPG + c.b * crtPB) * crtWhite;
+}
+
+/// The source's h21 hash, for the crystals and the grain of a mono tube.
+float crtHash(float2 p) {
+    float3 q = fract(float3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+
+/// One phosphor cell, a capsule that is a lamp. q is the place in it (triads from its middle), v how hard the beam
+/// drives it. A cell driven harder is fatter and hotter in the middle; each cell throws a skirt of light round it.
+float crtCell(float2 q, float v, float aa, thread float& skirt) {
+    float e = sqrt(clamp(v, 0.0, 1.0));
+    float2 he = float2(crtFill.x / 6.0, crtRow * crtFill.y * 0.5) * mix(0.7, 1.06, e);
+    float r = min(he.x, he.y);
+    float2 d = abs(q) - he + r;
+    float sd = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r;
+    float cov = smoothstep(aa, -aa, sd);
+    float2 w = q / he;
+    float core = mix(1.0, exp(-1.5 * dot(w, w)) * 1.75, crtCore);
+    skirt = exp(-max(sd, 0.0) / crtSkirt.y);
+    return cov * core;
+}
+
+/// Bayer 4x4 thresholds of the ordered dither, as in the source.
+constant float ditherBayer[16] = {0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0};
+
+fragment float4 fragment_CRT(
+    FSIn in [[stage_in]],
+    constant ShaderUniforms& u [[buffer(0)]],
+    layer2d child [[texture(0)]],
+    sampler samp [[sampler(0)]]
+) {
+    float2 uv = in.uv;
+    int maskType = int(u.p0.x + 0.5);
+    float lines = max(u.p0.y, 2.0);
+    float scanDepth = u.p0.z;
+    float triads = max(u.p0.w, 1.0);
+    float halo = u.p1.x;
+    float cornerDim = u.p1.y;
+    float gain = u.p1.z;
+    float maskAmount = u.p1.w;
+    float2 beam = u.p2.xy;
+    float scanNear = u.p2.z;
+
+    float aspect = u.viewport.x / u.viewport.y;     // width over height of the picture
+    float2 sigRes = float2(child.get_width(), child.get_height());
+    float2 dx = dfdx(uv), dy = dfdy(uv);
+    float fw = max(length(dx), length(dy));          // picture units per render pixel
+    float lod = log2(max(fw * sigRes.x, 1.0));
+    float2 cuv = clamp(uv, 0.002, 0.998);
+
+    // The beam: the two nearest scan lines, each a gaussian whose width grows with brightness. Far away the
+    // lines blur into the plain picture.
+    float y = uv.y * lines;
+    float ly = fw * lines;                           // lines per render pixel
+    float yi = floor(y - 0.5);
+    float3 beamSum = float3(0.0);
+    #pragma unroll
+    for (int k = 0; k < 2; k++) {
+        float yc = yi + 0.5 + float(k);
+        float d = y - yc;
+        float3 s = crtSig(child, samp, float2(cuv.x, clamp(yc / lines, 0.002, 0.998)), lod);
+        float3 bw = mix(float3(beam.x), float3(beam.y), sqrt(clamp(s, 0.0, 1.0)));
+        beamSum += s * exp(-0.5 * d * d / (bw * bw)) / (bw * 2.5066);
+    }
+    float3 even = crtSig(child, samp, cuv, lod);
+    float3 col = mix(even, beamSum, scanDepth * (1.0 - smoothstep(0.3, 0.75, ly)));
+
+    float3 em;
+    if (maskType == 3) {
+        // A one-phosphor tube: the beam's brightness in the phosphor colour, a white-hot core, and a halo.
+        float3 soft = crtSig(child, samp, cuv, lod + 3.5);
+        float l = dot(col, float3(0.3, 0.59, 0.11));
+        float grainy = 1.0 + 0.22 * (crtHash(floor(uv * sigRes * 1.7)) - 0.5) * (1.0 - smoothstep(0.2, 0.8, fw * sigRes.x * 1.7));
+        em = u.color.rgb * l * grainy + float3(0.55, 0.6, 0.5) * l * l * 0.5;
+        em += u.color.rgb * dot(soft, float3(0.3, 0.59, 0.11)) * halo;
+    } else {
+        float lodc = max(log2(sigRes.x / triads) - 0.4, 0.0);
+        float3 e = col;
+        if (maskType == 1 || maskType == 2) {
+            // From far away the tube is a picture with lines in it. From close by it is cells, and each cell is
+            // lit as a whole by what the beam gives it. The cells are across the picture width.
+            float ref = u.viewport.x / 1920.0;
+            float2 m = float2(uv.x, uv.y / aspect) * triads;
+            float mp = fw * triads;                          // triads per render pixel
+            float nearCell = smoothstep(0.25, 0.12, mp * ref);   // 0 under 4 px to a triad, 1 over 8
+            float stripe = m.x * 3.0;
+            float ci = floor(stripe);
+            float3 lit = float3(0.0);
+            float3 sk = float3(0.0);
+            #pragma unroll
+            for (int j = -1; j <= 1; j++) {
+                float cj = ci + float(j);
+                float ch = fmod(cj, 3.0);
+                float tri = floor(cj / 3.0);
+                float off = maskType == 1 ? 0.5 * fmod(tri, 2.0) : 0.0;   // slot cells stagger every other triad
+                float yr = m.y / crtRow + off;
+                float r0 = floor(yr);
+                float side = fract(yr) > 0.5 ? 1.0 : -1.0;
+                float3 sel = float3(ch < 0.5 ? 1.0 : 0.0, abs(ch - 1.0) < 0.5 ? 1.0 : 0.0, ch > 1.5 ? 1.0 : 0.0);
+                float cx = (cj + 0.5) / 3.0;
+                #pragma unroll
+                for (int k = 0; k < 2; k++) {
+                    float r = r0 + (k == 0 ? 0.0 : side);
+                    float2 q = float2((stripe - cj - 0.5) / 3.0, (yr - r - 0.5) * crtRow);
+                    if (maskType == 2) q.y = 0.0;
+                    // What the beam gives this cell: the picture at its middle, averaged over its size.
+                    float2 cc = float2(cx / triads, (r + 0.5 - off) * crtRow / triads * aspect);
+                    float2 at = clamp(maskType == 2 ? float2(cc.x, uv.y) : cc, 0.002, 0.998);
+                    float own = dot(crtSig(child, samp, at, lodc), sel);
+                    if (scanNear > 0.0) {
+                        // A coarse picture on a fine tube: each scan line is a band a cell or two high, dark between.
+                        float bwn = mix(beam.x, beam.y, sqrt(clamp(own, 0.0, 1.0)));
+                        float d0 = y - yi - 0.5, d1 = d0 - 1.0;
+                        own *= mix(1.0, (exp(-0.5 * d0 * d0 / (bwn * bwn)) + exp(-0.5 * d1 * d1 / (bwn * bwn))) / (bwn * 2.5066), scanNear);
+                    }
+                    float v = mix(dot(col, sel), own, nearCell);
+                    float skirt;
+                    float c = crtCell(q, v, max(mp * 0.9, 0.01), skirt);
+                    if (j == 0 && k == 0) lit += sel * v * c;
+                    sk += sel * v * skirt;
+                }
+            }
+            float avg = crtFill.x * (maskType == 2 ? 1.0 : crtFill.y) * mix(1.0, 0.86, crtCore) / 3.0;
+            // The crystals of the phosphor show only when one cell is tens of pixels wide.
+            float crystal = 1.0 + 0.2 * (crtHash(floor(m * float2(39.0, 13.0))) - 0.5) * smoothstep(0.07, 0.025, mp);
+            float3 cells = (lit * crystal + sk * crtSkirt.x) / avg;
+            // When a triad is smaller than a pixel the eye sees its average.
+            float away = smoothstep(0.1, 0.42, mp);
+            cells = mix(cells, col * (1.0 + 0.45 * crtSkirt.x / avg), away);
+            e = mix(col, cells, maskAmount);
+        }
+        float3 soft = crtSig(child, samp, cuv, lodc + 3.2);
+        em = crtGlow(e) + crtGlow(soft) * halo;
+    }
+
+    // Brightness falls off toward the corners of a tube.
+    float2 cq = (uv - 0.5) * 2.0;
+    em *= 1.0 - cornerDim * dot(cq * cq, cq * cq) * 0.5;
+
+    float shutter = u.p3.x;
+    if (shutter > 0.0) {
+        // A short exposure: the lines the beam has just written blaze, those above are dying away.
+        float frame = analogFrame(u.time, max(u.p2.w, 1.0));
+        float shutterAt = fract(u.p3.w + frame * u.p3.y);
+        float behind = fract(shutterAt - uv.y);
+        em *= mix(1.0, exp(-behind * u.p3.z) * 3.4 + 0.085, shutter);
+    }
+    em *= gain;
+
+    float alpha = toStraight(sampleLayerLevel(child, samp, uv, 0.0)).c.a;
+    return writeLayer(toPremul(straightColor(em, alpha)));
+}
+
+fragment float4 fragment_Dither(
+    FSIn in [[stage_in]],
+    constant ShaderUniforms& u [[buffer(0)]],
+    layer2d child [[texture(0)]],
+    sampler samp [[sampler(0)]]
+) {
+    // Cells are in canvas pixels times the render scale, so the pattern does not change with the render size.
+    float cell = max(u.p0.x * u.frame.x, 1.0);
+    float levels = max(u.p0.y, 2.0);
+    float2 cellIndex = floor(in.uv * u.viewport / cell);
+    float4 c = toStraight(sampleLayerLevel(child, samp, (cellIndex + 0.5) * cell / u.viewport, 0.0)).c;
+    // The pattern works on encoded values, as the source does.
+    float3 enc = linearToSrgb3(clamp(c.rgb, float3(0.0), float3(1.0)));
+    int2 bi = int2(cellIndex) & 3;
+    float th = (ditherBayer[bi.x + bi.y * 4] + 0.5) / 16.0;
+    float n = max(levels - 1.0, 1.0);
+    float3 outEnc;
+    if (u.p0.z > 0.5) {
+        float l = pow(clamp(luma(enc), 0.0, 1.0), 0.8);
+        outEnc = linearToSrgb3(clamp(u.color.rgb, float3(0.0), float3(1.0))) * (floor(l * n + th) / n);
+    } else {
+        outEnc = floor(enc * n + th) / n;
+    }
+    return writeLayer(toPremul(straightColor(linearSampleRGB(outEnc), c.a)));
+}
+// ── end Analogue video ─────────────────────────────────────────────────────────────────────────────

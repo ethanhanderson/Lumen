@@ -15,11 +15,12 @@ Toolchain: Swift tools 6.4, macOS 27 (Metal 4.1 shaders), Metal only, warnings a
   - `SceneDocument.swift` — `struct SceneDocument { static decode(json:); audio }`, `SceneNode`, `SceneMeta` (`Kind` has `video`), `SceneAudio`, `CanvasSpec`, `SceneAssets`, `ExportBlock`, `ExportToggle`, `enum JSONValue`, `RenderSize`, `ColorWorkingSpace`, `WorkingColor`
   - `Timeline.swift` — `SceneTimeline` (`markers`), `TimelineMarker`, `TimelineTrack` (`audio`), `TimelineKey` (`Ease`: `bezier`, `back`, `spring`; `bezier` handles), `TimelineWave`, `TimelineAudioDrive`, `enum TimelineEvaluator` (`evaluate(_:at:audio:)`, `value(of:at:audio:)`)
   - `AudioAnalysis.swift` — `struct AudioAnalysis` (host-computed levels and bands; `frame(at:)`, `encoded()`, `init(data:)`), `struct AudioFrame`. The engine does not decode audio (I-ENG-1).
-  - `ComponentRegistry.swift` — `enum ComponentRegistry` (32 records), `ComponentRecord`, `ComponentStatus`, `DrawKind`
+  - `ComponentRegistry.swift` — `enum ComponentRegistry` (36 records), `ComponentRecord`, `ComponentStatus`, `DrawKind`
   - `ShaderCatalog.swift` — `ShaderParameter`, `LoopSpec`, `RenderedLoopFrame`; data in `Resources/ShaderParameters.json`
   - `SceneFiles.swift`, `TextSpec.swift`, `FontCatalog.swift`, `GeneratedPorts.swift`
 - **composition** — `Sources/LumenEngine/Composition/` — scene graph to pass list (IR). Any node takes a keyframeable `enabled` switch (I-CMP-ENABLED).
   - `SceneComposer.swift` — `enum SceneComposer { compose(_:appliesToneMap:) throws -> CompositionIR; withAudio(_:analysis:time:) }` (private `validate` checks pass reads; the `wipe` prop adds one `fragment_LinearWipe` step, I-CMP-WIPE), `enum IRStep` (6 kinds; `pipelineKeys(rttFormat:destinationFormats:)` lists its pipelines, also on `CompositionIR`, I-REN-12), `DrawCall`, `BloomCall`, `BloomChainCall`, `InkFieldCall`, `HaloFieldCall`, `MediaJob`
+  - `AnalogVideo.swift` — `enum AnalogVideo { pack(_:props:uniforms:extended:) }`: props to uniforms of the analogue video passes `AnalogSignal` (VHS Productions A01–A12, A16, A17), `VHSTape` (A13), `CRT` (E01–E06, flat and face on) and `Dither` (A15); ported from VHS Productions (MIT, Dmitry Kurash). The layouts in its doc comments are the contract with `fragment_AnalogSignal` (`AnalogSignalExtra` at `[[buffer(1)]]`), `fragment_VHSTape`, `fragment_CRT` and `fragment_Dither`.
 - **GPU execution** — `Sources/LumenEngine/Metal/` — runs the IR on Metal.
   - `MetalContext.swift` — `final class MetalContext { shared(device:); library; pipelines; rttPixelFormat = .rgba16Float; previewPixelFormat = .bgra8Unorm_srgb }`, `enum LumenEngineError`
   - `PassExecutor.swift` — `final class PassExecutor`, `enum BindSlot`, `struct FragmentResources` (the only bind path)
@@ -92,6 +93,7 @@ All engine tests: `swift test`. One file: `swift test --filter <ClassOrSuite>`.
 - coordinates (I-REN-5) — `CoordinateTests.swift` — `--filter CoordinateTests`
 - `SVGParser`, `SDFCompiler`, `SDFCache`, `ContourTracer` — `VectorSDFTests.swift`
 - `VectorOutline`, `OutlineGrid`, `VectorShapeBuffers`, `outlineDistance` (including the `exactBand` contract on the CPU and the GPU) — `VectorOutlineTests.swift` — `--filter VectorOutlineTests`; Glass on an `.svg` source (routing, `shape.svgUrl`, bindings of both pipeline variants, agreement with the analytic circle and the sampled field, lower thirds) — `VectorGlassTests.swift` — `--filter VectorGlassTests`
+- analogue video passes (`AnalogVideo`, `fragment_AnalogSignal`, `fragment_VHSTape`, `fragment_CRT`, `fragment_Dither`) — `AnalogVideoTests.swift` — `--filter AnalogVideoTests`
 - component shaders through `ShaderRenderer` — `DistressFocusPeakTests.swift`, `FilmGrainLookTests.swift`, `GradientMapDefocusTests.swift`, `GradientMapWorkflowTests.swift`, `HalationWaveWarpTests.swift`, `InkFringeTests.swift`, `ParityBatchTests.swift`, `ShardGLRenderTests.swift`, `WarpTests.swift`
 - `OutputTransform`, `OutputEncoding`, glass edge coverage — `OutputTransformTests.swift` — `--filter OutputTransformTests`
 - `lumenctl` — no test. Smoke check: `swift run lumenctl` prints the usage.

@@ -39,3 +39,9 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
   and draws `flow-liquid` black. Shader mode renders a web picture (checked with Glass).
 - C20 — `WebV5PortTests` checks the Glass march secant step and the ACES clamp of `fragment_ToneMapAces` by the shader
   source text only: a render does not show the secant step (about 1e-6), and no harness calls `glassMarchField` directly.
+- C21 — Analogue video passes (`AnalogSignal`, `VHSTape`, `CRT`, `Dither`): no reference compare exists (`reference.sh`
+  covers only the web `shaders` library). The signal and tape maths clamp HDR colour to 0..1 (encoded), as the source
+  does. `CRT` blends its cells into their average when a triad is under a few render pixels, so a small preview shows
+  fewer cells than a large export (a size-dependent look, I-REN-4); its two-size test is missing.
+  Not ported: the transitions (D01–D10, two pictures), the feedback looks (B12–B15, F05: no history buffers, C18), the
+  wall of screens (E07: photographs), the tube's camera, bulge and housing, and the 20 SVG/CSS filters.

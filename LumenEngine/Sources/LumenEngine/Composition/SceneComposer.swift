@@ -723,10 +723,9 @@ enum SceneComposer {
                 state.media.append(.clearPixel(key: blackKey))
                 reads = [input, blackKey, lutKey]
             }
-        case .saturation:
-            uniforms.p0.x = props.number("intensity", 1)
-        case .vibrance:
-            uniforms.p0.x = props.number("intensity", 0)
+        case .saturation, .vibrance:
+            // One prop for both; the default leaves the layer unchanged (saturation 1, vibrance 0).
+            uniforms.p0.x = props.number("intensity", drawKind == .saturation ? 1 : 0)
         case .watercolor:
             uniforms.p0 = SIMD4(
                 props.number("radius", 3),
@@ -1114,6 +1113,8 @@ enum SceneComposer {
         case .audioSpectrum:
             uniforms.color = props.color("color", "#ffffff")
             extended = audioSpectrumExtended(props, color: uniforms.color)
+        case .analogSignal, .vhsTape, .crt, .dither:
+            AnalogVideo.pack(drawKind, props: props, uniforms: &uniforms, extended: &extended)
         case .group, .stub, .inkFringe:
             break
         }
@@ -1318,6 +1319,10 @@ enum SceneComposer {
         case .smudgeStroke: return "fragment_SmudgeStroke"
         case .line: return "fragment_Line"
         case .audioSpectrum: return "fragment_AudioSpectrum"
+        case .analogSignal: return "fragment_AnalogSignal"
+        case .vhsTape: return "fragment_VHSTape"
+        case .crt: return "fragment_CRT"
+        case .dither: return "fragment_Dither"
         case .stub: return "fragment_Stub"
         case .group: return "fragment_Blit"
         }

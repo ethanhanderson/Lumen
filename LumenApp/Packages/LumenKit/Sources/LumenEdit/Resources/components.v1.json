@@ -40,6 +40,179 @@
   ],
   "components" : [
     {
+      "name" : "AnalogSignal",
+      "props" : [
+        {
+          "defaultValue" : 1.3,
+          "detail" : "A01 bandwidth smear: edges smeared sideways along the line, canvas px (1 is a clean signal, 5 a tape losing its grip)",
+          "name" : "smear",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1.1,
+          "detail" : "A02 colour lag: red and blue shifted to either side of each edge, canvas px (0 to 20)",
+          "name" : "colorLag",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.5,
+          "detail" : "A03 line jitter: spread of the line starts, canvas px, new on every line and frame (0 to 17)",
+          "name" : "jitter",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A04 tear: bands of lines pulled sideways and filled with noise, 0 to 1",
+          "name" : "tear",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A05 vertical-hold roll: whole pictures that roll past in a second, -3 to 3 (below zero rolls down)",
+          "name" : "roll",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : true,
+          "detail" : "A05: alternate lines trail half a frame apart while the picture rolls, as the two fields of a frame do",
+          "name" : "splitFields",
+          "types" : [
+            "boolean"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A06 hook: the top lines pulled sideways, a share of the width, -0.3 to 0.3",
+          "name" : "hook",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.3,
+          "detail" : "A06: where the top of the picture stands while it hooks, 0 to 0.9 of the height (0 = a steady picture)",
+          "name" : "hookAt",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A07 empty-channel static in place of the picture, 0 to 1",
+          "name" : "static",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.03,
+          "detail" : "A08 snow: fine noise, new every frame, 0 to 1 (0.03 is a clean signal)",
+          "name" : "snow",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.03,
+          "detail" : "A09 ghost: a faint second picture to the right, 0 to 1 (0.12 reads as poor reception)",
+          "name" : "ghost",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.6,
+          "detail" : "A10 sway: a slow side-to-side wave down the picture, canvas px (0 to 48)",
+          "name" : "sway",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A11 horizontal-hold slip: each line starts later than the one above, a share of the width, -0.6 to 0.6",
+          "name" : "slip",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A12 degauss: coil strength, the picture swims and false colour drifts, about every two seconds, 0 to 1",
+          "name" : "degauss",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 12,
+          "detail" : "A12: frames the picture takes to settle after each thump (4 to 60)",
+          "name" : "degaussSettle",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A16 digital glitch: slices slide, blocks jump, colours part, 0 to 1",
+          "name" : "glitch",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 2,
+          "detail" : "A16: frames each glitch pattern is held (1 to 8)",
+          "name" : "glitchHold",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "A17 bare raster: the grey lit raster lifted over the picture, 0 to 1",
+          "name" : "raster",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 480,
+          "detail" : "Scan lines down the picture: the size of a line for jitter, tear and the fields",
+          "name" : "lines",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 30,
+          "detail" : "Frames a second of the signal: the noise and the faults change once a frame",
+          "name" : "fps",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Seed of the noise, so two layers do not fault in step",
+          "name" : "seed",
+          "types" : [
+            "number"
+          ]
+        }
+      ]
+    },
+    {
       "name" : "AudioSpectrum",
       "props" : [
         {
@@ -362,6 +535,147 @@
       ]
     },
     {
+      "name" : "CRT",
+      "props" : [
+        {
+          "defaultValue" : "slot",
+          "detail" : "E01 slot: red, green and blue cells in rows staggered like bricks. E02 grille: unbroken stripes. mono: E05 one-phosphor monitor. none: scan lines only",
+          "name" : "tube",
+          "types" : [
+            "string"
+          ]
+        },
+        {
+          "defaultValue" : 480,
+          "detail" : "Scan lines down the picture (E03 portable set: about 240; E04 deep scan lines: 220)",
+          "name" : "lines",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.8,
+          "detail" : "How deep the scan lines are cut, 0 to 1",
+          "name" : "scanDepth",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 320,
+          "detail" : "Phosphor triads across the picture width. Under 4 render px a triad, cells blend into their average (the source tube has 560; E03 portable set: about 160)",
+          "name" : "triads",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1,
+          "detail" : "How much of the mask shows, 0 to 1",
+          "name" : "maskAmount",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.24,
+          "detail" : "Beam width in lines where the picture is dark",
+          "name" : "beamDark",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.42,
+          "detail" : "Beam width in lines where the picture is bright (E04: 0.2 and 0.29)",
+          "name" : "beamBright",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "E04: a coarse picture on a fine tube, the cells gather into bands along the lines, 0 to 1",
+          "name" : "scanNear",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.05,
+          "detail" : "Light scattered in the glass (mono: 0.09)",
+          "name" : "halo",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.35,
+          "detail" : "How much darker the corners are",
+          "name" : "cornerDim",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1,
+          "detail" : "Brightness of the tube; lit cells may go above white",
+          "name" : "gain",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : "#70ff95",
+          "detail" : "Colour of the mono tube (green #70ff95, amber #ffce61)",
+          "name" : "phosphor",
+          "types" : [
+            "color"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "E06 beam shutter: 0 an ordinary exposure, 1 only the band the beam just wrote and its afterglow",
+          "name" : "shutter",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.2,
+          "detail" : "E06: share of the picture height the beam travels each frame (0 holds the band still)",
+          "name" : "shutterSpeed",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 7,
+          "detail" : "E06: how fast the lines above the beam die away (1 to 20)",
+          "name" : "shutterFall",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.34,
+          "detail" : "E06: where the band starts, 0 to 1 down the picture",
+          "name" : "shutterFrom",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 30,
+          "detail" : "Frames a second, for the shutter band",
+          "name" : "fps",
+          "types" : [
+            "number"
+          ]
+        }
+      ]
+    },
+    {
       "name" : "ChromaticAberration",
       "props" : [
         {
@@ -566,6 +880,43 @@
           "name" : "seed",
           "types" : [
             "number"
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "Dither",
+      "props" : [
+        {
+          "defaultValue" : 5,
+          "detail" : "A15 ordered dither: size of one dot, canvas px",
+          "name" : "size",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 2,
+          "detail" : "Levels each colour is cut to (2 or more)",
+          "name" : "levels",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : false,
+          "detail" : "Brightness only, in the tint colour",
+          "name" : "mono",
+          "types" : [
+            "boolean"
+          ]
+        },
+        {
+          "defaultValue" : "#ffffff",
+          "detail" : "Colour of the mono dither",
+          "name" : "tint",
+          "types" : [
+            "color"
           ]
         }
       ]
@@ -2267,6 +2618,75 @@
           "defaultValue" : 0.3,
           "detail" : "Share of coarser clumps in the tooth: 0 = fine noise only, 1 = clumps of about 2 and 6 px as well",
           "name" : "toothClump",
+          "types" : [
+            "number"
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "VHSTape",
+      "props" : [
+        {
+          "defaultValue" : 0.9,
+          "detail" : "A13 VHS tape: how much of the tape's look is laid over the picture, 0 to 1",
+          "name" : "wear",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.35,
+          "detail" : "How badly the heads track: a band of torn, snowy lines climbs the picture (0.35 a worn tape, 0.85 nearly lost)",
+          "name" : "tracking",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 2,
+          "detail" : "Frames each pattern of faults is held (1 to 6; 2 or 3 is less busy)",
+          "name" : "hold",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1.3,
+          "detail" : "Bandwidth smear of the playback, canvas px",
+          "name" : "smear",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1.1,
+          "detail" : "Colour lag of the playback, canvas px",
+          "name" : "colorLag",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 480,
+          "detail" : "Scan lines down the picture",
+          "name" : "lines",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 30,
+          "detail" : "Frames a second of the tape",
+          "name" : "fps",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Seed of the tape noise",
+          "name" : "seed",
           "types" : [
             "number"
           ]

@@ -212,7 +212,9 @@ final class PassExecutor {
         stepCacheShape = ""
     }
 
-    private static let alwaysTimeEntries: Set<String> = ["fragment_Watercolor", "fragment_WaveWarp", "fragment_Warp"]
+    private static let alwaysTimeEntries: Set<String> = [
+        "fragment_Watercolor", "fragment_WaveWarp", "fragment_Warp", "fragment_AnalogSignal", "fragment_VHSTape",
+    ]
 
     /// True when the step's picture can change with the clock alone.
     private func dependsOnClock(_ step: IRStep) -> Bool {
@@ -224,6 +226,7 @@ final class PassExecutor {
         case "fragment_TextTexture": return call.uniforms.p2.y > 0.5
         case "fragment_FilmStock": return call.uniforms.p0.w != 0
         case "fragment_Bloom": return call.uniforms.p1.z > 0
+        case "fragment_CRT": return call.uniforms.p3.x > 0 && call.uniforms.p3.y != 0
         default: return false
         }
     }
@@ -418,7 +421,7 @@ final class PassExecutor {
         return SimulationHistory.catalog[call.component] != nil
     }
 
-    private static let mipInputEntries: Set<String> = ["fragment_LensDistortion", "fragment_DropShadowH", "fragment_DropShadow", "fragment_Defocus", "fragment_Smudge", "fragment_Distress", "fragment_FocusPeak", "fragment_Bleed", "fragment_Blur", "fragment_SmudgeStroke"]
+    private static let mipInputEntries: Set<String> = ["fragment_LensDistortion", "fragment_DropShadowH", "fragment_DropShadow", "fragment_Defocus", "fragment_Smudge", "fragment_Distress", "fragment_FocusPeak", "fragment_Bleed", "fragment_Blur", "fragment_SmudgeStroke", "fragment_CRT"]
 
     /// Keys that only mip consumers read: their render target carries the chain itself, so `mippedCopy` needs no
     /// copy. A key that any other step reads keeps a plain texture, so no other pass samples a chain.
