@@ -1,0 +1,20 @@
+{
+  "id" : "series-john",
+  "media" : "image",
+  "name" : "John (2025-2026)",
+  "scenes" : [
+    "scenes/cover-john.lumen.json",
+    "scenes/thumb-2025-08-10.lumen.json",
+    "scenes/thumb-2025-08-17.lumen.json",
+    "scenes/thumb-2025-10-12.lumen.json",
+    "scenes/thumb-2026-02-01.lumen.json",
+    "scenes/thumb-2026-03-01.lumen.json",
+    "scenes/thumb-2026-03-08.lumen.json",
+    "scenes/thumb-2026-06-07.lumen.json",
+    "scenes/thumb-2026-10-11.lumen.json",
+    "scenes/thumb-2026-11-15.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

@@ -1,0 +1,18 @@
+{
+  "id" : "series-galatians",
+  "media" : "image",
+  "name" : "Galatians (2020-2021)",
+  "scenes" : [
+    "scenes/cover-galatians.lumen.json",
+    "scenes/thumb-2020-11-22.lumen.json",
+    "scenes/thumb-2020-11-29.lumen.json",
+    "scenes/thumb-2020-12-06.lumen.json",
+    "scenes/thumb-2020-12-13.lumen.json",
+    "scenes/thumb-2020-12-27.lumen.json",
+    "scenes/thumb-2021-02-07.lumen.json",
+    "scenes/thumb-2021-02-14.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

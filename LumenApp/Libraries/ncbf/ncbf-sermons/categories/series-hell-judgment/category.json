@@ -1,0 +1,14 @@
+{
+  "id" : "series-hell-judgment",
+  "media" : "image",
+  "name" : "Hell, Judgment, and the Afterlife (2019)",
+  "scenes" : [
+    "scenes/cover-hell-judgment.lumen.json",
+    "scenes/thumb-2019-09-15.lumen.json",
+    "scenes/thumb-2019-09-29.lumen.json",
+    "scenes/thumb-2019-10-13.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

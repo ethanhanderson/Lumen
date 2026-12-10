@@ -1,0 +1,19 @@
+{
+  "id" : "series-luke-7-9",
+  "media" : "image",
+  "name" : "Luke 7-9 (2026)",
+  "scenes" : [
+    "scenes/cover-luke-7-9.lumen.json",
+    "scenes/thumb-2026-05-03.lumen.json",
+    "scenes/thumb-2026-05-10.lumen.json",
+    "scenes/thumb-2026-05-31.lumen.json",
+    "scenes/thumb-2026-06-14.lumen.json",
+    "scenes/thumb-2026-07-05.lumen.json",
+    "scenes/thumb-2026-07-12.lumen.json",
+    "scenes/thumb-2026-10-04.lumen.json",
+    "scenes/thumb-2026-10-18.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

@@ -1,0 +1,31 @@
+{
+  "id" : "series-ephesians",
+  "media" : "image",
+  "name" : "Ephesians (2020-2022)",
+  "scenes" : [
+    "scenes/cover-ephesians.lumen.json",
+    "scenes/thumb-2020-06-28.lumen.json",
+    "scenes/thumb-2021-02-21.lumen.json",
+    "scenes/thumb-2021-02-28.lumen.json",
+    "scenes/thumb-2021-03-07.lumen.json",
+    "scenes/thumb-2021-04-25.lumen.json",
+    "scenes/thumb-2021-05-02.lumen.json",
+    "scenes/thumb-2021-05-09.lumen.json",
+    "scenes/thumb-2021-05-30.lumen.json",
+    "scenes/thumb-2021-06-06.lumen.json",
+    "scenes/thumb-2021-06-27.lumen.json",
+    "scenes/thumb-2021-07-04.lumen.json",
+    "scenes/thumb-2021-08-15.lumen.json",
+    "scenes/thumb-2021-08-22.lumen.json",
+    "scenes/thumb-2021-11-28.lumen.json",
+    "scenes/thumb-2021-12-12.lumen.json",
+    "scenes/thumb-2021-12-19.lumen.json",
+    "scenes/thumb-2022-01-02.lumen.json",
+    "scenes/thumb-2022-01-16.lumen.json",
+    "scenes/thumb-2022-01-30.lumen.json",
+    "scenes/thumb-2022-02-20.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

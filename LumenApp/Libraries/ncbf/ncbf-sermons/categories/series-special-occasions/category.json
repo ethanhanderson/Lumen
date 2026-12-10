@@ -1,0 +1,19 @@
+{
+  "id" : "series-special-occasions",
+  "media" : "image",
+  "name" : "Special Occasions",
+  "scenes" : [
+    "scenes/cover-special-occasions.lumen.json",
+    "scenes/thumb-2016-06-19.lumen.json",
+    "scenes/thumb-2017-01-01.lumen.json",
+    "scenes/thumb-2017-05-14.lumen.json",
+    "scenes/thumb-2019-06-16.lumen.json",
+    "scenes/thumb-2021-11-07.lumen.json",
+    "scenes/thumb-2021-11-21.lumen.json",
+    "scenes/thumb-2023-07-24.lumen.json",
+    "scenes/thumb-2026-06-21.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

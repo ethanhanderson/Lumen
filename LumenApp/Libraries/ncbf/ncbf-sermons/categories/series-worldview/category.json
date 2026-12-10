@@ -1,0 +1,13 @@
+{
+  "id" : "series-worldview",
+  "media" : "image",
+  "name" : "Critical Race Theory and Worldview (2021)",
+  "scenes" : [
+    "scenes/cover-worldview.lumen.json",
+    "scenes/thumb-2021-09-26.lumen.json",
+    "scenes/thumb-2021-10-10.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

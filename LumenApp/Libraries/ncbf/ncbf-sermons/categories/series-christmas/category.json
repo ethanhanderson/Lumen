@@ -1,0 +1,19 @@
+{
+  "id" : "series-christmas",
+  "media" : "image",
+  "name" : "Christmas",
+  "scenes" : [
+    "scenes/cover-christmas.lumen.json",
+    "scenes/thumb-2014-12-21.lumen.json",
+    "scenes/thumb-2016-12-25.lumen.json",
+    "scenes/thumb-2018-11-25.lumen.json",
+    "scenes/thumb-2018-12-23.lumen.json",
+    "scenes/thumb-2019-12-22.lumen.json",
+    "scenes/thumb-2020-12-20.lumen.json",
+    "scenes/thumb-2021-12-26.lumen.json",
+    "scenes/thumb-2025-12-21.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

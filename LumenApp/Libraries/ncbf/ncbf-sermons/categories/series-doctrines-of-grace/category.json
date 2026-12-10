@@ -1,0 +1,19 @@
+{
+  "id" : "series-doctrines-of-grace",
+  "media" : "image",
+  "name" : "Doctrines of Grace (2024)",
+  "scenes" : [
+    "scenes/cover-doctrines-of-grace.lumen.json",
+    "scenes/thumb-2024-01-07.lumen.json",
+    "scenes/thumb-2024-01-14-doctrines-of-grace.lumen.json",
+    "scenes/thumb-2024-01-21.lumen.json",
+    "scenes/thumb-2024-01-28.lumen.json",
+    "scenes/thumb-2024-02-18.lumen.json",
+    "scenes/thumb-2024-02-25.lumen.json",
+    "scenes/thumb-2024-12-01-doctrines-of-grace-2.lumen.json",
+    "scenes/thumb-2024-12-01-doctrines-of-grace.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

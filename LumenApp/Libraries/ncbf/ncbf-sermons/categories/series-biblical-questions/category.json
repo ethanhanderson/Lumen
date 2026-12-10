@@ -3,7 +3,14 @@
   "media" : "image",
   "name" : "Biblical Questions (2023)",
   "scenes" : [
-
+    "scenes/cover-biblical-questions.lumen.json",
+    "scenes/thumb-2023-07-30.lumen.json",
+    "scenes/thumb-2023-09-12.lumen.json",
+    "scenes/thumb-2023-09-20.lumen.json",
+    "scenes/thumb-2023-09-30.lumen.json",
+    "scenes/thumb-2023-10-15.lumen.json",
+    "scenes/thumb-2023-10-22.lumen.json",
+    "scenes/thumb-2023-11-12.lumen.json"
   ],
   "schemaVersion" : 1,
   "summary" : "The series cover and the YouTube thumbnail of each sermon",

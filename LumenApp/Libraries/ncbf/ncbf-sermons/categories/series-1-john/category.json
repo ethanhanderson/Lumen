@@ -1,0 +1,27 @@
+{
+  "id" : "series-1-john",
+  "media" : "image",
+  "name" : "1 John (2021-2022)",
+  "scenes" : [
+    "scenes/cover-1-john.lumen.json",
+    "scenes/thumb-2021-01-03.lumen.json",
+    "scenes/thumb-2021-01-10.lumen.json",
+    "scenes/thumb-2021-01-17.lumen.json",
+    "scenes/thumb-2021-03-14.lumen.json",
+    "scenes/thumb-2021-03-21.lumen.json",
+    "scenes/thumb-2021-04-11.lumen.json",
+    "scenes/thumb-2021-04-18.lumen.json",
+    "scenes/thumb-2021-06-13.lumen.json",
+    "scenes/thumb-2021-06-20.lumen.json",
+    "scenes/thumb-2021-07-11.lumen.json",
+    "scenes/thumb-2021-08-08.lumen.json",
+    "scenes/thumb-2021-10-17.lumen.json",
+    "scenes/thumb-2021-12-05.lumen.json",
+    "scenes/thumb-2022-01-09.lumen.json",
+    "scenes/thumb-2022-03-20.lumen.json",
+    "scenes/thumb-2022-04-24.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

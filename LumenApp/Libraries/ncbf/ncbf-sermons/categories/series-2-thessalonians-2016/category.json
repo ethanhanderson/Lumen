@@ -1,0 +1,20 @@
+{
+  "id" : "series-2-thessalonians-2016",
+  "media" : "image",
+  "name" : "2 Thessalonians - Geoff Volker (2016)",
+  "scenes" : [
+    "scenes/cover-2-thessalonians-2016.lumen.json",
+    "scenes/thumb-2016-01-10.lumen.json",
+    "scenes/thumb-2016-01-17.lumen.json",
+    "scenes/thumb-2016-01-24.lumen.json",
+    "scenes/thumb-2016-01-31.lumen.json",
+    "scenes/thumb-2016-03-13.lumen.json",
+    "scenes/thumb-2016-05-01.lumen.json",
+    "scenes/thumb-2016-05-08.lumen.json",
+    "scenes/thumb-2016-06-05.lumen.json",
+    "scenes/thumb-2016-07-03.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

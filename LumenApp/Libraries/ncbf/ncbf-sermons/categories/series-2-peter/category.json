@@ -1,0 +1,13 @@
+{
+  "id" : "series-2-peter",
+  "media" : "image",
+  "name" : "2 Peter (2019)",
+  "scenes" : [
+    "scenes/cover-2-peter.lumen.json",
+    "scenes/thumb-2019-01-13.lumen.json",
+    "scenes/thumb-2019-01-27.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

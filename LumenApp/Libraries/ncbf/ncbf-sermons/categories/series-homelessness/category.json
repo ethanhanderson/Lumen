@@ -1,0 +1,13 @@
+{
+  "id" : "series-homelessness",
+  "media" : "image",
+  "name" : "Homelessness (2016)",
+  "scenes" : [
+    "scenes/cover-homelessness.lumen.json",
+    "scenes/thumb-2016-11-27.lumen.json",
+    "scenes/thumb-2016-12-04.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

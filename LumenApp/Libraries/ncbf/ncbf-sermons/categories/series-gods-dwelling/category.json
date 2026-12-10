@@ -1,0 +1,13 @@
+{
+  "id" : "series-gods-dwelling",
+  "media" : "image",
+  "name" : "God’s Dwelling with His People (2019)",
+  "scenes" : [
+    "scenes/cover-gods-dwelling.lumen.json",
+    "scenes/thumb-2019-03-31.lumen.json",
+    "scenes/thumb-2019-04-07.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

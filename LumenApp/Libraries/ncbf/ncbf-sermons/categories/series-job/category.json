@@ -1,0 +1,15 @@
+{
+  "id" : "series-job",
+  "media" : "image",
+  "name" : "Job (2018)",
+  "scenes" : [
+    "scenes/cover-job.lumen.json",
+    "scenes/thumb-2018-10-14.lumen.json",
+    "scenes/thumb-2018-10-21.lumen.json",
+    "scenes/thumb-2018-10-28.lumen.json",
+    "scenes/thumb-2018-12-02.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

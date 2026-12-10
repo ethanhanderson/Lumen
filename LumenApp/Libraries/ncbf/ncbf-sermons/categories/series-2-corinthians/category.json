@@ -1,0 +1,14 @@
+{
+  "id" : "series-2-corinthians",
+  "media" : "image",
+  "name" : "2 Corinthians (2020)",
+  "scenes" : [
+    "scenes/cover-2-corinthians.lumen.json",
+    "scenes/thumb-2020-05-31.lumen.json",
+    "scenes/thumb-2020-06-07.lumen.json",
+    "scenes/thumb-2020-06-14.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

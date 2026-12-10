@@ -1,0 +1,13 @@
+{
+  "id" : "series-grace-and-law",
+  "media" : "image",
+  "name" : "Saturday Night Theology: Grace and Law (2015)",
+  "scenes" : [
+    "scenes/cover-grace-and-law.lumen.json",
+    "scenes/thumb-2015-10-24-2.lumen.json",
+    "scenes/thumb-2015-10-24.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

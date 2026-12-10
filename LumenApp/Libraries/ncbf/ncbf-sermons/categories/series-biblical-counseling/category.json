@@ -1,0 +1,18 @@
+{
+  "id" : "series-biblical-counseling",
+  "media" : "image",
+  "name" : "Biblical Counseling (2026)",
+  "scenes" : [
+    "scenes/cover-biblical-counseling.lumen.json",
+    "scenes/thumb-2026-07-26.lumen.json",
+    "scenes/thumb-2026-08-09.lumen.json",
+    "scenes/thumb-2026-08-16.lumen.json",
+    "scenes/thumb-2026-08-23.lumen.json",
+    "scenes/thumb-2026-08-30.lumen.json",
+    "scenes/thumb-2026-09-06.lumen.json",
+    "scenes/thumb-2026-09-13.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

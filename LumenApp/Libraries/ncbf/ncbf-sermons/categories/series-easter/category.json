@@ -1,0 +1,22 @@
+{
+  "id" : "series-easter",
+  "media" : "image",
+  "name" : "Easter & Holy Week",
+  "scenes" : [
+    "scenes/cover-easter.lumen.json",
+    "scenes/thumb-2015-04-05.lumen.json",
+    "scenes/thumb-2017-04-16.lumen.json",
+    "scenes/thumb-2018-04-01.lumen.json",
+    "scenes/thumb-2019-04-14.lumen.json",
+    "scenes/thumb-2019-04-21.lumen.json",
+    "scenes/thumb-2021-04-04.lumen.json",
+    "scenes/thumb-2022-04-17.lumen.json",
+    "scenes/thumb-2023-04-10.lumen.json",
+    "scenes/thumb-2023-04-19.lumen.json",
+    "scenes/thumb-2025-04-20.lumen.json",
+    "scenes/thumb-2026-04-05.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

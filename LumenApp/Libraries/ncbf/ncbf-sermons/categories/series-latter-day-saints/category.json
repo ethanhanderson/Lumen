@@ -1,0 +1,13 @@
+{
+  "id" : "series-latter-day-saints",
+  "media" : "image",
+  "name" : "Sharing the Gospel with Latter-day Saints (2018)",
+  "scenes" : [
+    "scenes/cover-latter-day-saints.lumen.json",
+    "scenes/thumb-2018-09-30.lumen.json",
+    "scenes/thumb-2018-10-07.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

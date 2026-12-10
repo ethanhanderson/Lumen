@@ -1,0 +1,14 @@
+{
+  "id" : "series-christ-in-ot",
+  "media" : "image",
+  "name" : "Christ in the Old Testament (2026)",
+  "scenes" : [
+    "scenes/cover-christ-in-ot.lumen.json",
+    "scenes/thumb-2026-01-25.lumen.json",
+    "scenes/thumb-2026-02-08.lumen.json",
+    "scenes/thumb-2026-03-15.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

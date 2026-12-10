@@ -1,0 +1,13 @@
+{
+  "id" : "series-1-peter",
+  "media" : "image",
+  "name" : "1 Peter (2015)",
+  "scenes" : [
+    "scenes/cover-1-peter.lumen.json",
+    "scenes/thumb-2015-06-21.lumen.json",
+    "scenes/thumb-2015-07-05-1-peter.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

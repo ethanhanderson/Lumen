@@ -1,0 +1,16 @@
+{
+  "id" : "series-ot-stories",
+  "media" : "image",
+  "name" : "Old Testament Stories (2024-2025)",
+  "scenes" : [
+    "scenes/cover-ot-stories.lumen.json",
+    "scenes/thumb-2024-04-21.lumen.json",
+    "scenes/thumb-2024-09-29.lumen.json",
+    "scenes/thumb-2024-10-20.lumen.json",
+    "scenes/thumb-2025-02-02.lumen.json",
+    "scenes/thumb-2025-04-06.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

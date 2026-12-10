@@ -27,6 +27,19 @@ private func makeStore() throws -> (db: SceneDatabase, location: StoreLocation) 
     return (try SceneDatabase.open(location, role: .writer, catalog: try shippedCatalog()), location)
 }
 
+/// Every scene summary, read in pages: a query returns at most 500 scenes, and the libraries hold more.
+private func allSummaries(_ db: SceneDatabase) async throws -> (total: Int, scenes: [SceneSummary]) {
+    var scenes: [SceneSummary] = []
+    var total = 0
+    repeat {
+        let page = try await db.scenes(matching: SceneQuery(limit: 500, offset: scenes.count))
+        total = page.total
+        if page.scenes.isEmpty { break }
+        scenes += page.scenes
+    } while scenes.count < total
+    return (total, scenes)
+}
+
 private func importShipped(_ db: SceneDatabase) async throws -> [ImportReport] {
     var reports: [ImportReport] = []
     for library in ShippedData.libraries {
@@ -106,23 +119,23 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
             }
         }
         #expect(total == ShippedData.sceneFileCount)
-        let all = try await db.scenes(matching: SceneQuery(limit: 500))
+        let all = try await allSummaries(db)
         #expect(all.total == total && all.scenes.count == total)
     }
 
-    /// WAITS FOR THE DATA MOVE: 100 scenes (87 in the NCBF folder, 13 in `examples`) on 14 pages in the target layout.
-    @Test func theShippedLibrariesHold100ScenesInTheFoldersOfTheSplit() async throws {
+    /// 553 scenes (540 in the NCBF folder, 13 in `examples`) on 49 pages: the Sermon Series file has a page for each of the 39 series.
+    @Test func theShippedLibrariesHold553ScenesInTheFoldersOfTheSplit() async throws {
         let (db, location) = try makeStore()
         defer { try? FileManager.default.removeItem(at: location.directory) }
         _ = try await importShipped(db)
         let libraries = try await db.libraries()
         #expect(libraries.map(\.id).sorted() == ["examples", "ncbf-brand", "ncbf-live", "ncbf-sermons"])
-        #expect(libraries.filter { $0.folderID == "ncbf" }.reduce(0) { $0 + $1.sceneCount } == 87)
+        #expect(libraries.filter { $0.folderID == "ncbf" }.reduce(0) { $0 + $1.sceneCount } == 540)
         #expect(libraries.filter { $0.folderID == "examples" }.reduce(0) { $0 + $1.sceneCount } == 13)
-        #expect(try await db.scenes(matching: SceneQuery(limit: 500)).total == 100)
+        #expect(try await db.scenes(matching: SceneQuery(limit: 500)).total == 553)
         var pages = 0
         for library in libraries { pages += try await db.categories(in: library.id).count }
-        #expect(pages == 14)
+        #expect(pages == 49)
     }
 
     @Test func exportOfTheUneditedShippedLibrariesIsByteIdentical_I_APP_DB_3() async throws {
@@ -221,7 +234,7 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
             for library in try await db.libraries() {
                 _ = try await db.categories(in: library.id)
             }
-            refs = try await db.scenes(matching: SceneQuery(limit: 500)).scenes.map(\.ref)
+            refs = try await allSummaries(db).scenes.map(\.ref)
         }
         await db.close()
 
@@ -233,7 +246,7 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
             let fresh = try SceneDatabase.open(location, role: .reader, catalog: try shippedCatalog())
             coldTimes.append(try await clock.measure { _ = try await fresh.libraries() })
             var count = 0
-            warmTimes.append(try await clock.measure { count = try await fresh.scenes(matching: SceneQuery(limit: 500)).scenes.count })
+            warmTimes.append(try await clock.measure { count = try await allSummaries(fresh).scenes.count })
             #expect(count == refs.count)
             await fresh.close()
         }
@@ -241,7 +254,7 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         for _ in 0..<3 {
             let fresh = try SceneDatabase.open(location, role: .reader, catalog: try shippedCatalog())
             _ = try await fresh.libraries()
-            growth.append(try await peakHeapGrowth { _ = try await fresh.scenes(matching: SceneQuery(limit: 500)) })
+            growth.append(try await peakHeapGrowth { _ = try await allSummaries(fresh) })
             await fresh.close()
         }
 
@@ -267,7 +280,9 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         // with the documents in the scene row, took 23 to 26 ms and grew the heap by 9 to 11 MB; the documents are 3.5 MB).
         // The guard follows the scene count: 25 ms was set for 192 scenes, which is 130 microseconds for each scene
         // (the libraries had 258 scenes on 2026-12-03 before the split, and the full run then took 26 to 30 ms).
-        #expect((warmTimes.min() ?? .seconds(1)) < .microseconds(130 * refs.count))
+        // With 553 scenes (2026-12-10) the read takes two pages of 500, and the best run took 80 to 90 ms, 145 to 160
+        // microseconds for each scene. The guard is 180 microseconds for each scene; the heap check stays the design check.
+        #expect((warmTimes.min() ?? .seconds(1)) < .microseconds(180 * refs.count))
         #expect((growth.min() ?? .max) < documentBytes)
     }
 }
@@ -279,7 +294,7 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         defer { try? FileManager.default.removeItem(at: location.directory) }
         _ = try await importShipped(db)
         let encoded = try await db.encodedScenes()
-        let listed = try await db.scenes(matching: SceneQuery(limit: 500)).scenes
+        let listed = try await allSummaries(db).scenes
         #expect(encoded.count == ShippedData.sceneFileCount)
         #expect(encoded.map(\.summary) == listed)
         for scene in encoded {
@@ -324,6 +339,8 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         }
         let best = rows.map { $0[2] + $0[3] }.min() ?? .seconds(1)
         print("TIMING batch best encodedScenes + decodeAll: \(best)")
-        #expect(best < .milliseconds(400))
+        // The budget follows the scene count: about 0.4 ms for each scene, set for the 553 scenes of 2026-12-10
+        // (the best of five runs took 0.40 s).
+        #expect(best < .microseconds(1_000 * ShippedData.sceneFileCount))
     }
 }

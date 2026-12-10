@@ -1,0 +1,17 @@
+{
+  "id" : "series-church-leadership",
+  "media" : "image",
+  "name" : "Church Leadership & Elders",
+  "scenes" : [
+    "scenes/cover-church-leadership.lumen.json",
+    "scenes/thumb-2015-05-03.lumen.json",
+    "scenes/thumb-2015-05-10.lumen.json",
+    "scenes/thumb-2017-02-19.lumen.json",
+    "scenes/thumb-2020-02-09.lumen.json",
+    "scenes/thumb-2020-02-16.lumen.json",
+    "scenes/thumb-2022-01-23.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

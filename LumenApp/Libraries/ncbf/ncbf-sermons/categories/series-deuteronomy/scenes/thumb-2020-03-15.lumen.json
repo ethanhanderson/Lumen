@@ -1,0 +1,339 @@
+{
+  "assets" : {
+    "folder" : "sermon-thumbnails",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "linear",
+    "width" : 1920
+  },
+  "export" : {
+    "still" : {
+      "enabled" : true,
+      "mime" : "image/png"
+    },
+    "video" : {
+      "enabled" : false
+    }
+  },
+  "id" : "thumb-2020-03-15",
+  "meta" : {
+    "kind" : "still",
+    "name" : "2020-03-15 · Foreknown, Still Guilty",
+    "summary" : "YouTube thumbnail for the sermon of 2020-03-15 in Deuteronomy (2017-2020) (audio), layout: centerStack, lens: ripple.",
+    "tags" : [
+      "thumbnail",
+      "youtube",
+      "ncbf",
+      "deuteronomy"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "th-photo",
+                                "props" : {
+                                  "objectFit" : "cover",
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0,
+                                    "scale" : 1
+                                  },
+                                  "url" : "golden-hazy-mountain-range.jpg"
+                                },
+                                "type" : "ImageTexture"
+                              }
+                            ],
+                            "id" : "th-lens",
+                            "props" : {
+                              "angle" : 0,
+                              "bias" : 0,
+                              "center" : {
+                                "x" : 0.5,
+                                "y" : 0.5
+                              },
+                              "count" : 40,
+                              "dispersion" : 1,
+                              "dispersionColor" : 0.55,
+                              "dispersionShift" : 0.4,
+                              "focusCenter" : 0.9,
+                              "focusEdges" : 0,
+                              "grainMixer" : 0,
+                              "grainOverlay" : 0,
+                              "lensBulge" : 0,
+                              "lensCircle" : 0,
+                              "noise" : 0.7,
+                              "noiseFrequency" : 0.35,
+                              "noiseOffset" : 3,
+                              "perspective" : 0.5,
+                              "spread" : 0.2,
+                              "swirl" : 0.1,
+                              "transform" : {
+                                "edges" : "mirror",
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1.08
+                              }
+                            },
+                            "type" : "LensDistortion"
+                          }
+                        ],
+                        "id" : "th-vibrance",
+                        "props" : {
+                          "intensity" : 0.3
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "th-bloom",
+                    "props" : {
+                      "dispersion" : 0.4,
+                      "intensity" : 0.2,
+                      "knee" : 0.6,
+                      "mist" : 0.1,
+                      "mistRadius" : 0.8,
+                      "radius" : 0.7,
+                      "saturation" : 1.2,
+                      "shoulder" : 0.5,
+                      "threshold" : 0.85,
+                      "tint" : "#fff0f6",
+                      "veil" : 0.05
+                    },
+                    "type" : "Bloom"
+                  }
+                ],
+                "id" : "th-stock",
+                "props" : {
+                  "halation" : 0.2,
+                  "halationRadius" : 40,
+                  "stock" : "pastel400",
+                  "strength" : 0.8,
+                  "weave" : 0
+                },
+                "type" : "FilmStock"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-shade",
+                "props" : {
+                  "color" : "#0c0a10",
+                  "opacity" : 0.26
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-top-shade",
+                "props" : {
+                  "color" : "#0a0c14",
+                  "opacity" : 0.36,
+                  "wipe" : {
+                    "angle" : -90,
+                    "feather" : 900,
+                    "position" : 0.5
+                  }
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.08501,
+                        "y" : 0.26578
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.289,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Foreknown,",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.13694,
+                        "y" : 0.54464
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.289,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Still Guilty",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-series",
+                        "props" : {
+                          "anchorX" : "left",
+                          "center" : {
+                            "x" : 0.35891,
+                            "y" : 0.79553
+                          },
+                          "color" : "#FFFAF2",
+                          "fontFamily" : "DM Serif Display",
+                          "fontSize" : 0.085,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.015,
+                          "lineHeight" : 1,
+                          "text" : "Deuteronomy",
+                          "textAlign" : "left"
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "th-series-bleed",
+                    "props" : {
+                      "core" : 1,
+                      "gain" : 14,
+                      "level" : 0.45,
+                      "points" : [
+                        {
+                          "amount" : 3,
+                          "coreBlur" : 0,
+                          "reach" : 3,
+                          "x" : 0.5,
+                          "y" : 0.5
+                        }
+                      ],
+                      "radius" : 3.5
+                    },
+                    "type" : "Bleed"
+                  }
+                ],
+                "id" : "th-series-ink",
+                "props" : {
+                  "alphaRamp" : 0.2,
+                  "stops" : [
+                    {
+                      "color" : "#FFFAF2",
+                      "position" : 0
+                    },
+                    {
+                      "color" : "#FFFAF2",
+                      "position" : 1
+                    }
+                  ],
+                  "transparent" : true
+                },
+                "type" : "GradientMap"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-lettermark",
+                "props" : {
+                  "anchorX" : "center",
+                  "center" : {
+                    "x" : 0.5,
+                    "y" : 0.93
+                  },
+                  "color" : "#FFFAF2",
+                  "fontFamily" : "Fraunces",
+                  "fontSize" : 0.061022,
+                  "fontWeight" : 600,
+                  "letterSpacing" : -0.05,
+                  "lineHeight" : 1,
+                  "opacity" : 0.7,
+                  "opticalSize" : 144,
+                  "soft" : 0,
+                  "text" : "NCBF",
+                  "textAlign" : "center",
+                  "wonk" : 1
+                },
+                "type" : "Text"
+              }
+            ],
+            "id" : "th-stack",
+            "props" : {
+
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "th-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0.5,
+          "chroma" : 0.3,
+          "grainSize" : 2.8,
+          "sharpness" : 0.3,
+          "strength" : 0.9
+        },
+        "type" : "FilmGrain"
+      }
+    ],
+    "id" : "th-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

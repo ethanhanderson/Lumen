@@ -1,0 +1,13 @@
+{
+  "id" : "series-jonah",
+  "media" : "image",
+  "name" : "Jonah (2020)",
+  "scenes" : [
+    "scenes/cover-jonah.lumen.json",
+    "scenes/thumb-2020-01-19.lumen.json",
+    "scenes/thumb-2020-01-26.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

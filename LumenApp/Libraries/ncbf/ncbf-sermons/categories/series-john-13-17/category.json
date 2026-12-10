@@ -1,0 +1,26 @@
+{
+  "id" : "series-john-13-17",
+  "media" : "image",
+  "name" : "John 13-17: Jesus with His Disciples (2016-2017)",
+  "scenes" : [
+    "scenes/cover-john-13-17.lumen.json",
+    "scenes/thumb-2016-10-09.lumen.json",
+    "scenes/thumb-2016-10-16.lumen.json",
+    "scenes/thumb-2016-11-06.lumen.json",
+    "scenes/thumb-2016-11-13.lumen.json",
+    "scenes/thumb-2016-11-20.lumen.json",
+    "scenes/thumb-2016-12-11.lumen.json",
+    "scenes/thumb-2016-12-18.lumen.json",
+    "scenes/thumb-2017-01-08.lumen.json",
+    "scenes/thumb-2017-01-15.lumen.json",
+    "scenes/thumb-2017-01-29.lumen.json",
+    "scenes/thumb-2017-02-05.lumen.json",
+    "scenes/thumb-2017-03-12.lumen.json",
+    "scenes/thumb-2017-06-04.lumen.json",
+    "scenes/thumb-2017-06-11.lumen.json",
+    "scenes/thumb-2017-06-18.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

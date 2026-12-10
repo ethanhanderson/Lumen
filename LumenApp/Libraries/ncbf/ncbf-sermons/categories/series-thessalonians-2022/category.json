@@ -1,0 +1,22 @@
+{
+  "id" : "series-thessalonians-2022",
+  "media" : "image",
+  "name" : "1 & 2 Thessalonians - Jason Bearce (2022-2023)",
+  "scenes" : [
+    "scenes/cover-thessalonians-2022.lumen.json",
+    "scenes/thumb-2022-05-15.lumen.json",
+    "scenes/thumb-2022-05-22.lumen.json",
+    "scenes/thumb-2022-06-05.lumen.json",
+    "scenes/thumb-2022-07-03.lumen.json",
+    "scenes/thumb-2022-07-17.lumen.json",
+    "scenes/thumb-2022-07-31.lumen.json",
+    "scenes/thumb-2022-08-28.lumen.json",
+    "scenes/thumb-2022-09-25.lumen.json",
+    "scenes/thumb-2022-12-04.lumen.json",
+    "scenes/thumb-2023-02-05.lumen.json",
+    "scenes/thumb-2023-02-20.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

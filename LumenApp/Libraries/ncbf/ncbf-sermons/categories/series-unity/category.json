@@ -1,0 +1,13 @@
+{
+  "id" : "series-unity",
+  "media" : "image",
+  "name" : "Unity (2019)",
+  "scenes" : [
+    "scenes/cover-unity.lumen.json",
+    "scenes/thumb-2019-06-30.lumen.json",
+    "scenes/thumb-2019-07-14.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

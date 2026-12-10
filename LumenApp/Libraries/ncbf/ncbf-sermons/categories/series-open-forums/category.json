@@ -1,0 +1,22 @@
+{
+  "id" : "series-open-forums",
+  "media" : "image",
+  "name" : "Open Forums (Q&A)",
+  "scenes" : [
+    "scenes/cover-open-forums.lumen.json",
+    "scenes/thumb-2017-04-30.lumen.json",
+    "scenes/thumb-2018-08-12.lumen.json",
+    "scenes/thumb-2018-12-30.lumen.json",
+    "scenes/thumb-2019-03-03.lumen.json",
+    "scenes/thumb-2019-10-06.lumen.json",
+    "scenes/thumb-2020-02-02.lumen.json",
+    "scenes/thumb-2020-06-21.lumen.json",
+    "scenes/thumb-2023-01-15-open-forums.lumen.json",
+    "scenes/thumb-2023-09-03.lumen.json",
+    "scenes/thumb-2024-12-01-open-forums.lumen.json",
+    "scenes/thumb-2026-04-12.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The series cover and the YouTube thumbnail of each sermon",
+  "symbol" : "rectangle.stack"
+}

@@ -1,0 +1,345 @@
+{
+  "assets" : {
+    "folder" : "sermon-thumbnails",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "linear",
+    "width" : 1920
+  },
+  "export" : {
+    "still" : {
+      "enabled" : true,
+      "mime" : "image/png"
+    },
+    "video" : {
+      "enabled" : false
+    }
+  },
+  "id" : "thumb-2019-01-20",
+  "meta" : {
+    "kind" : "still",
+    "name" : "2019-01-20 · Face to Face",
+    "summary" : "YouTube thumbnail for the sermon of 2019-01-20 in Miscellaneous (audio), layout: centerStack, lens: prism.",
+    "tags" : [
+      "thumbnail",
+      "youtube",
+      "ncbf",
+      "miscellaneous"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+
+                                ],
+                                "id" : "th-photo",
+                                "props" : {
+                                  "objectFit" : "cover",
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0,
+                                    "scale" : 1
+                                  },
+                                  "url" : "unsplash-Xlqua0znjIY.jpg"
+                                },
+                                "type" : "ImageTexture"
+                              }
+                            ],
+                            "id" : "th-lens",
+                            "props" : {
+                              "angle" : 0,
+                              "bias" : 0,
+                              "center" : {
+                                "x" : 0.5,
+                                "y" : 0.5
+                              },
+                              "count" : 40,
+                              "dispersion" : 1,
+                              "dispersionColor" : 0.12,
+                              "dispersionShift" : 1,
+                              "focusCenter" : 1,
+                              "focusEdges" : 0,
+                              "grainMixer" : 0,
+                              "grainOverlay" : 0,
+                              "lensBulge" : 0,
+                              "lensCircle" : 0,
+                              "noise" : 0,
+                              "noiseFrequency" : 0.25,
+                              "noiseOffset" : 0,
+                              "perspective" : 0.9,
+                              "spread" : 0.32,
+                              "swirl" : 0.3,
+                              "transform" : {
+                                "edges" : "mirror",
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1.08
+                              }
+                            },
+                            "type" : "LensDistortion"
+                          }
+                        ],
+                        "id" : "th-vibrance",
+                        "props" : {
+                          "intensity" : 0.3
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "th-bloom",
+                    "props" : {
+                      "dispersion" : 0.4,
+                      "intensity" : 0.3,
+                      "knee" : 0.6,
+                      "mist" : 0.1,
+                      "mistRadius" : 0.8,
+                      "radius" : 0.7,
+                      "saturation" : 1.2,
+                      "shoulder" : 0.5,
+                      "threshold" : 0.85,
+                      "tint" : "#dfe8ff",
+                      "veil" : 0.05
+                    },
+                    "type" : "Bloom"
+                  }
+                ],
+                "id" : "th-stock",
+                "props" : {
+                  "halation" : 0.25,
+                  "halationRadius" : 40,
+                  "stock" : "chrome64",
+                  "strength" : 0.85,
+                  "weave" : 0
+                },
+                "type" : "FilmStock"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-shade",
+                "props" : {
+                  "color" : "#05070c",
+                  "opacity" : 0.44999999999999996
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-top-shade",
+                "props" : {
+                  "color" : "#0a0c14",
+                  "opacity" : 0.36,
+                  "wipe" : {
+                    "angle" : -90,
+                    "feather" : 900,
+                    "position" : 0.5
+                  }
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.3323,
+                        "y" : 0.30537
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.34,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "FACE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.23402,
+                        "y" : 0.57148
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.34,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "TO FACE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-series",
+                        "props" : {
+                          "anchorX" : "left",
+                          "center" : {
+                            "x" : 0.30357,
+                            "y" : 0.7912
+                          },
+                          "color" : "#F7E6CE",
+                          "fontFamily" : "Bricolage Grotesque",
+                          "fontSize" : 0.085,
+                          "fontWeight" : 800,
+                          "fontWidth" : 100,
+                          "letterSpacing" : -0.025,
+                          "lineHeight" : 1,
+                          "opticalSize" : 96,
+                          "text" : "MISCELLANEOUS",
+                          "textAlign" : "left"
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "th-series-bleed",
+                    "props" : {
+                      "core" : 1,
+                      "gain" : 14,
+                      "level" : 0.45,
+                      "points" : [
+                        {
+                          "amount" : 3,
+                          "coreBlur" : 0,
+                          "reach" : 3,
+                          "x" : 0.5,
+                          "y" : 0.5
+                        }
+                      ],
+                      "radius" : 3.5
+                    },
+                    "type" : "Bleed"
+                  }
+                ],
+                "id" : "th-series-ink",
+                "props" : {
+                  "alphaRamp" : 0.2,
+                  "stops" : [
+                    {
+                      "color" : "#F7E6CE",
+                      "position" : 0
+                    },
+                    {
+                      "color" : "#F7E6CE",
+                      "position" : 1
+                    }
+                  ],
+                  "transparent" : true
+                },
+                "type" : "GradientMap"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-lettermark",
+                "props" : {
+                  "anchorX" : "center",
+                  "center" : {
+                    "x" : 0.5,
+                    "y" : 0.93
+                  },
+                  "color" : "#F7E6CE",
+                  "fontFamily" : "Fraunces",
+                  "fontSize" : 0.061022,
+                  "fontWeight" : 600,
+                  "letterSpacing" : -0.05,
+                  "lineHeight" : 1,
+                  "opacity" : 0.7,
+                  "opticalSize" : 144,
+                  "soft" : 0,
+                  "text" : "NCBF",
+                  "textAlign" : "center",
+                  "wonk" : 1
+                },
+                "type" : "Text"
+              }
+            ],
+            "id" : "th-stack",
+            "props" : {
+
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "th-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0.5,
+          "chroma" : 0.3,
+          "grainSize" : 2.8,
+          "sharpness" : 0.3,
+          "strength" : 1.1
+        },
+        "type" : "FilmGrain"
+      }
+    ],
+    "id" : "th-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}
