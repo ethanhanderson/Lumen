@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-05-10 · Own It, Don't Bargain",
-    "summary" : "YouTube thumbnail for the sermon of 2026-05-10 in Luke 7-9 (2026) (speaker), layout: speakerLeft, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-05-10 in Luke 7-9 (2026) (speaker), layout: speakerRight, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -211,7 +211,7 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.39361882716049384,
+                    "offsetX" : 0.2345679012345679,
                     "offsetY" : 0,
                     "rotation" : 0,
                     "scale" : 0.6806722689075629
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.62302,
-                        "y" : 0.34223
+                        "x" : 0.05211,
+                        "y" : 0.31924
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.216,
+                      "fontSize" : 0.25189,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -252,12 +252,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.68265,
-                        "y" : 0.56023
+                        "x" : 0.05075,
+                        "y" : 0.57059
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.216,
+                      "fontSize" : 0.255,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -275,12 +275,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.59924,
-                        "y" : 0.72888
+                        "x" : 0.05155,
+                        "y" : 0.75898
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.19011,
+                      "fontSize" : 0.20675,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -305,7 +305,7 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.875,
+                    "x" : 0.125,
                     "y" : 0.09
                   },
                   "color" : "#FFF6E8",
