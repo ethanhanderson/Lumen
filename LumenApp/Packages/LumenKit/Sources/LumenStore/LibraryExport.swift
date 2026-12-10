@@ -54,7 +54,7 @@ extension SceneDatabase {
         for category in categories {
             let scenes = try fetch(SceneRecord.inCategory(library: library.id, category: category.categoryID))
             let paths = scenes.map { relativePath($0.sourcePath, toFolderOf: category.sourcePath) }
-            let bytes = try category.sourceText ?? encodeManifest(category.manifest(scenePaths: paths))
+            let bytes = try category.sourceText ?? encodeManifest(category.manifest(scenePaths: paths, links: linkMap(of: scenes)))
             try writeIfChanged(bytes, path: category.sourcePath, folder: folder, written: &written)
             if updatesSource, category.sourceText == nil {
                 category.sourceText = bytes
@@ -75,6 +75,13 @@ extension SceneDatabase {
         }
     }
 
+    /// The linked copies among `scenes`: scene id to source ref (I-APP-LINK-1).
+    func linkMap(of scenes: [SceneRecord]) -> [String: String] {
+        var links: [String: String] = [:]
+        for scene in scenes { if let source = scene.linkSource { links[scene.sceneID] = source } }
+        return links
+    }
+
     // MARK: Drift
 
     func expectedFiles(of library: LibraryRecord) throws -> [ExpectedFile] {
@@ -84,7 +91,7 @@ extension SceneDatabase {
         for category in categories {
             let scenes = try fetch(SceneRecord.inCategory(library: library.id, category: category.categoryID))
             let paths = scenes.map { relativePath($0.sourcePath, toFolderOf: category.sourcePath) }
-            let bytes = try category.sourceText ?? encodeManifest(category.manifest(scenePaths: paths))
+            let bytes = try category.sourceText ?? encodeManifest(category.manifest(scenePaths: paths, links: linkMap(of: scenes)))
             files.append(ExpectedFile(path: category.sourcePath, content: .bytes(bytes)))
             files += scenes.map { ExpectedFile(path: $0.sourcePath, content: .sceneDigest($0.digest)) }
         }

@@ -114,7 +114,7 @@ private func isInvalid(_ error: any Error) -> Bool {
         await writer.close()
 
         // Damage the digest that revision 1 recorded, through another container.
-        let schema = Schema(versionedSchema: LumenSchemaV4.self)
+        let schema = Schema(versionedSchema: LumenSchemaV5.self)
         let container = try ModelContainer(for: schema, migrationPlan: LumenMigrationPlan.self, configurations: ModelConfiguration(schema: schema, url: location.storeURL))
         let context = ModelContext(container)
         let rows = try context.fetch(RevisionRecord.at(sceneKey: "lib/s", revision: 1))

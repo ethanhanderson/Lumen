@@ -180,22 +180,28 @@ extension LocalSceneService {
             let warnings = Self.warnings(for: stored.summary.origin)
             return .edit(Self.report(ref, outcome, revision: stored.summary.revision, applied: edit.ops.count, persisted: false, live: false, undoable: false, dryRun: true, warnings: warnings))
         }
+        if let source = stored.summary.link { throw StoreError.linkedCopy(ref, source: source) }
+        let copies = try await store.copies(of: ref)
+        let before = Dictionary(copies.map { ($0.ref, $0.digest) }, uniquingKeysWith: { first, _ in first })
         guard outcome.document.canvas.width != stored.document.canvas.width || outcome.document.canvas.height != stored.document.canvas.height else {
-            return try await commitEdit(ref, edit, outcome: outcome, stored: stored, pageKey: nil, author: author)
+            return try await commitEdit(ref, edit, outcome: outcome, stored: stored, pageKey: nil, copies: before, author: author)
         }
         let key = "\(ref.library)/\(stored.summary.categoryID)"
-        return try await inPageTurns([key]) { try await self.commitEdit(ref, edit, outcome: outcome, stored: stored, pageKey: key, author: author) }
+        let keys = [key] + copies.map { "\($0.ref.library)/\($0.categoryID)" }
+        return try await inPageTurns(keys) { try await self.commitEdit(ref, edit, outcome: outcome, stored: stored, pageKey: key, copies: before, author: author) }
     }
 
-    /// The commit of an edit, the canvas, and the events. `pageKey` is set when the edit changes the canvas size.
-    private func commitEdit(_ ref: SceneRef, _ edit: SceneEdit, outcome: EditOutcome, stored: StoredScene, pageKey: String?, author: EditAuthor) async throws -> ControlResponse {
+    /// The commit of an edit, the canvas, and the events. `pageKey` is set when the edit changes the canvas size. `copies` holds the
+    /// digest of each linked copy before the commit (I-APP-LINK-1).
+    private func commitEdit(_ ref: SceneRef, _ edit: SceneEdit, outcome: EditOutcome, stored: StoredScene, pageKey: String?, copies: [SceneRef: SceneDigest], author: EditAuthor) async throws -> ControlResponse {
         let before = SceneDigest.of(stored.document)
         let summary = try await store.commit(outcome, forward: edit.ops, label: edit.label, author: author, to: ref, expecting: before)
         let live = await show(outcome, base: before, ref: ref, label: edit.label)
         var page: PageSnapshot?
         if let pageKey { page = await announcePage(pageKey) }
         emit(.sceneChanged(ref: ref, digest: outcome.digest, revision: summary.revision, author: author))
-        emitPageChanged(page.map { [$0] } ?? [])
+        let linked = await announceCopies(of: ref, before: copies, resized: pageKey != nil, author: author)
+        emitPageChanged((page.map { [$0] } ?? []) + linked.pages)
         let warnings = Self.warnings(for: stored.summary.origin)
         return .edit(Self.report(ref, outcome, revision: summary.revision, applied: edit.ops.count, persisted: true, live: live, undoable: live, dryRun: false, warnings: warnings))
     }
@@ -211,16 +217,22 @@ extension LocalSceneService {
     /// Linked copies: as `applyEditTurn` (a copy fails with `StoreError.linkedCopy`; a source announces its changed copies).
     private func undoTurn(_ ref: SceneRef, expecting digest: SceneDigest, revision: Int?, author: EditAuthor) async throws -> ControlResponse {
         let before = try await store.summary(ref)
+        if let source = before.link { throw StoreError.linkedCopy(ref, source: source) }
         let key = "\(ref.library)/\(before.categoryID)"
-        return try await inPageTurns([key]) {
+        let copies = try await store.copies(of: ref)
+        let copyDigests = Dictionary(copies.map { ($0.ref, $0.digest) }, uniquingKeysWith: { first, _ in first })
+        let keys = [key] + copies.map { "\($0.ref.library)/\($0.categoryID)" }
+        return try await inPageTurns(keys) {
             let (label, stored) = try await self.stepBack(ref, expecting: digest, revision: revision, author: author)
             let live = await self.show(stored.outcome, base: digest, ref: ref, label: label)
             let opCount = (try? await self.store.revisions(of: ref, limit: 1))?.first?.opCount ?? 0
             let summary = stored.scene.summary
             var page: PageSnapshot?
-            if summary.width != before.width || summary.height != before.height { page = await self.announcePage(key) }
+            let resized = summary.width != before.width || summary.height != before.height
+            if resized { page = await self.announcePage(key) }
             self.emit(.sceneChanged(ref: ref, digest: stored.outcome.digest, revision: summary.revision, author: author))
-            self.emitPageChanged(page.map { [$0] } ?? [])
+            let linked = await self.announceCopies(of: ref, before: copyDigests, resized: resized, author: author)
+            self.emitPageChanged((page.map { [$0] } ?? []) + linked.pages)
             return .edit(Self.report(ref, stored.outcome, revision: summary.revision, applied: opCount, persisted: true, live: live, undoable: live, dryRun: false, warnings: Self.warnings(for: before.origin)))
         }
     }

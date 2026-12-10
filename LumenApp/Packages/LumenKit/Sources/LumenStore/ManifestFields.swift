@@ -109,10 +109,11 @@ extension LibraryRecord {
 
 extension CategoryRecord {
     /// The manifest of this record; `scenePaths` are the scene files relative to the folder of `category.json`, in order.
-    func manifest(scenePaths: [String]) -> CategoryManifest {
+    /// `links`: the linked copies of the category, scene id to source ref (I-APP-LINK-1); an empty map writes no `links` key.
+    func manifest(scenePaths: [String], links: [String: String] = [:]) -> CategoryManifest {
         CategoryManifest(
             id: categoryID, name: name, summary: summary.isEmpty ? nil : summary, symbol: symbol.isEmpty ? nil : symbol,
-            media: CategoryManifest.Media(rawValue: media) ?? .image, scenes: scenePaths
+            media: CategoryManifest.Media(rawValue: media) ?? .image, scenes: scenePaths, links: links.isEmpty ? nil : links
         )
     }
 }

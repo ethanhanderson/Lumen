@@ -16,6 +16,14 @@ public enum SceneLink {
     /// - Ensures: idempotent: `synced(synced(s, id: i, name: n, ...), id: i, name: n, ...)` equals `synced(s, id: i, name: n, ...)`
     ///   when the source id is unchanged.
     public static func synced(_ source: SceneDocument, id: String, name: String?, sourceHasAssets: Bool) -> SceneDocument {
-        fatalError("not implemented")
+        var copy = source
+        copy.id = id
+        if let name {
+            var meta = source.meta ?? SceneMeta(kind: source.renderKind)
+            meta.name = name
+            copy.meta = meta
+        }
+        if sourceHasAssets { copy.assets.folder = source.assets.folder ?? source.id }
+        return copy
     }
 }

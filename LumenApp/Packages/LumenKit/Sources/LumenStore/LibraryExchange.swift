@@ -85,6 +85,7 @@ extension SceneDatabase {
                 if let id = try importCategory(path: path, index: index, context: context, tally: &tally) { seen.insert(id) }
             }
             try noteUnlistedCategories(listed: manifest.categories, seen: seen, context: context, tally: &tally)
+            try syncLinks(touching: manifest.id, author: author)
             return ImportReport(
                 library: manifest.id, created: tally.created, updated: tally.updated, unchanged: tally.unchanged,
                 issues: tally.issues, conflicts: tally.conflicts

@@ -351,6 +351,11 @@ enum LumenMigrationPlan: SchemaMigrationPlan {
 // MARK: Named fetches. Only this target writes a `#Predicate` (I-APP-DB-1).
 
 extension SceneRecord {
+    /// Ensures: every linked copy (`linkSource != nil`), by `key`.
+    static func allLinked() -> FetchDescriptor<SceneRecord> {
+        FetchDescriptor<SceneRecord>(predicate: #Predicate { $0.linkSource != nil }, sortBy: [SortDescriptor(\.key)])
+    }
+
     /// Ensures: the linked copies of the scene with key `source` (`linkSource == source`), by `key`.
     static func linkedTo(_ source: String) -> FetchDescriptor<SceneRecord> {
         FetchDescriptor<SceneRecord>(predicate: #Predicate { $0.linkSource == source }, sortBy: [SortDescriptor(\.key)])

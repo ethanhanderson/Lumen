@@ -6,7 +6,7 @@ import Testing
 
 @testable import LumenStore
 
-// The migrations V2 to V3 and V3 to V4 (`LumenMigrationPlan`, `MigrationStage.lightweight(fromVersion:toVersion:)`, doc page
+// The migrations V2 to V3, V3 to V4 and V4 to V5 (`LumenMigrationPlan`, `MigrationStage.lightweight(fromVersion:toVersion:)`, doc page
 // /documentation/swiftdata/migrationstage/lightweight(fromversion:toversion:)): real SwiftData files that an older schema wrote.
 // Real engine, real file; no mocks. The fixtures are built from `SchemaV2.swift` and `SchemaV3.swift`, frozen copies of those models.
 
@@ -76,9 +76,61 @@ import Testing
         await db.close()
     }
 
-    @Test func theMigrationPlanListsVersions2To4AndTwoLightweightStages() {
-        #expect(LumenMigrationPlan.schemas.map { $0.versionIdentifier } == [Schema.Version(2, 0, 0), Schema.Version(3, 0, 0), Schema.Version(4, 0, 0)])
-        #expect(LumenMigrationPlan.stages.count == 2)
+    @Test func theMigrationPlanListsVersions2To5AndThreeLightweightStages() {
+        #expect(LumenMigrationPlan.schemas.map { $0.versionIdentifier } == [Schema.Version(2, 0, 0), Schema.Version(3, 0, 0), Schema.Version(4, 0, 0), Schema.Version(5, 0, 0)])
+        #expect(LumenMigrationPlan.stages.count == 3)
+    }
+
+    @Test func aVersion4StoreOpensAsVersion5WithNoLinksAndTakesALink_I_APP_LINK_1() async throws {
+        let location = StoreLocation(directory: reviseFolder("migrate4"))
+        defer { try? FileManager.default.removeItem(at: location.directory) }
+        try FileManager.default.createDirectory(at: location.directory, withIntermediateDirectories: true)
+        let documents = [reviseDocument("s1", name: "First"), reviseDocument("s2", name: "Second")]
+
+        // Write with version 4 only: no `linkSource`.
+        do {
+            let schema = Schema(versionedSchema: LumenSchemaV4.self)
+            let container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: location.storeURL))
+            let context = ModelContext(container)
+            context.insert(LumenSchemaV4.LibraryRecord(
+                id: "lib", name: "Lib", summary: "", symbol: "folder", order: 0, assetsFolder: nil, assetRoot: "lib", rootKind: "user",
+                sourcePath: "library.json", sourceText: nil, sourceDigest: nil
+            ))
+            context.insert(LumenSchemaV4.CategoryRecord(
+                key: "lib/a", libraryID: "lib", categoryID: "a", name: "A", summary: "", symbol: "", media: "image", order: 0,
+                sourcePath: "categories/a/category.json", sourceText: nil, sourceDigest: nil
+            ))
+            let now = Date()
+            for (index, document) in documents.enumerated() {
+                let key = "lib/\(document.id)"
+                let data = try SceneCanonical.data(document)
+                context.insert(LumenSchemaV4.SceneRecord(
+                    key: key, libraryID: "lib", categoryID: "a", sceneID: document.id, order: index,
+                    name: document.meta?.name ?? document.id, summary: "A scene.", kind: "still", tags: ["test"], width: 1920, height: 1080,
+                    fps: 30, duration: 0, originGenerator: nil, digest: SceneDigest.of(document).value, revision: 1,
+                    sourcePath: "categories/a/scenes/\(document.id).lumen.json", sourceDigest: nil, sourceKept: false,
+                    componentTypes: ["Group"], nodeCount: 1, createdAt: now, updatedAt: now
+                ))
+                context.insert(LumenSchemaV4.SceneBlobRecord(key: key, document: data, sourceText: nil))
+                context.insert(LumenSchemaV4.RevisionRecord(
+                    sceneKey: key, revision: 1, digest: SceneDigest.of(document).value, label: "Import", author: "importer", date: now, opCount: 0,
+                    forward: Data("[]".utf8), inverse: Data("[]".utf8), hasSnapshot: true
+                ))
+                context.insert(LumenSchemaV4.RevisionBlobRecord(sceneKey: key, revision: 1, snapshot: data))
+            }
+            try context.save()
+        }
+
+        let db = try SceneDatabase.open(location, role: .writer, catalog: reviseCatalog)
+        for document in documents { #expect(try await db.scene(SceneRef(library: "lib", scene: document.id)).document == document) }
+        #expect(try await db.scenes(matching: SceneQuery()).scenes.allSatisfy { $0.link == nil })
+        let copy = try await db.createLink(to: SceneRef(library: "lib", scene: "s1"), id: "s1-link", name: "Copy", in: "lib", category: "a", author: .user)
+        #expect(copy.link == SceneRef(library: "lib", scene: "s1"))
+        await db.close()
+
+        let again = try SceneDatabase.open(location, role: .reader, catalog: reviseCatalog)
+        #expect(try await again.summary(SceneRef(library: "lib", scene: "s1-link")).link == SceneRef(library: "lib", scene: "s1"))
+        await again.close()
     }
 
     @Test func aVersion3StoreOpensAsVersion4ReadsEverythingHasNoFolderAndTakesFolderWrites() async throws {

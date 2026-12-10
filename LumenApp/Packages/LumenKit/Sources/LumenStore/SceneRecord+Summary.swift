@@ -66,7 +66,7 @@ extension SceneRecord {
             ref: ref, categoryID: categoryID, order: order, name: name, summary: summary,
             kind: SceneMeta.Kind(rawValue: kind) ?? .still, tags: tags, width: width, height: height, fps: fps,
             duration: duration, origin: origin, digest: SceneDigest(value: digest), revision: revision,
-            updatedAt: updatedAt, componentTypes: componentTypes, nodeCount: nodeCount
+            updatedAt: updatedAt, componentTypes: componentTypes, nodeCount: nodeCount, link: linkSource.flatMap { SceneRef($0) }
         )
     }
 

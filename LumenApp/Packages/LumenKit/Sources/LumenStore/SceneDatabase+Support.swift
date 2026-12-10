@@ -113,9 +113,11 @@ extension SceneDatabase {
 
     func storedScene(_ record: SceneRecord, location: StoreLocation?) throws -> StoredScene {
         let document = try decodeDocument(try blob(of: record).document)
+        // A linked copy uses the asset folder of its source, also in another library (I-APP-LINK-1).
+        let owner = try record.linkSource.flatMap { try fetch(SceneRecord.byKey($0)).first } ?? record
         return StoredScene(
             summary: record.summaryValue, document: document,
-            assetDirectory: try assetDirectory(of: record, folderName: document.assets.folder ?? record.sceneID, location: location)
+            assetDirectory: try assetDirectory(of: owner, folderName: document.assets.folder ?? owner.sceneID, location: location)
         )
     }
 

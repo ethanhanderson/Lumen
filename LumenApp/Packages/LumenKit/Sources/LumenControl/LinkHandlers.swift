@@ -14,7 +14,17 @@ extension LocalSceneService {
     ///   `.pageChanged`, as `createTurn` does. Answers `.created(summary)` with `summary.link == source`.
     /// - Ensures: `spec.id` is checked with `LibraryLoader.isValidID` before (by `create`).
     func linkTurn(_ spec: CreateScene, source: SceneRef, author: EditAuthor) async throws -> ControlResponse {
-        fatalError("not implemented")
+        if let ops = spec.ops, !ops.isEmpty {
+            throw ControlFailure(code: .badRequest, message: "A linked copy takes no `ops`: it always shows its source.", fix: "Leave out `ops`, and edit the source \(source) instead.")
+        }
+        let key = "\(spec.library)/\(spec.category)"
+        return try await inPageTurns([key]) {
+            let summary = try await self.store.createLink(to: source, id: spec.id, name: spec.name, in: spec.library, category: spec.category, author: author)
+            let page = await self.announcePage(key)
+            self.emit(.sceneCreated(summary))
+            self.emitPageChanged(page.map { [$0] } ?? [])
+            return .created(summary)
+        }
     }
 
     /// `scene.organize` with `action: unlink`, inside the scene turn of `ref`.
@@ -22,13 +32,27 @@ extension LocalSceneService {
     ///   app reads the summary again and drops the mark; then `announcePage` of its page and `.pageChanged` (the frame lost its link).
     ///   Answers `.organized`. An unlink of a scene that is not a copy answers `.organized` and changes nothing.
     func unlinkTurn(_ ref: SceneRef, author: EditAuthor) async throws -> ControlResponse {
-        fatalError("not implemented")
+        let key = "\(ref.library)/\(try await store.summary(ref).categoryID)"
+        return try await inPageTurns([key]) {
+            let before = try await self.store.summary(ref)
+            guard before.link != nil else { return .organized }
+            let summary = try await self.store.unlink(ref)
+            let page = await self.announcePage(key)
+            self.emit(.sceneChanged(ref: ref, digest: summary.digest, revision: summary.revision, author: author))
+            self.emitPageChanged(page.map { [$0] } ?? [])
+            return .organized
+        }
     }
 
     /// The pages that the copies of `source` are on, as page keys, for the page turns of a write that may resize them.
     /// - Ensures: unique keys, in the order of the copies; empty when `source` has no copy.
     func copyPageKeys(of source: SceneRef) async throws -> [String] {
-        fatalError("not implemented")
+        var keys: [String] = []
+        for copy in try await store.copies(of: source) {
+            let key = "\(copy.ref.library)/\(copy.categoryID)"
+            if !keys.contains(key) { keys.append(key) }
+        }
+        return keys
     }
 
     /// After a source write (edit, undo, revert) that the store committed: tells the canvas and the subscribers which copies changed.
@@ -39,6 +63,17 @@ extension LocalSceneService {
     ///   of a changed copy is read and announced (`announcePage`) and returned for one `.pageChanged` with the page of the source.
     /// - Ensures: returns the changed copies, by ref.
     func announceCopies(of source: SceneRef, before: [SceneRef: SceneDigest], resized: Bool, author: EditAuthor) async -> (copies: [SceneRef], pages: [PageSnapshot]) {
-        fatalError("not implemented")
+        guard !before.isEmpty, let after = try? await store.copies(of: source) else { return ([], []) }
+        var changed: [SceneRef] = []
+        var keys: [String] = []
+        for copy in after where before[copy.ref] != nil && before[copy.ref] != copy.digest {
+            changed.append(copy.ref)
+            emit(.sceneChanged(ref: copy.ref, digest: copy.digest, revision: copy.revision, author: author))
+            let key = "\(copy.ref.library)/\(copy.categoryID)"
+            if resized, !keys.contains(key) { keys.append(key) }
+        }
+        var pages: [PageSnapshot] = []
+        for key in keys { if let page = await announcePage(key) { pages.append(page) } }
+        return (changed, pages)
     }
 }

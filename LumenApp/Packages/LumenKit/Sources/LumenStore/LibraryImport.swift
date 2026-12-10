@@ -172,8 +172,18 @@ extension SceneDatabase {
         }
         if reorder {
             for (record, position) in placed where record.order != position { record.order = position }
+            // The file is the new truth for its links too (I-APP-LINK-1).
+            for (record, _) in placed {
+                let wanted = manifest.links?[record.sceneID]
+                if record.linkSource != wanted { record.linkSource = wanted }
+            }
         }
         return manifest.id
+    }
+
+    /// The linked copies of a stored category, scene id to source ref, as `category.json` lists them in `links`.
+    private func storedLinks(of category: CategoryRecord) throws -> [String: String] {
+        linkMap(of: try fetch(SceneRecord.inCategory(library: category.libraryID, category: category.categoryID)))
     }
 
     /// The scene files of a stored category, as `category.json` lists them: relative to its folder, in the stored order.
@@ -193,7 +203,7 @@ extension SceneDatabase {
             return true
         }
         let storeUnchanged = record.sourceText != nil
-        let sameContent = record.sourceDigest == source.digest ? true : try fields.matches(record) && listedScenePaths(of: record) == manifest.scenes
+        let sameContent = record.sourceDigest == source.digest ? true : try fields.matches(record) && listedScenePaths(of: record) == manifest.scenes && storedLinks(of: record) == (manifest.links ?? [:])
         switch decide(storedDigest: record.sourceDigest, storeUnchanged: storeUnchanged, fileDigest: source.digest, sameContent: { sameContent }) {
         case .unchanged:
             // The file did not change, but `library.json` may have moved the category: its place there is its order.

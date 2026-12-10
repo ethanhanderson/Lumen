@@ -33,15 +33,29 @@ extension SceneDatabase {
         for blob in try fetch(SceneBlobRecord.documents()) { documents[blob.key] = blob.document }
         var result: [EncodedScene] = []
         var assets = AssetFolders()
-        for library in try fetch(LibraryRecord.all()) {
-            let folder = try libraryFolder(of: library, location: state.location)
-            let byCategory = Dictionary(grouping: try fetch(SceneRecord.inLibrary(library.id)), by: \.categoryID)
+        let libraries = try fetch(LibraryRecord.all())
+        var folders: [String: URL] = [:]
+        var recordsByLibrary: [String: [SceneRecord]] = [:]
+        var byKey: [String: SceneRecord] = [:]
+        for library in libraries {
+            folders[library.id] = try libraryFolder(of: library, location: state.location)
+            let records = try fetch(SceneRecord.inLibrary(library.id))
+            recordsByLibrary[library.id] = records
+            for record in records { byKey[record.key] = record }
+        }
+        for library in libraries {
+            let byCategory = Dictionary(grouping: recordsByLibrary[library.id, default: []], by: \.categoryID)
             for category in try fetch(CategoryRecord.inLibrary(library.id)) {
                 for record in byCategory[category.categoryID, default: []] {
                     guard let document = documents[record.key] else {
                         throw StoreError.io("The document of \(record.key) is missing from the store.")
                     }
-                    result.append(EncodedScene(summary: record.summaryValue, document: document, assetDirectory: folder.flatMap { assets.directory(forSceneFile: $0.appendingPathComponent(record.sourcePath), folderName: assetFolderName(in: document, sceneID: record.sceneID)) }))
+                    // A linked copy uses the asset folder of its source, as `storedScene` does (I-APP-LINK-1).
+                    let owner = record.linkSource.flatMap { byKey[$0] } ?? record
+                    let directory = folders[owner.libraryID].flatMap {
+                        assets.directory(forSceneFile: $0.appendingPathComponent(owner.sourcePath), folderName: assetFolderName(in: document, sceneID: owner.sceneID))
+                    }
+                    result.append(EncodedScene(summary: record.summaryValue, document: document, assetDirectory: directory))
                 }
             }
         }

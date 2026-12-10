@@ -341,6 +341,7 @@ public actor SceneDatabase {
                 throw StoreError.invalid([SceneIssue(code: .invalidSceneID, path: ref.description, message: "The outcome is for scene \(outcome.document.id), not for \(ref.scene).", fix: "Use the outcome of SceneEditor.apply on the scene that you commit to.")])
             }
             let record = try sceneRecord(ref)
+            try requireNotCopy(record)
             try requireDigest(record, expecting)
             try validate(outcome.document, catalog: state.catalog)
             guard outcome.digest == SceneDigest.of(outcome.document) else {
@@ -353,6 +354,7 @@ public actor SceneDatabase {
                 ),
                 to: record
             )
+            _ = try syncCopies(of: record, to: outcome.document, label: label, author: author)
             return record.summaryValue
         }
     }
@@ -401,6 +403,7 @@ public actor SceneDatabase {
         try writing {
             let record = try sceneRecord(ref)
             try invalidateManifest(library: record.libraryID, category: record.categoryID)
+            try releaseCopies(of: record.key)
             try removeScene(record)
         }
     }
@@ -454,6 +457,7 @@ public actor SceneDatabase {
         let state = try writeState()
         return try writing {
             let record = try sceneRecord(ref)
+            try requireNotCopy(record)
             try requireDigest(record, expecting)
             guard record.revision > 1 else { throw StoreError.unknownRevision(ref, 1) }
             guard let newest = try fetch(RevisionRecord.at(sceneKey: ref.description, revision: record.revision)).first else {
@@ -471,6 +475,7 @@ public actor SceneDatabase {
                 ),
                 to: record
             )
+            _ = try syncCopies(of: record, to: outcome.document, label: "Undo \(newest.label)", author: author)
             return StoredEdit(scene: try storedScene(record, location: state.location), outcome: outcome)
         }
     }
@@ -492,6 +497,7 @@ public actor SceneDatabase {
         let state = try writeState()
         return try writing {
             let record = try sceneRecord(ref)
+            try requireNotCopy(record)
             try requireDigest(record, expecting)
             guard toRevision >= 1, toRevision <= record.revision else { throw StoreError.unknownRevision(ref, toRevision) }
             let before = try blob(of: record).document
@@ -506,6 +512,7 @@ public actor SceneDatabase {
                 ),
                 to: record
             )
+            _ = try syncCopies(of: record, to: target, label: "Revert to \(toRevision)", author: author)
             let outcome = EditOutcome(document: target, digest: digest, inverse: [], changedNodes: [], impact: .structure)
             return StoredEdit(scene: try storedScene(record, location: state.location), outcome: outcome)
         }

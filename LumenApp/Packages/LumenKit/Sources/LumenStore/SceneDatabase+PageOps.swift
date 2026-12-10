@@ -68,8 +68,11 @@ extension SceneDatabase {
                     throw StoreError.duplicate(SceneRef(library: target, scene: scene.sceneID))
                 }
             }
+            // A copy on the page whose source is on the page too follows it to the new key (I-APP-LINK-1).
+            let renamed = Dictionary(uniqueKeysWithValues: scenes.map { ($0.key, "\(target)/\($0.sceneID)") })
             var moves: [SceneMove] = []
-            for scene in scenes { moves.append(try copyScene(scene, toLibrary: target)) }
+            for scene in scenes { moves.append(try copyScene(scene, toLibrary: target, renamed: renamed)) }
+            for move in moves { try retargetCopies(from: move.from.description, to: move.to.description) }
             category.key = "\(target)/\(categoryID)"
             category.libraryID = target
             place(category, among: siblings, at: index)
@@ -89,7 +92,7 @@ extension SceneDatabase {
     /// Copies the rows of one scene (the scene row, its blob, its revisions and their snapshots) under a key in `target`, then removes
     /// the rows of the old key (with a tombstone, as `delete` leaves one). The new rows hold the same values, so nothing but the key
     /// and `libraryID` differs. Saves nothing.
-    private func copyScene(_ old: SceneRecord, toLibrary target: String) throws -> SceneMove {
+    private func copyScene(_ old: SceneRecord, toLibrary target: String, renamed: [String: String]) throws -> SceneMove {
         let from = old.ref
         let to = SceneRef(library: target, scene: old.sceneID)
         let blob = try blob(of: old)
@@ -103,6 +106,7 @@ extension SceneDatabase {
             sourceDigest: old.sourceDigest, sourceKept: old.sourceKept, componentTypes: old.componentTypes, nodeCount: old.nodeCount,
             createdAt: old.createdAt, updatedAt: old.updatedAt
         )
+        record.linkSource = old.linkSource.map { renamed[$0] ?? $0 }
         modelContext.insert(record)
         modelContext.insert(SceneBlobRecord(key: to.description, document: blob.document, sourceText: blob.sourceText))
         for revision in revisions {
@@ -137,6 +141,7 @@ extension SceneDatabase {
             var removed: [SceneRef] = []
             for scene in try fetch(SceneRecord.inCategory(library: libraryID, category: categoryID)) {
                 removed.append(scene.ref)
+                try releaseCopies(of: scene.key)
                 try removeScene(scene)
             }
             modelContext.delete(category)

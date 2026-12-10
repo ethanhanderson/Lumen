@@ -62,7 +62,7 @@ extension SceneDatabase {
         let infos = zip(rows, frames).map { row, frame in
             PageFrameInfo(
                 ref: row.ref, name: row.name, kind: SceneMeta.Kind(rawValue: row.kind) ?? .still, rect: frame.rect,
-                sceneDigest: SceneDigest(value: row.digest), origin: row.origin
+                sceneDigest: SceneDigest(value: row.digest), origin: row.origin, link: row.linkSource.flatMap { SceneRef($0) }
             )
         }
         return PageSnapshot(
