@@ -356,7 +356,8 @@ extension AppModel {
     /// A stored edit by an agent arrived (`storeEvent`, with the revision of the edit). The notice shows for a frame of the shown page,
     /// for 4 s. Its Undo reverses exactly this revision, and shows only while it is the newest one of the scene.
     func noteAgentEdit(_ ref: SceneRef, revision: Int) {
-        guard pageModel?.frame(for: ref) != nil else { return }
+        // A linked copy changes only through its source, so it gets no notice and no Undo (I-APP-LINK-1).
+        guard let frame = pageModel?.frame(for: ref), frame.link == nil else { return }
         noticeCounter += 1
         let token = noticeCounter
         // The label belongs to this edit: `applyStored` ran for the same revision before the event. Another revision: no stale label.

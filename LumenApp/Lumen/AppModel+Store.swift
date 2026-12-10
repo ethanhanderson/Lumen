@@ -407,11 +407,16 @@ extension AppModel {
     private func storeSceneChanged(_ ref: SceneRef) async {
         guard let summary = try? await host?.summary(ref) else { return }
         guard storeBinding?.ref == ref else {
-            _ = await mirror(summary)
+            // A synced linked copy reaches the app only here (I-APP-LINK-1): a shown frame draws by scene digest, and a kept
+            // renderer of the old document must not come back when the scene opens.
+            if let scene = await mirror(summary) { SceneWarmup.shared.discard(key: "library:\(scene.id)") }
+            pageModel?.frameChanged(ref, digest: summary.digest)
             return
         }
         // The open scene is a linked copy whose source changed (I-APP-LINK-1): it takes the stored document, with no undo step.
         if summary.link != nil, storeBinding?.digest != summary.digest {
+            // The scene may be bound but off screen (its frame left the focus), with a kept renderer of the old document.
+            if let known = libraries.scene(ref: ref) { SceneWarmup.shared.discard(key: "library:\(known.id)") }
             await reloadFromStore(ref)
             return
         }
