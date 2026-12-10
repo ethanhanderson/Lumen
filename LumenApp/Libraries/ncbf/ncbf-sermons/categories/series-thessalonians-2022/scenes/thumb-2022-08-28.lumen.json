@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-08-28 · Holy Because He Is",
-    "summary" : "YouTube thumbnail for the sermon of 2022-08-28 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerRight, lens: rain.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-08-28 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerCenter, lens: rain.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,38 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.0512,
+                        "y" : 0.15228
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.22784,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "HOLY BECAUSE HE IS",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,89 +243,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.20860339506172842,
-                    "offsetY" : 0,
+                    "offsetX" : 0.05546875000000001,
+                    "offsetY" : 0.3835087292679885,
                     "rotation" : 0,
-                    "scale" : 0.8756756756756756
+                    "scale" : 1.2843243243243243
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05,
-                        "y" : 0.33262
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "HOLY",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05183,
-                        "y" : 0.53088
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.19026,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "BECAUSE",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-3",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05,
-                        "y" : 0.73016
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "HE IS",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -305,8 +259,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

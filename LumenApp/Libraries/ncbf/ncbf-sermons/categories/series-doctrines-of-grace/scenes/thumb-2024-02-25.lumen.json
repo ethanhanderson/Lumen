@@ -243,9 +243,9 @@
                     "anchorY" : 1,
                     "edges" : "transparent",
                     "offsetX" : -0.05442708333333335,
-                    "offsetY" : 0.2721296296296296,
+                    "offsetY" : 0.2660027076852173,
                     "rotation" : 0,
-                    "scale" : 0.9863013698630138
+                    "scale" : 1.084931506849315
                   }
                 },
                 "type" : "Group"

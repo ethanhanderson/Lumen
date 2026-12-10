@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-10-23 · Unworthy and Called",
-    "summary" : "YouTube thumbnail for the sermon of 2022-10-23 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: rain.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-10-23 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: rain.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,38 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05189,
+                        "y" : 0.13729
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.18635,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "UNWORTHY AND CALLED",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,66 +243,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.08641975308641975,
-                    "offsetY" : 0,
+                    "offsetX" : -0.10016835016835013,
+                    "offsetY" : 0.3528749468104855,
                     "rotation" : 0,
-                    "scale" : 0.8526315789473684
+                    "scale" : 1.2505263157894737
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05218,
-                        "y" : 0.4616
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.16908,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "UNWORTHY",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05567,
-                        "y" : 0.60301
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.1604,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "AND CALLED",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -282,8 +259,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2025-05-18 · A Blessing, Not a Puzzle",
-    "summary" : "YouTube thumbnail for the sermon of 2025-05-18 in Revelation (2025-2026) (speaker), layout: speakerRight, lens: fisheye.",
+    "summary" : "YouTube thumbnail for the sermon of 2025-05-18 in Revelation (2025-2026) (speaker), layout: speakerCenter, lens: fisheye.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,37 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05483,
+                        "y" : 0.12577
+                      },
+                      "color" : "#FBE8DA",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.15852,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "A Blessing, Not a Puzzle",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,108 +242,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.47209104938271595,
-                    "offsetY" : 0,
+                    "offsetX" : 0.16276041666666669,
+                    "offsetY" : 0.05539719152634037,
                     "rotation" : 0,
-                    "scale" : 0.5724381625441697
+                    "scale" : 0.8395759717314488
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05481,
-                        "y" : 0.28067
-                      },
-                      "color" : "#FBE8DA",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.18,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "A",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05388,
-                        "y" : 0.43133
-                      },
-                      "color" : "#FBE8DA",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.18,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Blessing,",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-3",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05294,
-                        "y" : 0.61533
-                      },
-                      "color" : "#FBE8DA",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.18,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Not a",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-4",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05388,
-                        "y" : 0.76933
-                      },
-                      "color" : "#FBE8DA",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.18,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Puzzle",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -324,8 +258,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#FBE8DA",
                   "fontFamily" : "Fraunces",
