@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2023-11-26 · Only One Bears Fruit",
-    "summary" : "YouTube thumbnail for the sermon of 2023-11-26 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: pinch.",
+    "summary" : "YouTube thumbnail for the sermon of 2023-11-26 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: pinch.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,38 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05272,
+                        "y" : 0.14184
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.19893,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "ONLY ONE BEARS FRUIT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,89 +243,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.05799220272904482,
-                    "offsetY" : 0,
+                    "offsetX" : 0.0471380471380472,
+                    "offsetY" : 0.13129436041090414,
                     "rotation" : 0,
-                    "scale" : 0.8960698689956332
+                    "scale" : 0.9138461538461539
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05252,
-                        "y" : 0.32756
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.21642,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "ONLY ONE",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05075,
-                        "y" : 0.51979
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.255,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "BEARS",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-3",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05075,
-                        "y" : 0.72087
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.255,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "FRUIT",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -305,8 +259,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

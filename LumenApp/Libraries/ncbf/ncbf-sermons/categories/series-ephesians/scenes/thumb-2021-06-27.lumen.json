@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2021-06-27 · A Lie to Save Lives?",
-    "summary" : "YouTube thumbnail for the sermon of 2021-06-27 in Ephesians (2020-2022) (speaker), layout: speakerCenter, lens: bubble.",
+    "summary" : "YouTube thumbnail for the sermon of 2021-06-27 in Ephesians (2020-2022) (speaker), layout: speakerRight, lens: bubble.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05592,
-                        "y" : 0.14952
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.22021,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "A LIE TO SAVE LIVES?",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.10442708333333328,
-                    "offsetY" : 0.29531478396025945,
+                    "offsetX" : -0.0155368165784832,
+                    "offsetY" : 0.12358906525573188,
                     "rotation" : 0,
-                    "scale" : 1.312707182320442
+                    "scale" : 1.2530386740331492
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05606,
+                        "y" : 0.32419
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "A LIE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05473,
+                        "y" : 0.52764
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "TO SAVE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05075,
+                        "y" : 0.73344
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "LIVES?",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

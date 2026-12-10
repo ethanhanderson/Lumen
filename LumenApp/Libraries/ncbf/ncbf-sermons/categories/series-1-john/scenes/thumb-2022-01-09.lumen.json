@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-01-09 · Three Witnesses",
-    "summary" : "YouTube thumbnail for the sermon of 2022-01-09 in 1 John (2021-2022) (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-01-09 in 1 John (2021-2022) (speaker), layout: speakerRight, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05788,
-                        "y" : 0.15667
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "THREE WITNESSES",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,66 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.007552083333333348,
-                    "offsetY" : 0.35186588103254757,
+                    "offsetX" : 0.06152447089947086,
+                    "offsetY" : 0.15542328042328035,
                     "rotation" : 0,
-                    "scale" : 1.2983606557377048
+                    "scale" : 1.2393442622950819
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05478,
+                        "y" : 0.45672
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.216,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "THREE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05572,
+                        "y" : 0.6168
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.1719,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "WITNESSES",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +282,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",

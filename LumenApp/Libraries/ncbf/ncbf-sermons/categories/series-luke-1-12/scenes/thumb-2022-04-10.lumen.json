@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-04-10 · A Forever King",
-    "summary" : "YouTube thumbnail for the sermon of 2022-04-10 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: sweep.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-04-10 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: sweep.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.11725,
-                        "y" : 0.15667
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "A FOREVER KING",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.04713541666666665,
-                    "offsetY" : 0.3487042069243156,
+                    "offsetX" : -0.009877921075837695,
+                    "offsetY" : 0.20850970017636672,
                     "rotation" : 0,
-                    "scale" : 1.3587692307692307
+                    "scale" : 1.3420118343195266
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05625,
+                        "y" : 0.32755
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "A",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05166,
+                        "y" : 0.52676
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.20058,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "FOREVER",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05,
+                        "y" : 0.72967
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "KING",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

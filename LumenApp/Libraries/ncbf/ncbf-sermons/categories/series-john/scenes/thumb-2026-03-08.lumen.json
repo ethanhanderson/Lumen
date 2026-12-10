@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-03-08 · He Owns It",
-    "summary" : "YouTube thumbnail for the sermon of 2026-03-08 in John (2025-2026) (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-03-08 in John (2025-2026) (speaker), layout: speakerRight, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,37 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.191,
-                        "y" : 0.14778
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "He Owns It",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -242,11 +211,64 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.0390625,
-                    "offsetY" : 0.31151795735129073,
+                    "offsetX" : 0.11870590828924163,
+                    "offsetY" : 0.10163139329805992,
                     "rotation" : 0,
-                    "scale" : 1.2310880829015545
+                    "scale" : 1.1751295336787564
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05313,
+                        "y" : 0.42976
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "He",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05359,
+                        "y" : 0.63815
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.22614,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Owns It",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -258,8 +280,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

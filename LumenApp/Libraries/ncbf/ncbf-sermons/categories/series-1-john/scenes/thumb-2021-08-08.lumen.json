@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2021-08-08 · Even in Church",
-    "summary" : "YouTube thumbnail for the sermon of 2021-08-08 in 1 John (2021-2022) (speaker), layout: speakerCenter, lens: pinch.",
+    "summary" : "YouTube thumbnail for the sermon of 2021-08-08 in 1 John (2021-2022) (speaker), layout: speakerLeft, lens: pinch.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.11413,
-                        "y" : 0.15667
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "EVEN IN CHURCH",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,66 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.06901041666666663,
-                    "offsetY" : 0.33048636272141707,
+                    "offsetX" : -0.11177937610229273,
+                    "offsetY" : 0.1888447971781303,
                     "rotation" : 0,
-                    "scale" : 1.125095541401274
+                    "scale" : 1.1690721649484535
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.57682,
+                        "y" : 0.43839
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.24614,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "EVEN IN",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.57836,
+                        "y" : 0.62736
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.22333,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "CHURCH",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +282,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",

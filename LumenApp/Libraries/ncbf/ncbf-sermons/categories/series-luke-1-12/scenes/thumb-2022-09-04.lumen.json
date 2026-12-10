@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-09-04 · Every Nation's King",
-    "summary" : "YouTube thumbnail for the sermon of 2022-09-04 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-09-04 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,38 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05148,
+                        "y" : 0.14618
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.21096,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "EVERY NATION’S KING",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,89 +243,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.010761133156966536,
-                    "offsetY" : 0.052821869488536066,
+                    "offsetX" : -0.02441077441077446,
+                    "offsetY" : 0.2585538050832977,
                     "rotation" : 0,
-                    "scale" : 1.0035398230088495
+                    "scale" : 1.0513274336283187
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.0503,
-                        "y" : 0.32856
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.28227,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "EVERY",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.0517,
-                        "y" : 0.52067
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.19775,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "NATION’S",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-3",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05,
-                        "y" : 0.72258
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "KING",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -305,8 +259,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

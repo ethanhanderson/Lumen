@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-04-19 · Look at the Cross",
-    "summary" : "YouTube thumbnail for the sermon of 2026-04-19 in Miscellaneous (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-04-19 in Miscellaneous (speaker), layout: speakerRight, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,39 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.0488,
-                        "y" : 0.14847
-                      },
-                      "color" : "#F7E6CE",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.22906,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "LOOK AT THE CROSS",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -244,11 +211,92 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.005989583333333326,
-                    "offsetY" : 0.3904975808125943,
+                    "offsetX" : 0.15321180555555552,
+                    "offsetY" : 0.23822751322751312,
                     "rotation" : 0,
-                    "scale" : 1.4943396226415093
+                    "scale" : 1.4264150943396225
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.04809,
+                        "y" : 0.33246
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "LOOK",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05473,
+                        "y" : 0.52882
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "AT THE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05075,
+                        "y" : 0.72518
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "CROSS",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -260,8 +308,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#F7E6CE",
                   "fontFamily" : "Fraunces",

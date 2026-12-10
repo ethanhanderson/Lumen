@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-07-17 · Like a Parent",
-    "summary" : "YouTube thumbnail for the sermon of 2022-07-17 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerCenter, lens: fisheye.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-07-17 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerRight, lens: fisheye.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.15288,
-                        "y" : 0.15222
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "LIKE A PARENT",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,66 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.03046874999999999,
-                    "offsetY" : 0.41336045641601193,
+                    "offsetX" : 0.11382826278659608,
+                    "offsetY" : 0.24263668430335095,
                     "rotation" : 0,
-                    "scale" : 1.4576687116564417
+                    "scale" : 1.3914110429447852
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05,
+                        "y" : 0.42453
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "LIKE A",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05045,
+                        "y" : 0.64478
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.27284,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "PARENT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +282,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

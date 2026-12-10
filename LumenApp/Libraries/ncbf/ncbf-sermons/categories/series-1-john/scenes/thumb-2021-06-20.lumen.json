@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2021-06-20 · Born of God, Changed",
-    "summary" : "YouTube thumbnail for the sermon of 2021-06-20 in 1 John (2021-2022) (speaker), layout: speakerCenter, lens: rain.",
+    "summary" : "YouTube thumbnail for the sermon of 2021-06-20 in 1 John (2021-2022) (speaker), layout: speakerLeft, lens: rain.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05182,
-                        "y" : 0.13887
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.19071,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "BORN OF GOD, CHANGED",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.029687499999999978,
-                    "offsetY" : 0.3708259847148736,
+                    "offsetX" : -0.12374889770723109,
+                    "offsetY" : 0.13205467372134028,
                     "rotation" : 0,
-                    "scale" : 1.1423076923076922
+                    "scale" : 1.0903846153846153
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.66184,
+                        "y" : 0.31529
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "BORN",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.55825,
+                        "y" : 0.5211
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "OF GOD,",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.52536,
+                        "y" : 0.76042
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.21706,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "CHANGED",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",

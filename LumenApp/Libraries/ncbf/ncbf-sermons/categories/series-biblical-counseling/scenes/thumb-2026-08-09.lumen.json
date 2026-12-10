@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-08-09 · Nothing Is Wasted",
-    "summary" : "YouTube thumbnail for the sermon of 2026-08-09 in Biblical Counseling (2026) (speaker), layout: speakerCenter, lens: radial.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-08-09 in Biblical Counseling (2026) (speaker), layout: speakerRight, lens: radial.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,39 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.04907,
-                        "y" : 0.14496
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.2188,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "NOTHING IS WASTED",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -244,11 +211,68 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.011979166666666652,
-                    "offsetY" : 0.2707938684037703,
+                    "offsetX" : 0.16950231481481481,
+                    "offsetY" : 0.09104938271604934,
                     "rotation" : 0,
-                    "scale" : 1.2122448979591836
+                    "scale" : 1.157142857142857
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.04843,
+                        "y" : 0.44498
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.24276,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "NOTHING",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.04939,
+                        "y" : 0.62533
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.20706,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "IS WASTED",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -260,8 +284,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",

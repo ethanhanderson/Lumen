@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2023-09-03 · Not Every False Teacher",
-    "summary" : "YouTube thumbnail for the sermon of 2023-09-03 in Open Forums (Q&A) (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2023-09-03 in Open Forums (Q&A) (speaker), layout: speakerLeft, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,39 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05045,
-                        "y" : 0.12756
-                      },
-                      "color" : "#FFF1DC",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.16802,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "NOT EVERY FALSE TEACHER",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -244,11 +211,116 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.015104166666666696,
-                    "offsetY" : 0.26494894760092924,
+                    "offsetX" : -0.06967592592592592,
+                    "offsetY" : 0.124074074074074,
                     "rotation" : 0,
-                    "scale" : 1.2266666666666668
+                    "scale" : 1.1368421052631579
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.79481,
+                        "y" : 0.309
+                      },
+                      "color" : "#FFF1DC",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.18,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "NOT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.71325,
+                        "y" : 0.45467
+                      },
+                      "color" : "#FFF1DC",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.18,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "EVERY",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.73575,
+                        "y" : 0.60033
+                      },
+                      "color" : "#FFF1DC",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.18,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "FALSE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-4",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.62325,
+                        "y" : 0.74933
+                      },
+                      "color" : "#FFF1DC",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.18,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "TEACHER",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -260,8 +332,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFF1DC",
                   "fontFamily" : "Fraunces",

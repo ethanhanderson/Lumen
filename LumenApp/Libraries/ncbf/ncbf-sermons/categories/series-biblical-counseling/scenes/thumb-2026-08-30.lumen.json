@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-08-30 · Still Struggling?",
-    "summary" : "YouTube thumbnail for the sermon of 2026-08-30 in Biblical Counseling (2026) (speaker), layout: speakerCenter, lens: vortex.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-08-30 in Biblical Counseling (2026) (speaker), layout: speakerLeft, lens: vortex.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,39 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05237,
-                        "y" : 0.14858
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.22937,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "STILL STRUGGLING?",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -244,11 +211,68 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.08645833333333336,
-                    "offsetY" : 0.23885433379281262,
+                    "offsetX" : -0.00485559964726634,
+                    "offsetY" : 0.04175485008818336,
                     "rotation" : 0,
-                    "scale" : 1.0751131221719457
+                    "scale" : 1.0262443438914026
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.62906,
+                        "y" : 0.46502
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "STILL",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.53545,
+                        "y" : 0.64548
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.14859,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "STRUGGLING?",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -260,8 +284,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",

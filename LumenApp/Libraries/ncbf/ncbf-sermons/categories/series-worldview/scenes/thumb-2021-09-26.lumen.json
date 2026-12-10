@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2021-09-26 · Follow the Ideas",
-    "summary" : "YouTube thumbnail for the sermon of 2021-09-26 in Critical Race Theory and Worldview (2021) (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2021-09-26 in Critical Race Theory and Worldview (2021) (speaker), layout: speakerLeft, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,39 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05288,
-                        "y" : 0.15222
-                      },
-                      "color" : "#F7E6CE",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "FOLLOW THE IDEAS",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -244,11 +211,68 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.11640625000000004,
-                    "offsetY" : 0.3301066217732885,
+                    "offsetX" : -0.18159171075837743,
+                    "offsetY" : 0.15749559082892417,
                     "rotation" : 0,
-                    "scale" : 1.5037974683544304
+                    "scale" : 1.4354430379746836
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.52921,
+                        "y" : 0.44602
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.25819,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "FOLLOW",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.53599,
+                        "y" : 0.63071
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.20387,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "THE IDEAS",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -260,8 +284,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#F7E6CE",
                   "fontFamily" : "Fraunces",

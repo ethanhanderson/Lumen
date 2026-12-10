@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-10-04 · No Exorcism Needed",
-    "summary" : "YouTube thumbnail for the sermon of 2026-10-04 in Luke 7-9 (2026) (speaker), layout: speakerLeft, lens: rain.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-10-04 in Luke 7-9 (2026) (speaker), layout: speakerRight, lens: rain.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -211,7 +211,7 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.025995979532163718,
+                    "offsetX" : 0.18654970760233927,
                     "offsetY" : 0,
                     "rotation" : 0,
                     "scale" : 1.130578512396694
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.82102,
-                        "y" : 0.37135
+                        "x" : 0.05,
+                        "y" : 0.33572
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.216,
+                      "fontSize" : 0.3,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -252,12 +252,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.57822,
-                        "y" : 0.5338
+                        "x" : 0.05151,
+                        "y" : 0.54079
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.17294,
+                      "fontSize" : 0.20911,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -275,12 +275,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.60615,
-                        "y" : 0.69265
+                        "x" : 0.05028,
+                        "y" : 0.73549
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.216,
+                      "fontSize" : 0.28349,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -305,7 +305,7 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.875,
+                    "x" : 0.125,
                     "y" : 0.09
                   },
                   "color" : "#FFF6E8",

@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-12-04 · Not Without Hope",
-    "summary" : "YouTube thumbnail for the sermon of 2022-12-04 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerCenter, lens: pinch.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-12-04 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerRight, lens: pinch.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05118,
-                        "y" : 0.15283
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.22937,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "NOT WITHOUT HOPE",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.08385416666666667,
-                    "offsetY" : 0.26075633290398403,
+                    "offsetX" : -0.0019841269841269493,
+                    "offsetY" : 0.06322751322751319,
                     "rotation" : 0,
-                    "scale" : 1.32
+                    "scale" : 1.26
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05075,
+                        "y" : 0.33794
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "NOT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05592,
+                        "y" : 0.53102
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.21975,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "WITHOUT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05075,
+                        "y" : 0.72442
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.255,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "HOPE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2025-04-27 · Not Meek and Mild",
-    "summary" : "YouTube thumbnail for the sermon of 2025-04-27 in Revelation (2025-2026) (speaker), layout: speakerCenter, lens: radial.",
+    "summary" : "YouTube thumbnail for the sermon of 2025-04-27 in Revelation (2025-2026) (speaker), layout: speakerLeft, lens: radial.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,37 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05269,
-                        "y" : 0.14107
-                      },
-                      "color" : "#FBE8DA",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.20199,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Not Meek and Mild",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -242,11 +211,86 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.021614583333333326,
-                    "offsetY" : 0.12622113570695148,
+                    "offsetX" : -0.12158869395711491,
+                    "offsetY" : 0,
                     "rotation" : 0,
-                    "scale" : 0.8516129032258064
+                    "scale" : 0.8731914893617022
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.69469,
+                        "y" : 0.31888
+                      },
+                      "color" : "#FBE8DA",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Not",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.55875,
+                        "y" : 0.55955
+                      },
+                      "color" : "#FBE8DA",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Meek",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.54836,
+                        "y" : 0.76195
+                      },
+                      "color" : "#FBE8DA",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.19125,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "and Mild",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -258,8 +302,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FBE8DA",
                   "fontFamily" : "Fraunces",

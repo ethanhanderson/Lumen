@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-07-24 · He Already Knew",
-    "summary" : "YouTube thumbnail for the sermon of 2022-07-24 in Luke 1-12 (2022-2025) (speaker), layout: speakerLeft, lens: pinch.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-07-24 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: pinch.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -211,7 +211,7 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.0795469576719577,
+                    "offsetX" : 0.08336640211640212,
                     "offsetY" : 0.18928571428571417,
                     "rotation" : 0,
                     "scale" : 1.2193548387096773
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.78687,
-                        "y" : 0.33642
+                        "x" : 0.05075,
+                        "y" : 0.33802
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
+                      "fontSize" : 0.255,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -252,12 +252,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.58122,
+                        "x" : 0.05598,
                         "y" : 0.53
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.19499,
+                      "fontSize" : 0.23532,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -275,12 +275,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.58062,
-                        "y" : 0.72358
+                        "x" : 0.05075,
+                        "y" : 0.72198
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
+                      "fontSize" : 0.255,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -305,7 +305,7 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.875,
+                    "x" : 0.125,
                     "y" : 0.09
                   },
                   "color" : "#FFF6E8",

@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-09-27 · God Himself",
-    "summary" : "YouTube thumbnail for the sermon of 2026-09-27 in Miscellaneous (speaker), layout: speakerRight, lens: radial.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-09-27 in Miscellaneous (speaker), layout: speakerCenter, lens: radial.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,39 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.176,
+                        "y" : 0.15222
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.24,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "GOD HIMSELF",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,68 +244,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.04144620811287471,
-                    "offsetY" : 0.003350970017636623,
+                    "offsetX" : -0.06228956228956225,
+                    "offsetY" : 0.2195566778900112,
                     "rotation" : 0,
-                    "scale" : 1.0903846153846153
+                    "scale" : 1.1423076923076922
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05,
-                        "y" : 0.43486
-                      },
-                      "color" : "#F7E6CE",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.3,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "GOD",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.04862,
-                        "y" : 0.64508
-                      },
-                      "color" : "#F7E6CE",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.23544,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "HIMSELF",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -284,8 +260,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#F7E6CE",
                   "fontFamily" : "Fraunces",

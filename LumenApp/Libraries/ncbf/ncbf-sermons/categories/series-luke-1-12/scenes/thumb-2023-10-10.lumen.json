@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2023-10-10 · Not Literally",
-    "summary" : "YouTube thumbnail for the sermon of 2023-10-10 in Luke 1-12 (2022-2025) (speaker), layout: speakerLeft, lens: prism.",
+    "summary" : "YouTube thumbnail for the sermon of 2023-10-10 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: prism.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -211,7 +211,7 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.15569196428571425,
+                    "offsetX" : 0.08824404761904761,
                     "offsetY" : 0.07791005291005271,
                     "rotation" : 0,
                     "scale" : 1.0499999999999998
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.76928,
-                        "y" : 0.45957
+                        "x" : 0.05,
+                        "y" : 0.44757
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.216,
+                      "fontSize" : 0.3,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -252,12 +252,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.57798,
-                        "y" : 0.619
+                        "x" : 0.05151,
+                        "y" : 0.64894
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.17348,
+                      "fontSize" : 0.20963,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -282,7 +282,7 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.875,
+                    "x" : 0.125,
                     "y" : 0.09
                   },
                   "color" : "#FFF6E8",

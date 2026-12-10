@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-04-05 · Its Power Is Broken",
-    "summary" : "YouTube thumbnail for the sermon of 2026-04-05 in Easter & Holy Week (speaker), layout: speakerCenter, lens: pinch.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-04-05 in Easter & Holy Week (speaker), layout: speakerRight, lens: pinch.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,37 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05379,
-                        "y" : 0.13817
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.19374,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Its Power Is Broken",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -242,11 +211,86 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.12213541666666672,
-                    "offsetY" : 0.18751387011969034,
+                    "offsetX" : -0.036811067019400234,
+                    "offsetY" : 8.818342151672987e-05,
                     "rotation" : 0,
-                    "scale" : 1.0751131221719457
+                    "scale" : 1.0262443438914026
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05365,
+                        "y" : 0.35357
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.216,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Its",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05375,
+                        "y" : 0.51853
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.19952,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Power Is",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05365,
+                        "y" : 0.69243
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.216,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Broken",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -258,8 +302,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",
