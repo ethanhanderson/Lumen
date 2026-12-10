@@ -171,58 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-                      {
-                        "children" : [
-
-                        ],
-                        "id" : "th-speaker-photo",
-                        "props" : {
-                          "edges" : "transparent",
-                          "objectFit" : "cover",
-                          "url" : "2021-06-13-1-john-speaker.png"
-                        },
-                        "type" : "ImageTexture"
-                      }
-                    ],
-                    "id" : "th-speaker-grade",
-                    "props" : {
-                      "amount" : 0.12,
-                      "stops" : [
-                        {
-                          "color" : "#10160f",
-                          "position" : 0
-                        },
-                        {
-                          "color" : "#8c7a66",
-                          "position" : 0.5
-                        },
-                        {
-                          "color" : "#fff6ea",
-                          "position" : 1
-                        }
-                      ]
-                    },
-                    "type" : "GradientMap"
-                  }
-                ],
-                "id" : "th-speaker",
-                "props" : {
-                  "transform" : {
-                    "anchorX" : 0.5,
-                    "anchorY" : 1,
-                    "edges" : "transparent",
-                    "offsetX" : 0.014926421957672048,
-                    "offsetY" : 0.02367724867724863,
-                    "rotation" : 0,
-                    "scale" : 1.064788732394366
-                  }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
 
                     ],
                     "id" : "th-hook-1",
@@ -271,6 +219,58 @@
                 "id" : "th-hook",
                 "props" : {
 
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-speaker-photo",
+                        "props" : {
+                          "edges" : "transparent",
+                          "objectFit" : "cover",
+                          "url" : "2021-06-13-1-john-speaker.png"
+                        },
+                        "type" : "ImageTexture"
+                      }
+                    ],
+                    "id" : "th-speaker-grade",
+                    "props" : {
+                      "amount" : 0.12,
+                      "stops" : [
+                        {
+                          "color" : "#10160f",
+                          "position" : 0
+                        },
+                        {
+                          "color" : "#8c7a66",
+                          "position" : 0.5
+                        },
+                        {
+                          "color" : "#fff6ea",
+                          "position" : 1
+                        }
+                      ]
+                    },
+                    "type" : "GradientMap"
+                  }
+                ],
+                "id" : "th-speaker",
+                "props" : {
+                  "transform" : {
+                    "anchorX" : 0.5,
+                    "anchorY" : 1,
+                    "edges" : "transparent",
+                    "offsetX" : 0.014926421957672048,
+                    "offsetY" : 0.02367724867724863,
+                    "rotation" : 0,
+                    "scale" : 1.064788732394366
+                  }
                 },
                 "type" : "Group"
               },
