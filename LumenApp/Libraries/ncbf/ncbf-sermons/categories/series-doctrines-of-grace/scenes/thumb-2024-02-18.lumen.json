@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2024-02-18 · Kindness Isn't Salvation",
-    "summary" : "YouTube thumbnail for the sermon of 2024-02-18 in Doctrines of Grace (2024) (speaker), layout: speakerCenter, lens: fisheye.",
+    "summary" : "YouTube thumbnail for the sermon of 2024-02-18 in Doctrines of Grace (2024) (speaker), layout: speakerLeft, lens: fisheye.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,37 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05401,
-                        "y" : 0.12995
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.15793,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Kindness Isn’t Salvation",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -242,11 +211,86 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.054166666666666696,
-                    "offsetY" : 0.3473498851733604,
+                    "offsetX" : -0.10872319688109155,
+                    "offsetY" : 0.12071150097465888,
                     "rotation" : 0,
-                    "scale" : 1.2310880829015545
+                    "scale" : 1.0632124352331607
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.56222,
+                        "y" : 0.37477
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.17366,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Kindness",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.7695,
+                        "y" : 0.53142
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.18,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Isn’t",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.56134,
+                        "y" : 0.68262
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.17203,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Salvation",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -258,8 +302,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2023-02-12 · Unforgiving Means Unchanged?",
-    "summary" : "YouTube thumbnail for the sermon of 2023-02-12 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: fisheye.",
+    "summary" : "YouTube thumbnail for the sermon of 2023-02-12 in Luke 1-12 (2022-2025) (speaker), layout: speakerLeft, lens: fisheye.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,61 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.30148,
-                        "y" : 0.122
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.144,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "UNFORGIVING",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.19498,
-                        "y" : 0.25467
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.144,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "MEANS UNCHANGED?",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -266,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.02864583333333337,
-                    "offsetY" : 0.3576711560044893,
+                    "offsetX" : -0.08718033509700177,
+                    "offsetY" : 0.08381834215167538,
                     "rotation" : 0,
-                    "scale" : 1.089908256880734
+                    "scale" : 1.0403669724770641
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.56721,
+                        "y" : 0.39295
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.13785,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "UNFORGIVING",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.68325,
+                        "y" : 0.53045
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.18,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "MEANS",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.56719,
+                        "y" : 0.66795
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.13891,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "UNCHANGED?",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -282,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

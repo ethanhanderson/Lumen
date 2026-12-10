@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2021-06-13 · Lavish Love",
-    "summary" : "YouTube thumbnail for the sermon of 2021-06-13 in 1 John (2021-2022) (speaker), layout: speakerCenter, lens: vortex.",
+    "summary" : "YouTube thumbnail for the sermon of 2021-06-13 in 1 John (2021-2022) (speaker), layout: speakerRight, lens: vortex.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.19725,
-                        "y" : 0.15667
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "LAVISH LOVE",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,66 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.010677083333333282,
-                    "offsetY" : 0.20689768050879165,
+                    "offsetX" : 0.03672150573192249,
+                    "offsetY" : 0,
                     "rotation" : 0,
-                    "scale" : 1.1051162790697675
+                    "scale" : 1.0548837209302326
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05066,
+                        "y" : 0.41226
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.26023,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "LAVISH",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05,
+                        "y" : 0.63616
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.3,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "LOVE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +282,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",

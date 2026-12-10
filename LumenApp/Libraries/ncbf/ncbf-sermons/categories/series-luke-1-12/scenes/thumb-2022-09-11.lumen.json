@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-09-11 · Crown Without a Cross",
-    "summary" : "YouTube thumbnail for the sermon of 2022-09-11 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: radial.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-09-11 in Luke 1-12 (2022-2025) (speaker), layout: speakerLeft, lens: radial.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05304,
-                        "y" : 0.13171
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.17088,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "CROWN WITHOUT A CROSS",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.06744791666666672,
-                    "offsetY" : 0.32597818930041156,
+                    "offsetX" : -0.12189704585537914,
+                    "offsetY" : 0.20705467372134045,
                     "rotation" : 0,
-                    "scale" : 1.2705882352941178
+                    "scale" : 1.2128342245989305
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.6174,
+                        "y" : 0.35862
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.216,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "CROWN",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.5652,
+                        "y" : 0.53093
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.20022,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "WITHOUT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.57915,
+                        "y" : 0.70338
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.216,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "A CROSS",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

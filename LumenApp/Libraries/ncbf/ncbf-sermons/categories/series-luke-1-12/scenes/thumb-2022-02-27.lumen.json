@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-02-27 · Context Changes Everything",
-    "summary" : "YouTube thumbnail for the sermon of 2022-02-27 in Luke 1-12 (2022-2025) (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-02-27 in Luke 1-12 (2022-2025) (speaker), layout: speakerRight, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,61 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.36373,
-                        "y" : 0.122
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.144,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "CONTEXT",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.17585,
-                        "y" : 0.25467
-                      },
-                      "color" : "#FFF6E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.144,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "CHANGES EVERYTHING",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -266,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.05729166666666663,
-                    "offsetY" : 0.26970819304152627,
+                    "offsetX" : -0.00923170194003519,
+                    "offsetY" : 0.007892416225749543,
                     "rotation" : 0,
-                    "scale" : 1.089908256880734
+                    "scale" : 1.0403669724770641
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05277,
+                        "y" : 0.38684
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.19499,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "CONTEXT",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05281,
+                        "y" : 0.54852
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.19126,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "CHANGES",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05257,
+                        "y" : 0.69237
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.14553,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "EVERYTHING",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -282,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.125,
+                    "y" : 0.09
                   },
                   "color" : "#FFF6E8",
                   "fontFamily" : "Fraunces",

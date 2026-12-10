@@ -211,10 +211,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.24979166666666666,
-                    "offsetY" : 0.08518518518518525,
+                    "offsetX" : -0.2302083333333334,
+                    "offsetY" : 0.11851851851851847,
                     "rotation" : 0,
-                    "scale" : 1.142857142857143
+                    "scale" : 1.2
                   }
                 },
                 "type" : "Group"
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.5836,
-                        "y" : 0.32513
+                        "x" : 0.50671,
+                        "y" : 0.32533
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.20277,
+                      "fontSize" : 0.24591,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -253,7 +253,7 @@
                       "anchorX" : "left",
                       "center" : {
                         "x" : 0.64856,
-                        "y" : 0.51256
+                        "y" : 0.52794
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "Archivo",
@@ -276,7 +276,7 @@
                       "anchorX" : "left",
                       "center" : {
                         "x" : 0.63927,
-                        "y" : 0.71837
+                        "y" : 0.73375
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "Archivo",

@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2022-09-25 · Jesus Is Coming, So Quit?",
-    "summary" : "YouTube thumbnail for the sermon of 2022-09-25 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerCenter, lens: prism.",
+    "summary" : "YouTube thumbnail for the sermon of 2022-09-25 in 1 & 2 Thessalonians - Jason Bearce (2022-2023) (speaker), layout: speakerLeft, lens: prism.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,38 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05569,
-                        "y" : 0.12956
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "Archivo",
-                      "fontSize" : 0.16494,
-                      "fontWeight" : 900,
-                      "fontWidth" : 62,
-                      "letterSpacing" : -0.02,
-                      "lineHeight" : 1,
-                      "text" : "JESUS IS COMING, SO QUIT?",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -243,11 +211,89 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.017968749999999978,
-                    "offsetY" : 0.2881808395697284,
+                    "offsetX" : -0.09977954144620806,
+                    "offsetY" : 0.0738977072310405,
                     "rotation" : 0,
-                    "scale" : 1.1368421052631579
+                    "scale" : 1.0851674641148326
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.54261,
+                        "y" : 0.31014
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.2354,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "JESUS IS",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.53901,
+                        "y" : 0.49946
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.22846,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "COMING,",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-3",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.53903,
+                        "y" : 0.72793
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "Archivo",
+                      "fontSize" : 0.22645,
+                      "fontWeight" : 900,
+                      "fontWidth" : 62,
+                      "letterSpacing" : -0.02,
+                      "lineHeight" : 1,
+                      "text" : "SO QUIT?",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -259,8 +305,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

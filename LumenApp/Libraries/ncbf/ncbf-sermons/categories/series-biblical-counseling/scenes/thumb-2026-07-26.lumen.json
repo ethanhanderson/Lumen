@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-07-26 · You Can",
-    "summary" : "YouTube thumbnail for the sermon of 2026-07-26 in Biblical Counseling (2026) (speaker), layout: speakerCenter, lens: diagonal.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-07-26 in Biblical Counseling (2026) (speaker), layout: speakerLeft, lens: diagonal.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,39 +171,6 @@
                 "children" : [
                   {
                     "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.28663,
-                        "y" : 0.15222
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.24,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "YOU CAN",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
                       {
                         "children" : [
 
@@ -244,11 +211,44 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.06328124999999996,
-                    "offsetY" : 0.27462121212121227,
+                    "offsetX" : -0.12039473684210522,
+                    "offsetY" : 0.01223196881091615,
                     "rotation" : 0,
-                    "scale" : 1.2571428571428573
+                    "scale" : 1.0857142857142859
                   }
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.55974,
+                        "y" : 0.529
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.21616,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "YOU CAN",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
                 },
                 "type" : "Group"
               },
@@ -260,8 +260,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.10500000000000001,
-                    "y" : 0.93
+                    "x" : 0.875,
+                    "y" : 0.09
                   },
                   "color" : "#FFFAF2",
                   "fontFamily" : "Fraunces",
