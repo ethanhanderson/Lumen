@@ -73,7 +73,7 @@ struct FrameLabels: View {
         let rect = viewport.viewRect(of: frame.rect)
         let isVisible = rect.width >= 24 && rect.maxX > 0 && rect.x < size.width && rect.maxY > 0 && rect.y < size.height
         if isVisible, showsNames {
-            Text(frame.name)
+            name(of: frame)
                 .font(.caption)
                 .fontWeight(frame.ref == selection ? .semibold : .regular)
                 .foregroundStyle(frame.ref == selection ? Color.accentColor : Color.secondary)
@@ -86,10 +86,16 @@ struct FrameLabels: View {
         }
     }
 
+    /// The name of `frame`, with the `link` symbol before it when the frame is a linked copy.
+    private func name(of frame: PageFrameInfo) -> Text {
+        guard frame.link != nil else { return Text(frame.name) }
+        return Text("\(Image(systemName: "link")) \(frame.name)")
+    }
+
     private func capsule(for frame: PageFrameInfo, rect: FrameRect) -> some View {
         let hasRoom = Self.gapAbove(frame, in: frames) * viewport.scale >= Double(Self.capsuleHeight + Self.clearance)
         let inset = Self.capsuleInset
-        return Text(frame.name)
+        return name(of: frame)
             .font(.caption)
             .fontWeight(frame.ref == selection ? .semibold : .regular)
             .foregroundStyle(frame.ref == selection ? Color.accentColor : Color.primary)

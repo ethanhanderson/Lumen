@@ -59,6 +59,7 @@ A folder groups design files (`ncbf` holds the design files `ncbf-brand`, `ncbf-
 ## Other commands
 
 - New scene: `scene.create` (from `blank`, a `duplicate` of another scene, or a full `document`, with optional `ops`). To make a variant, duplicate the nearest scene and edit it.
+- Linked copy: `scene.create` with `from: {"link": "library/scene"}` makes a copy (on another page or in another library) that always shows its source. A copy takes no edit of its own: edit the source, or end the link with `scene.organize --action unlink`. `scene.get` and `page.get` show `link` on a copy.
 - Show a scene to the user: `scene.open --ref <ref>`.
 - History and undo: `scene.history`, `scene.undo --ref <ref> --expectedDigest <digest>`.
 - Move or delete: `scene.organize`.

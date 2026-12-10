@@ -74,6 +74,21 @@ struct LumenApp: App {
                 Button("Duplicate Frame") { model.duplicateSelectedFrame() }
                     .keyboardShortcut("d")
                     .disabled(!model.canDuplicateFrame || model.showExportSheet || model.isExporting)
+                // Linked copies (I-APP-LINK-1): a copy on another page or in another design file that follows its source.
+                Menu("Link Copy To") {
+                    ForEach(model.linkTargetFiles) { file in
+                        Menu(file.name) {
+                            ForEach(file.pages, id: \.key) { page in
+                                Button(page.name) { model.linkSelectedFrame(toPage: page.key) }
+                            }
+                        }
+                    }
+                }
+                .disabled(!model.canLinkFrame || model.linkTargetFiles.isEmpty || model.showExportSheet || model.isExporting)
+                Button("Unlink Frame") { model.unlinkSelectedFrame() }
+                    .disabled(model.selectedFrameLink == nil || model.isReadOnly)
+                Button("Show Link Source") { model.showLinkSource() }
+                    .disabled(model.selectedFrameLink == nil)
                 Button("Delete Frame…") { model.requestDeleteSelectedFrame() }
                     // A bare Backspace belongs to the canvas (`PageCanvasNSView`), so a text field keeps it.
                     .keyboardShortcut(.delete, modifiers: .command)

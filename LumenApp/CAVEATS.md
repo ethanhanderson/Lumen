@@ -14,7 +14,7 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
 
 ## Tests
 
-- C4 — The UI test target `LumenUITests` covers three flows (`E2EFlow`): launch, page and focus, edit and undo. Nothing tests `AppExport` (I-APP-EXP-1), export cancel from the app,
+- C4 — The UI test target `LumenUITests` covers three flows (`E2EFlow`): launch, page and focus, edit and undo. Nothing tests `AppExport` (I-APP-EXP-1), the app side of linked copies (`AppModel+Links`, the frame mark, I-APP-LINK-1), export cancel from the app,
   `SceneHost`, `AppCanvas`, the rest of `AppModel+Store` (a UI edit that meets an agent edit, C40 to C42), `SceneWarmup`, `PlaybackClock`, `PlaybackBar`,
   playback sync and drift correction, or the page canvas (`PageModel`, `PageCanvasView`, `FrameCache`, `FrameRenderPool`,
   `FramePrewarm`). The pure parts of the page canvas are tested in the package (`FrameCachePolicy`, `PageLayout`,
@@ -78,6 +78,12 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
   `9.223372036854776e+18` in JSON output; (4) `follow` changes the asset place also when the import ends in a
   `library.json` conflict; (5) with two pages of the same category id, the app shows the first page of the store, and a
   stored page key for such a page is not mapped.
+- C75 — Linked copies (I-APP-LINK-1): (1) a copy that an import syncs in ANOTHER library gets no `.sceneChanged` event, so
+  the running app shows it after the next read of its page; (2) a `links` entry whose source library is not in the store
+  waits, and the copy keeps the document of its file until that library is imported; (3) a copy in another library has no
+  asset folder of its own, so a tool that reads only the files of that library (not the store) finds no assets for it;
+  (4) the app refuses a UI edit of an open copy after the inspector changed the document: the editor goes back to the
+  stored document, but the inspector controls are not disabled.
 
 ## Interface and playback
 

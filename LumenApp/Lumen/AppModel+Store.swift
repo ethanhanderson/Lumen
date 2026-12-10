@@ -116,6 +116,11 @@ extension AppModel {
     /// An edit of the open document happened (it is on the canvas already). The commit follows 0.4 s after the last edit.
     func noteUserEdit(label: String) {
         guard var binding = storeBinding else { return }
+        // A linked copy takes no edit of its own (I-APP-LINK-1): the editor goes back to the stored document.
+        if openSceneLink != nil {
+            refuseEditOfLinkedCopy()
+            return
+        }
         binding.label = binding.label.map { $0 == label ? $0 : "Edit Scene" } ?? label
         storeBinding = binding
         scheduleCommit()
@@ -403,6 +408,11 @@ extension AppModel {
         guard let summary = try? await host?.summary(ref) else { return }
         guard storeBinding?.ref == ref else {
             _ = await mirror(summary)
+            return
+        }
+        // The open scene is a linked copy whose source changed (I-APP-LINK-1): it takes the stored document, with no undo step.
+        if summary.link != nil, storeBinding?.digest != summary.digest {
+            await reloadFromStore(ref)
             return
         }
         guard let known = libraries.scene(ref: ref), known.categoryID != summary.categoryID, let moved = await mirror(summary) else { return }

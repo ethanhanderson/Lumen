@@ -922,7 +922,7 @@ final class PageCanvasNSView: MTKView {
             let rect = viewport.viewRect(of: frame.rect)
             element.viewRect = CGRect(x: rect.x, y: rect.y, width: rect.width, height: rect.height)
             element.isSelected = frame.ref == selection
-            element.setAccessibilityLabel("\(frame.name), \(frame.kind.rawValue)")
+            element.setAccessibilityLabel(frame.link.map { "\(frame.name), \(frame.kind.rawValue), linked copy of \($0)" } ?? "\(frame.name), \(frame.kind.rawValue)")
             if element.viewRect.intersects(bounds) { visible.append(element) }
         }
         listChanged = listChanged || visible.map(\.ref) != visibleElements.map(\.ref)
