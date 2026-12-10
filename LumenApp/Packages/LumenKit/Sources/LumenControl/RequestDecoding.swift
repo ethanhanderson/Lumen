@@ -265,9 +265,9 @@ enum Decoders {
             id: try input.requiredString("id"), name: try input.requiredString("name"), from: source, ops: ops))
     }
 
-    /// `{"blank":{width,height,kind}}`, `{"duplicate":"library/scene"}` or `{"document":{...}}`.
+    /// `{"blank":{width,height,kind}}`, `{"duplicate":"library/scene"}`, `{"link":"library/scene"}` or `{"document":{...}}`.
     private static func createSource(_ value: JSONValue) throws(ControlFailure) -> CreateScene.Source {
-        let fix = "Send `from` as {\"blank\":{\"width\":1920,\"height\":1080,\"kind\":\"still\"}}, {\"duplicate\":\"library/scene\"} or {\"document\":{...}}."
+        let fix = "Send `from` as {\"blank\":{\"width\":1920,\"height\":1080,\"kind\":\"still\"}}, {\"duplicate\":\"library/scene\"}, {\"link\":\"library/scene\"} or {\"document\":{...}}."
         guard case .object(let fields) = value, fields.count == 1, let (key, body) = fields.first else {
             throw Input.failure("scene.create", "Input `from` of scene.create must be an object with exactly one key.", fix)
         }
@@ -280,6 +280,11 @@ enum Decoders {
                 throw Input.failure("scene.create", "Input `from.duplicate` of scene.create is not a scene address.", fix)
             }
             return .duplicate(ref)
+        case "link":
+            guard case .string(let text) = body, let ref = SceneRef(text) else {
+                throw Input.failure("scene.create", "Input `from.link` of scene.create is not a scene address.", fix)
+            }
+            return .link(ref)
         case "document":
             return .document(try Input.convert(body, to: SceneDocument.self, what: "Input `from.document` of scene.create", command: "scene.create"))
         default:
@@ -321,13 +326,15 @@ enum Decoders {
         switch try input.requiredString("action") {
         case "delete":
             return .organize(.delete(ref))
+        case "unlink":
+            return .organize(.unlink(ref))
         case "move":
             guard let category = try input.string("category") else {
                 throw Input.failure("scene.organize", "Input `category` of scene.organize is required for move.", "Send `category` with the target category id.")
             }
             return .organize(.move(ref, category: category, index: try input.int("index", in: 0...Int(Int32.max))))
         case let other:
-            throw Input.failure("scene.organize", "Input `action` of scene.organize is \"\(other)\".", "Send `action` as move or delete.")
+            throw Input.failure("scene.organize", "Input `action` of scene.organize is \"\(other)\".", "Send `action` as move, delete or unlink.")
         }
     }
 

@@ -80,7 +80,7 @@ public actor SceneDatabase {
     }
 
     private static func makeContainer(_ configuration: (Schema) -> ModelConfiguration) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: LumenSchemaV4.self)
+        let schema = Schema(versionedSchema: LumenSchemaV5.self)
         do {
             return try ModelContainer(for: schema, migrationPlan: LumenMigrationPlan.self, configurations: configuration(schema))
         } catch {
@@ -219,6 +219,8 @@ public actor SceneDatabase {
 
     /// - Ensures: the document decodes to the document that `commit` or `create` last stored, and
     ///   `summary.digest == SceneDigest.of(document)`.
+    /// - Ensures: for a linked copy whose source is in the store, `assetDirectory` is the asset folder of the source (also in another
+    ///   library, I-APP-LIB-1, I-APP-LINK-1), and `summary.link` names the source.
     /// - Throws: `.notFound(ref)`.
     public func scene(_ ref: SceneRef) throws -> StoredScene {
         let state = try openState()
@@ -327,6 +329,8 @@ public actor SceneDatabase {
     /// - Ensures (pages): a change of the canvas size changes the frame size, so it changes the page digest and the computed layout
     ///   (`PageLayout.automatic`). Nothing else about the page changes: no place is stored.
     /// - Ensures: any error rolls the context back and changes nothing: the next write works and has the next revision number.
+    /// - Ensures: the linked copies of the scene are synced in the same save (`syncCopies`, I-APP-LINK-1).
+    /// - Throws: `.linkedCopy` when the scene is a linked copy (nothing changes).
     /// - Throws: `.closed`; `.readOnly`; `.notFound`; `.conflict(expected:actual:)` when the stored digest is not `expecting`
     ///   (nothing changes); `.invalid` when `outcome.document.id` is not `ref.scene`, when `SceneValidator` finds an issue in
     ///   `outcome.document`, or when `outcome.digest != SceneDigest.of(outcome.document)`; `.io`.
@@ -390,6 +394,7 @@ public actor SceneDatabase {
     /// - Ensures: a scene that has a `sourceDigest` leaves a `DeletedSceneRecord` (key, that digest, now), so a later
     ///   `importLibrary` does not create it again: it counts the scene as `unchanged` when its file did not change, and lists
     ///   it in `conflicts` when its file changed. A scene with no `sourceDigest` leaves none. `create` removes the tombstone.
+    /// - Ensures: the linked copies of the scene become plain scenes with their last document (`releaseCopies`, I-APP-LINK-1).
     /// - Throws: `.closed`; `.readOnly`; `.notFound`; `.io`.
     public func delete(_ ref: SceneRef) throws {
         _ = try writeState()
@@ -440,6 +445,8 @@ public actor SceneDatabase {
     ///   `inverse`, `changedNodes`, `impact`), so the service can fill an `EditReport` and show the change live.
     ///   `outcome.digest == scene.summary.digest`. The summary columns are recomputed (see `commit`).
     /// - Ensures: any error rolls the context back and changes nothing.
+    /// - Ensures: the linked copies of the scene are synced in the same save (I-APP-LINK-1).
+    /// - Throws: `.linkedCopy` when the scene is a linked copy (nothing changes).
     /// - Throws: `.closed`; `.readOnly`; `.notFound`; `.conflict(expected:actual:)` when the stored digest is not
     ///   `expecting` (nothing changes, as in `commit`); `.unknownRevision(ref, 1)` at revision 1; `.io` (also when the history
     ///   does not lead to the digest that it recorded).
@@ -476,6 +483,8 @@ public actor SceneDatabase {
     ///   revision stores the document before the revert as its snapshot, and its `inverse` is empty, so `undo` works.
     /// - Ensures: `outcome.inverse` is empty and `outcome.impact == .structure` (see `StoredEdit`).
     /// - Ensures: the summary columns are recomputed; any error rolls the context back and changes nothing.
+    /// - Ensures: the linked copies of the scene are synced in the same save (I-APP-LINK-1).
+    /// - Throws: `.linkedCopy` when the scene is a linked copy (nothing changes).
     /// - Throws: `.closed`; `.readOnly`; `.notFound`; `.conflict(expected:actual:)` when the stored digest is not
     ///   `expecting` (nothing changes); `.unknownRevision(ref, toRevision)`; `.io` (also when the history does not lead to the
     ///   digest that it recorded).

@@ -109,6 +109,7 @@ extension SceneDatabase {
     /// - Ensures: the library row is gone.
     /// - Throws: `.closed`; `.readOnly`; `.unknownLibrary(id)`; `.libraryNotEmpty(library:categories:)` when the library still has a
     ///   category (nothing changes; move the pages out with `movePage`, or remove them with `deletePage`).
+    /// - Ensures (I-APP-LINK-1): the library has no scene left, so it is the source of no copy; nothing to release.
     public func deleteLibrary(_ id: String) throws {
         _ = try writeState()
         try writing {

@@ -17,6 +17,9 @@ extension CanvasID {
 /// (`clearance`); else no name shows (all or none, so the page looks even). The frame under the pointer and the selected frame
 /// then show their name in a small capsule that never covers its own frame: above the frame when there is room, else inside its top
 /// edge. A name is cut at the width of its frame.
+///
+/// A linked copy (`PageFrameInfo.link`, I-APP-LINK-1) shows the SF Symbol `link` before its name, in the label and in the capsule, and
+/// its accessibility label of the frame says "linked copy of <source>". The mark is the one sign of a link on the canvas.
 struct FrameLabels: View {
     let frames: [PageFrameInfo]
     let viewport: CanvasViewport

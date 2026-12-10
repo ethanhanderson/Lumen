@@ -170,6 +170,9 @@ extension LocalSceneService {
     /// `SceneDatabase.commit`; another `CanvasSettings` field, such as `fps`, does not), the
     /// page turn is taken inside the scene turn; then `store.page(key)`, `canvas.pageChanged(snapshot)`, and the events
     /// `.sceneChanged` and then `.pageChanged(key:digest:)`. An edit that keeps the canvas size does none of this.
+    /// Linked copies (I-APP-LINK-1): an edit of a copy fails with `StoreError.linkedCopy` before any canvas call. An edit of a source
+    /// reads its copies before the commit; a resize takes the page turns of their pages too (`copyPageKeys`); after the commit,
+    /// `announceCopies` sends one `.sceneChanged` for each changed copy, and the pages of resized copies go in the one `.pageChanged`.
     private func applyEditTurn(_ ref: SceneRef, _ edit: SceneEdit, dryRun: Bool, author: EditAuthor) async throws -> ControlResponse {
         let stored = try await store.scene(ref)
         let outcome = try SceneEditor.apply(edit, to: stored.document, catalog: catalog)
@@ -205,6 +208,7 @@ extension LocalSceneService {
     /// When the canvas width or height differs before and after (the grid of the page changes, see `SceneDatabase.undo`), reads
     /// the page (`store.page`), calls `canvas.pageChanged(snapshot)`, and emits `.sceneChanged` and then `.pageChanged(key:digest:)`.
     /// An undo or a revert that keeps the canvas size does not announce the page.
+    /// Linked copies: as `applyEditTurn` (a copy fails with `StoreError.linkedCopy`; a source announces its changed copies).
     private func undoTurn(_ ref: SceneRef, expecting digest: SceneDigest, revision: Int?, author: EditAuthor) async throws -> ControlResponse {
         let before = try await store.summary(ref)
         let key = "\(ref.library)/\(before.categoryID)"
@@ -247,6 +251,9 @@ extension LocalSceneService {
         guard LibraryLoader.isValidID(spec.id) else {
             throw ControlFailure(code: .invalid, message: "\"\(spec.id)\" is not a valid scene id.", fix: "Use lowercase letters, digits and `-`, starting with a letter or a digit.")
         }
+        if case .link(let source) = spec.from {
+            return try await gated(SceneRef(library: spec.library, scene: spec.id)) { try await self.linkTurn(spec, source: source, author: author) }
+        }
         return try await gated(SceneRef(library: spec.library, scene: spec.id)) { try await self.createTurn(spec, author: author) }
     }
 
@@ -285,6 +292,8 @@ extension LocalSceneService {
             return try await duplicateSource(ref, into: spec.library)
         case .document(let document):
             return document
+        case .link:
+            throw ControlFailure(code: .internalError, message: "A link reached the create path.", fix: "Report this message.")
         }
     }
 
@@ -319,6 +328,8 @@ extension LocalSceneService {
             return try await gated(ref) { try await self.moveTurn(ref, category: category, index: index, author: author) }
         case .delete(let ref):
             return try await gated(ref) { try await self.deleteTurn(ref) }
+        case .unlink(let ref):
+            return try await gated(ref) { try await self.unlinkTurn(ref, author: author) }
         }
     }
 

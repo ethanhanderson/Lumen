@@ -123,6 +123,8 @@ public struct SceneSummary: Codable, Equatable, Sendable, Identifiable {
     /// Every node: children and filters. A stored column: a row written before this count included filters keeps its old
     /// value until the scene is written again (`encodedScenes()` and `scenes(matching:)` return what is stored).
     public var nodeCount: Int
+    /// The source of a linked copy (I-APP-LINK-1); nil for a scene that is not a linked copy. Omitted from JSON when nil.
+    public var link: SceneRef? = nil
 
     public var id: String { ref.description }
 }
@@ -253,5 +255,10 @@ public enum StoreError: Error, Equatable, Sendable {
     case libraryNotEmpty(library: String, categories: Int)
     /// `movePage`: the target library has a category with this id already (`<target library>/<category>`).
     case pageExists(String)
+    /// A write that a linked copy does not take (`commit`, `undo`, `revert`, `move` to another library): the copy follows `source`
+    /// (I-APP-LINK-1). Unlink the copy, or change the source.
+    case linkedCopy(SceneRef, source: SceneRef)
+    /// `createLink`: the text says why the link cannot be made (the source is itself a linked copy, or the source is the copy).
+    case badLink(String)
     case io(String)
 }

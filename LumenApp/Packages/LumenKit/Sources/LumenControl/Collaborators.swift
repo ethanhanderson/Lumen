@@ -24,6 +24,14 @@ public protocol SceneStoring: Sendable {
     /// - Throws: `StoreError.duplicate`, `.unknownLibrary`, `.unknownCategory`, `.invalid`.
     func create(_ document: SceneDocument, in library: String, category: String, origin: SceneOrigin, author: EditAuthor) async throws -> SceneSummary
     func delete(_ ref: SceneRef) async throws
+    /// Adds a linked copy of `source` (I-APP-LINK-1).
+    /// - Ensures: as `SceneDatabase.createLink`.
+    /// - Throws: `StoreError.notFound(source)`, `.duplicate`, `.badLink`, `.unknownLibrary`, `.unknownCategory`, `.invalid`.
+    func createLink(to source: SceneRef, id: String, name: String, in library: String, category: String, author: EditAuthor) async throws -> SceneSummary
+    /// Ends the link of a copy; a scene that is not a copy is returned unchanged. - Ensures: as `SceneDatabase.unlink`.
+    func unlink(_ ref: SceneRef) async throws -> SceneSummary
+    /// The linked copies of `source`, by ref (empty when none).
+    func copies(of source: SceneRef) async throws -> [SceneSummary]
     /// - Requires: `index` is nil (last) or `>= 0`.
     func move(_ ref: SceneRef, toCategory category: String, index: Int?) async throws
     /// Reverses the newest revision as a new revision.

@@ -150,6 +150,12 @@ final class RecordingStore: SceneStoring {
         return testSummary(document, revision: 1)
     }
     func delete(_ ref: SceneRef) async throws {}
+    // A one-scene store holds no linked copy (I-APP-LINK-1): the link tests use a real `SceneDatabase`.
+    func createLink(to source: SceneRef, id: String, name: String, in library: String, category: String, author: EditAuthor) async throws -> SceneSummary {
+        throw StoreError.badLink("RecordingStore holds no linked copy.")
+    }
+    func unlink(_ ref: SceneRef) async throws -> SceneSummary { try await summary(ref) }
+    func copies(of source: SceneRef) async throws -> [SceneSummary] { [] }
     func move(_ ref: SceneRef, toCategory category: String, index: Int?) async throws {}
     func undo(_ ref: SceneRef, author: EditAuthor, expecting: SceneDigest) async throws -> StoredEdit { try await storedEdit(expecting: expecting) }
     func revert(_ ref: SceneRef, toRevision revision: Int, author: EditAuthor, expecting: SceneDigest) async throws -> StoredEdit { try await storedEdit(expecting: expecting) }

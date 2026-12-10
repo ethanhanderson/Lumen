@@ -19,13 +19,12 @@ import SwiftData
 // The bytes of a scene file are big, so a scene keeps them in its `SceneBlobRecord` (with the document), and the scene row
 // keeps the flag `sourceKept` (true when the blob has `sourceText`). A listing reads scene rows only and never loads a document.
 
-/// Version 4.0.0 of the store schema: version 3 plus the folder of design files (I-APP-DB-4): the model `FolderRecord` and the
-/// optional column `LibraryRecord.folderID`. A folder only groups libraries: a scene key and a page key do not name it.
-/// Version 3 (frozen, `SchemaV3.swift`) removed the places of frames (`SceneRecord.frameX`, `frameY`) and the digest of
-/// `canvas.json` (`LibraryRecord.canvasDigest`, `canvasText`); a page layout is computed, never stored (I-APP-PAGE-1).
-/// The migrations from versions 2 and 3 are lightweight (`LumenMigrationPlan`).
-enum LumenSchemaV4: VersionedSchema {
-    static let versionIdentifier = Schema.Version(4, 0, 0)
+/// Version 5.0.0 of the store schema: version 4 plus the optional column `SceneRecord.linkSource` (a linked copy, I-APP-LINK-1).
+/// Version 4 (frozen, `SchemaV4.swift`) added the folder of design files (I-APP-DB-4): the model `FolderRecord` and the optional column
+/// `LibraryRecord.folderID`. Version 3 (frozen, `SchemaV3.swift`) removed the places of frames and the digest of `canvas.json`; a
+/// page layout is computed, never stored (I-APP-PAGE-1). The migrations from versions 2, 3 and 4 are lightweight (`LumenMigrationPlan`).
+enum LumenSchemaV5: VersionedSchema {
+    static let versionIdentifier = Schema.Version(5, 0, 0)
     static var models: [any PersistentModel.Type] {
         [
             FolderRecord.self, LibraryRecord.self, CategoryRecord.self, SceneRecord.self, SceneBlobRecord.self, RevisionRecord.self,
@@ -159,6 +158,9 @@ enum LumenSchemaV4: VersionedSchema {
         var duration: Double
         /// The generator name; nil means authored.
         var originGenerator: String?
+        /// The ref (`<library>/<scene>`) of the source scene of a linked copy; nil for a scene that is not a linked copy
+        /// (I-APP-LINK-1). The source is never itself a linked copy. Not in `init`: a new row is not a copy until `createLink` sets it.
+        var linkSource: String? = nil
         var digest: String
         var revision: Int
         /// The path of the scene file relative to the library folder, such as `categories/live/scenes/welcome.lumen.json`.
@@ -318,30 +320,30 @@ enum LumenSchemaV4: VersionedSchema {
     }
 }
 
-typealias FolderRecord = LumenSchemaV4.FolderRecord
-typealias LibraryRecord = LumenSchemaV4.LibraryRecord
-typealias CategoryRecord = LumenSchemaV4.CategoryRecord
-typealias SceneRecord = LumenSchemaV4.SceneRecord
-typealias RevisionRecord = LumenSchemaV4.RevisionRecord
-typealias DeletedSceneRecord = LumenSchemaV4.DeletedSceneRecord
-typealias SceneBlobRecord = LumenSchemaV4.SceneBlobRecord
-typealias RevisionBlobRecord = LumenSchemaV4.RevisionBlobRecord
-typealias SettingRecord = LumenSchemaV4.SettingRecord
+typealias FolderRecord = LumenSchemaV5.FolderRecord
+typealias LibraryRecord = LumenSchemaV5.LibraryRecord
+typealias CategoryRecord = LumenSchemaV5.CategoryRecord
+typealias SceneRecord = LumenSchemaV5.SceneRecord
+typealias RevisionRecord = LumenSchemaV5.RevisionRecord
+typealias DeletedSceneRecord = LumenSchemaV5.DeletedSceneRecord
+typealias SceneBlobRecord = LumenSchemaV5.SceneBlobRecord
+typealias RevisionBlobRecord = LumenSchemaV5.RevisionBlobRecord
+typealias SettingRecord = LumenSchemaV5.SettingRecord
 
-/// The schema history: versions 2, 3 and 4, in this order, with two lightweight stages. Version 3 removes four optional columns
+/// The schema history: versions 2, 3, 4 and 5, in this order, with three lightweight stages. Version 3 removes four optional columns
 /// (`frameX`, `frameY`, `canvasDigest`, `canvasText`), so the stage V2 to V3 drops their values and keeps every row. Version 4
-/// adds the model `FolderRecord` and the optional column `LibraryRecord.folderID`, so the stage V3 to V4 adds an empty table and a
-/// column that is nil for every library; no row changes.
-/// Version 1 is NOT in the plan (its file `SchemaV1.swift` is removed): the models of version 3 are the models of version 1 (version 2 only added those four columns), so
-/// the two versions have the same checksum, and SwiftData rejects a plan that lists both ("Duplicate version checksums across
-/// stages"), and a file that a plan-less version 1 container wrote does not open with this plan ("cannot be migrated backwards"). No such store exists.
-/// Version 4 differs from version 3, so the two have different checksums.
+/// adds the model `FolderRecord` and the optional column `LibraryRecord.folderID`; version 5 adds the optional column
+/// `SceneRecord.linkSource`. Each of these two stages adds a column that is nil for every row; no row changes.
+/// Version 1 is NOT in the plan (its file `SchemaV1.swift` is removed): the models of version 3 are the models of version 1 (version 2
+/// only added those four columns), so the two versions have the same checksum, and SwiftData rejects a plan that lists both
+/// ("Duplicate version checksums across stages"). No store of version 1 exists.
 enum LumenMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [LumenSchemaV2.self, LumenSchemaV3.self, LumenSchemaV4.self] }
+    static var schemas: [any VersionedSchema.Type] { [LumenSchemaV2.self, LumenSchemaV3.self, LumenSchemaV4.self, LumenSchemaV5.self] }
     static var stages: [MigrationStage] {
         [
             .lightweight(fromVersion: LumenSchemaV2.self, toVersion: LumenSchemaV3.self),
-            .lightweight(fromVersion: LumenSchemaV3.self, toVersion: LumenSchemaV4.self)
+            .lightweight(fromVersion: LumenSchemaV3.self, toVersion: LumenSchemaV4.self),
+            .lightweight(fromVersion: LumenSchemaV4.self, toVersion: LumenSchemaV5.self)
         ]
     }
 }
@@ -349,6 +351,11 @@ enum LumenMigrationPlan: SchemaMigrationPlan {
 // MARK: Named fetches. Only this target writes a `#Predicate` (I-APP-DB-1).
 
 extension SceneRecord {
+    /// Ensures: the linked copies of the scene with key `source` (`linkSource == source`), by `key`.
+    static func linkedTo(_ source: String) -> FetchDescriptor<SceneRecord> {
+        FetchDescriptor<SceneRecord>(predicate: #Predicate { $0.linkSource == source }, sortBy: [SortDescriptor(\.key)])
+    }
+
     /// Ensures: matches the one scene with `key`, or none; at most one row (the key is unique).
     static func byKey(_ key: String) -> FetchDescriptor<SceneRecord> {
         var descriptor = FetchDescriptor<SceneRecord>(predicate: #Predicate { $0.key == key })

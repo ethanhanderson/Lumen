@@ -12,7 +12,13 @@
     "summary": { "type": "string" },
     "symbol": { "type": "string" },
     "media": { "enum": ["image", "video"] },
-    "scenes": { "type": "array", "items": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.).*\\.lumen\\.json$" } }
+    "scenes": { "type": "array", "items": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.).*\\.lumen\\.json$" } },
+    "links": {
+      "description": "Linked copies: the scene id of each copy to the ref of its source, library/scene (I-APP-LINK-1).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$" }
+    }
   },
   "additionalProperties": false
 }

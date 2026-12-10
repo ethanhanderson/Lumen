@@ -18,6 +18,10 @@ public struct CreateScene: Codable, Equatable, Sendable {
         /// A copy of another scene under the new id.
         case duplicate(SceneRef)
         case document(SceneDocument)
+        /// A linked copy of another scene (I-APP-LINK-1): the store keeps its document equal to the source under the new id and
+        /// name (`SceneDatabase.createLink`). `ops` must be empty: a copy takes no edit of its own. The library may be another
+        /// library than the library of the source.
+        case link(SceneRef)
     }
 
     public var library: String
@@ -42,6 +46,8 @@ public struct CreateScene: Codable, Equatable, Sendable {
 public enum Organize: Codable, Equatable, Sendable {
     case move(SceneRef, category: String, index: Int?)
     case delete(SceneRef)
+    /// Ends the link of a linked copy: it becomes a plain scene with its document (`SceneDatabase.unlink`, I-APP-LINK-1).
+    case unlink(SceneRef)
 }
 
 public enum LibraryAction: Codable, Equatable, Sendable {

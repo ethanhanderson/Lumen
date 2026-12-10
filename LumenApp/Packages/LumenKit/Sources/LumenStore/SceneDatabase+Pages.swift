@@ -14,7 +14,7 @@ extension SceneDatabase {
     /// Reads one page.
     /// - Requires: `key` is `<library id>/<category id>`.
     /// - Ensures: `frames` are the scenes of the category in scene order (`order`, then `sceneID`), each with the size of its
-    ///   scene canvas, the `sceneDigest` of its document, its `kind`, its `name` and its `origin`.
+    ///   scene canvas, the `sceneDigest` of its document, its `kind`, its `name` and its `origin`, and its `link` (the source of a linked copy, I-APP-LINK-1).
     /// - Ensures: the `rect` of each frame comes from `PageLayout.automatic(sizes, aspect: PageLayout.defaultAspect)`, so no frame
     ///   overlaps another (I-APP-PAGE-1) and the first frame is at (0, 0).
     /// - Ensures: `bounds == PageLayout.bounds(of:)` of the frames (nil for an empty page); `digest == PageDigest.of(frames)`;

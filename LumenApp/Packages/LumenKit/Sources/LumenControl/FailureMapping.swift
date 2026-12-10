@@ -39,6 +39,10 @@ extension ControlFailure {
             return ControlFailure(code: .badRequest, message: "The query is out of range: \(text)", fix: "Change the field that the message names to a value inside the range that it states, then run the command again.")
         case .io(let text):
             return ControlFailure(code: .internalError, message: "The store could not read or write: \(text)", fix: "Check the disk and the store folder, then run the command again.")
+        case .linkedCopy(let ref, let source):
+            return ControlFailure(code: .invalid, message: "The scene \(ref) is a linked copy of \(source), so it takes no edit of its own.", fix: "Edit \(source): the copy follows it. Or unlink the copy first with scene.organize --action unlink --ref \(ref).")
+        case .badLink(let text):
+            return ControlFailure(code: .invalid, message: "The link cannot be made: \(text)", fix: "Link to a scene that is not itself a linked copy (scene.get shows `link`), with a new scene id.")
         case .unknownFolder, .invalidID, .folderInUse, .libraryExists, .libraryNotEmpty, .pageExists:
             return from(organize: error)
         }

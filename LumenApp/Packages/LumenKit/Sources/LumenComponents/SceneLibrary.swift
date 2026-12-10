@@ -135,6 +135,9 @@ public struct CategoryManifest: Codable, Equatable, Sendable {
     public var media: Media
     /// Relative paths to scene files, in display order.
     public var scenes: [String]
+    /// The linked copies of the category (I-APP-LINK-1): the scene id of each copy to the ref of its source, `<library>/<scene>`.
+    /// nil (no key in the file) when the category has no linked copy, so the file of a category with no copy does not change.
+    public var links: [String: String]?
 
     public init(
         schemaVersion: Int = currentSchemaVersion,
@@ -143,8 +146,10 @@ public struct CategoryManifest: Codable, Equatable, Sendable {
         summary: String? = nil,
         symbol: String? = nil,
         media: Media,
-        scenes: [String]
+        scenes: [String],
+        links: [String: String]? = nil
     ) {
+        self.links = links
         self.schemaVersion = schemaVersion
         self.id = id
         self.name = name

@@ -67,10 +67,13 @@ public struct PageFrameInfo: Codable, Equatable, Sendable, Identifiable {
     /// The digest of the scene document: a cached picture of the frame is valid for this digest only.
     public var sceneDigest: SceneDigest
     public var origin: SceneOrigin
+    /// The source of a linked copy (I-APP-LINK-1); nil for a frame that is not a linked copy. The app marks a linked frame.
+    public var link: SceneRef?
 
     public var id: String { ref.description }
 
-    public init(ref: SceneRef, name: String, kind: SceneMeta.Kind, rect: FrameRect, sceneDigest: SceneDigest, origin: SceneOrigin) {
+    public init(ref: SceneRef, name: String, kind: SceneMeta.Kind, rect: FrameRect, sceneDigest: SceneDigest, origin: SceneOrigin, link: SceneRef? = nil) {
+        self.link = link
         self.ref = ref
         self.name = name
         self.kind = kind

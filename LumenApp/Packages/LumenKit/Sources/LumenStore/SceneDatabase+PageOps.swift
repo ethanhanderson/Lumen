@@ -43,6 +43,8 @@ extension SceneDatabase {
     /// - Throws: `.closed`; `.readOnly`; `.unknownCategory(key)` for an unknown page or a malformed key; `.unknownLibrary(toLibrary)`;
     ///   `.pageExists("<target>/<category>")` when the target has that category id (or a category with the same `sourcePath`);
     ///   `.duplicate(<new ref>)` when the target already holds one of the scene ids. In every case nothing changes.
+    /// - Ensures (I-APP-LINK-1): the linked copies of each moved scene, in any library, point at its new ref (`retargetCopies`). A copy
+    ///   on the page keeps its link; a copy whose new library is not the library of its source gets the asset folder of the source.
     @discardableResult
     public func movePage(_ key: String, toLibrary target: String, index: Int?) throws -> [SceneMove] {
         _ = try writeState()
@@ -124,6 +126,7 @@ extension SceneDatabase {
     /// - Ensures: `changes(after:)` reports each scene as `.deleted`, and `librariesChanged` is true.
     /// - Returns: the refs of the scenes that were removed, in scene order.
     /// - Throws: `.closed`; `.readOnly`; `.unknownCategory(key)` for an unknown page or a malformed key. Nothing changes on a throw.
+    /// - Ensures (I-APP-LINK-1): the linked copies of each removed scene on other pages become plain scenes (`releaseCopies`).
     @discardableResult
     public func deletePage(_ key: String) throws -> [SceneRef] {
         _ = try writeState()

@@ -125,14 +125,14 @@ public enum CommandTable {
         ),
         Command(
             name: "scene.create", toolName: "lumen_create_scene",
-            summary: "Creates a scene in a library and category, from a blank canvas, a copy of another scene, or a full document, and optionally applies operations to it. The new frame is the last frame of its page (the category); the grid of the page is computed again. Returns the new scene summary with its digest. Fails with code invalid when the id is in use.",
+            summary: "Creates a scene in a library and category, from a blank canvas, a copy of another scene, a linked copy of another scene, or a full document, and optionally applies operations to it. A linked copy (`from` {\"link\":\"library/scene\"}) keeps its own id and name and always shows the content of its source, also in another library; it takes no edit of its own and no `ops` (edit the source, or unlink the copy with lumen_organize_scenes). The new frame is the last frame of its page (the category); the grid of the page is computed again. Returns the new scene summary with its digest. Fails with code invalid when the id is in use.",
             usage: "lumen scene.create --json '{\"library\":\"l\",\"category\":\"c\",\"id\":\"new\",\"name\":\"New\",\"from\":{\"blank\":{\"width\":1920,\"height\":1080,\"kind\":\"still\"}}}'",
             inputSchema: Schema.object([
                 "library": Schema.string("Library id."),
                 "category": Schema.string("Category id."),
                 "id": Schema.string("New scene id."),
                 "name": Schema.string("Display name."),
-                "from": Schema.object([:], description: "One of {\"blank\":{\"width\":n,\"height\":n,\"kind\":k}}, {\"duplicate\":\"library/scene\"}, {\"document\":{...}}."),
+                "from": Schema.object([:], description: "One of {\"blank\":{\"width\":n,\"height\":n,\"kind\":k}}, {\"duplicate\":\"library/scene\"}, {\"link\":\"library/scene\"} (a linked copy), {\"document\":{...}}."),
                 "ops": Schema.array(Schema.operation, "Operations to apply before the first store, 0 to 128. The same operation objects as in lumen_edit_scene.", maxItems: 128)
             ], required: ["library", "category", "id", "name", "from"]),
             readOnly: false, destructive: false, idempotent: false,
@@ -183,10 +183,10 @@ public enum CommandTable {
         ),
         Command(
             name: "scene.organize", toolName: "lumen_organize_scenes",
-            summary: "Moves a scene to a category (at an index, or last) or deletes it. A delete removes the scene and its history and cannot be undone.",
-            usage: "lumen scene.organize --action move|delete --ref library/scene [--category id] [--index n]",
+            summary: "Moves a scene to a category (at an index, or last), deletes it, or unlinks a linked copy. A delete removes the scene and its history and cannot be undone; the linked copies of a deleted scene keep their content as plain scenes. Unlink makes a linked copy a plain scene with its current content.",
+            usage: "lumen scene.organize --action move|delete|unlink --ref|delete --ref library/scene [--category id] [--index n]",
             inputSchema: Schema.object([
-                "action": Schema.choice(["move", "delete"], "What to do."),
+                "action": Schema.choice(["move", "delete", "unlink"], "What to do."),
                 "ref": Schema.string("Scene address: library/scene."),
                 "category": Schema.string("Target category id. Required for move."),
                 "index": Schema.integer("Place in the category, 0 or more. Default last.", minimum: 0)

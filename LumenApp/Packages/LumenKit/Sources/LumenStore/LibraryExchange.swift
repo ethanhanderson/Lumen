@@ -58,6 +58,11 @@ extension SceneDatabase {
     /// - Ensures: the library, its categories, and its scenes exist in the store in the order of the manifests.
     /// - Ensures: the origin of a scene that is created or updated is `.generated(by: generatedScenes[sceneID])` when the map has the id, else `.authored`.
     /// - Ensures: a file that cannot be read or fails `SceneValidator` is listed in `issues`; the import goes on.
+    /// - Ensures (I-APP-LINK-1): a scene that the `links` map of its `category.json` names is stored as a linked copy of that source
+    ///   (also when the source is in a library that is not imported yet: the link waits, and the copy keeps the document of its file).
+    ///   A scene that the map does not name and that the store holds as a copy is unlinked only when the `category.json` was taken
+    ///   (not in conflict). After the scenes of the library are written, each copy whose source is in the store is synced
+    ///   (`syncCopies`), and an updated source syncs its copies in other libraries too.
     /// - Ensures: any error rolls the context back and changes nothing.
     /// - Throws: `.closed`; `.readOnly`; `.io` when `library.json` is missing or invalid.
     public func importLibrary(from folder: URL, author: EditAuthor, generatedScenes: [String: String]) throws -> ImportReport {
@@ -100,6 +105,9 @@ extension SceneDatabase {
     ///   A library that was imported and not edited writes NO file and returns `[]`.
     /// - Ensures: a reader writes the files but changes no row: it sets no source field (it could not save them).
     /// - Ensures: a failed `save()` of the updated source fields rolls the context back and throws `.io`.
+    /// - Ensures (I-APP-LINK-1): each `category.json` has `links` (copy scene id to source ref) for the linked copies of the category,
+    ///   and no `links` key when it has none, so the bytes of a library with no copy do not change. A copy is also written as its
+    ///   full scene file, so a tool that reads files without the store still renders it.
     /// - Throws: `.closed`; `.unknownLibrary(id)`; `.io` when a file cannot be written.
     public func exportLibrary(_ id: String, to folder: URL) throws -> [String] {
         try exportLibrary(id, to: folder, canonical: false)
