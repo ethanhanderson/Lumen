@@ -171,6 +171,39 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.59826,
+                        "y" : 0.4191
+                      },
+                      "color" : "#FFFAF2",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.19455,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "YOU CAN",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -216,39 +249,6 @@
                     "rotation" : 0,
                     "scale" : 1.0857142857142859
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.55974,
-                        "y" : 0.529
-                      },
-                      "color" : "#FFFAF2",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.21616,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "YOU CAN",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },

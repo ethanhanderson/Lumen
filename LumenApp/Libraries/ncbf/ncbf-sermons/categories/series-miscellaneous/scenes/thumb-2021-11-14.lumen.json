@@ -171,6 +171,63 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05482,
+                        "y" : 0.26794
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.17206,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "TEMPORARY",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-hook-2",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05216,
+                        "y" : 0.41095
+                      },
+                      "color" : "#F7E6CE",
+                      "fontFamily" : "Bricolage Grotesque",
+                      "fontSize" : 0.17067,
+                      "fontWeight" : 800,
+                      "fontWidth" : 75,
+                      "letterSpacing" : -0.025,
+                      "lineHeight" : 1,
+                      "opticalSize" : 96,
+                      "text" : "ON PURPOSE",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -216,63 +273,6 @@
                     "rotation" : 0,
                     "scale" : 1.0598130841121494
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05482,
-                        "y" : 0.45794
-                      },
-                      "color" : "#F7E6CE",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.17206,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "TEMPORARY",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.05216,
-                        "y" : 0.60095
-                      },
-                      "color" : "#F7E6CE",
-                      "fontFamily" : "Bricolage Grotesque",
-                      "fontSize" : 0.17067,
-                      "fontWeight" : 800,
-                      "fontWidth" : 75,
-                      "letterSpacing" : -0.025,
-                      "lineHeight" : 1,
-                      "opticalSize" : 96,
-                      "text" : "ON PURPOSE",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
