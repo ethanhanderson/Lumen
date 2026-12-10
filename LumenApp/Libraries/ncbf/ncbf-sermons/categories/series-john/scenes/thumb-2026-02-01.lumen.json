@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-02-01 · Can You Choose It?",
-    "summary" : "YouTube thumbnail for the sermon of 2026-02-01 in John (2025-2026) (speaker), layout: speakerRight, lens: ripple.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-02-01 in John (2025-2026) (speaker), layout: speakerLeft, lens: ripple.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -211,10 +211,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.17057139376218322,
+                    "offsetX" : 0.023038499025341108,
                     "offsetY" : 0,
                     "rotation" : 0,
-                    "scale" : 1.1912917271407837
+                    "scale" : 1.1061994609164418
                   }
                 },
                 "type" : "Group"
@@ -229,7 +229,7 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05355,
+                        "x" : 0.50355,
                         "y" : 0.44839
                       },
                       "color" : "#F7F2E8",
@@ -251,7 +251,7 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05389,
+                        "x" : 0.50389,
                         "y" : 0.62116
                       },
                       "color" : "#F7F2E8",
@@ -280,7 +280,7 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.125,
+                    "x" : 0.875,
                     "y" : 0.09
                   },
                   "color" : "#F7F2E8",

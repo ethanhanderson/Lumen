@@ -211,10 +211,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.11870590828924163,
-                    "offsetY" : 0.10163139329805992,
+                    "offsetX" : 0.023892195767195576,
+                    "offsetY" : 0.11031746031746037,
                     "rotation" : 0,
-                    "scale" : 1.1751295336787564
+                    "scale" : 1.1630769230769231
                   }
                 },
                 "type" : "Group"
@@ -230,7 +230,7 @@
                       "anchorX" : "left",
                       "center" : {
                         "x" : 0.05313,
-                        "y" : 0.42976
+                        "y" : 0.42968
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "DM Serif Display",
@@ -256,7 +256,7 @@
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.22614,
+                      "fontSize" : 0.22637,
                       "fontWeight" : 400,
                       "letterSpacing" : -0.015,
                       "lineHeight" : 1,

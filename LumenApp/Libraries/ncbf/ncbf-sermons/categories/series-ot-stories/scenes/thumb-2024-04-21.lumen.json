@@ -211,10 +211,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.03738674296614214,
-                    "offsetY" : 0,
+                    "offsetX" : 0.18800951472625294,
+                    "offsetY" : 0.0354815268978359,
                     "rotation" : 0,
-                    "scale" : 0.9891509433962266
+                    "scale" : 1.0241162790697675
                   }
                 },
                 "type" : "Group"
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05388,
-                        "y" : 0.3581
+                        "x" : 0.05365,
+                        "y" : 0.3351
                       },
                       "color" : "#FFF1DC",
                       "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.18,
+                      "fontSize" : 0.216,
                       "fontWeight" : 400,
                       "letterSpacing" : -0.015,
                       "lineHeight" : 1,
@@ -251,12 +251,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05388,
-                        "y" : 0.5121
+                        "x" : 0.05369,
+                        "y" : 0.51304
                       },
                       "color" : "#FFF1DC",
                       "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.18,
+                      "fontSize" : 0.21015,
                       "fontWeight" : 400,
                       "letterSpacing" : -0.015,
                       "lineHeight" : 1,
@@ -273,12 +273,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05408,
-                        "y" : 0.67283
+                        "x" : 0.05395,
+                        "y" : 0.69538
                       },
                       "color" : "#FFF1DC",
                       "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.1475,
+                      "fontSize" : 0.16795,
                       "fontWeight" : 400,
                       "letterSpacing" : -0.015,
                       "lineHeight" : 1,

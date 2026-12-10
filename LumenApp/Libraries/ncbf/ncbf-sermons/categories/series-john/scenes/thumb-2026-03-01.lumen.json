@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-03-01 · Not Where, but How",
-    "summary" : "YouTube thumbnail for the sermon of 2026-03-01 in John (2025-2026) (speaker), layout: speakerLeft, lens: bubble.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-03-01 in John (2025-2026) (speaker), layout: speakerCenter, lens: bubble.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -171,6 +171,37 @@
                 "children" : [
                   {
                     "children" : [
+
+                    ],
+                    "id" : "th-hook-1",
+                    "props" : {
+                      "anchorX" : "left",
+                      "center" : {
+                        "x" : 0.05289,
+                        "y" : 0.13493
+                      },
+                      "color" : "#F7F2E8",
+                      "fontFamily" : "DM Serif Display",
+                      "fontSize" : 0.18454,
+                      "fontWeight" : 400,
+                      "letterSpacing" : -0.015,
+                      "lineHeight" : 1,
+                      "text" : "Not Where, but How",
+                      "textAlign" : "left"
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-hook",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
                       {
                         "children" : [
 
@@ -211,86 +242,11 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.010477582846003863,
-                    "offsetY" : 0,
+                    "offsetX" : -0.009510869565217336,
+                    "offsetY" : 0.178147150401881,
                     "rotation" : 0,
-                    "scale" : 0.979474940334129
+                    "scale" : 0.9813333333333334
                   }
-                },
-                "type" : "Group"
-              },
-              {
-                "children" : [
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-1",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.73223,
-                        "y" : 0.31447
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.255,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Not",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-2",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.51679,
-                        "y" : 0.52
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.24749,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "Where,",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  },
-                  {
-                    "children" : [
-
-                    ],
-                    "id" : "th-hook-3",
-                    "props" : {
-                      "anchorX" : "left",
-                      "center" : {
-                        "x" : 0.51443,
-                        "y" : 0.74477
-                      },
-                      "color" : "#F7F2E8",
-                      "fontFamily" : "DM Serif Display",
-                      "fontSize" : 0.21241,
-                      "fontWeight" : 400,
-                      "letterSpacing" : -0.015,
-                      "lineHeight" : 1,
-                      "text" : "but How",
-                      "textAlign" : "left"
-                    },
-                    "type" : "Text"
-                  }
-                ],
-                "id" : "th-hook",
-                "props" : {
-
                 },
                 "type" : "Group"
               },
@@ -302,8 +258,8 @@
                 "props" : {
                   "anchorX" : "center",
                   "center" : {
-                    "x" : 0.875,
-                    "y" : 0.09
+                    "x" : 0.10500000000000001,
+                    "y" : 0.93
                   },
                   "color" : "#F7F2E8",
                   "fontFamily" : "Fraunces",

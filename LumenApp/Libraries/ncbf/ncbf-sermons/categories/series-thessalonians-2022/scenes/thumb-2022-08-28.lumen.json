@@ -211,10 +211,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.09625358245149918,
-                    "offsetY" : 0.1826278659611993,
+                    "offsetX" : -0.03703703703703699,
+                    "offsetY" : 0.09907407407407387,
                     "rotation" : 0,
-                    "scale" : 1.2259459459459459
+                    "scale" : 1.0799999999999998
                   }
                 },
                 "type" : "Group"
@@ -229,12 +229,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05,
-                        "y" : 0.32915
+                        "x" : 0.05075,
+                        "y" : 0.33915
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
+                      "fontSize" : 0.255,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -252,12 +252,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05167,
-                        "y" : 0.53093
+                        "x" : 0.05139,
+                        "y" : 0.531
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.20001,
+                      "fontSize" : 0.21636,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -275,12 +275,12 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.05,
-                        "y" : 0.73363
+                        "x" : 0.05075,
+                        "y" : 0.72321
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.3,
+                      "fontSize" : 0.255,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
