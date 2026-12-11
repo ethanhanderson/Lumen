@@ -17,8 +17,8 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
 - C14 — `lumenctl` has no test. Its `live` command does not apply the own-asset-folder rule (app CAVEATS C11).
 - C15 — Tests read live app scenes in `../LumenApp/Libraries/ncbf/<library>` (`Fixtures.appScenes`) and fixture copies
   that `scenelib fixtures` writes. A scene edit in the app can fail engine tests; refresh the fixtures and the tests together.
-- C16 — `AudioSpectrum` has no web reference. A track with an audio drive recomposes on every analysis frame; only the
-  spectrum bands avoid a recompose. `AudioAnalysis(data:)` throws `LumenEngineError.scene`, not an audio case.
+- C16 — `AudioSpectrum` and `Ripple` have no web reference. A track with an audio drive recomposes on every analysis frame;
+  only the spectrum bands and the `Ripple` `audio` prop avoid a recompose. `AudioAnalysis(data:)` throws `LumenEngineError.scene`, not an audio case.
 - C-PERF — Load path: (1) a 20 to 49 megapixel progressive JPEG takes about 330 ms to decode the first time; only the
   caches hide it. (2) `~/Library/Caches/Lumen/Media` holds raw RGBA8 up to `MediaDiskCache.byteLimit` (3 GiB);
   `LUMEN_NO_MEDIA_DISK_CACHE=1` turns it off. (3) `examples/effects/illusion-envelope` is not deterministic: about one
