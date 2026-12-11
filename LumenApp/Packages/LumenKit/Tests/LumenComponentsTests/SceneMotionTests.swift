@@ -85,6 +85,8 @@ struct SceneMotionTests {
         #expect(try moves(#"{"type":"FilmStock","props":{"weave":0.3}}"#))
         #expect(try moves(#"{"type":"WaveWarp","props":{"speed":1}}"#))
         #expect(try !moves(#"{"type":"WaveWarp","props":{"speed":0}}"#))
+        #expect(try moves(#"{"type":"Ripple","props":{"amplitude":4}}"#))
+        #expect(try !moves(#"{"type":"Ripple","props":{"speed":0}}"#))
         #expect(try moves(#"{"type":"Warp","props":{"flow":{"amount":1,"speed":0.5}}}"#))
         #expect(try !moves(#"{"type":"Warp","props":{"flow":{"amount":1}}}"#))
         #expect(try moves(#"{"type":"Group","children":[{"type":"Watercolor"}]}"#))

@@ -2145,6 +2145,96 @@
       ]
     },
     {
+      "name" : "Ripple",
+      "props" : [
+        {
+          "defaultValue" : {
+            "x" : 0.5,
+            "y" : 0.5
+          },
+          "detail" : "Centre of the rings, 0 to 1, y down",
+          "name" : "center",
+          "types" : [
+            "object"
+          ]
+        },
+        {
+          "defaultValue" : 80,
+          "detail" : "Distance between rings, in canvas px",
+          "name" : "wavelength",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 6,
+          "detail" : "How far a ring bends the image, in canvas px (0 = no ripple); above about wavelength / 6 the image folds",
+          "name" : "amplitude",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.5,
+          "detail" : "Rings travelling outward per second (negative = inward, 0 = still)",
+          "name" : "speed",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Ring phase, in degrees",
+          "name" : "phase",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.15,
+          "detail" : "Fade of the rings per wavelength from the centre (0 = no fade)",
+          "name" : "decay",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Soft white line on each crest, 0 to 1 (0 = no added light)",
+          "name" : "crest",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Red and blue split along the bend, 0 to 1",
+          "name" : "chroma",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : "clamp",
+          "detail" : "clamp, mirror or transparent outside the image",
+          "name" : "edges",
+          "types" : [
+            "string"
+          ]
+        },
+        {
+          "defaultValue" : {
+
+          },
+          "detail" : "Sound that sets off the rings: {band: level | low | mid | high (low), gain px (20), trail s (4)}. Each ring keeps the level of the moment it left the centre and carries it outward; amplitude is the base.",
+          "name" : "audio",
+          "types" : [
+            "object"
+          ]
+        }
+      ]
+    },
+    {
       "name" : "Saturation",
       "props" : [
         {

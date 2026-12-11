@@ -89,9 +89,9 @@ Enforced by: test (`PipelinePrewarmTests.testPrewarmCoversEveryPipelineOfLibrary
 ## Audio
 
 ## I-AUD-1 — Audio bands enter a frame through the extended block, never through a recompose; evaluation is a pure function of (document, time, audio)
-`TimelineEvaluator.evaluate(_:at:audio:)` gives the same document for the same (document, time, audio). `AudioSpectrum` bands are not scene props: `SceneComposer.withAudio` writes `analysis.frame(at: time)` into `DrawCall.extended` of the frame's copy of the IR, so a new audio frame changes the draw call, not the composition. The step cache reuses a spectrum step when its bands are equal.
-Participants: `ShaderRenderer` (`frameIR`, `setAudioAnalysis`), `SceneComposer` (`withAudio`), `TimelineEvaluator`, `AudioAnalysis`, `fragment_AudioSpectrum` (`AudioSpectrumExtra`)
-Enforced by: test (`AudioSpectrumTests.bandsDoNotRecompose`, `TimelineTests.testAudioDriveAddsTheBandAndIsAnimated`)
+`TimelineEvaluator.evaluate(_:at:audio:)` gives the same document for the same (document, time, audio). `AudioSpectrum` bands are not scene props: `SceneComposer.withAudio` writes `analysis.frame(at: time)` into `DrawCall.extended` of the frame's copy of the IR, so a new audio frame changes the draw call, not the composition. The step cache reuses a spectrum step when its bands are equal. A `Ripple` with an `audio` prop gets the same treatment: `withAudio` writes 64 past levels of its band (sample k at `time - k * trail / 63`) into its `RippleExtra` block.
+Participants: `ShaderRenderer` (`frameIR`, `setAudioAnalysis`), `SceneComposer` (`withAudio`), `TimelineEvaluator`, `AudioAnalysis`, `fragment_AudioSpectrum` (`AudioSpectrumExtra`), `fragment_Ripple` (`RippleExtra`)
+Enforced by: test (`AudioSpectrumTests.bandsDoNotRecompose`, `RippleTests.testAudioDoesNotRecompose`, `TimelineTests.testAudioDriveAddsTheBandAndIsAnimated`)
 
 ## I-CMP-ENABLED — A node whose `enabled` prop is off draws as a plain Group
 `enabled` below 0.5 (or `false`) on any non-Group node keeps its id, children, `opacity` and `transform` and drops its own effect and filters, so a keyframed switch costs nothing while off (a glass wipe that waits off screen). No `enabled` prop counts as on.

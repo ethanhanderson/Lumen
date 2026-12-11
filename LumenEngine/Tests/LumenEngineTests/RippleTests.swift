@@ -1,0 +1,144 @@
+import Metal
+import XCTest
+@testable import LumenEngine
+
+/// Native Ripple: concentric rings that bend the child along the radius, optionally carrying audio outward.
+final class RippleTests: XCTestCase {
+    /// Black canvas with a white vertical line at x = 0.75, wrapped in a Ripple centred at (0.25, 0.5).
+    private func scene(_ props: String, size: Int = 128) -> String {
+        """
+        {"schemaVersion":1,"canvas":{"width":\(size),"height":\(size)},
+         "root":{"type":"Ripple","id":"fx","props":{"center":{"x":0.25,"y":0.5},\(props)},"children":[
+          {"type":"Group","id":"plate","children":[
+            {"type":"SolidColor","id":"black","props":{"color":"#000000"}},
+            {"type":"Line","id":"line","props":{"color":"#ffffff","thickness":0.03,"capStart":"square","capEnd":"square",
+              "pointA":{"x":0.75,"y":-0.5},"pointB":{"x":0.75,"y":1.5}}}]}]}}
+        """
+    }
+
+    private func render(_ json: String, size: Int, time: Double = 0, audio: AudioAnalysis? = nil) throws -> FrameReadback {
+        let renderer = try ShaderRenderer()
+        try renderer.setScene(json: Data(json.utf8))
+        renderer.setAudioAnalysis(audio)
+        renderer.setTime(time)
+        return try renderer.readLinearPixels(from: renderer.renderOffscreen(size: RenderSize(width: size, height: size)))
+    }
+
+    /// Centroid of the line along the middle row, in canvas px (128-px canvas).
+    private func lineX(_ frame: FrameReadback) -> Float {
+        let y = frame.height / 2
+        var sum: Float = 0, weight: Float = 0
+        for x in 0..<frame.width {
+            let v = frame.pixels[y * frame.width + x].x
+            sum += v * (Float(x) + 0.5)
+            weight += v
+        }
+        return sum / max(weight, 1e-6) * 128 / Float(frame.width)
+    }
+
+    /// Where the line shows: an output pixel at x reads the child at x - shift(x), so the line sits where x - shift(x) = 96.
+    private func expectedX(_ shift: (Float) -> Float) -> Float {
+        var x: Float = 96
+        for _ in 0..<40 { x = 96 + shift(x) }
+        return x
+    }
+
+    func testZeroAmplitudeIsTheChildUnchanged() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let still = try render(scene(#""amplitude":0,"speed":1,"crest":1,"chroma":1"#), size: 128, time: 0.3)
+        let plain = try render(scene(#""amplitude":0,"speed":0"#).replacingOccurrences(of: #""type":"Ripple""#, with: #""type":"Group""#), size: 128)
+        for (a, b) in zip(still.pixels, plain.pixels) {
+            XCTAssertEqual(a.x, b.x, accuracy: 1e-3)
+            XCTAssertEqual(a.z, b.z, accuracy: 1e-3)
+        }
+    }
+
+    func testRingsTravelOutward() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // The line is 64 px from the centre; wavelength 51.2 puts it at 1.25 rings, where cos = 0 at time 0. An eighth of a
+        // cycle later an outward ring has cos = +0.71 there (the line moves outward, +x); an inward ring has -0.71.
+        let base = #""wavelength":51.2,"amplitude":6,"decay":0"#
+        let rest = lineX(try render(scene(base + #","speed":1"#), size: 128, time: 0))
+        let outward = lineX(try render(scene(base + #","speed":1"#), size: 128, time: 0.125))
+        let inward = lineX(try render(scene(base + #","speed":-1"#), size: 128, time: 0.125))
+        func ring(_ speed: Float) -> (Float) -> Float { { x in 6 * cos(2 * .pi * ((x - 32) / 51.2 - speed * 0.125)) } }
+        XCTAssertEqual(rest, 96, accuracy: 0.5)
+        XCTAssertGreaterThan(outward - rest, 2)
+        XCTAssertEqual(outward, expectedX(ring(1)), accuracy: 0.5)
+        XCTAssertEqual(inward, expectedX(ring(-1)), accuracy: 0.5)
+    }
+
+    func testBendIsInCanvasPixelsAtEveryRenderSize() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // At wavelength 64 the line sits on a full ring (cos = 1): it moves outward by the amplitude, at 1x and at 2x.
+        let props = #""wavelength":64,"amplitude":5,"decay":0,"speed":0"#
+        let small = lineX(try render(scene(props), size: 128))
+        let large = lineX(try render(scene(props), size: 256))
+        XCTAssertEqual(small, 101, accuracy: 0.8)
+        XCTAssertEqual(large, small, accuracy: 0.5)
+    }
+
+    func testDecayFadesFarRings() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let near = lineX(try render(scene(#""wavelength":64,"amplitude":5,"decay":0,"speed":0"#), size: 128)) - 96
+        let far = lineX(try render(scene(#""wavelength":64,"amplitude":5,"decay":1,"speed":0"#), size: 128)) - 96
+        // One wavelength out, decay 1 leaves exp(-1) of the bend.
+        XCTAssertEqual(far / near, exp(-1), accuracy: 0.1)
+    }
+
+    /// Low band 1 from 0.5 s to 1.5 s, silent elsewhere (10 frames per second, 3 s).
+    private func burst() -> AudioAnalysis {
+        var levels: [Float] = [], bands: [Float] = []
+        for frame in 0..<30 {
+            let on: Float = (5...15).contains(frame) ? 1 : 0
+            levels.append(on)
+            bands += [on, on, on]
+        }
+        return AudioAnalysis(frameRate: 10, bandCount: 3, duration: 3, levels: levels, bands: bands)
+    }
+
+    func testAudioHistoryHoldsPastLevels() throws {
+        let json = scene(#""amplitude":0,"audio":{"band":"low","gain":10,"trail":4.2}"#)
+        let ir = try SceneComposer.compose(SceneDocument.decode(json: Data(json.utf8)))
+        let withAudio = SceneComposer.withAudio(ir, analysis: burst(), time: 2.0)
+        let call = withAudio.steps.compactMap { step -> DrawCall? in
+            if case .draw(let c) = step, c.component == "Ripple" { return c }
+            return nil
+        }.first
+        let e = try XCTUnwrap(call?.extended)
+        XCTAssertEqual(e.count, SceneComposer.rippleVectors)
+        func sample(_ k: Int) -> Float { e[1 + k / 4][k % 4] }
+        // Sample k is the level at 2.0 - k * 4.2 / 63 = 2.0 - k / 15 s: k 0 is now (silent), k 15 is 1.0 s (the burst),
+        // k 26 is 0.27 s (before it).
+        XCTAssertEqual(sample(0), 0, accuracy: 1e-4)
+        XCTAssertEqual(sample(15), 1, accuracy: 1e-4)
+        XCTAssertEqual(sample(26), 0, accuracy: 1e-4)
+    }
+
+    func testAudioRingCarriesTheBurstOutward() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // Rings travel 64 px/s (wavelength 64, speed 1); the line is 64 px out on a full ring at whole seconds. The burst
+        // (0.5 s to 1.5 s) is at the line at 2.0 s; at 1.0 s it has not reached it yet.
+        let props = #""wavelength":64,"amplitude":0,"decay":0,"speed":1,"audio":{"band":"low","gain":5,"trail":4}"#
+        let arrived = lineX(try render(scene(props), size: 128, time: 2.0, audio: burst()))
+        let early = lineX(try render(scene(props), size: 128, time: 1.0, audio: burst()))
+        XCTAssertEqual(arrived, expectedX { x in 5 * cos(2 * .pi * ((x - 32) / 64 - 2)) }, accuracy: 0.5)
+        XCTAssertGreaterThan(arrived - 96, 3)
+        XCTAssertEqual(early, 96, accuracy: 0.3)
+    }
+
+    func testAudioDoesNotRecompose() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let props = #""wavelength":64,"amplitude":0,"decay":0,"speed":1,"audio":{"band":"low","gain":5,"trail":4}"#
+        let renderer = try ShaderRenderer()
+        try renderer.setScene(json: Data(scene(props).utf8))
+        renderer.setAudioAnalysis(burst())
+        renderer.setTime(1.0)
+        let early = lineX(try renderer.readLinearPixels(from: renderer.renderOffscreen(size: RenderSize(width: 128, height: 128))))
+        let composed = renderer.composeCount
+        renderer.setTime(2.0)
+        let arrived = lineX(try renderer.readLinearPixels(from: renderer.renderOffscreen(size: RenderSize(width: 128, height: 128))))
+        XCTAssertEqual(renderer.composeCount, composed, "the level history must not recompose the scene (I-AUD-1)")
+        XCTAssertGreaterThan(arrived - early, 3)
+    }
+}
