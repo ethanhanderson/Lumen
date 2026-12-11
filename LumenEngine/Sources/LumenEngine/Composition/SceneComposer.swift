@@ -1416,15 +1416,30 @@ enum SceneComposer {
         return result
     }
 
-    /// Writes the band level history of a Ripple: sample k is the level at `time - k * trail / 63`, so a ring that
-    /// left the centre k samples ago still carries the loudness of that moment.
+    /// Writes the band level history of a Ripple: sample k is the peak level in the window of width `trail / 63` around
+    /// `time - k * trail / 63`, so a ring that left the centre k samples ago carries the loudness of that moment. The peak
+    /// (not one read) keeps a short beat in the history from one frame to the next, while the sample grid moves with `time`.
     private static func fillRippleHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
         let bands: [TimelineAudioDrive.Band] = [.level, .low, .mid, .high]
         let band = bands[min(max(Int(block[0].w), 0), 3)]
         let step = Double(block[0].z) / Double(rippleHistory - 1)
         for k in 0..<rippleHistory {
-            block[1 + k / 4][k % 4] = Float(analysis.frame(at: time - Double(k) * step).value(band))
+            let center = time - Double(k) * step
+            block[1 + k / 4][k % 4] = peakLevel(analysis, band: band, from: center - step / 2, to: center + step / 2)
         }
+    }
+
+    /// The highest level of `band` from `start` to `end`: the two ends and every analysis frame between them.
+    private static func peakLevel(_ analysis: AudioAnalysis, band: TimelineAudioDrive.Band, from start: Double, to end: Double) -> Float {
+        var peak = max(analysis.frame(at: start).value(band), analysis.frame(at: end).value(band))
+        let first = Int((max(start, 0) * analysis.frameRate).rounded(.up))
+        let last = Int((max(end, 0) * analysis.frameRate).rounded(.down))
+        if first <= last {
+            for index in first...last {
+                peak = max(peak, analysis.frame(at: Double(index) / analysis.frameRate).value(band))
+            }
+        }
+        return Float(peak)
     }
 
     /// `WarpExtra` (25 float4, Shaders.metal): envelope edges and shifts, liquify bulges and pulls, flow, crisp.
