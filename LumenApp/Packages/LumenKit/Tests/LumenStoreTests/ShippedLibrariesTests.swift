@@ -123,19 +123,19 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         #expect(all.total == total && all.scenes.count == total)
     }
 
-    /// 553 scenes (540 in the NCBF folder, 13 in `examples`) on 49 pages: the Sermon Series file has a page for each of the 39 series.
-    @Test func theShippedLibrariesHold553ScenesInTheFoldersOfTheSplit() async throws {
+    /// 554 scenes (541 in the NCBF folder, 13 in `examples`) on 50 pages: the Sermon Series file has a page for each of the 39 series and the page `sermon-videos`.
+    @Test func theShippedLibrariesHold554ScenesInTheFoldersOfTheSplit() async throws {
         let (db, location) = try makeStore()
         defer { try? FileManager.default.removeItem(at: location.directory) }
         _ = try await importShipped(db)
         let libraries = try await db.libraries()
         #expect(libraries.map(\.id).sorted() == ["examples", "ncbf-brand", "ncbf-live", "ncbf-sermons"])
-        #expect(libraries.filter { $0.folderID == "ncbf" }.reduce(0) { $0 + $1.sceneCount } == 540)
+        #expect(libraries.filter { $0.folderID == "ncbf" }.reduce(0) { $0 + $1.sceneCount } == 541)
         #expect(libraries.filter { $0.folderID == "examples" }.reduce(0) { $0 + $1.sceneCount } == 13)
-        #expect(try await db.scenes(matching: SceneQuery(limit: 500)).total == 553)
+        #expect(try await db.scenes(matching: SceneQuery(limit: 500)).total == 554)
         var pages = 0
         for library in libraries { pages += try await db.categories(in: library.id).count }
-        #expect(pages == 49)
+        #expect(pages == 50)
     }
 
     @Test func exportOfTheUneditedShippedLibrariesIsByteIdentical_I_APP_DB_3() async throws {

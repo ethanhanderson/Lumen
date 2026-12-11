@@ -119,18 +119,26 @@
                                 "type" : "LensDistortion"
                               }
                             ],
-                            "id" : "th-ripple",
+                            "id" : "th-rings",
                             "props" : {
                               "amplitude" : 0,
-                              "direction" : 90,
-                              "edges" : "clamp",
-                              "enabled" : 0,
-                              "shape" : "sine",
-                              "speed" : 0.25,
-                              "turbulence" : 0.6,
-                              "wavelength" : 240
+                              "audio" : {
+                                "band" : "low",
+                                "gain" : 0,
+                                "trail" : 10
+                              },
+                              "center" : {
+                                "x" : 0.5,
+                                "y" : 0.625
+                              },
+                              "chroma" : 0.35,
+                              "crest" : 0,
+                              "decay" : 0.05,
+                              "edges" : "mirror",
+                              "speed" : 0.6,
+                              "wavelength" : 130
                             },
-                            "type" : "WaveWarp"
+                            "type" : "Ripple"
                           }
                         ],
                         "id" : "th-vibrance",
@@ -283,7 +291,12 @@
                           "letterSpacing" : -0.02,
                           "lineHeight" : 1,
                           "text" : "CAN YOU KNOW",
-                          "textAlign" : "center"
+                          "textAlign" : "center",
+                          "transform" : {
+                            "offsetX" : 0,
+                            "offsetY" : 0,
+                            "scale" : 0.99999
+                          }
                         },
                         "type" : "Text"
                       },
@@ -306,7 +319,12 @@
                           "letterSpacing" : -0.02,
                           "lineHeight" : 1,
                           "text" : "GOD’S WILL?",
-                          "textAlign" : "center"
+                          "textAlign" : "center",
+                          "transform" : {
+                            "offsetX" : 0,
+                            "offsetY" : 0,
+                            "scale" : 0.99999
+                          }
                         },
                         "type" : "Text"
                       }
@@ -340,7 +358,12 @@
                               "letterSpacing" : -0.05,
                               "lineHeight" : 1,
                               "text" : "SORTING OUT GOD’S WILL",
-                              "textAlign" : "center"
+                              "textAlign" : "center",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 0.99999
+                              }
                             },
                             "type" : "Text"
                           }
@@ -456,30 +479,6 @@
           "rate" : 0.008,
           "shape" : "sin"
         }
-      },
-      {
-        "keys" : [
-          {
-            "ease" : "hold",
-            "t" : 0,
-            "v" : 0
-          },
-          {
-            "t" : 7,
-            "v" : 1
-          }
-        ],
-        "target" : "th-ripple.enabled"
-      },
-      {
-        "audio" : {
-          "band" : "low",
-          "base" : 0,
-          "gain" : 18,
-          "max" : 14,
-          "min" : 0
-        },
-        "target" : "th-ripple.amplitude"
       },
       {
         "keys" : [
@@ -676,7 +675,7 @@
           },
           {
             "t" : 8,
-            "v" : 0
+            "v" : 0.001
           }
         ],
         "target" : "th-lens.swirl"
@@ -756,7 +755,7 @@
           },
           {
             "t" : 8,
-            "v" : 0
+            "v" : 0.001
           }
         ],
         "target" : "th-top-shade.opacity"
@@ -792,186 +791,6 @@
             ],
             "ease" : "bezier",
             "t" : 5,
-            "v" : 0.29
-          },
-          {
-            "t" : 8,
-            "v" : 0.1
-          }
-        ],
-        "target" : "th-hook-1.fontSize"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.49922
-          },
-          {
-            "t" : 8,
-            "v" : 0.5
-          }
-        ],
-        "target" : "th-hook-1.center.x"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.1926
-          },
-          {
-            "t" : 8,
-            "v" : 0.165
-          }
-        ],
-        "target" : "th-hook-1.center.y"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.32
-          },
-          {
-            "t" : 8,
-            "v" : 0.11
-          }
-        ],
-        "target" : "th-hook-2.fontSize"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.49557
-          },
-          {
-            "t" : 8,
-            "v" : 0.5
-          }
-        ],
-        "target" : "th-hook-2.center.x"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.4634
-          },
-          {
-            "t" : 8,
-            "v" : 0.265
-          }
-        ],
-        "target" : "th-hook-2.center.y"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.088
-          },
-          {
-            "t" : 8,
-            "v" : 0.04
-          }
-        ],
-        "target" : "th-series.fontSize"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.49818
-          },
-          {
-            "t" : 8,
-            "v" : 0.5
-          }
-        ],
-        "target" : "th-series.center.x"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0.6963
-          },
-          {
-            "t" : 8,
-            "v" : 0.372
-          }
-        ],
-        "target" : "th-series.center.y"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.65,
-              0,
-              0.35,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
             "v" : 3.5
           },
           {
@@ -992,7 +811,7 @@
             ],
             "ease" : "bezier",
             "t" : 7.4,
-            "v" : 0
+            "v" : 0.001
           },
           {
             "t" : 8.8,
@@ -1012,14 +831,214 @@
             ],
             "ease" : "bezier",
             "t" : 5,
-            "v" : -0.05
+            "v" : 0.99999
           },
           {
             "t" : 8,
-            "v" : 0.01
+            "v" : 0.3448275862068966
           }
         ],
-        "target" : "th-series.letterSpacing"
+        "target" : "th-hook-1.transform.scale"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : 0.0007800000000000029
+          }
+        ],
+        "target" : "th-hook-1.transform.offsetX"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : -0.6640999999999998
+          }
+        ],
+        "target" : "th-hook-1.transform.offsetY"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.99999
+          },
+          {
+            "t" : 8,
+            "v" : 0.34375
+          }
+        ],
+        "target" : "th-hook-2.transform.scale"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : 0.0044299999999999895
+          }
+        ],
+        "target" : "th-hook-2.transform.offsetX"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : -0.6470363636363636
+          }
+        ],
+        "target" : "th-hook-2.transform.offsetY"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.99999
+          },
+          {
+            "t" : 8,
+            "v" : 0.4545454545454546
+          }
+        ],
+        "target" : "th-series.transform.scale"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : 0.0018199999999999883
+          }
+        ],
+        "target" : "th-series.transform.offsetX"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : -0.4779
+          }
+        ],
+        "target" : "th-series.transform.offsetY"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : 3
+          }
+        ],
+        "target" : "th-rings.amplitude"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.65,
+              0,
+              0.35,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 8,
+            "v" : 110
+          }
+        ],
+        "target" : "th-rings.audio.gain"
       }
     ]
   }
