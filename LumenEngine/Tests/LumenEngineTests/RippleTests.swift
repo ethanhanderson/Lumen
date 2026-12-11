@@ -141,4 +141,40 @@ final class RippleTests: XCTestCase {
         XCTAssertEqual(renderer.composeCount, composed, "the level history must not recompose the scene (I-AUD-1)")
         XCTAssertGreaterThan(arrived - early, 3)
     }
+
+    func testSoundFadesPastTheReach() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // Reach = trail x speed x wavelength = 0.5 x 1 x 64 = 32 px; the line is 64 px out. At 1.0 s the burst is loud now and
+        // half a second ago, but the line is past the reach, so it does not move.
+        let props = #""wavelength":64,"amplitude":0,"decay":0,"speed":1,"audio":{"band":"low","gain":5,"trail":0.5}"#
+        XCTAssertEqual(lineX(try render(scene(props), size: 128, time: 1.0, audio: burst())), 96, accuracy: 0.3)
+    }
+
+    /// The level `rippleLevel` (Shaders.metal) reads `delay` seconds back from a history block.
+    private func level(_ e: [SIMD4<Float>], delay: Double) -> Float {
+        let k = min(max(Float(delay) / e[0].z * 63, 0), 63)
+        let i = min(Int(k), 62)
+        return e[1 + i / 4][i % 4] + (e[1 + (i + 1) / 4][(i + 1) % 4] - e[1 + i / 4][i % 4]) * (k - Float(i))
+    }
+
+    func testAShortBeatStaysInTheHistoryFromFrameToFrame() throws {
+        // One loud analysis frame at 0.5 s (30 frames per second), narrower than a history sample (4.2 / 63 s). A ring sent at
+        // 0.5 s must carry about the same level in consecutive video frames, though the sample grid moves with the time.
+        var levels = [Float](repeating: 0, count: 30)
+        levels[15] = 1
+        let beat = AudioAnalysis(frameRate: 30, bandCount: 1, duration: 1, levels: levels, bands: levels)
+        let json = scene(#""amplitude":0,"audio":{"band":"level","gain":10,"trail":4.2}"#)
+        let ir = try SceneComposer.compose(SceneDocument.decode(json: Data(json.utf8)))
+        func history(at time: Double) throws -> [SIMD4<Float>] {
+            let ripple = SceneComposer.withAudio(ir, analysis: beat, time: time).steps.compactMap { step -> DrawCall? in
+                if case .draw(let c) = step, c.component == "Ripple" { return c }
+                return nil
+            }.first
+            return try XCTUnwrap(ripple?.extended)
+        }
+        for frame in 0..<4 {
+            let time = 1.0 + Double(frame) / 30
+            XCTAssertGreaterThan(level(try history(at: time), delay: time - 0.5), 0.9, "frame \(frame)")
+        }
+    }
 }

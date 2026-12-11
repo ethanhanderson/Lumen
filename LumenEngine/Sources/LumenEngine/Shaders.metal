@@ -2998,7 +2998,7 @@ fragment float4 fragment_WaveWarp(
 // p0 = (centre x, centre y (uv, y down), wavelength px, amplitude px).
 // p1 = (speed cycles/s outward, phase deg, decay per ring, edges: 0 clamp, 1 mirror, 2 transparent).
 // p2 = (crest 0..1, chroma 0..1, 0, 0).
-// RippleExtra e[0] = (audio on, gain px, trail s, band); e[1..16] = 64 levels, sample k at time - k * trail / 63.
+// RippleExtra e[0] = (audio on, gain px, trail s, band); e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
 struct RippleExtra {
     float4 e[17];
 };
@@ -3033,9 +3033,11 @@ fragment float4 fragment_Ripple(
     float amplitude = u.p0.w;
     if (x.e[0].x > 0.5) {
         // A ring carries the level of the moment it left the centre: the delay is the distance over the ring speed.
+        // Past the reach (trail x ring speed) the history has no level, so the sound fades out there.
         float velocity = abs(speed) * wavelength;
         float delay = velocity > 1e-3 ? r / velocity : 0.0;
-        amplitude += x.e[0].y * rippleLevel(x, delay);
+        float reach = 1.0 - smoothstep(0.85, 1.0, delay / max(x.e[0].z, 1e-3));
+        amplitude += x.e[0].y * rippleLevel(x, delay) * reach;
     }
     float phase = (r / wavelength - speed * u.time + u.p1.y / 360.0) * 6.2831853;
     // Decay fades the rings with distance (per wavelength); the centre fades in over half a wavelength, where the

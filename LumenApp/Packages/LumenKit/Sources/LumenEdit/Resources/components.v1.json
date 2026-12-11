@@ -2226,7 +2226,7 @@
           "defaultValue" : {
 
           },
-          "detail" : "Sound that sets off the rings: {band: level | low | mid | high (low), gain px (20), trail s (4)}. Each ring keeps the level of the moment it left the centre and carries it outward; amplitude is the base.",
+          "detail" : "Sound that sets off the rings: {band: level | low | mid | high (low), gain px (20), trail s (4)}. Each ring keeps the level of the moment it left the centre and carries it outward; amplitude is the base. The sound reaches trail × speed × wavelength px from the centre and fades out there.",
           "name" : "audio",
           "types" : [
             "object"
