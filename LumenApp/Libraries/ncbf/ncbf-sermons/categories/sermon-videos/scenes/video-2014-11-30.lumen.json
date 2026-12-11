@@ -123,20 +123,20 @@
                             "props" : {
                               "amplitude" : 0,
                               "audio" : {
-                                "band" : "low",
+                                "band" : "level",
                                 "gain" : 0,
-                                "trail" : 10
+                                "trail" : 18
                               },
                               "center" : {
                                 "x" : 0.5,
                                 "y" : 0.625
                               },
-                              "chroma" : 0.35,
+                              "chroma" : 0.15,
                               "crest" : 0,
-                              "decay" : 0.05,
+                              "decay" : 0.08,
                               "edges" : "mirror",
-                              "speed" : 0.6,
-                              "wavelength" : 130
+                              "speed" : 0.35,
+                              "wavelength" : 160
                             },
                             "type" : "Ripple"
                           }
@@ -1015,7 +1015,7 @@
           },
           {
             "t" : 6.4,
-            "v" : 3
+            "v" : 1
           }
         ],
         "target" : "th-rings.amplitude"
@@ -1035,7 +1035,7 @@
           },
           {
             "t" : 6.4,
-            "v" : 110
+            "v" : 40
           }
         ],
         "target" : "th-rings.audio.gain"
