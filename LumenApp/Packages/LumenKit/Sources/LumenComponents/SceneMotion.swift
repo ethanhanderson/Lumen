@@ -39,8 +39,9 @@ public enum SceneMotion {
 
     /// A component whose shader reads the clock (`u.time` in `Shaders.metal`) through a prop that is on. Read from the engine:
     /// `FilmGrain` and `TextTexture` re-seed each frame when `animated` is on (`TextTexture` defaults to on, at `fps` 12); `Bloom` pulses
-    /// when `pulse` is above 0; `FilmStock` sways when `weave` is above 0; `WaveWarp` travels when `speed` is not 0; `Warp` drifts its
-    /// `flow` when `flow.speed` is not 0; `Watercolor` always wobbles. A prop that is missing has the engine default (`ShaderParameters.json`).
+    /// when `pulse` is above 0; `FilmStock` sways when `weave` is above 0; `WaveWarp` travels when `speed` is not 0; `Ripple` rings
+    /// travel when `speed` is not 0 (default 0.5); `Warp` drifts its `flow` when `flow.speed` is not 0; `Watercolor` always wobbles.
+    /// A prop that is missing has the engine default (`ShaderParameters.json`).
     private static func usesTheClock(_ node: SceneNode) -> Bool {
         let props = node.props
         func number(_ key: String) -> Double { props[key]?.motionNumber ?? 0 }
@@ -50,6 +51,7 @@ public enum SceneMotion {
         case "Bloom": return number("pulse") > 0
         case "FilmStock": return number("weave") > 0
         case "WaveWarp": return number("speed") != 0
+        case "Ripple": return (props["speed"]?.motionNumber ?? 0.5) != 0
         case "Warp": return flowSpeed(props["flow"]) != 0
         case "Watercolor": return true
         default: return false

@@ -1103,6 +1103,18 @@ enum SceneComposer {
                 props.number("turbulence", 0),
                 props.string("edges", "clamp") == "transparent" ? 1 : 0
             )
+        case .ripple:
+            let center = props.vec2("center", SIMD2(0.5, 0.5))
+            uniforms.p0 = SIMD4(center.x, center.y, props.number("wavelength", 80), props.number("amplitude", 6))
+            let edges: [String: Float] = ["clamp": 0, "mirror": 1, "transparent": 2]
+            uniforms.p1 = SIMD4(
+                props.number("speed", 0.5),
+                props.number("phase", 0),
+                props.number("decay", 0.15),
+                edges[props.string("edges", "clamp")] ?? 0
+            )
+            uniforms.p2 = SIMD4(min(max(props.number("crest", 0), 0), 1), min(max(props.number("chroma", 0), 0), 1), 0, 0)
+            extended = rippleExtended(props)
         case .line:
             let a = props.vec2("pointA", SIMD2(0.2, 0.5))
             let b = props.vec2("pointB", SIMD2(0.8, 0.5))
@@ -1307,6 +1319,7 @@ enum SceneComposer {
         case .halation: return "fragment_Halation"
         case .inkFringe: return "fragment_InkFringe"
         case .waveWarp: return "fragment_WaveWarp"
+        case .ripple: return "fragment_Ripple"
         case .warp: return "fragment_Warp"
         case .gradientMap: return "fragment_GradientMap"
         case .defocus: return "fragment_Defocus"
@@ -1350,13 +1363,13 @@ enum SceneComposer {
     /// a recompose (I-AUD-1). A draw whose bands did not change equals last frame's, so the step cache reuses it.
     static func withAudio(_ ir: CompositionIR, analysis: AudioAnalysis?, time: Double) -> CompositionIR {
         guard let analysis else { return ir }
-        let indices = ir.steps.indices.filter {
-            if case .draw(let call) = ir.steps[$0] { return call.component == "AudioSpectrum" && call.extended.count == audioSpectrumVectors }
+        var result = withRippleAudio(ir, analysis: analysis, time: time)
+        let indices = result.steps.indices.filter {
+            if case .draw(let call) = result.steps[$0] { return call.component == "AudioSpectrum" && call.extended.count == audioSpectrumVectors }
             return false
         }
-        guard !indices.isEmpty else { return ir }
+        guard !indices.isEmpty else { return result }
         let source = analysis.frame(at: time).bands
-        var result = ir
         for index in indices {
             guard case .draw(var call) = result.steps[index] else { continue }
             let count = min(max(Int(call.extended[0].y), 1), 64)
@@ -1371,6 +1384,62 @@ enum SceneComposer {
             result.steps[index] = .draw(call)
         }
         return result
+    }
+
+    /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector and 16 vectors of level history (64 samples).
+    static let rippleVectors = 17
+    static let rippleHistory = 64
+
+    /// `RippleExtra` (Shaders.metal) with every history sample 0. Header: (audio on, gain px, trail s, band index:
+    /// 0 level, 1 low, 2 mid, 3 high). `withAudio` writes the history each frame.
+    private static func rippleExtended(_ props: Props) -> [SIMD4<Float>] {
+        var block = [SIMD4<Float>](repeating: .zero, count: rippleVectors)
+        guard let audio = props.object("audio") else { return block }
+        func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = audio[k] { return Float(v) }; return d }
+        var band: Float = 1
+        if case .string(let name)? = audio["band"] {
+            band = ["level": Float(0), "low": 1, "mid": 2, "high": 3][name] ?? 1
+        }
+        block[0] = SIMD4(1, num("gain", 20), max(num("trail", 4), 0.1), band)
+        return block
+    }
+
+    /// A copy of `ir` whose `Ripple` draws with an `audio` prop carry the level history at `time` (I-AUD-1).
+    private static func withRippleAudio(_ ir: CompositionIR, analysis: AudioAnalysis, time: Double) -> CompositionIR {
+        var result = ir
+        for index in ir.steps.indices {
+            guard case .draw(var call) = ir.steps[index], call.component == "Ripple",
+                  call.extended.count == rippleVectors, call.extended[0].x > 0.5 else { continue }
+            fillRippleHistory(&call.extended, analysis: analysis, time: time)
+            result.steps[index] = .draw(call)
+        }
+        return result
+    }
+
+    /// Writes the band level history of a Ripple: sample k is the peak level in the window of width `trail / 63` around
+    /// `time - k * trail / 63`, so a ring that left the centre k samples ago carries the loudness of that moment. The peak
+    /// (not one read) keeps a short beat in the history from one frame to the next, while the sample grid moves with `time`.
+    private static func fillRippleHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
+        let bands: [TimelineAudioDrive.Band] = [.level, .low, .mid, .high]
+        let band = bands[min(max(Int(block[0].w), 0), 3)]
+        let step = Double(block[0].z) / Double(rippleHistory - 1)
+        for k in 0..<rippleHistory {
+            let center = time - Double(k) * step
+            block[1 + k / 4][k % 4] = peakLevel(analysis, band: band, from: center - step / 2, to: center + step / 2)
+        }
+    }
+
+    /// The highest level of `band` from `start` to `end`: the two ends and every analysis frame between them.
+    private static func peakLevel(_ analysis: AudioAnalysis, band: TimelineAudioDrive.Band, from start: Double, to end: Double) -> Float {
+        var peak = max(analysis.frame(at: start).value(band), analysis.frame(at: end).value(band))
+        let first = Int((max(start, 0) * analysis.frameRate).rounded(.up))
+        let last = Int((max(end, 0) * analysis.frameRate).rounded(.down))
+        if first <= last {
+            for index in first...last {
+                peak = max(peak, analysis.frame(at: Double(index) / analysis.frameRate).value(band))
+            }
+        }
+        return Float(peak)
     }
 
     /// `WarpExtra` (25 float4, Shaders.metal): envelope edges and shifts, liquify bulges and pulls, flow, crisp.
