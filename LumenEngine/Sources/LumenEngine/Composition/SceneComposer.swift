@@ -1113,7 +1113,7 @@ enum SceneComposer {
                 props.number("decay", 0.15),
                 edges[props.string("edges", "clamp")] ?? 0
             )
-            uniforms.p2 = SIMD4(min(max(props.number("crest", 0), 0), 1), min(max(props.number("chroma", 0), 0), 1), 0, 0)
+            uniforms.p2 = SIMD4(min(max(props.number("crest", 0), 0), 1), min(max(props.number("chroma", 0), 0), 3), 0, 0)
             extended = rippleExtended(props)
         case .line:
             let a = props.vec2("pointA", SIMD2(0.2, 0.5))
@@ -1386,14 +1386,24 @@ enum SceneComposer {
         return result
     }
 
-    /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector and 16 vectors of level history (64 samples).
-    static let rippleVectors = 17
+    /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector, 240 vectors of level history and 1 source vector.
+    static let rippleVectors = 242
+    /// Samples of the single-band history of a point source (vectors 1...16).
     static let rippleHistory = 64
+    /// Samples of each band's history of a bars source; band b, sample k is float `b * rippleBarHistory + k` from vector 1.
+    static let rippleBarHistory = 24
+    /// Most bands a bars source carries (`rippleBarBands * rippleBarHistory` floats fill the 240 history vectors).
+    static let rippleBarBands = 40
 
     /// `RippleExtra` (Shaders.metal) with every history sample 0. Header: (audio on, gain px, trail s, band index:
-    /// 0 level, 1 low, 2 mid, 3 high). `withAudio` writes the history each frame.
+    /// 0 level, 1 low, 2 mid, 3 high). Source (last vector): (0 point | 1 bars, bands, width uv, 0). `withAudio` writes
+    /// the history each frame.
     private static func rippleExtended(_ props: Props) -> [SIMD4<Float>] {
         var block = [SIMD4<Float>](repeating: .zero, count: rippleVectors)
+        if let source = props.object("source"), case .string("bars")? = source["shape"] {
+            func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = source[k] { return Float(v) }; return d }
+            block[rippleVectors - 1] = SIMD4(1, min(max(num("bands", 40).rounded(), 1), Float(rippleBarBands)), max(num("width", 0.8), 0), 0)
+        }
         guard let audio = props.object("audio") else { return block }
         func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = audio[k] { return Float(v) }; return d }
         var band: Float = 1
@@ -1410,7 +1420,11 @@ enum SceneComposer {
         for index in ir.steps.indices {
             guard case .draw(var call) = ir.steps[index], call.component == "Ripple",
                   call.extended.count == rippleVectors, call.extended[0].x > 0.5 else { continue }
-            fillRippleHistory(&call.extended, analysis: analysis, time: time)
+            if call.extended[rippleVectors - 1].x > 0.5 {
+                fillRippleBarHistory(&call.extended, analysis: analysis, time: time)
+            } else {
+                fillRippleHistory(&call.extended, analysis: analysis, time: time)
+            }
             result.steps[index] = .draw(call)
         }
         return result
@@ -1426,6 +1440,38 @@ enum SceneComposer {
         for k in 0..<rippleHistory {
             let center = time - Double(k) * step
             block[1 + k / 4][k % 4] = peakLevel(analysis, band: band, from: center - step / 2, to: center + step / 2)
+        }
+    }
+
+    /// Writes the history of each spectrum band of a bars-source Ripple: band b, sample k is the peak of that band (the
+    /// analysis bands averaged down to the source's band count, as `AudioSpectrum` draws them) in the window of width
+    /// `trail / 23` around `time - k * trail / 23`. A wave that left bar b k samples ago carries that bar's height then.
+    private static func fillRippleBarHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
+        let count = Int(block[rippleVectors - 1].y)
+        let step = Double(block[0].z) / Double(rippleBarHistory - 1)
+        var peaks = [Float](repeating: 0, count: count)
+        for k in 0..<rippleBarHistory {
+            let center = time - Double(k) * step
+            for b in 0..<count { peaks[b] = 0 }
+            var frameTimes = [center - step / 2, center + step / 2]
+            let first = Int((max(center - step / 2, 0) * analysis.frameRate).rounded(.up))
+            let last = Int((max(center + step / 2, 0) * analysis.frameRate).rounded(.down))
+            if first <= last { frameTimes += (first...last).map { Double($0) / analysis.frameRate } }
+            for frameTime in frameTimes {
+                let source = analysis.frame(at: frameTime).bands
+                guard !source.isEmpty else { continue }
+                for b in 0..<count {
+                    let low = b * source.count / count
+                    let high = min(max(low + 1, (b + 1) * source.count / count), source.count)
+                    var sum: Float = 0
+                    for value in source[low..<high] { sum += value }
+                    peaks[b] = max(peaks[b], sum / Float(high - low))
+                }
+            }
+            for b in 0..<count {
+                let i = b * rippleBarHistory + k
+                block[1 + i / 4][i % 4] = peaks[b]
+            }
         }
     }
 

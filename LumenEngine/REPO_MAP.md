@@ -57,7 +57,7 @@ Toolchain: Swift tools 6.4, macOS 27 (Metal 4.1 shaders), Metal only, warnings a
 ## Data flow
 Inside the package:
 - SceneDocument -> SceneComposer : SceneDocument + evaluated props at time t (TimelineEvaluator)
-- SceneComposer -> PassExecutor : CompositionIR ([IRStep]); `withAudio` patches each `AudioSpectrum` extended block with the bands of `AudioAnalysis.frame(at: time)`, and the level history of each `Ripple` with an `audio` prop, on the frame's copy (I-AUD-1)
+- SceneComposer -> PassExecutor : CompositionIR ([IRStep]); `withAudio` patches each `AudioSpectrum` extended block with the bands of `AudioAnalysis.frame(at: time)`, and the level history of each `Ripple` with an `audio` prop (one band for a point source; each spectrum band for a `source` of shape `bars`), on the frame's copy (I-AUD-1)
 - Host -> ShaderRenderer : `AudioAnalysis` (`setAudioAnalysis`); TimelineEvaluator reads it for audio-driven tracks
 - UniformStore / NodeUniforms -> PassExecutor : Data (ShaderUniforms bytes), [SIMD4<Float>] (extended block)
 - PassExecutor -> Metal : MTLRenderPipelineState per (entry, pixel format, blend) from PipelineCache

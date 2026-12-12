@@ -177,4 +177,63 @@ final class RippleTests: XCTestCase {
             XCTAssertGreaterThan(level(try history(at: time), delay: time - 0.5), 0.9, "frame \(frame)")
         }
     }
+
+    /// Band 0 at 1 from 0.5 s to 1.5 s; bands 1 and 2 silent (10 frames per second, 3 s).
+    private func lowBurst() -> AudioAnalysis {
+        var levels: [Float] = [], bands: [Float] = []
+        for frame in 0..<30 {
+            let on: Float = (5...15).contains(frame) ? 1 : 0
+            levels.append(on)
+            bands += [on, 0, 0]
+        }
+        return AudioAnalysis(frameRate: 10, bandCount: 3, duration: 3, levels: levels, bands: bands)
+    }
+
+    func testBarsSourceKeepsAHistoryForEachBand() throws {
+        let json = scene(#""amplitude":0,"source":{"shape":"bars","width":0.5,"bands":3},"audio":{"gain":10,"trail":2.3}"#)
+        let ir = try SceneComposer.compose(SceneDocument.decode(json: Data(json.utf8)))
+        let call = SceneComposer.withAudio(ir, analysis: lowBurst(), time: 2.0).steps.compactMap { step -> DrawCall? in
+            if case .draw(let c) = step, c.component == "Ripple" { return c }
+            return nil
+        }.first
+        let e = try XCTUnwrap(call?.extended)
+        XCTAssertEqual(e.count, SceneComposer.rippleVectors)
+        XCTAssertEqual(e[SceneComposer.rippleVectors - 1], SIMD4(1, 3, 0.5, 0))
+        func sample(_ band: Int, _ k: Int) -> Float {
+            let i = band * SceneComposer.rippleBarHistory + k
+            return e[1 + i / 4][i % 4]
+        }
+        // Sample k is around 2.0 - k * 2.3 / 23 = 2.0 - k / 10 s: k 0 is now (silent), k 10 is 1.0 s (the burst on band 0).
+        XCTAssertEqual(sample(0, 0), 0, accuracy: 1e-4)
+        XCTAssertEqual(sample(0, 10), 1, accuracy: 1e-4)
+        XCTAssertEqual(sample(1, 10), 0, accuracy: 1e-4)
+        XCTAssertEqual(sample(2, 10), 0, accuracy: 1e-4)
+    }
+
+    func testBarsSourceWavesLeaveOnlyTheLoudBars() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // A bars source along the middle row, 3 bands over the whole width: only band 0 (the left third) is loud. A
+        // horizontal line 32 px below it moves on the left (a full wave there at 2.0 s) and stays put on the right.
+        let json = """
+        {"schemaVersion":1,"canvas":{"width":128,"height":128},
+         "root":{"type":"Ripple","id":"fx","props":{"center":{"x":0.5,"y":0.5},"wavelength":32,"amplitude":0,"decay":0,"speed":1,
+           "source":{"shape":"bars","width":1,"bands":3},"audio":{"gain":4,"trail":4}},"children":[
+          {"type":"Group","id":"plate","children":[
+            {"type":"SolidColor","id":"black","props":{"color":"#000000"}},
+            {"type":"Line","id":"line","props":{"color":"#ffffff","thickness":0.03,"capStart":"square","capEnd":"square",
+              "pointA":{"x":-0.5,"y":0.75},"pointB":{"x":1.5,"y":0.75}}}]}]}}
+        """
+        let frame = try render(json, size: 128, time: 2.0, audio: lowBurst())
+        func lineY(column: Int) -> Float {
+            var sum: Float = 0, weight: Float = 0
+            for y in 0..<frame.height {
+                let v = frame.pixels[y * frame.width + column].x
+                sum += v * (Float(y) + 0.5)
+                weight += v
+            }
+            return sum / max(weight, 1e-6)
+        }
+        XCTAssertGreaterThan(abs(lineY(column: 20) - 96), 2)
+        XCTAssertEqual(lineY(column: 108), 96, accuracy: 0.3)
+    }
 }

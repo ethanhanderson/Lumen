@@ -1498,7 +1498,7 @@
     {
       "name": "chroma",
       "default": 0,
-      "detail": "Red and blue split along the bend, 0 to 1"
+      "detail": "Red and blue split along the bend, 0 to 3 (above 1 blue bends the other way): colour fringes on the waves"
     },
     {
       "name": "edges",
@@ -1509,6 +1509,11 @@
       "name": "audio",
       "default": {},
       "detail": "Sound that sets off the rings: {band: level | low | mid | high (low), gain px (20), trail s (4)}. Each ring keeps the level of the moment it left the centre and carries it outward; amplitude is the base. The sound reaches trail × speed × wavelength px from the centre and fades out there."
+    },
+    {
+      "name": "source",
+      "default": {},
+      "detail": "Where the rings start: {} is the point `center`; {shape: bars, width (0.8), bands (40)} is a horizontal row of bars centred on `center`, `width` wide (canvas fraction), as an AudioSpectrum draws them. With `audio`, each bar sends out waves as high as that bar's band (the spectrum averaged to `bands`, at most 40), and `band` is not used."
     }
   ],
   "InkFringe": [

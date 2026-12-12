@@ -2998,9 +2998,12 @@ fragment float4 fragment_WaveWarp(
 // p0 = (centre x, centre y (uv, y down), wavelength px, amplitude px).
 // p1 = (speed cycles/s outward, phase deg, decay per ring, edges: 0 clamp, 1 mirror, 2 transparent).
 // p2 = (crest 0..1, chroma 0..1, 0, 0).
-// RippleExtra e[0] = (audio on, gain px, trail s, band); e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
+// p2 = (crest 0..1, chroma 0..3, 0, 0).
+// RippleExtra e[0] = (audio on, gain px, trail s, band); e[241] = source (0 point | 1 bars, bands, width uv, 0).
+// Point: e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
+// Bars: band b, sample k (around time - k * trail / 23) is float b * 24 + k from e[1].
 struct RippleExtra {
-    float4 e[17];
+    float4 e[242];
 };
 
 /// The audio level a ring carries `delay` seconds after it left the centre (linear between history samples).
@@ -3010,6 +3013,26 @@ float rippleLevel(constant RippleExtra& x, float delay) {
     float a = x.e[1 + i / 4][i % 4];
     float b = x.e[1 + (i + 1) / 4][(i + 1) % 4];
     return mix(a, b, k - float(i));
+}
+
+float rippleBarSample(constant RippleExtra& x, int band, int k) {
+    int i = band * 24 + k;
+    return x.e[1 + i / 4][i % 4];
+}
+
+/// The level a wave carries `delay` seconds after it left the bars at `s` (0 left end, 1 right end): linear between the two
+/// nearest bands and the two nearest history samples.
+float rippleBarLevel(constant RippleExtra& x, float s, float delay) {
+    int n = max(int(x.e[241].y), 1);
+    float t = clamp(s * float(n) - 0.5, 0.0, float(n - 1));
+    int b0 = int(t);
+    int b1 = min(b0 + 1, n - 1);
+    float k = clamp(delay / max(x.e[0].z, 1e-3) * 23.0, 0.0, 23.0);
+    int k0 = min(int(k), 22);
+    float fk = k - float(k0);
+    float l0 = mix(rippleBarSample(x, b0, k0), rippleBarSample(x, b0, k0 + 1), fk);
+    float l1 = mix(rippleBarSample(x, b1, k0), rippleBarSample(x, b1, k0 + 1), fk);
+    return mix(l0, l1, t - float(b0));
 }
 
 /// Mirrored repeat of a uv coordinate: 1.2 reads 0.8, -0.1 reads 0.1.
@@ -3026,18 +3049,25 @@ fragment float4 fragment_Ripple(
     sampler samp [[sampler(0)]]
 ) {
     float2 canvas = u.viewport / max(u.frame.x, 1e-3);
-    float2 d = (in.uv - u.p0.xy) * canvas;
+    bool bars = x.e[241].x > 0.5;
+    // A bars source is a horizontal segment (the bars of an AudioSpectrum): distance and direction are from its
+    // nearest point, so the waves leave each bar upward and downward and round the two ends.
+    float halfWidth = bars ? x.e[241].z * 0.5 : 0.0;
+    float nearX = clamp(in.uv.x, u.p0.x - halfWidth, u.p0.x + halfWidth);
+    float2 d = (in.uv - float2(nearX, u.p0.y)) * canvas;
     float r = length(d);
     float wavelength = max(u.p0.z, 1.0);
     float speed = u.p1.x;
     float amplitude = u.p0.w;
     if (x.e[0].x > 0.5) {
-        // A ring carries the level of the moment it left the centre: the delay is the distance over the ring speed.
+        // A ring carries the level of the moment it left the source: the delay is the distance over the ring speed.
         // Past the reach (trail x ring speed) the history has no level, so the sound fades out there.
         float velocity = abs(speed) * wavelength;
         float delay = velocity > 1e-3 ? r / velocity : 0.0;
         float reach = 1.0 - smoothstep(0.85, 1.0, delay / max(x.e[0].z, 1e-3));
-        amplitude += x.e[0].y * rippleLevel(x, delay) * reach;
+        float s = halfWidth > 0.0 ? (nearX - (u.p0.x - halfWidth)) / (2.0 * halfWidth) : 0.5;
+        float level = bars ? rippleBarLevel(x, s, delay) : rippleLevel(x, delay);
+        amplitude += x.e[0].y * level * reach;
     }
     float phase = (r / wavelength - speed * u.time + u.p1.y / 360.0) * 6.2831853;
     // Decay fades the rings with distance (per wavelength); the centre fades in over half a wavelength, where the
@@ -3054,7 +3084,8 @@ fragment float4 fragment_Ripple(
     float chroma = u.p2.y;
     Premul p;
     if (chroma > 0.0) {
-        // Chroma splits red and blue along the shift: red bends further, blue less.
+        // Chroma splits red and blue along the shift: red bends further, blue less (above 1, blue bends the other way),
+        // so colour fringes show only where a wave bends the picture.
         float2 uvR = in.uv - shift * (1.0 + chroma);
         float2 uvB = in.uv - shift * (1.0 - chroma);
         if (edges == 1) {

@@ -125,18 +125,23 @@
                               "audio" : {
                                 "band" : "level",
                                 "gain" : 0,
-                                "trail" : 18
+                                "trail" : 10
                               },
                               "center" : {
                                 "x" : 0.5,
                                 "y" : 0.625
                               },
-                              "chroma" : 0.15,
+                              "chroma" : 2.2,
                               "crest" : 0,
-                              "decay" : 0.08,
+                              "decay" : 0.12,
                               "edges" : "mirror",
-                              "speed" : 0.35,
-                              "wavelength" : 160
+                              "source" : {
+                                "bands" : 40,
+                                "shape" : "bars",
+                                "width" : 0.56
+                              },
+                              "speed" : 0.6,
+                              "wavelength" : 110
                             },
                             "type" : "Ripple"
                           }
@@ -1015,27 +1020,7 @@
           },
           {
             "t" : 6.4,
-            "v" : 1
-          }
-        ],
-        "target" : "th-rings.amplitude"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.7,
-              0,
-              0.15,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0
-          },
-          {
-            "t" : 6.4,
-            "v" : 40
+            "v" : 22
           }
         ],
         "target" : "th-rings.audio.gain"
