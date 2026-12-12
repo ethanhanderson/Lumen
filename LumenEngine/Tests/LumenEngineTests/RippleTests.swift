@@ -236,4 +236,18 @@ final class RippleTests: XCTestCase {
         XCTAssertGreaterThan(abs(lineY(column: 20) - 96), 2)
         XCTAssertEqual(lineY(column: 108), 96, accuracy: 0.3)
     }
+
+    func testFieldPatternDisplacesWithoutRings() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let plain = try render(scene(#""pattern":"field","amplitude":0,"speed":0"#), size: 128)
+        let bent = try render(scene(#""pattern":"field","wavelength":32,"amplitude":8,"decay":0,"speed":0"#), size: 128)
+        let moved = try render(scene(#""pattern":"field","wavelength":32,"amplitude":8,"decay":0,"speed":1"#), size: 128, time: 0.5)
+        var changed = 0, drifted = 0
+        for i in plain.pixels.indices {
+            if abs(plain.pixels[i].x - bent.pixels[i].x) > 0.1 { changed += 1 }
+            if abs(bent.pixels[i].x - moved.pixels[i].x) > 0.1 { drifted += 1 }
+        }
+        XCTAssertGreaterThan(changed, 50, "the field bends the line")
+        XCTAssertGreaterThan(drifted, 50, "the field drifts with speed")
+    }
 }

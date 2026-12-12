@@ -125,7 +125,7 @@
                               "audio" : {
                                 "band" : "level",
                                 "gain" : 0,
-                                "trail" : 0.7
+                                "trail" : 1.5
                               },
                               "center" : {
                                 "x" : 0.5,
@@ -133,15 +133,17 @@
                               },
                               "chroma" : 2.2,
                               "crest" : 0,
-                              "decay" : 0.5,
+                              "decay" : 0.7,
                               "edges" : "mirror",
+                              "inner" : 190,
+                              "pattern" : "field",
                               "source" : {
                                 "bands" : 40,
                                 "shape" : "bars",
                                 "width" : 0.56
                               },
-                              "speed" : 3,
-                              "wavelength" : 70
+                              "speed" : 0.6,
+                              "wavelength" : 140
                             },
                             "type" : "Ripple"
                           }
@@ -1020,7 +1022,7 @@
           },
           {
             "t" : 6.4,
-            "v" : 18
+            "v" : 55
           }
         ],
         "target" : "th-rings.audio.gain"

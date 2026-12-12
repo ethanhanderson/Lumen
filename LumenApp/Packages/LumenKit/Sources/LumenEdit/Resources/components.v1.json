@@ -2233,6 +2233,22 @@
           ]
         },
         {
+          "defaultValue" : "rings",
+          "detail" : "rings (waves moving out from the source) or field (a smooth noise displacement, cells one wavelength wide, drifting at speed cells/s); both bend by amplitude and the sound, and fade with decay",
+          "name" : "pattern",
+          "types" : [
+            "string"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Field only: px around the source the field leaves still; it rises to full there and fades with decay beyond it",
+          "name" : "inner",
+          "types" : [
+            "number"
+          ]
+        },
+        {
           "defaultValue" : {
 
           },

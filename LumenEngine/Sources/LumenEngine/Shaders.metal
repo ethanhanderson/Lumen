@@ -2998,7 +2998,7 @@ fragment float4 fragment_WaveWarp(
 // p0 = (centre x, centre y (uv, y down), wavelength px, amplitude px).
 // p1 = (speed cycles/s outward, phase deg, decay per ring, edges: 0 clamp, 1 mirror, 2 transparent).
 // p2 = (crest 0..1, chroma 0..1, 0, 0).
-// p2 = (crest 0..1, chroma 0..3, 0, 0).
+// p2 = (crest 0..1, chroma 0..3, pattern: 0 rings, 1 field, field inner distance px).
 // RippleExtra e[0] = (audio on, gain px, trail s, band); e[241] = source (0 point | 1 bars, bands, width uv, 0).
 // Point: e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
 // Bars: band b, sample k (around time - k * trail / 23) is float b * 24 + k from e[1].
@@ -3033,6 +3033,11 @@ float rippleBarLevel(constant RippleExtra& x, float s, float delay) {
     float l0 = mix(rippleBarSample(x, b0, k0), rippleBarSample(x, b0, k0 + 1), fk);
     float l1 = mix(rippleBarSample(x, b1, k0), rippleBarSample(x, b1, k0 + 1), fk);
     return mix(l0, l1, t - float(b0));
+}
+
+/// Smooth noise in -1...1 for the field pattern: two octaves of value noise.
+float rippleField(float2 p) {
+    return (valueNoise(p) * 0.6 + valueNoise(p * 2.03 + float2(17.3, 5.1)) * 0.4) * 2.0 - 1.0;
 }
 
 /// Mirrored repeat of a uv coordinate: 1.2 reads 0.8, -0.1 reads 0.1.
@@ -3070,12 +3075,27 @@ fragment float4 fragment_Ripple(
         amplitude += x.e[0].y * level * reach;
     }
     float phase = (r / wavelength - speed * u.time + u.p1.y / 360.0) * 6.2831853;
-    // Decay fades the rings with distance (per wavelength); the centre fades in over half a wavelength, where the
-    // radius has no direction.
-    float envelope = exp(-max(u.p1.z, 0.0) * r / wavelength) * smoothstep(0.0, 0.5 * wavelength, r);
-    float strength = amplitude * envelope;
-    float2 dir = d / max(r, 1e-3);
-    float2 shift = dir * cos(phase) * strength / canvas;
+    bool field = u.p2.z > 0.5;
+    float2 shift;
+    float strength;
+    if (field) {
+        // Field: a smooth noise displacement (cells one wavelength wide) that drifts at `speed` cells/s, bent by the
+        // same strength as the rings and fading with distance from the source.
+        // `inner` px clear around the source: the field rises to full there and fades with decay beyond it.
+        float inner = max(u.p2.w, 0.0);
+        strength = amplitude * smoothstep(0.0, max(inner, 1.0), r) * exp(-max(u.p1.z, 0.0) * max(r - inner, 0.0) / wavelength);
+        float2 g = in.uv * canvas / wavelength;
+        float t = speed * u.time;
+        float2 n = float2(rippleField(g + float2(0.0, t)), rippleField(g + float2(31.7, 11.3) - float2(0.7 * t, 0.0)));
+        shift = n * strength / canvas;
+    } else {
+        // Decay fades the rings with distance (per wavelength); the centre fades in over half a wavelength, where the
+        // radius has no direction.
+        float envelope = exp(-max(u.p1.z, 0.0) * r / wavelength) * smoothstep(0.0, 0.5 * wavelength, r);
+        strength = amplitude * envelope;
+        float2 dir = d / max(r, 1e-3);
+        shift = dir * cos(phase) * strength / canvas;
+    }
     float2 uv = in.uv - shift;
     int edges = int(rint(u.p1.w));
     if (edges == 2 && (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0)) {
@@ -3099,7 +3119,7 @@ fragment float4 fragment_Ripple(
         if (edges == 1) { uv = float2(rippleMirror(uv.x), rippleMirror(uv.y)); }
         p = sampleLayer(child, samp, uv);
     }
-    float crest = u.p2.x;
+    float crest = field ? 0.0 : u.p2.x;
     if (crest > 0.0) {
         // A soft white line on each crest, as light catching the top of a wave; it grows with the ring height.
         float lift = crest * pow(saturate(sin(phase)), 6.0) * saturate(abs(strength) / 12.0);

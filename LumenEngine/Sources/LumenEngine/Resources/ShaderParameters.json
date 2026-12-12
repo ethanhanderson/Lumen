@@ -1511,6 +1511,16 @@
       "detail": "Sound that sets off the rings: {band: level | low | mid | high (low), gain px (20), trail s (4)}. Each ring keeps the level of the moment it left the centre and carries it outward; amplitude is the base. The sound reaches trail × speed × wavelength px from the centre and fades out there."
     },
     {
+      "name": "pattern",
+      "default": "rings",
+      "detail": "rings (waves moving out from the source) or field (a smooth noise displacement, cells one wavelength wide, drifting at speed cells/s); both bend by amplitude and the sound, and fade with decay"
+    },
+    {
+      "name": "inner",
+      "default": 0,
+      "detail": "Field only: px around the source the field leaves still; it rises to full there and fades with decay beyond it"
+    },
+    {
       "name": "source",
       "default": {},
       "detail": "Where the rings start: {} is the point `center`; {shape: bars, width (0.8), bands (40)} is a horizontal row of bars centred on `center`, `width` wide (canvas fraction), as an AudioSpectrum draws them. With `audio`, each bar sends out waves as high as that bar's band (the spectrum averaged to `bands`, at most 40), and `band` is not used."
