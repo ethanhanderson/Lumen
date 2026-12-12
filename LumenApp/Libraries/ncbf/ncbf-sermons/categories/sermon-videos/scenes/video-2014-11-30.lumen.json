@@ -125,7 +125,7 @@
                               "audio" : {
                                 "band" : "level",
                                 "gain" : 0,
-                                "trail" : 10
+                                "trail" : 2
                               },
                               "center" : {
                                 "x" : 0.5,
@@ -140,8 +140,8 @@
                                 "shape" : "bars",
                                 "width" : 0.56
                               },
-                              "speed" : 0.6,
-                              "wavelength" : 110
+                              "speed" : 3,
+                              "wavelength" : 120
                             },
                             "type" : "Ripple"
                           }
