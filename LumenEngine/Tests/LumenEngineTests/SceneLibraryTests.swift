@@ -70,12 +70,13 @@ final class SceneLibraryTests: XCTestCase {
         XCTAssertEqual(photos, 5, "sermon, youtube, facebook, x, rumble")
     }
 
-    /// Every scene file of folder `ncbf` has a display name and a render kind that matches its category media (`image` is still).
+    /// Every scene file of folder `ncbf` has a display name and a render kind that matches its category media (`image` is still, `video` is video, other media are timed).
     func testAppSceneFilesHaveMeta() throws {
         for scene in try Fixtures.allNCBFScenes() {
             let meta = try XCTUnwrap(scene.document.meta, scene.id)
             XCTAssertFalse((meta.name ?? "").isEmpty, scene.id)
-            XCTAssertEqual(scene.document.renderKind, scene.media == "image" ? .still : .timed, scene.id)
+            let expected: SceneMeta.Kind = scene.media == "image" ? .still : scene.media == "video" && scene.document.audio != nil ? .video : .timed
+            XCTAssertEqual(scene.document.renderKind, expected, scene.id)
         }
     }
 

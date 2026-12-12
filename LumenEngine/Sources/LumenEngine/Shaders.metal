@@ -2991,6 +2991,143 @@ fragment float4 fragment_WaveWarp(
     return writeLayer(sampleLayer(child, samp, uv));
 }
 
+// ── Ripple (native, no web original) ─────────────────────────────────────────────────────────
+// Concentric water rings over the child. Light through a rippled surface bends with the surface slope, so each
+// pixel moves along the radius by cos(phase): the rings show as lines of stretch and squeeze, with no added light
+// unless crest is on. Sizes are canvas px, so the rings are round and the same at every render size.
+// p0 = (centre x, centre y (uv, y down), wavelength px, amplitude px).
+// p1 = (speed cycles/s outward, phase deg, decay per ring, edges: 0 clamp, 1 mirror, 2 transparent).
+// p2 = (crest 0..1, chroma 0..1, 0, 0).
+// p2 = (crest 0..1, chroma 0..3, pattern: 0 rings, 1 field, field inner distance px).
+// RippleExtra e[0] = (audio on, gain px, trail s, band); e[241] = source (0 point | 1 bars, bands, width uv, 0).
+// Point: e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
+// Bars: band b, sample k (around time - k * trail / 23) is float b * 24 + k from e[1].
+struct RippleExtra {
+    float4 e[242];
+};
+
+/// The audio level a ring carries `delay` seconds after it left the centre (linear between history samples).
+float rippleLevel(constant RippleExtra& x, float delay) {
+    float k = clamp(delay / max(x.e[0].z, 1e-3) * 63.0, 0.0, 63.0);
+    int i = min(int(k), 62);
+    float a = x.e[1 + i / 4][i % 4];
+    float b = x.e[1 + (i + 1) / 4][(i + 1) % 4];
+    return mix(a, b, k - float(i));
+}
+
+float rippleBarSample(constant RippleExtra& x, int band, int k) {
+    int i = band * 24 + k;
+    return x.e[1 + i / 4][i % 4];
+}
+
+/// The level a wave carries `delay` seconds after it left the bars at `s` (0 left end, 1 right end): linear between the two
+/// nearest bands and the two nearest history samples.
+float rippleBarLevel(constant RippleExtra& x, float s, float delay) {
+    int n = max(int(x.e[241].y), 1);
+    float t = clamp(s * float(n) - 0.5, 0.0, float(n - 1));
+    int b0 = int(t);
+    int b1 = min(b0 + 1, n - 1);
+    float k = clamp(delay / max(x.e[0].z, 1e-3) * 23.0, 0.0, 23.0);
+    int k0 = min(int(k), 22);
+    float fk = k - float(k0);
+    float l0 = mix(rippleBarSample(x, b0, k0), rippleBarSample(x, b0, k0 + 1), fk);
+    float l1 = mix(rippleBarSample(x, b1, k0), rippleBarSample(x, b1, k0 + 1), fk);
+    return mix(l0, l1, t - float(b0));
+}
+
+/// Smooth noise in -1...1 for the field pattern: two octaves of value noise.
+float rippleField(float2 p) {
+    return (valueNoise(p) * 0.6 + valueNoise(p * 2.03 + float2(17.3, 5.1)) * 0.4) * 2.0 - 1.0;
+}
+
+/// Mirrored repeat of a uv coordinate: 1.2 reads 0.8, -0.1 reads 0.1.
+float rippleMirror(float v) {
+    float t = fmod(abs(v), 2.0);
+    return t > 1.0 ? 2.0 - t : t;
+}
+
+fragment float4 fragment_Ripple(
+    FSIn in [[stage_in]],
+    constant ShaderUniforms& u [[buffer(0)]],
+    constant RippleExtra& x [[buffer(1)]],
+    layer2d child [[texture(0)]],
+    sampler samp [[sampler(0)]]
+) {
+    float2 canvas = u.viewport / max(u.frame.x, 1e-3);
+    bool bars = x.e[241].x > 0.5;
+    // A bars source is a horizontal segment (the bars of an AudioSpectrum): distance and direction are from its
+    // nearest point, so the waves leave each bar upward and downward and round the two ends.
+    float halfWidth = bars ? x.e[241].z * 0.5 : 0.0;
+    float nearX = clamp(in.uv.x, u.p0.x - halfWidth, u.p0.x + halfWidth);
+    float2 d = (in.uv - float2(nearX, u.p0.y)) * canvas;
+    float r = length(d);
+    float wavelength = max(u.p0.z, 1.0);
+    float speed = u.p1.x;
+    float amplitude = u.p0.w;
+    if (x.e[0].x > 0.5) {
+        // A ring carries the level of the moment it left the source: the delay is the distance over the ring speed.
+        // Past the reach (trail x ring speed) the history has no level, so the sound fades out there.
+        float velocity = abs(speed) * wavelength;
+        float delay = velocity > 1e-3 ? r / velocity : 0.0;
+        float reach = 1.0 - smoothstep(0.85, 1.0, delay / max(x.e[0].z, 1e-3));
+        float s = halfWidth > 0.0 ? (nearX - (u.p0.x - halfWidth)) / (2.0 * halfWidth) : 0.5;
+        float level = bars ? rippleBarLevel(x, s, delay) : rippleLevel(x, delay);
+        amplitude += x.e[0].y * level * reach;
+    }
+    float phase = (r / wavelength - speed * u.time + u.p1.y / 360.0) * 6.2831853;
+    bool field = u.p2.z > 0.5;
+    float2 shift;
+    float strength;
+    if (field) {
+        // Field: a smooth noise displacement (cells one wavelength wide) that drifts at `speed` cells/s, bent by the
+        // same strength as the rings and fading with distance from the source.
+        // `inner` px clear around the source: the field rises to full there and fades with decay beyond it.
+        float inner = max(u.p2.w, 0.0);
+        strength = amplitude * smoothstep(0.0, max(inner, 1.0), r) * exp(-max(u.p1.z, 0.0) * max(r - inner, 0.0) / wavelength);
+        float2 g = in.uv * canvas / wavelength;
+        float t = speed * u.time;
+        float2 n = float2(rippleField(g + float2(0.0, t)), rippleField(g + float2(31.7, 11.3) - float2(0.7 * t, 0.0)));
+        shift = n * strength / canvas;
+    } else {
+        // Decay fades the rings with distance (per wavelength); the centre fades in over half a wavelength, where the
+        // radius has no direction.
+        float envelope = exp(-max(u.p1.z, 0.0) * r / wavelength) * smoothstep(0.0, 0.5 * wavelength, r);
+        strength = amplitude * envelope;
+        float2 dir = d / max(r, 1e-3);
+        shift = dir * cos(phase) * strength / canvas;
+    }
+    float2 uv = in.uv - shift;
+    int edges = int(rint(u.p1.w));
+    if (edges == 2 && (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0)) {
+        return writeLayer(clearLayer());
+    }
+    float chroma = u.p2.y;
+    Premul p;
+    if (chroma > 0.0) {
+        // Chroma splits red and blue along the shift: red bends further, blue less (above 1, blue bends the other way),
+        // so colour fringes show only where a wave bends the picture.
+        float2 uvR = in.uv - shift * (1.0 + chroma);
+        float2 uvB = in.uv - shift * (1.0 - chroma);
+        if (edges == 1) {
+            uv = float2(rippleMirror(uv.x), rippleMirror(uv.y));
+            uvR = float2(rippleMirror(uvR.x), rippleMirror(uvR.y));
+            uvB = float2(rippleMirror(uvB.x), rippleMirror(uvB.y));
+        }
+        float4 g = sampleLayer(child, samp, uv).c;
+        p = Premul{float4(sampleLayer(child, samp, uvR).c.r, g.g, sampleLayer(child, samp, uvB).c.b, g.a)};
+    } else {
+        if (edges == 1) { uv = float2(rippleMirror(uv.x), rippleMirror(uv.y)); }
+        p = sampleLayer(child, samp, uv);
+    }
+    float crest = field ? 0.0 : u.p2.x;
+    if (crest > 0.0) {
+        // A soft white line on each crest, as light catching the top of a wave; it grows with the ring height.
+        float lift = crest * pow(saturate(sin(phase)), 6.0) * saturate(abs(strength) / 12.0);
+        p.c.rgb += lift * p.c.a;
+    }
+    return writeLayer(p);
+}
+
 // ── Warp (native, no web original) ───────────────────────────────────────────────────────────
 // The envelope warps of Photoshop Warp Text and Illustrator Envelope Distort: a named style with a
 // Bend, then Horizontal and Vertical Distortion (perspective), inside a box placed on the canvas.

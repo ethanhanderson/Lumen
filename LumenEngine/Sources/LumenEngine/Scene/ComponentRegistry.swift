@@ -29,6 +29,7 @@ enum DrawKind: String, Sendable {
     case halation
     case inkFringe
     case waveWarp
+    case ripple
     case warp
     case gradientMap
     case defocus
@@ -64,7 +65,7 @@ public struct ComponentRecord: Sendable, Equatable {
 }
 
 enum ComponentRegistry {
-    /// Shaders drawn by the social, live, and service scenes, plus Line from the core file and the native AudioSpectrum (audio bars, no web reference), Bloom, TextTexture, Halation, Warp, WaveWarp, GradientMap, Defocus, Smudge, Distress, FocusPeak, Bleed, Blur, InkNoise and SmudgeStroke, and the analogue video passes ported from VHS Productions (MIT, Dmitry Kurash): AnalogSignal, VHSTape, CRT and Dither.
+    /// Shaders drawn by the social, live, and service scenes, plus Line from the core file and the native AudioSpectrum (audio bars, no web reference), Bloom, TextTexture, Halation, Warp, WaveWarp, Ripple, GradientMap, Defocus, Smudge, Distress, FocusPeak, Bleed, Blur, InkNoise and SmudgeStroke, and the analogue video passes ported from VHS Productions (MIT, Dmitry Kurash): AnalogSignal, VHSTape, CRT and Dither.
     static let records: [ComponentRecord] = [
         ComponentRecord(name: "AnalogSignal", status: .ported),
         ComponentRecord(name: "AudioSpectrum", status: .ported),
@@ -91,6 +92,7 @@ enum ComponentRegistry {
         ComponentRecord(name: "LensDistortion", status: .ported),
         ComponentRecord(name: "Line", status: .ported),
         ComponentRecord(name: "Paper", status: .ported),
+        ComponentRecord(name: "Ripple", status: .ported),
         ComponentRecord(name: "Saturation", status: .ported),
         ComponentRecord(name: "Smudge", status: .ported),
         ComponentRecord(name: "SmudgeStroke", status: .ported),
@@ -130,6 +132,7 @@ enum ComponentRegistry {
         "LensDistortion": .lens,
         "Line": .line,
         "Paper": .paper,
+        "Ripple": .ripple,
         "Saturation": .saturation,
         "Smudge": .smudge,
         "SmudgeStroke": .smudgeStroke,

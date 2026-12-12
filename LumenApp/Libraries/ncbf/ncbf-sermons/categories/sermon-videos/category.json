@@ -1,0 +1,11 @@
+{
+  "id" : "sermon-videos",
+  "media" : "video",
+  "name" : "Audio Sermon Videos",
+  "scenes" : [
+    "scenes/video-2014-11-30.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon: a title card that fades into an audio visualizer",
+  "symbol" : "waveform"
+}

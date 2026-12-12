@@ -1456,6 +1456,76 @@
       "detail": "clamp or transparent outside the image"
     }
   ],
+  "Ripple": [
+    {
+      "name": "center",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "detail": "Centre of the rings, 0 to 1, y down"
+    },
+    {
+      "name": "wavelength",
+      "default": 80,
+      "detail": "Distance between rings, in canvas px"
+    },
+    {
+      "name": "amplitude",
+      "default": 6,
+      "detail": "How far a ring bends the image, in canvas px (0 = no ripple); above about wavelength / 6 the image folds"
+    },
+    {
+      "name": "speed",
+      "default": 0.5,
+      "detail": "Rings travelling outward per second (negative = inward, 0 = still)"
+    },
+    {
+      "name": "phase",
+      "default": 0,
+      "detail": "Ring phase, in degrees"
+    },
+    {
+      "name": "decay",
+      "default": 0.15,
+      "detail": "Fade of the rings per wavelength from the centre (0 = no fade)"
+    },
+    {
+      "name": "crest",
+      "default": 0,
+      "detail": "Soft white line on each crest, 0 to 1 (0 = no added light)"
+    },
+    {
+      "name": "chroma",
+      "default": 0,
+      "detail": "Red and blue split along the bend, 0 to 3 (above 1 blue bends the other way): colour fringes on the waves"
+    },
+    {
+      "name": "edges",
+      "default": "clamp",
+      "detail": "clamp, mirror or transparent outside the image"
+    },
+    {
+      "name": "audio",
+      "default": {},
+      "detail": "Sound that sets off the rings: {band: level | low | mid | high (low), gain px (20), trail s (4)}. Each ring keeps the level of the moment it left the centre and carries it outward; amplitude is the base. The sound reaches trail × speed × wavelength px from the centre and fades out there."
+    },
+    {
+      "name": "pattern",
+      "default": "rings",
+      "detail": "rings (waves moving out from the source) or field (a smooth noise displacement, cells one wavelength wide, drifting at speed cells/s); both bend by amplitude and the sound, and fade with decay"
+    },
+    {
+      "name": "inner",
+      "default": 0,
+      "detail": "Field only: px around the source the field leaves still; it rises to full there and fades with decay beyond it"
+    },
+    {
+      "name": "source",
+      "default": {},
+      "detail": "Where the rings start: {} is the point `center`; {shape: bars, width (0.8), bands (40)} is a horizontal row of bars centred on `center`, `width` wide (canvas fraction), as an AudioSpectrum draws them. With `audio`, each bar sends out waves as high as that bar's band (the spectrum averaged to `bands`, at most 40), and `band` is not used."
+    }
+  ],
   "InkFringe": [
     {
       "name": "sigmaR",

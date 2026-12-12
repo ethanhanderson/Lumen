@@ -1,0 +1,1092 @@
+{
+  "assets" : {
+    "folder" : "sermon-thumbnails",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "audio" : {
+    "file" : "~/Movies/NCBF Sermons/01 - Sorting Out God's Will (2014-2015)/2014-11-30 - Can You Know God's Will - Geoff Volker [113014133584].mp3"
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 30,
+    "height" : 1080,
+    "toneMapping" : "linear",
+    "width" : 1920
+  },
+  "export" : {
+    "still" : {
+      "enabled" : true,
+      "mime" : "image/png"
+    },
+    "video" : {
+      "enabled" : false
+    }
+  },
+  "id" : "video-2014-11-30",
+  "meta" : {
+    "kind" : "video",
+    "name" : "2014-11-30 · Can You Know God’s Will?",
+    "summary" : "Audio-only sermon video: the thumbnail title card morphs into an audio visualizer (same photo; shaders, blur, exposure and type animate)",
+    "tags" : [
+      "sermon-video",
+      "sorting-gods-will-2014"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+
+                                        ],
+                                        "id" : "th-photo",
+                                        "props" : {
+                                          "objectFit" : "cover",
+                                          "transform" : {
+                                            "edges" : "mirror",
+                                            "offsetX" : 0,
+                                            "offsetY" : 0.06,
+                                            "scale" : 1
+                                          },
+                                          "url" : "unsplash--dsT6KLzhhE.jpg"
+                                        },
+                                        "type" : "ImageTexture"
+                                      }
+                                    ],
+                                    "id" : "th-defocus",
+                                    "props" : {
+                                      "radius" : 0,
+                                      "toRadius" : 0
+                                    },
+                                    "type" : "Defocus"
+                                  }
+                                ],
+                                "id" : "th-lens",
+                                "props" : {
+                                  "angle" : 0,
+                                  "bias" : 0,
+                                  "center" : {
+                                    "x" : 0.58,
+                                    "y" : 0.48
+                                  },
+                                  "count" : 40,
+                                  "dispersion" : 1,
+                                  "dispersionColor" : 0.55,
+                                  "dispersionShift" : 0.4,
+                                  "focusCenter" : 0.9,
+                                  "focusEdges" : 0,
+                                  "grainMixer" : 0,
+                                  "grainOverlay" : 0,
+                                  "lensBulge" : 0,
+                                  "lensCircle" : 0,
+                                  "noise" : 0,
+                                  "noiseFrequency" : 0.25,
+                                  "noiseOffset" : 0,
+                                  "perspective" : 0.9,
+                                  "spread" : 0.15,
+                                  "swirl" : 0.22,
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0,
+                                    "scale" : 1.08
+                                  }
+                                },
+                                "type" : "LensDistortion"
+                              }
+                            ],
+                            "id" : "th-rings",
+                            "props" : {
+                              "amplitude" : 0,
+                              "audio" : {
+                                "band" : "level",
+                                "gain" : 0,
+                                "trail" : 1.5
+                              },
+                              "center" : {
+                                "x" : 0.5,
+                                "y" : 0.625
+                              },
+                              "chroma" : 2.2,
+                              "crest" : 0,
+                              "decay" : 0.7,
+                              "edges" : "mirror",
+                              "inner" : 190,
+                              "pattern" : "field",
+                              "source" : {
+                                "bands" : 40,
+                                "shape" : "bars",
+                                "width" : 0.56
+                              },
+                              "speed" : 0.6,
+                              "wavelength" : 140
+                            },
+                            "type" : "Ripple"
+                          }
+                        ],
+                        "id" : "th-vibrance",
+                        "props" : {
+                          "intensity" : 0.35
+                        },
+                        "type" : "Vibrance"
+                      }
+                    ],
+                    "id" : "th-bloom",
+                    "props" : {
+                      "dispersion" : 0.4,
+                      "intensity" : 0.25,
+                      "knee" : 0.6,
+                      "mist" : 0.1,
+                      "mistRadius" : 0.8,
+                      "radius" : 0.7,
+                      "saturation" : 1.2,
+                      "shoulder" : 0.5,
+                      "threshold" : 0.85,
+                      "tint" : "#fff4e0",
+                      "veil" : 0.05
+                    },
+                    "type" : "Bloom"
+                  }
+                ],
+                "id" : "th-stock",
+                "props" : {
+                  "halation" : 0.25,
+                  "halationRadius" : 40,
+                  "stock" : "vivid100",
+                  "strength" : 0.9,
+                  "weave" : 0
+                },
+                "type" : "FilmStock"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-shade",
+                "props" : {
+                  "color" : "#0a0c14",
+                  "opacity" : 0.24
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-bars",
+                        "props" : {
+                          "bandCount" : 40,
+                          "barWidth" : 0.62,
+                          "center" : {
+                            "x" : 0.5,
+                            "y" : 0.625
+                          },
+                          "color" : "#FFFFFF",
+                          "floor" : 0.04,
+                          "gain" : 1.2,
+                          "glow" : 0,
+                          "height" : 0.22,
+                          "mirror" : true,
+                          "roundness" : 0,
+                          "style" : "bars",
+                          "width" : 0.56
+                        },
+                        "type" : "AudioSpectrum"
+                      }
+                    ],
+                    "id" : "th-bars-bleed",
+                    "props" : {
+                      "core" : 1,
+                      "gain" : 14,
+                      "level" : 0.45,
+                      "points" : [
+                        {
+                          "amount" : 3,
+                          "coreBlur" : 0,
+                          "reach" : 3,
+                          "x" : 0.5,
+                          "y" : 0.5
+                        }
+                      ],
+                      "radius" : 2.5
+                    },
+                    "type" : "Bleed"
+                  }
+                ],
+                "id" : "th-bars-ink",
+                "props" : {
+                  "alphaRamp" : 0.2,
+                  "opacity" : 0,
+                  "stops" : [
+                    {
+                      "color" : "#FFF6E8",
+                      "position" : 0
+                    },
+                    {
+                      "color" : "#FFF6E8",
+                      "position" : 1
+                    }
+                  ],
+                  "transparent" : true
+                },
+                "type" : "GradientMap"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-top-shade",
+                    "props" : {
+                      "color" : "#0a0c14",
+                      "opacity" : 0.4,
+                      "wipe" : {
+                        "angle" : -90,
+                        "feather" : 900,
+                        "position" : 0.5
+                      }
+                    },
+                    "type" : "SolidColor"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-hook-1",
+                        "props" : {
+                          "anchorX" : "center",
+                          "center" : {
+                            "x" : 0.49922,
+                            "y" : 0.1926
+                          },
+                          "color" : "#FFF6E8",
+                          "fontFamily" : "Archivo",
+                          "fontSize" : 0.29,
+                          "fontWeight" : 900,
+                          "fontWidth" : 62,
+                          "letterSpacing" : -0.02,
+                          "lineHeight" : 1,
+                          "text" : "CAN YOU KNOW",
+                          "textAlign" : "center",
+                          "transform" : {
+                            "offsetX" : 0,
+                            "offsetY" : 0,
+                            "scale" : 0.99999
+                          }
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-hook-2",
+                        "props" : {
+                          "anchorX" : "center",
+                          "center" : {
+                            "x" : 0.49557,
+                            "y" : 0.4634
+                          },
+                          "color" : "#FFF6E8",
+                          "fontFamily" : "Archivo",
+                          "fontSize" : 0.32,
+                          "fontWeight" : 900,
+                          "fontWidth" : 62,
+                          "letterSpacing" : -0.02,
+                          "lineHeight" : 1,
+                          "text" : "GOD’S WILL?",
+                          "textAlign" : "center",
+                          "transform" : {
+                            "offsetX" : 0,
+                            "offsetY" : 0,
+                            "scale" : 0.99999
+                          }
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "th-hook",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "th-series",
+                            "props" : {
+                              "anchorX" : "center",
+                              "center" : {
+                                "x" : 0.49818,
+                                "y" : 0.6963
+                              },
+                              "color" : "#FFFFFF",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.088,
+                              "fontWeight" : 900,
+                              "fontWidth" : 100,
+                              "letterSpacing" : -0.05,
+                              "lineHeight" : 1,
+                              "text" : "SORTING OUT GOD’S WILL",
+                              "textAlign" : "center",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 0.99999
+                              }
+                            },
+                            "type" : "Text"
+                          }
+                        ],
+                        "id" : "th-series-bleed",
+                        "props" : {
+                          "angle" : 0,
+                          "core" : 1,
+                          "gain" : 14,
+                          "level" : 0.45,
+                          "points" : [
+                            {
+                              "amount" : 3,
+                              "coreBlur" : 0,
+                              "reach" : 3,
+                              "x" : 0.5,
+                              "y" : 0.5
+                            }
+                          ],
+                          "radius" : 3.5,
+                          "stretch" : 1
+                        },
+                        "type" : "Bleed"
+                      }
+                    ],
+                    "id" : "th-series-ink",
+                    "props" : {
+                      "alphaRamp" : 0.2,
+                      "amount" : 1,
+                      "space" : "srgb",
+                      "stops" : [
+                        {
+                          "color" : "#FFF6E8",
+                          "position" : 0
+                        },
+                        {
+                          "color" : "#FFF6E8",
+                          "position" : 1
+                        }
+                      ],
+                      "transparent" : true
+                    },
+                    "type" : "GradientMap"
+                  }
+                ],
+                "id" : "th-text",
+                "props" : {
+
+                },
+                "type" : "Group"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-lettermark",
+                "props" : {
+                  "anchorX" : "left",
+                  "baseline" : true,
+                  "center" : {
+                    "x" : 0.460538,
+                    "y" : 0.907418
+                  },
+                  "color" : "#FFF6E8",
+                  "fontFamily" : "Fraunces",
+                  "fontSize" : 0.061022,
+                  "fontWeight" : 600,
+                  "letterSpacing" : -0.05,
+                  "lineHeight" : 1,
+                  "opacity" : 0.7,
+                  "opticalSize" : 144,
+                  "soft" : 0,
+                  "text" : "NCBF",
+                  "textAlign" : "left",
+                  "wonk" : 1
+                },
+                "type" : "Text"
+              }
+            ],
+            "id" : "th-stack",
+            "props" : {
+
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "th-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0.5,
+          "chroma" : 0.3,
+          "grainSize" : 2.8,
+          "sharpness" : 0.3,
+          "strength" : 0.9
+        },
+        "type" : "FilmGrain"
+      }
+    ],
+    "id" : "th-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1,
+  "timeline" : {
+    "tracks" : [
+      {
+        "target" : "th-photo.transform.scale",
+        "wave" : {
+          "amplitude" : 0.03,
+          "base" : 1.06,
+          "rate" : 0.008,
+          "shape" : "sin"
+        }
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : 36
+          }
+        ],
+        "target" : "th-defocus.radius"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : 36
+          }
+        ],
+        "target" : "th-defocus.toRadius"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.58
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.5
+          }
+        ],
+        "target" : "th-lens.center.x"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.48
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.55
+          }
+        ],
+        "target" : "th-lens.center.y"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.9
+          },
+          {
+            "t" : 6.4,
+            "v" : 1
+          }
+        ],
+        "target" : "th-lens.perspective"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.5
+          }
+        ],
+        "target" : "th-lens.bias"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.55
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.15
+          }
+        ],
+        "target" : "th-lens.dispersionColor"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.4
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.6
+          }
+        ],
+        "target" : "th-lens.dispersionShift"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.9
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.5
+          }
+        ],
+        "target" : "th-lens.focusCenter"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.22
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.001
+          }
+        ],
+        "target" : "th-lens.swirl"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.12
+          }
+        ],
+        "target" : "th-lens.lensBulge"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.15
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.1
+          }
+        ],
+        "target" : "th-lens.spread"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.24
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.52
+          }
+        ],
+        "target" : "th-shade.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.4
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.001
+          }
+        ],
+        "target" : "th-top-shade.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.25
+          },
+          {
+            "t" : 6.4,
+            "v" : 0.15
+          }
+        ],
+        "target" : "th-bloom.intensity"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 3.5
+          },
+          {
+            "t" : 6.4,
+            "v" : 2
+          }
+        ],
+        "target" : "th-series-bleed.radius"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.16,
+              1,
+              0.3,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.9,
+            "v" : 0.001
+          },
+          {
+            "t" : 6.7,
+            "v" : 1
+          }
+        ],
+        "target" : "th-bars-ink.opacity"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.99999
+          },
+          {
+            "t" : 6.1,
+            "v" : 0.3448275862068966
+          }
+        ],
+        "target" : "th-hook-1.transform.scale"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6,
+            "v" : -0.358965
+          }
+        ],
+        "target" : "th-hook-1.transform.offsetX"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.2,
+            "v" : -0.27259999999999995
+          }
+        ],
+        "target" : "th-hook-1.transform.offsetY"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0.99999
+          },
+          {
+            "t" : 6.1,
+            "v" : 0.3125
+          }
+        ],
+        "target" : "th-hook-2.transform.scale"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6,
+            "v" : 0.49131
+          }
+        ],
+        "target" : "th-hook-2.transform.offsetX"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.15,
+            "v" : 0
+          },
+          {
+            "t" : 6.3,
+            "v" : -0.6033999999999999
+          }
+        ],
+        "target" : "th-hook-2.transform.offsetY"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.05,
+            "v" : 0.99999
+          },
+          {
+            "t" : 6.3,
+            "v" : 0.5
+          }
+        ],
+        "target" : "th-series.transform.scale"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.05,
+            "v" : 0
+          },
+          {
+            "t" : 6.3,
+            "v" : 0.0018199999999999883
+          }
+        ],
+        "target" : "th-series.transform.offsetX"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.3,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : -0.4263
+          }
+        ],
+        "target" : "th-series.transform.offsetY"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : 55
+          }
+        ],
+        "target" : "th-rings.audio.gain"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 900
+          },
+          {
+            "t" : 6.1,
+            "v" : 800
+          }
+        ],
+        "target" : "th-hook-1.fontWeight"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 900
+          },
+          {
+            "t" : 6.1,
+            "v" : 800
+          }
+        ],
+        "target" : "th-hook-2.fontWeight"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.05,
+            "v" : 900
+          },
+          {
+            "t" : 6.3,
+            "v" : 600
+          }
+        ],
+        "target" : "th-series.fontWeight"
+      }
+    ]
+  }
+}

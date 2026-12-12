@@ -57,7 +57,7 @@ Toolchain: Swift tools 6.4, macOS 27 (Metal 4.1 shaders), Metal only, warnings a
 ## Data flow
 Inside the package:
 - SceneDocument -> SceneComposer : SceneDocument + evaluated props at time t (TimelineEvaluator)
-- SceneComposer -> PassExecutor : CompositionIR ([IRStep]); `withAudio` patches each `AudioSpectrum` extended block with the bands of `AudioAnalysis.frame(at: time)` on the frame's copy (I-AUD-1)
+- SceneComposer -> PassExecutor : CompositionIR ([IRStep]); `withAudio` patches each `AudioSpectrum` extended block with the bands of `AudioAnalysis.frame(at: time)`, and the level history of each `Ripple` with an `audio` prop (one band for a point source; each spectrum band for a `source` of shape `bars`), on the frame's copy (I-AUD-1)
 - Host -> ShaderRenderer : `AudioAnalysis` (`setAudioAnalysis`); TimelineEvaluator reads it for audio-driven tracks
 - UniformStore / NodeUniforms -> PassExecutor : Data (ShaderUniforms bytes), [SIMD4<Float>] (extended block)
 - PassExecutor -> Metal : MTLRenderPipelineState per (entry, pixel format, blend) from PipelineCache
@@ -94,7 +94,7 @@ All engine tests: `swift test`. One file: `swift test --filter <ClassOrSuite>`.
 - `SVGParser`, `SDFCompiler`, `SDFCache`, `ContourTracer` — `VectorSDFTests.swift`
 - `VectorOutline`, `OutlineGrid`, `VectorShapeBuffers`, `outlineDistance` (including the `exactBand` contract on the CPU and the GPU) — `VectorOutlineTests.swift` — `--filter VectorOutlineTests`; Glass on an `.svg` source (routing, `shape.svgUrl`, bindings of both pipeline variants, agreement with the analytic circle and the sampled field, lower thirds) — `VectorGlassTests.swift` — `--filter VectorGlassTests`
 - analogue video passes (`AnalogVideo`, `fragment_AnalogSignal`, `fragment_VHSTape`, `fragment_CRT`, `fragment_Dither`) — `AnalogVideoTests.swift` — `--filter AnalogVideoTests`
-- component shaders through `ShaderRenderer` — `DistressFocusPeakTests.swift`, `FilmGrainLookTests.swift`, `GradientMapDefocusTests.swift`, `GradientMapWorkflowTests.swift`, `HalationWaveWarpTests.swift`, `InkFringeTests.swift`, `ParityBatchTests.swift`, `ShardGLRenderTests.swift`, `WarpTests.swift`
+- component shaders through `ShaderRenderer` — `DistressFocusPeakTests.swift`, `FilmGrainLookTests.swift`, `GradientMapDefocusTests.swift`, `GradientMapWorkflowTests.swift`, `HalationWaveWarpTests.swift`, `InkFringeTests.swift`, `ParityBatchTests.swift`, `RippleTests.swift`, `ShardGLRenderTests.swift`, `WarpTests.swift`
 - `OutputTransform`, `OutputEncoding`, glass edge coverage — `OutputTransformTests.swift` — `--filter OutputTransformTests`
 - `lumenctl` — no test. Smoke check: `swift run lumenctl` prints the usage.
 - verifiers — `./scripts/verify.sh` (includes `./scripts/api-check.sh`)

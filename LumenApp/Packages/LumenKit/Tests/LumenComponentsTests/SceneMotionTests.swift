@@ -85,6 +85,8 @@ struct SceneMotionTests {
         #expect(try moves(#"{"type":"FilmStock","props":{"weave":0.3}}"#))
         #expect(try moves(#"{"type":"WaveWarp","props":{"speed":1}}"#))
         #expect(try !moves(#"{"type":"WaveWarp","props":{"speed":0}}"#))
+        #expect(try moves(#"{"type":"Ripple","props":{"amplitude":4}}"#))
+        #expect(try !moves(#"{"type":"Ripple","props":{"speed":0}}"#))
         #expect(try moves(#"{"type":"Warp","props":{"flow":{"amount":1,"speed":0.5}}}"#))
         #expect(try !moves(#"{"type":"Warp","props":{"flow":{"amount":1}}}"#))
         #expect(try moves(#"{"type":"Group","children":[{"type":"Watercolor"}]}"#))
@@ -99,7 +101,8 @@ struct SceneMotionTests {
     /// The facts of 2026-12-03 (each scene rendered at 0.37 s and 1.91 s and compared), as rules that hold when scenes are added.
     /// On 2026-12-04 the lower thirds of `ncbf-live/overlays` became still assets: no prop of them moves.
     /// On 2026-12-06 the image page `ncbf-live/thumbnails` got the still `live-thumbnail`.
-    @Test("shipped scenes: live and services move; overlays, thumbnails, brand and sermons do not; examples move except gradient-maps")
+    /// On 2026-12-11 the video page `ncbf-sermons/sermon-videos` got its first scene.
+    @Test("shipped scenes: live, services and sermon videos move; overlays, thumbnails, brand and the other sermon pages do not; examples move except gradient-maps")
     func shippedScenes() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         var counts: [String: Int] = [:]
@@ -111,7 +114,8 @@ struct SceneMotionTests {
                     let expected: Bool
                     switch library.id {
                     case "ncbf-live": expected = !["overlays", "thumbnails"].contains(category.manifest.id)
-                    case "ncbf-brand", "ncbf-sermons": expected = false
+                    case "ncbf-sermons": expected = category.manifest.id == "sermon-videos"
+                    case "ncbf-brand": expected = false
                     default: expected = item.sceneID != "gradient-maps"
                     }
                     #expect(SceneMotion.isDynamic(item.document) == expected, "\(key)/\(item.sceneID)")

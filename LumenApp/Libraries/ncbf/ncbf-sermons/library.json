@@ -2,6 +2,7 @@
   "assets" : "assets",
   "categories" : [
     "categories/covers/category.json",
+    "categories/sermon-videos/category.json",
     "categories/series-conflict-resolution/category.json",
     "categories/series-biblical-questions/category.json",
     "categories/series-1-corinthians/category.json",
