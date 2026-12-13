@@ -3204,7 +3204,8 @@ fragment float4 fragment_Ripple(
 // A liquid gradient form that the sound shapes, after a looping motion study: a rounded-square form with a light
 // band that sweeps and turns through it, colour fringes on its glass rim, and colours that drift through a palette.
 // It is a filter: the child picture shows through the form, bent like glass, and bends toward the form when it is loud.
-// The top and bottom edges follow the spectrum (band 0 at the left), so the form replaces a bar visualizer.
+// The top and bottom edges follow the spectrum (band 0 at the left, or at the centre with `mirror`), so the form replaces
+// a bar visualizer.
 // Coordinates: canvas (design) pixels, y down. The extra block is `SoundFormExtra`; `SceneComposer.soundFormExtended`
 // documents each vector, and `SceneComposer.withAudio` writes the bands (e[13...28]) and the mean level (e[4].z).
 
@@ -3218,7 +3219,9 @@ float soundFormLevel(constant SoundFormExtra& x, float s) {
     int n = clamp(int(x.e[3].z), 2, 64);
     float level = 0.0;
     for (int k = -3; k <= 3; k++) {
-        float pos = saturate(s + float(k) * 1.2 / float(n)) * float(n - 1);
+        // With mirror, taps past the centre reflect back, so the centre has no crease.
+        float sk = s + float(k) * 1.2 / float(n);
+        float pos = saturate(x.e[4].w > 0.5 ? abs(sk) : sk) * float(n - 1);
         int i = min(int(pos), n - 2);
         float t = pos - float(i);
         t = t * t * (3.0 - 2.0 * t);
@@ -3233,7 +3236,8 @@ float soundFormLevel(constant SoundFormExtra& x, float s) {
 /// each x grows with the band there (`bulge`), whose half width grows with the mean level, and whose outline wobbles
 /// slowly with `wobble` noise.
 float soundFormMetric(constant SoundFormExtra& x, float2 q, float2 halfSize, float time, float wobble) {
-    float s = saturate(0.5 + 0.5 * q.x / max(halfSize.x, 1.0));
+    // Mirror: band 0 at the centre and the high bands at both ends, so the form stays symmetric under centred type.
+    float s = x.e[4].w > 0.5 ? saturate(abs(q.x) / max(halfSize.x, 1.0)) : saturate(0.5 + 0.5 * q.x / max(halfSize.x, 1.0));
     float bulge = x.e[1].y;
     float2 h = float2(halfSize.x * (1.0 + 0.2 * bulge * x.e[4].z), halfSize.y * (1.0 + bulge * soundFormLevel(x, s)));
     float n = x.e[1].x;
@@ -3341,7 +3345,7 @@ fragment float4 fragment_SoundForm(
     float depth = saturate(-dist / (minHalf * 0.85));
     float sideTurn = t * flow * 0.9 + x.e[2].y;
     float facing = 0.55 + 0.45 * dot(normal, float2(cos(sideTurn), sin(sideTurn)));
-    float edge = pow(1.0 - depth, 1.6) * (0.55 + 0.45 * facing) * (0.8 + 0.6 * level);
+    float edge = pow(1.0 - depth, 1.6) * (0.55 + 0.45 * facing) * (0.95 + 0.5 * level);
     float3 core = lead * 0.035 + float3(0.006, 0.007, 0.012);
     float3 fillColor = core;
     fillColor = mix(fillColor, accent * 0.5, smoothstep(0.05, 0.5, edge));
@@ -3356,7 +3360,7 @@ fragment float4 fragment_SoundForm(
     float width = 0.3 + 0.3 * level;
     float band = exp(-pow((v - sweep) / width, 2.0));
     float3 bandColor = mix(accent, lead, smoothstep(-width, width, v - sweep));
-    fillColor = mix(fillColor, bandColor * (0.8 + 0.6 * level), band * (0.55 + 0.35 * level) * (1.0 - edge * 0.5));
+    fillColor = mix(fillColor, bandColor * (0.95 + 0.5 * level), band * (0.7 + 0.3 * level) * (1.0 - edge * 0.5));
 
     // Rim: a thin bright line on the outline with colour fringes, warm at the edge and cool just inside it (red rings
     // wider than blue), brighter with the sound.
@@ -3364,7 +3368,7 @@ fragment float4 fragment_SoundForm(
     float ca = rimPx * (0.5 + 1.2 * level);
     float3 rimDist = float3(-dist + ca * 0.35, -dist, -dist - ca * 0.35);
     float3 rimMask = exp(-max(rimDist, float3(0.0)) / (rimPx * 0.6)) * step(float3(0.0), rimDist + 0.75);
-    float3 rimColor = rimMask * mix(float3(1.0), third, 0.4) * (0.35 + 0.8 * level);
+    float3 rimColor = rimMask * mix(float3(1.0), third, 0.4) * (0.5 + 0.7 * level);
 
     float aa = 1.0;
     float cover = (1.0 - smoothstep(-aa, aa, dist)) * x.e[3].y * amount;
@@ -3373,7 +3377,7 @@ fragment float4 fragment_SoundForm(
     // Glow: soft light outside the outline in the accent colour, as wide as `glow` half heights.
     float glowWidth = max(x.e[3].x, 1e-3) * minHalf;
     float glow = dist > 0.0 ? exp(-dist / glowWidth) : 1.0 - cover;
-    result.c.rgb += mix(accent, lead, 0.4) * glow * (0.12 + 0.6 * level) * amount * step(1e-4, x.e[3].x) * result.c.a;
+    result.c.rgb += mix(accent, lead, 0.4) * glow * (0.2 + 0.6 * level) * amount * step(1e-4, x.e[3].x) * result.c.a;
     return writeLayer(mixLayer(source, result, saturate(amount * 4.0)));
 }
 

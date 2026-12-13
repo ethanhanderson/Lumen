@@ -1400,7 +1400,7 @@ enum SceneComposer {
     /// `SoundFormExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands and the mean level each frame.
     /// e[0] = (centre x, centre y, width, height) in canvas fractions; e[1] = (roundness exponent, bulge, refraction px,
     /// rim px); e[2] = (cycle s, seed, colour count, flow); e[3] = (glow, fill, band count, amount); e[4] = (reach,
-    /// chroma, mean level, 0); e[5...12] = palette; e[13...28] = band levels.
+    /// chroma, mean level, mirror); e[5...12] = palette; e[13...28] = band levels.
     private static func soundFormExtended(_ props: Props) -> [SIMD4<Float>] {
         var block = [SIMD4<Float>](repeating: .zero, count: soundFormVectors)
         let center = props.vec2("center", SIMD2(0.5, 0.5))
@@ -1422,7 +1422,8 @@ enum SceneComposer {
         let bands = Float(min(max(Int(props.number("bandCount", 32).rounded()), 2), 64))
         block[3] = SIMD4(max(props.number("glow", 0.4), 0), min(max(props.number("fill", 0.85), 0), 1), bands,
                          min(max(props.number("amount", 1), 0), 1))
-        block[4] = SIMD4(max(props.number("reach", 1), 0), max(props.number("chroma", 0.5), 0), 0, 0)
+        block[4] = SIMD4(max(props.number("reach", 1), 0), max(props.number("chroma", 0.5), 0), 0,
+                         props.bool("mirror", false) ? 1 : 0)
         return block
     }
 

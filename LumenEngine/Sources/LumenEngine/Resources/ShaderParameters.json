@@ -1078,6 +1078,11 @@
       "detail": "Superellipse exponent of the outline: 2 is an ellipse, higher is a squarer form (2 to 12)"
     },
     {
+      "name": "mirror",
+      "default": false,
+      "detail": "Band 0 at the centre and the high bands at both ends, so the form stays symmetric"
+    },
+    {
       "name": "bulge",
       "default": 0.6,
       "detail": "How much a loud band grows the top and bottom edges above it, as a fraction of the height (band 0 at the left)"

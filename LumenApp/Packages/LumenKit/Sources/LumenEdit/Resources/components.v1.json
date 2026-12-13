@@ -2399,6 +2399,14 @@
           ]
         },
         {
+          "defaultValue" : false,
+          "detail" : "Band 0 at the centre and the high bands at both ends, so the form stays symmetric",
+          "name" : "mirror",
+          "types" : [
+            "boolean"
+          ]
+        },
+        {
           "defaultValue" : 0.6,
           "detail" : "How much a loud band grows the top and bottom edges above it, as a fraction of the height (band 0 at the left)",
           "name" : "bulge",

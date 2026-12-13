@@ -176,10 +176,11 @@
                   },
                   "chroma" : 0.6,
                   "cycle" : 3.5,
-                  "fill" : 0.8,
+                  "fill" : 0.75,
                   "flow" : 0.18,
                   "glow" : 0.5,
                   "height" : 0.15,
+                  "mirror" : true,
                   "palette" : [
                     "#FF4A2E",
                     "#FFA62B",
@@ -188,8 +189,8 @@
                     "#7FA38F",
                     "#D9822B"
                   ],
-                  "reach" : 1.2,
-                  "refraction" : 30,
+                  "reach" : 1.5,
+                  "refraction" : 55,
                   "rim" : 8,
                   "roundness" : 5,
                   "seed" : 3,

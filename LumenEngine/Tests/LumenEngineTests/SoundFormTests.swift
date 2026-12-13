@@ -72,6 +72,20 @@ final class SoundFormTests: XCTestCase {
         XCTAssertGreaterThan(quiet - loud, 8, "quiet top \(quiet), loud top \(loud)")
     }
 
+    func testMirrorKeepsTheFormSymmetric() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // Only the low band is loud: without mirror the left end grows; with mirror both ends match.
+        let frames = 30
+        var bands = [Float](repeating: 0, count: frames * 4)
+        for f in 0..<frames { bands[f * 4] = 1 }
+        let lowOnly = AudioAnalysis(frameRate: 10, bandCount: 4, duration: 3, levels: [Float](repeating: 0.25, count: frames), bands: bands)
+        let props = ##""glow":0,"refraction":0,"bulge":0.8,"bandCount":4,"palette":["#ff0000"]"##
+        let plain = try render(scene(props), time: 1, audio: lowOnly)
+        XCTAssertLessThan(topEdge(plain, column: 40) + 4, topEdge(plain, column: 87))
+        let mirrored = try render(scene(props + #","mirror":true"#), time: 1, audio: lowOnly)
+        XCTAssertEqual(topEdge(mirrored, column: 40), topEdge(mirrored, column: 87), accuracy: 1)
+    }
+
     func testTheSameTimeGivesTheSamePicture() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
         let props = ##""cycle":0.5,"palette":["#ff0000","#00ff00","#0000ff"]"##
