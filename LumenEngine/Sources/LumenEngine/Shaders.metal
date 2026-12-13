@@ -1669,20 +1669,26 @@ float lensValueNoise(float2 st) {
 // Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, 0).
 struct LensExtra { float4 e[1]; };
 
-/// The edge pull: the scene's edges stretch toward the frame as if a gravity there pulled on them. A rounded-box
-/// distance follows the frame; inside a band of width `reach` from the edge each point reads from nearer the centre
-/// (by up to a quarter of `pull` at the edge), so the picture there is drawn outward. A negative pull pinches the
-/// edges in. `wobble` varies the pull around the frame, so the pull is not a plain zoom. 0 pull returns `uv`.
+/// The edge pull: the scene's edges stretch toward the frame as if a gravity there pulled on them. `d` is a
+/// rounded-box distance that follows the frame (1 on the edge). A point at distance d reads from distance
+///   s(d) = ∫₀ᵈ dt / (1 + c·f(t)),  f(t) = exp(a(t − 1)),  a = 2 / reach,  c = pull (wobbled around the frame),
+/// in closed form s(d) = d − (ln(1 + c·f(d)) − ln(1 + c·f(0))) / a. The local scale 1 / (1 + c·f) falls off smoothly
+/// from the edge toward the centre with no band edge, and is positive for every pull, so the map never folds over:
+/// there is no cap on the pull, a stronger pull keeps drawing the edges further out, and it eases off as the log
+/// grows. The centre keeps its place (s ≈ d there). A negative pull uses 1 + |c|·f instead and pinches the edges
+/// in. `wobble` varies c around the frame, so the pull is not a plain zoom. 0 pull returns `uv`.
 float2 lensEdgePull(float2 uv, float pull, float reach, float wobble) {
     if (pull == 0.0) { return uv; }
     float2 q = (uv - float2(0.5)) * 2.0;
-    float r = pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0);
-    float w = smoothstep(1.0 - clamp(reach, 0.05, 1.0), 1.15, r);
+    float d = max(pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0), 1e-5);
+    float a = 2.0 / max(reach, 0.05);
     // Noise over the direction (a point on a circle), not over the angle: atan2 jumps from pi to -pi on the left
     // middle, and noise of the angle would tear the picture there.
     float around = lensValueNoise(normalize(q + float2(1e-6, 0.0)) * 1.6 + float2(4.0, 2.7));
-    float k = pull * 0.25 * w * w * (1.0 + wobble * (around - 0.5) * 2.0);
-    return float2(0.5) + (uv - float2(0.5)) * (1.0 - k);
+    float c = abs(pull) * max(1.0 + wobble * (around - 0.5) * 2.0, 0.0);
+    float eased = (log(1.0 + c * exp(a * (d - 1.0))) - log(1.0 + c * exp(-a))) / a;
+    float s = pull > 0.0 ? d - eased : d + eased;
+    return float2(0.5) + q * (s / d) * 0.5;
 }
 
 fragment float4 fragment_LensDistortion(

@@ -42,6 +42,10 @@ final class LensEdgePullTests: XCTestCase {
         XCTAssertGreaterThan(pulled - edge, 2, "edge line at \(edge), pulled to \(pulled)")
         let middle = lineColumn(try render(scene(lineX: 0.55, "")))
         XCTAssertEqual(lineColumn(try render(scene(lineX: 0.55, props))), middle)
+        // No cap: a stronger pull draws the edge further out.
+        let one = lineColumn(try render(scene(lineX: 0.8, #","edgePull":1,"edgeReach":0.5,"edgeWobble":0"#)))
+        let four = lineColumn(try render(scene(lineX: 0.8, #","edgePull":4,"edgeReach":0.5,"edgeWobble":0"#)))
+        XCTAssertGreaterThan(four, one + 2, "pull 1 at \(one), pull 4 at \(four)")
         // A negative pull pinches the edge in.
         XCTAssertLessThan(lineColumn(try render(scene(lineX: 0.92, #","edgePull":-1,"edgeReach":0.5,"edgeWobble":0"#))), edge)
     }
@@ -60,6 +64,21 @@ final class LensEdgePullTests: XCTestCase {
         for x in 0..<28 {
             let above = frame.pixels[63 * 128 + x].x, below = frame.pixels[64 * 128 + x].x
             XCTAssertLessThan(abs(above - below), 0.25, "column \(x): \(above) above, \(below) below")
+        }
+    }
+
+    func testAStrongPullNeverFoldsThePicture() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // One line near the edge under a very strong pull: a map that folds over would show it twice.
+        for pull in [2.0, 8.0, 30.0] {
+            let frame = try render(scene(lineX: 0.9, ##","edgePull":\##(pull),"edgeReach":0.4,"edgeWobble":0"##))
+            var runs = 0, inRun = false
+            for x in 64..<128 {
+                let bright = frame.pixels[64 * 128 + x].x > 0.5
+                if bright && !inRun { runs += 1 }
+                inRun = bright
+            }
+            XCTAssertLessThanOrEqual(runs, 1, "pull \(pull) shows the line \(runs) times")
         }
     }
 }

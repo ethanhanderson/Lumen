@@ -849,12 +849,12 @@
     {
       "name": "edgePull",
       "default": 0,
-      "detail": "Gravity pull on the scene's edges (native, not in the web original): positive draws the picture near the frame outward, as if pulled; negative pinches it in; 0 is off"
+      "detail": "Gravity pull on the scene's edges (native, not in the web original): positive draws the picture near the frame outward, as if pulled; negative pinches it in; 0 is off. No upper limit: a larger value keeps pulling further, easing off smoothly, and the picture never folds over"
     },
     {
       "name": "edgeReach",
       "default": 0.35,
-      "detail": "Width of the band along the frame that the edge pull acts on, as a fraction of the distance from the centre to the edge"
+      "detail": "How far in from the frame the edge pull reaches: the pull falls off smoothly toward the centre over about this fraction of the distance from the edge to the centre (no hard band edge)"
     },
     {
       "name": "edgeWobble",
