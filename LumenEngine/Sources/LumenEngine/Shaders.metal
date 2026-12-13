@@ -896,9 +896,10 @@ fragment float4 fragment_Line(FSIn in [[stage_in]], constant ShaderUniforms& u [
 //   e[3] = (centerX, centerY, width, height); center in uv, y down (I-REN-5); width a fraction of the canvas
 //          width, height a fraction of the canvas height (the full bar height)
 //   e[4 ..< 4 + bandCount / 4 rounded up] = band values 0...1, four to a float4; the host writes them each frame
+//   e[20], e[21] = tip colours 1 and 2, linear rgb; e[22] = (tips on, threshold, length, tips only 0|1)
 // Geometry runs in canvas-height units: x is uv.x * aspect, y is uv.y.
 struct AudioSpectrumExtra {
-    float4 e[20];
+    float4 e[23];
 };
 
 float sdRoundedBox(float2 p, float2 b);
@@ -936,6 +937,7 @@ fragment float4 fragment_AudioSpectrum(
     float slotW = W / float(n);
     float xl = p.x - left;
     float sd = 1e5;
+    float barFrac = 0.0, along = 0.0;
     if (x.e[0].x < 0.5) {
         // Bars: the bar of this slot and its two neighbours, so a bar edge and a halo cross a slot border cleanly.
         int slot = clamp(int(floor(xl / slotW)), 0, n - 1);
@@ -949,7 +951,13 @@ fragment float4 fragment_AudioSpectrum(
             float midY = mirror ? center.y : center.y - h * 0.5;
             float r = roundness * min(half2.x, half2.y);
             float2 c = float2(left + (float(j) + 0.5) * slotW, midY);
-            sd = min(sd, sdRoundedBox(p - c, half2 - r) - r);
+            float barSD = sdRoundedBox(p - c, half2 - r) - r;
+            if (barSD < sd) {
+                sd = barSD;
+                barFrac = frac;
+                // 0 at the bar's root (the centre line when mirrored), 1 at its tip.
+                along = mirror ? abs(p.y - center.y) / max(h * 0.5, 1e-6) : (center.y - p.y) / max(h, 1e-6);
+            }
         }
     } else {
         // Wave: a filled envelope through the bands, mirrored about the center line when `mirror` is set.
@@ -969,7 +977,27 @@ fragment float4 fragment_AudioSpectrum(
     float mask = 1.0 - smoothstep(-pixel * 0.5, pixel * 0.5, sd);
     float halo = glow * exp(-max(sd, 0.0) / 0.015);
     float alpha = clamp(max(mask, halo), 0.0, 1.0);
-    return writeLayer(toPremul(straightColor(x.e[2].rgb, x.e[2].a * alpha)));
+    float3 rgb = x.e[2].rgb;
+    if (x.e[22].x > 0.5 && x.e[0].x < 0.5) {
+        // Tips (bars only): the outer `length` of a bar shades from its colour through tip colour 1 to tip colour 2 at
+        // the tip. Colour 1 comes in as the bar passes `threshold` of the full height, colour 2 halfway from there to
+        // the top, so short bars stay plain and only tall ones take the stops.
+        float th = x.e[22].y, len = max(x.e[22].z, 1e-3);
+        float a1 = smoothstep(th, th + 0.12, barFrac);
+        float th2 = th + (1.0 - th) * 0.5;
+        float a2 = smoothstep(th2, th2 + 0.12, barFrac);
+        float g = saturate((saturate(along) - (1.0 - len)) / len);
+        if (x.e[22].w > 0.5) {
+            // Tips only: draw just the coloured part (colour 1 to colour 2), to lay over bars styled by other layers.
+            rgb = mix(x.e[20].rgb, x.e[21].rgb, saturate(g * 2.0 - 1.0) * a2);
+            alpha = mask * a1 * saturate(g * 2.0);
+        } else {
+            float3 c1 = mix(rgb, x.e[20].rgb, a1);
+            float3 c2 = mix(c1, x.e[21].rgb, a2);
+            rgb = g < 0.5 ? mix(rgb, c1, g * 2.0) : mix(c1, c2, g * 2.0 - 1.0);
+        }
+    }
+    return writeLayer(toPremul(straightColor(rgb, x.e[2].a * alpha)));
 }
 
 float sdRoundedBox(float2 p, float2 b) {
@@ -3002,8 +3030,9 @@ fragment float4 fragment_WaveWarp(
 // RippleExtra e[0] = (audio on, gain px, trail s, band); e[241] = source (0 point | 1 bars, bands, width uv, 0).
 // Point: e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
 // Bars: band b, sample k (around time - k * trail / 23) is float b * 24 + k from e[1].
+// e[242], e[243] = glow colours 1 and 2, linear rgb; e[244] = (glow amount, threshold, gain, 0).
 struct RippleExtra {
-    float4 e[242];
+    float4 e[245];
 };
 
 /// The audio level a ring carries `delay` seconds after it left the centre (linear between history samples).
@@ -3065,6 +3094,7 @@ fragment float4 fragment_Ripple(
     float speed = u.p1.x;
     float amplitude = u.p0.w;
     float level = 0.0;
+    float glowLevel = 0.0;
     if (x.e[0].x > 0.5) {
         // A ring carries the level of the moment it left the source: the delay is the distance over the ring speed.
         // Past the reach (trail x ring speed) the history has no level, so the sound fades out there.
@@ -3112,6 +3142,19 @@ fragment float4 fragment_Ripple(
         float fall = r <= hold ? 1.0 : exp(-(r - hold) / reachPx);
         float pull = u.p3.x * live * fall * smoothstep(0.0, max(0.5 * hold, 0.25 * reachPx), r);
         shift -= d / max(r, 1e-3) * pull / canvas;
+        // The glow reads a wider average of the bars than the pull (wider further out), so it spreads as soft light
+        // instead of a column per bar.
+        float soft = live;
+        if (bars && x.e[0].x > 0.5) {
+            float s0 = halfWidth > 0.0 ? (nearX - (u.p0.x - halfWidth)) / (2.0 * halfWidth) : 0.5;
+            float spread = 0.04 + r / max(canvas.x * 2.0 * halfWidth, 1.0) * 0.5;
+            soft = 0.0;
+            for (int k = -3; k <= 3; k++) {
+                soft += rippleBarLevel(x, saturate(s0 + float(k) / 3.0 * spread), 0.0) * (4.0 - abs(float(k)));
+            }
+            soft /= 16.0;
+        }
+        glowLevel = soft * fall;
     }
     float2 uv = in.uv - shift;
     int edges = int(rint(u.p1.w));
@@ -3135,6 +3178,18 @@ fragment float4 fragment_Ripple(
     } else {
         if (edges == 1) { uv = float2(rippleMirror(uv.x), rippleMirror(uv.y)); }
         p = sampleLayer(child, samp, uv);
+    }
+    if (x.e[244].x > 0.0) {
+        // Glow: the gravity area takes the tip colours of the bars above it. As in AudioSpectrum tips, colour 1 comes
+        // in as the bar (live level x gain) passes the threshold and colour 2 halfway from there to the top, and the
+        // colour fades with the gravity pull. It is added as light, so dark areas take it most.
+        float live = glowLevel * x.e[244].z;
+        float th = x.e[244].y;
+        float a1 = smoothstep(th, th + 0.12, live);
+        float th2 = th + (1.0 - th) * 0.5;
+        float a2 = smoothstep(th2, th2 + 0.12, live);
+        float3 tint = mix(x.e[242].rgb * a1, x.e[243].rgb, a2);
+        p.c.rgb += tint * x.e[244].x * saturate(glowLevel * 1.5) * p.c.a;
     }
     float crest = field ? 0.0 : u.p2.x;
     if (crest > 0.0) {

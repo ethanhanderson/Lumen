@@ -179,4 +179,37 @@ struct AudioSpectrumTests {
         CGImageDestinationAddImage(destination, image, nil)
         #expect(CGImageDestinationFinalize(destination))
     }
+
+    @Test("tip colours show only on tall bars, colour 2 at the tip")
+    func tipsOnlyOnTallBars() throws {
+        let renderer = try ShaderRenderer()
+        let tips = ##","tips":{"colors":["#ff0000","#0000ff"],"threshold":0.45,"length":0.5}"##
+        let json = sceneJSON().replacingOccurrences(of: #""glow":0}"#, with: #""glow":0"# + tips + "}")
+        try renderer.setScene(SceneDocument.decode(json: Data(json.utf8)))
+        renderer.setAudioAnalysis(analysis { _ in [1, 0.3, 1, 0.3, 1, 0.3, 1, 0.3] })
+        renderer.setTime(0.2)
+        let frame = try render(renderer)
+        func at(_ x: Int, _ y: Int) -> SIMD4<Float> { frame.pixels[y * 64 + x] }
+        // Bar 0 is full height (rows 3...28): near its tip it is between red and blue, more blue; its middle stays white.
+        #expect(at(4, 4).z > at(4, 4).x && at(4, 4).x > 0.1 && at(4, 4).y < 0.1, "tall tip \(at(4, 4))")
+        #expect(at(4, 16).x > 0.8 && at(4, 16).z > 0.8, "tall middle \(at(4, 16))")
+        // Bar 1 is short (0.3 of the height): its tip stays white.
+        #expect(at(12, 13).x > 0.8 && at(12, 13).y > 0.8, "short tip \(at(12, 13))")
+    }
+
+    @Test("tips only draws just the coloured tips of tall bars")
+    func tipsOnly() throws {
+        let renderer = try ShaderRenderer()
+        let tips = ##","tips":{"colors":["#ff0000","#0000ff"],"threshold":0.45,"length":0.5,"only":true}"##
+        let json = sceneJSON().replacingOccurrences(of: #""glow":0}"#, with: #""glow":0"# + tips + "}")
+        try renderer.setScene(SceneDocument.decode(json: Data(json.utf8)))
+        renderer.setAudioAnalysis(analysis { _ in [1, 0.3, 1, 0.3, 1, 0.3, 1, 0.3] })
+        renderer.setTime(0.2)
+        let frame = try render(renderer)
+        func at(_ x: Int, _ y: Int) -> SIMD4<Float> { frame.pixels[y * 64 + x] }
+        // Over the black background: the tall tip is coloured, the rest of the bars leave the background showing.
+        #expect(at(4, 4).x + at(4, 4).z > 0.3 && at(4, 4).y < 0.1, "tall tip \(at(4, 4))")
+        #expect(at(4, 16).x + at(4, 16).y + at(4, 16).z < 0.05, "tall middle is clear \(at(4, 16))")
+        #expect(at(12, 13).x + at(12, 13).y + at(12, 13).z < 0.05, "short bar is clear \(at(12, 13))")
+    }
 }

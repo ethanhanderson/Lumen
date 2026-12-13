@@ -1344,8 +1344,9 @@ enum SceneComposer {
         }
     }
 
-    /// Number of float4 in `AudioSpectrumExtra` (Shaders.metal): 4 header vectors and 16 band vectors (64 bands).
-    static let audioSpectrumVectors = 20
+    /// Number of float4 in `AudioSpectrumExtra` (Shaders.metal): 4 header vectors, 16 band vectors (64 bands) and
+    /// 3 tip vectors.
+    static let audioSpectrumVectors = 23
 
     /// `AudioSpectrumExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands each frame.
     private static func audioSpectrumExtended(_ props: Props, color: SIMD4<Float>) -> [SIMD4<Float>] {
@@ -1358,7 +1359,29 @@ enum SceneComposer {
                          min(max(props.number("glow", 0), 0), 1))
         block[2] = color
         block[3] = SIMD4(center.x, center.y, props.number("width", 0.8), props.number("height", 0.3))
+        if let tips = props.object("tips"), let (c1, c2) = twoColors(tips) {
+            block[20] = c1
+            block[21] = c2
+            block[22] = SIMD4(1, min(max(tipNumber(tips, "threshold", 0.45), 0), 1), min(max(tipNumber(tips, "length", 0.35), 0.01), 1),
+                             tips["only"] == .bool(true) ? 1 : 0)
+        }
         return block
+    }
+
+    /// The first two colours of an object's `colors` list, linear (a single colour fills both). Nil without one.
+    private static func twoColors(_ object: [String: JSONValue]) -> (SIMD4<Float>, SIMD4<Float>)? {
+        guard case .array(let list)? = object["colors"] else { return nil }
+        let colors = list.compactMap { value -> SIMD4<Float>? in
+            guard case .string(let hex) = value else { return nil }
+            return Props(raw: ["c": .string(hex)]).color("c", hex)
+        }
+        guard let first = colors.first else { return nil }
+        return (first, colors.count > 1 ? colors[1] : first)
+    }
+
+    private static func tipNumber(_ object: [String: JSONValue], _ key: String, _ fallback: Float) -> Float {
+        if case .number(let v)? = object[key] { return Float(v) }
+        return fallback
     }
 
     /// A copy of `ir` whose `AudioSpectrum` draws carry the bands of the audio at `time`, resampled to each
@@ -1406,8 +1429,11 @@ enum SceneComposer {
         }
     }
 
-    /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector, 240 vectors of level history and 1 source vector.
-    static let rippleVectors = 242
+    /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector, 240 vectors of level history, 1 source vector
+    /// and 3 glow vectors.
+    static let rippleVectors = 245
+    /// Index of the source vector in `RippleExtra`.
+    static let rippleSource = 241
     /// Samples of the single-band history of a point source (vectors 1...16).
     static let rippleHistory = 64
     /// Samples of each band's history of a bars source; band b, sample k is float `b * rippleBarHistory + k` from vector 1.
@@ -1422,7 +1448,13 @@ enum SceneComposer {
         var block = [SIMD4<Float>](repeating: .zero, count: rippleVectors)
         if let source = props.object("source"), case .string("bars")? = source["shape"] {
             func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = source[k] { return Float(v) }; return d }
-            block[rippleVectors - 1] = SIMD4(1, min(max(num("bands", 40).rounded(), 1), Float(rippleBarBands)), max(num("width", 0.8), 0), 0)
+            block[rippleSource] = SIMD4(1, min(max(num("bands", 40).rounded(), 1), Float(rippleBarBands)), max(num("width", 0.8), 0), 0)
+        }
+        if let glow = props.object("glow"), let (c1, c2) = twoColors(glow) {
+            block[242] = c1
+            block[243] = c2
+            block[244] = SIMD4(max(tipNumber(glow, "amount", 0.3), 0), min(max(tipNumber(glow, "threshold", 0.45), 0), 1),
+                               max(tipNumber(glow, "gain", 1), 0), 0)
         }
         guard let audio = props.object("audio") else { return block }
         func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = audio[k] { return Float(v) }; return d }
@@ -1440,7 +1472,7 @@ enum SceneComposer {
         for index in ir.steps.indices {
             guard case .draw(var call) = ir.steps[index], call.component == "Ripple",
                   call.extended.count == rippleVectors, call.extended[0].x > 0.5 else { continue }
-            if call.extended[rippleVectors - 1].x > 0.5 {
+            if call.extended[rippleSource].x > 0.5 {
                 fillRippleBarHistory(&call.extended, analysis: analysis, time: time)
             } else {
                 fillRippleHistory(&call.extended, analysis: analysis, time: time)
@@ -1467,7 +1499,7 @@ enum SceneComposer {
     /// analysis bands resampled by `spectrumBars`, as `AudioSpectrum` draws them) in the window of width
     /// `trail / 23` around `time - k * trail / 23`. A wave that left bar b k samples ago carries that bar's height then.
     private static func fillRippleBarHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
-        let count = Int(block[rippleVectors - 1].y)
+        let count = Int(block[rippleSource].y)
         let step = Double(block[0].z) / Double(rippleBarHistory - 1)
         var peaks = [Float](repeating: 0, count: count)
         for k in 0..<rippleBarHistory {

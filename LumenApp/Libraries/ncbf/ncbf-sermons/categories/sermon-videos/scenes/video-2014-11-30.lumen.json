@@ -135,6 +135,15 @@
                               "crest" : 0,
                               "decay" : 0.25,
                               "edges" : "mirror",
+                              "glow" : {
+                                "amount" : 0.2,
+                                "colors" : [
+                                  "#FFB453",
+                                  "#FF5A36"
+                                ],
+                                "gain" : 1.2,
+                                "threshold" : 0.45
+                              },
                               "gravity" : 0,
                               "gravityHold" : 150,
                               "gravityReach" : 120,
@@ -220,6 +229,9 @@
                           "mirror" : true,
                           "roundness" : 0,
                           "style" : "bars",
+                          "tips" : {
+
+                          },
                           "width" : 0.56
                         },
                         "type" : "AudioSpectrum"
@@ -247,6 +259,7 @@
                 "id" : "th-bars-ink",
                 "props" : {
                   "alphaRamp" : 0.2,
+                  "amount" : 1,
                   "opacity" : 0,
                   "stops" : [
                     {
@@ -261,6 +274,39 @@
                   "transparent" : true
                 },
                 "type" : "GradientMap"
+              },
+              {
+                "children" : [
+
+                ],
+                "id" : "th-bars-tips",
+                "props" : {
+                  "bandCount" : 40,
+                  "barWidth" : 0.62,
+                  "center" : {
+                    "x" : 0.5,
+                    "y" : 0.625
+                  },
+                  "color" : "#FFF6E8",
+                  "floor" : 0.04,
+                  "gain" : 1.2,
+                  "glow" : 0,
+                  "height" : 0.22,
+                  "mirror" : true,
+                  "roundness" : 0,
+                  "style" : "bars",
+                  "tips" : {
+                    "colors" : [
+                      "#FFB453",
+                      "#FF5A36"
+                    ],
+                    "length" : 0.45,
+                    "only" : true,
+                    "threshold" : 0.5
+                  },
+                  "width" : 0.56
+                },
+                "type" : "AudioSpectrum"
               },
               {
                 "children" : [
@@ -1109,6 +1155,26 @@
           }
         ],
         "target" : "th-rings.gravity"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.16,
+              1,
+              0.3,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5.9,
+            "v" : 0.001
+          },
+          {
+            "t" : 6.7,
+            "v" : 1
+          }
+        ],
+        "target" : "th-bars-tips.opacity"
       }
     ]
   }

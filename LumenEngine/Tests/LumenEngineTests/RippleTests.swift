@@ -198,7 +198,7 @@ final class RippleTests: XCTestCase {
         }.first
         let e = try XCTUnwrap(call?.extended)
         XCTAssertEqual(e.count, SceneComposer.rippleVectors)
-        XCTAssertEqual(e[SceneComposer.rippleVectors - 1], SIMD4(1, 3, 0.5, 0))
+        XCTAssertEqual(e[SceneComposer.rippleSource], SIMD4(1, 3, 0.5, 0))
         func sample(_ band: Int, _ k: Int) -> Float {
             let i = band * SceneComposer.rippleBarHistory + k
             return e[1 + i / 4][i % 4]
@@ -282,5 +282,21 @@ final class RippleTests: XCTestCase {
         let held = lineX(try render(scene(#""amplitude":0,"gravity":6,"gravityReach":8,"gravityHold":80"#), size: 128))
         XCTAssertEqual(short, 96, accuracy: 0.5)
         XCTAssertEqual(held, 90, accuracy: 1)
+    }
+
+    func testGlowTintsTheGravityAreaOnlyWhenLoud() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let glow = ##","glow":{"colors":["#ff0000","#ff0000"],"amount":1,"threshold":0.45,"gain":1}"##
+        let base = #""amplitude":0,"gravity":1,"gravityReach":64,"gravityHold":64,"audio":{"gain":0,"trail":2}"#
+        func red(_ level: Float) throws -> Float {
+            var levels: [Float] = [], bands: [Float] = []
+            for _ in 0..<30 { levels.append(level); bands += [level, level, level] }
+            let audio = AudioAnalysis(frameRate: 10, bandCount: 3, duration: 3, levels: levels, bands: bands)
+            let frame = try render(scene(base + glow), size: 128, time: 2, audio: audio)
+            return frame.pixels[64 * 128 + 64].x
+        }
+        // The plate is black near the source: the glow adds red only when the level passes the threshold.
+        XCTAssertLessThan(try red(0.2), 0.02)
+        XCTAssertGreaterThan(try red(1), 0.2)
     }
 }

@@ -313,6 +313,16 @@
           "types" : [
             "number"
           ]
+        },
+        {
+          "defaultValue" : {
+
+          },
+          "detail" : "Bars only. {colors: [two colours], threshold (0.45), length (0.35), only (false)}: the outer `length` of each bar shades through colour 1 to colour 2 at the tip. Colour 1 comes in once a bar passes `threshold` of the full height, colour 2 halfway from there to the top, so only tall bars take the stops. `only: true` draws just the coloured tips, to lay over bars that other layers style",
+          "name" : "tips",
+          "types" : [
+            "object"
+          ]
         }
       ]
     },
@@ -2270,6 +2280,16 @@
           "name" : "gravityHold",
           "types" : [
             "number"
+          ]
+        },
+        {
+          "defaultValue" : {
+
+          },
+          "detail" : "{colors: [two colours], amount (0.3), threshold (0.45), gain (1)}: the gravity area takes these colours as light, by the same rule as AudioSpectrum tips (use the same colours, threshold, and the bars' gain), fading with the pull. Needs gravity",
+          "name" : "glow",
+          "types" : [
+            "object"
           ]
         },
         {
