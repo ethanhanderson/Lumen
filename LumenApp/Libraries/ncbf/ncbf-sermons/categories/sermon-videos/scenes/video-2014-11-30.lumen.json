@@ -136,7 +136,8 @@
                               "decay" : 0.25,
                               "edges" : "mirror",
                               "gravity" : 0,
-                              "gravityReach" : 260,
+                              "gravityHold" : 150,
+                              "gravityReach" : 120,
                               "inner" : 150,
                               "pattern" : "field",
                               "source" : {
@@ -1104,7 +1105,7 @@
           },
           {
             "t" : 6.4,
-            "v" : 45
+            "v" : 40
           }
         ],
         "target" : "th-rings.gravity"

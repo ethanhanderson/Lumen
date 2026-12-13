@@ -1523,12 +1523,17 @@
     {
       "name": "gravity",
       "default": 0,
-      "detail": "Pull toward the source, px at full sound (0 = none): the picture is drawn in toward the bars and the pull travels outward with the sound"
+      "detail": "Pull toward the source, px at full sound (0 = none): the picture is drawn in toward the bars, as strong as each bar's live level"
     },
     {
       "name": "gravityReach",
       "default": 200,
       "detail": "Distance over which the gravity pull decays, px (it falls to about a third each reach)"
+    },
+    {
+      "name": "gravityHold",
+      "default": 0,
+      "detail": "Distance from the source where gravity stays at full strength, px (under the bars and a little past them); it decays over gravityReach beyond"
     },
     {
       "name": "source",

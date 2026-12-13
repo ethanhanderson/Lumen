@@ -274,4 +274,13 @@ final class RippleTests: XCTestCase {
         XCTAssertLessThan(pulled, still - 2)
         XCTAssertLessThan(further, pulled - 1)
     }
+
+    func testGravityHoldsFullStrengthNearTheSource() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // Line 64 px from the source. A short reach alone leaves it in place; a hold of 80 px keeps the full 6 px pull.
+        let short = lineX(try render(scene(#""amplitude":0,"gravity":6,"gravityReach":8"#), size: 128))
+        let held = lineX(try render(scene(#""amplitude":0,"gravity":6,"gravityReach":8,"gravityHold":80"#), size: 128))
+        XCTAssertEqual(short, 96, accuracy: 0.5)
+        XCTAssertEqual(held, 90, accuracy: 1)
+    }
 }

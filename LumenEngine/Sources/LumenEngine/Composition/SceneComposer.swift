@@ -1115,7 +1115,8 @@ enum SceneComposer {
             )
             uniforms.p2 = SIMD4(min(max(props.number("crest", 0), 0), 1), min(max(props.number("chroma", 0), 0), 3),
                                  props.string("pattern", "rings") == "field" ? 1 : 0, max(props.number("inner", 0), 0))
-            uniforms.p3 = SIMD4(max(props.number("gravity", 0), 0), max(props.number("gravityReach", 200), 1), 0, 0)
+            uniforms.p3 = SIMD4(max(props.number("gravity", 0), 0), max(props.number("gravityReach", 200), 1),
+                                 max(props.number("gravityHold", 0), 0), 0)
             extended = rippleExtended(props)
         case .line:
             let a = props.vec2("pointA", SIMD2(0.2, 0.5))

@@ -2998,7 +2998,7 @@ fragment float4 fragment_WaveWarp(
 // p0 = (centre x, centre y (uv, y down), wavelength px, amplitude px).
 // p1 = (speed cycles/s outward, phase deg, decay per ring, edges: 0 clamp, 1 mirror, 2 transparent).
 // p2 = (crest 0..1, chroma 0..1, 0, 0).
-// p2 = (crest 0..1, chroma 0..3, pattern: 0 rings, 1 field, field inner distance px). p3 = (gravity px, gravity reach px, 0, 0).
+// p2 = (crest 0..1, chroma 0..3, pattern: 0 rings, 1 field, field inner distance px). p3 = (gravity px, gravity reach px, gravity hold px, 0).
 // RippleExtra e[0] = (audio on, gain px, trail s, band); e[241] = source (0 point | 1 bars, bands, width uv, 0).
 // Point: e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
 // Bars: band b, sample k (around time - k * trail / 23) is float b * 24 + k from e[1].
@@ -3098,11 +3098,19 @@ fragment float4 fragment_Ripple(
         shift = dir * cos(phase) * strength / canvas;
     }
     if (u.p3.x > 0.0) {
-        // Gravity: the picture is drawn in toward the source, as much as the sound carried to this distance, and the
-        // pull decays exponentially (reach px per e-fold) as it travels away. It fades in close to the source, where
-        // the direction to the source has no meaning.
+        // Gravity: the picture is drawn in toward the source as much as the sound there now (each bar's live level, no
+        // travel delay). It holds full strength `hold` px around the source (under the bars and a little past them),
+        // then decays exponentially (reach px per e-fold). It rises from 0 at the source line, where the direction to
+        // the source has no meaning.
         float reachPx = max(u.p3.y, 1.0);
-        float pull = u.p3.x * (x.e[0].x > 0.5 ? level : 1.0) * exp(-r / reachPx) * smoothstep(0.0, 0.25 * reachPx, r);
+        float hold = max(u.p3.z, 0.0);
+        float live = 1.0;
+        if (x.e[0].x > 0.5) {
+            float s = halfWidth > 0.0 ? (nearX - (u.p0.x - halfWidth)) / (2.0 * halfWidth) : 0.5;
+            live = bars ? rippleBarLevel(x, s, 0.0) : rippleLevel(x, 0.0);
+        }
+        float fall = r <= hold ? 1.0 : exp(-(r - hold) / reachPx);
+        float pull = u.p3.x * live * fall * smoothstep(0.0, max(0.5 * hold, 0.25 * reachPx), r);
         shift -= d / max(r, 1e-3) * pull / canvas;
     }
     float2 uv = in.uv - shift;
