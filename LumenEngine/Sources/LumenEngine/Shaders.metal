@@ -3207,10 +3207,10 @@ fragment float4 fragment_Ripple(
 // The top and bottom edges follow the spectrum (band 0 at the left, or at the centre with `mirror`), so the form replaces
 // a bar visualizer.
 // Coordinates: canvas (design) pixels, y down. The extra block is `SoundFormExtra`; `SceneComposer.soundFormExtended`
-// documents each vector, and `SceneComposer.withAudio` writes the bands (e[13...28]) and the mean level (e[4].z).
+// documents each vector, and `SceneComposer.withAudio` writes the bands (e[15...30]) and the mean level (e[4].z).
 
 struct SoundFormExtra {
-    float4 e[29];
+    float4 e[31];
 };
 
 /// The band level at `s` (0 left edge, 1 right edge): a soft average over the nearest seven bands (weights 1 to 4),
@@ -3225,8 +3225,8 @@ float soundFormLevel(constant SoundFormExtra& x, float s) {
         int i = min(int(pos), n - 2);
         float t = pos - float(i);
         t = t * t * (3.0 - 2.0 * t);
-        float a = x.e[13 + i / 4][i % 4];
-        float b = x.e[13 + (i + 1) / 4][(i + 1) % 4];
+        float a = x.e[15 + i / 4][i % 4];
+        float b = x.e[15 + (i + 1) / 4][(i + 1) % 4];
         level += mix(a, b, t) * (4.0 - abs(float(k)));
     }
     return level / 16.0;
@@ -3280,9 +3280,55 @@ float3 soundFormColor(constant SoundFormExtra& x, float time, int offset) {
     float steps = time / max(x.e[2].x, 0.1) + x.e[2].y * 0.37;
     int k = int(floor(steps)) + offset;
     float fade = smoothstep(0.55, 1.0, fract(steps));
-    float3 a = x.e[5 + soundFormPick(k, count, x.e[2].y)].rgb;
-    float3 b = x.e[5 + soundFormPick(k + 1, count, x.e[2].y)].rgb;
+    float3 a = x.e[7 + soundFormPick(k, count, x.e[2].y)].rgb;
+    float3 b = x.e[7 + soundFormPick(k + 1, count, x.e[2].y)].rgb;
     return mix(a, b, fade);
+}
+
+/// Lobes shape: a row of soft lens lobes along a centre line, as a sound wave drawn as discs. Each lobe's height
+/// follows its band (mirrored or left to right) under an envelope that tapers to the ends; each lobe spins about its
+/// vertical axis (`spin`), narrowing as it turns edge-on, when its core goes dark and its rim stays bright. Colour runs
+/// from the lead colour in the core through the accent to the edge colour (`edgeColor`) in the soft outer glow; outer lobes lean
+/// toward the accent. Returns premultiplied colour and coverage of the lobes alone.
+float4 soundFormLobes(constant SoundFormExtra& x, float2 q, float2 halfSize, float t, float3 lead, float3 accent,
+                      float3 third) {
+    int count = clamp(int(x.e[5].y), 1, 15);
+    float spacing = 2.0 * halfSize.x / float(count);
+    bool mirror = x.e[4].w > 0.5;
+    float3 rgb = float3(0.0);
+    float keep = 1.0;
+    for (int i = 0; i < count; i++) {
+        float cx = -halfSize.x + spacing * (float(i) + 0.5);
+        float u = cx / max(halfSize.x, 1.0);
+        float s = mirror ? abs(u) : 0.5 + 0.5 * u;
+        float lv = soundFormLevel(x, s);
+        float env = exp(-2.4 * u * u);
+        float h = halfSize.y * env * (0.35 + x.e[1].y * lv * 1.2) + 2.0;
+        float phase = t * x.e[5].z * (0.7 + 0.6 * hash21(float2(float(i), 7.0 + x.e[2].y))) + float(i) * 1.7 + lv * 1.2;
+        float c = abs(cos(phase));
+        float w = spacing * (0.4 + 0.5 * c) * (0.8 + 0.4 * env);
+        float2 d = float2((q.x - cx) / w, q.y / h);
+        float r = length(d);
+        if (r > 2.2) { continue; }
+        float body = 1.0 - smoothstep(0.5, 1.0, r);
+        float halo = exp(-max(r - 0.8, 0.0) * 4.0) * (1.0 - body);
+        // Edge-on, the disc shows its rim: the core darkens in a column down its middle.
+        float hollow = mix(1.0, smoothstep(0.1, 0.8, abs(d.x)), (1.0 - c) * 0.92);
+        float3 core = mix(lead, accent, saturate(abs(u) * 1.1));
+        float3 col = mix(core * 1.15, accent, smoothstep(0.35, 0.85, r));
+        col = mix(col, x.e[6].rgb * 1.2, smoothstep(0.6, 1.0, r));
+        col += lead * 0.35 * exp(-r * r * 5.0) * hollow;
+        float a = saturate(body * mix(0.15, 0.95, hollow) + halo * 0.8);
+        rgb = rgb * (1.0 - a * 0.4) + col * a;
+        keep *= 1.0 - a;
+    }
+    // The centre line: thin and bright, fading toward the ends, with a soft glow in the third colour.
+    float lineK = x.e[5].w * (1.0 - smoothstep(halfSize.x * 0.75, halfSize.x * 1.05, abs(q.x)));
+    float core = exp(-abs(q.y) / 0.9) * lineK;
+    float glowLine = exp(-abs(q.y) / 6.0) * lineK * 0.5;
+    rgb += mix(third, float3(1.0), 0.6) * core + x.e[6].rgb * glowLine;
+    keep *= 1.0 - saturate(core + glowLine);
+    return float4(rgb, 1.0 - keep);
 }
 
 fragment float4 fragment_SoundForm(
@@ -3306,6 +3352,25 @@ fragment float4 fragment_SoundForm(
     float flow = x.e[2].w;
     float t = u.time;
     float2 q = pos - center;
+    if (x.e[5].x > 0.5) {
+        float3 lead = soundFormColor(x, t, 0);
+        float3 accent = soundFormColor(x, t, 1);
+        float3 third = soundFormColor(x, t, 2);
+        // The picture bends toward the centre line near the lobes, as much as the sound is loud.
+        float reachPx = max(x.e[4].x, 0.0) * halfSize.y;
+        float across = 1.0 - smoothstep(halfSize.x * 0.7, halfSize.x * 1.25, abs(q.x));
+        float bend = reachPx > 0.0 ? exp(-abs(q.y) / reachPx) * across : 0.0;
+        float2 lobeShift = float2(0.0, sign(q.y)) * x.e[1].z * amount * (0.2 + 1.2 * level) * bend;
+        float chromaL = x.e[4].y * (0.6 + 1.4 * level);
+        float2 uvL = lobeShift / canvas;
+        float4 gl = sampleLayer(child, samp, in.uv + uvL).c;
+        Premul bentL = Premul{float4(sampleLayer(child, samp, in.uv + uvL * (1.0 + chromaL)).c.r, gl.g,
+                                     sampleLayer(child, samp, in.uv + uvL * (1.0 - chromaL)).c.b, gl.a)};
+        float4 lobes = soundFormLobes(x, q, halfSize, t, lead, accent, third);
+        float k = x.e[3].y * amount;
+        Premul out = Premul{bentL.c * (1.0 - lobes.a * k) + float4(lobes.rgb, lobes.a) * k};
+        return writeLayer(mixLayer(source, out, saturate(amount * 4.0)));
+    }
     float wobble = 0.05;
     float m = soundFormMetric(x, q, halfSize, t, wobble);
     float minHalf = max(min(halfSize.x, halfSize.y), 1.0);

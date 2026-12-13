@@ -1063,6 +1063,31 @@
       "detail": "Centre of the form, 0 to 1, y down"
     },
     {
+      "name": "shape",
+      "default": "form",
+      "detail": "form: one rounded glass form; lobes: a row of soft lens lobes on a centre line, like a sound wave drawn as spinning discs"
+    },
+    {
+      "name": "lobes",
+      "default": 7,
+      "detail": "Number of lobes across the width in the lobes shape (1 to 15)"
+    },
+    {
+      "name": "spin",
+      "default": 0.6,
+      "detail": "How fast each lobe turns about its vertical axis in the lobes shape (radians per second; edge-on its core goes dark)"
+    },
+    {
+      "name": "edgeColor",
+      "default": "#6f8fd6",
+      "detail": "Colour of the soft outer glow of the lobes and of the centre line's glow (lobes shape)"
+    },
+    {
+      "name": "line",
+      "default": 1,
+      "detail": "Brightness of the centre line in the lobes shape (0 = none)"
+    },
+    {
       "name": "width",
       "default": 0.4,
       "detail": "Width of the form at rest, as a fraction of the canvas width"

@@ -86,6 +86,16 @@ final class SoundFormTests: XCTestCase {
         XCTAssertEqual(topEdge(mirrored, column: 40), topEdge(mirrored, column: 87), accuracy: 1)
     }
 
+    func testLoudBandsGrowTheLobes() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // The lobes shape: the centre lobe (over column 64) is taller when the bands are loud.
+        let props = ##""shape":"lobes","lobes":5,"line":0,"glow":0,"refraction":0,"spin":0,"bulge":0.8,"mirror":true,"palette":["#ff0000"],"edgeColor":"#0000ff""##
+        let quiet = topEdge(try render(scene(props), time: 1, audio: steady(0)), column: 64)
+        let loud = topEdge(try render(scene(props), time: 1, audio: steady(1)), column: 64)
+        XCTAssertLessThan(quiet, 64, "the lobe shows at rest")
+        XCTAssertGreaterThan(quiet - loud, 6, "quiet top \(quiet), loud top \(loud)")
+    }
+
     func testTheSameTimeGivesTheSamePicture() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
         let props = ##""cycle":0.5,"palette":["#ff0000","#00ff00","#0000ff"]"##

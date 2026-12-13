@@ -1387,12 +1387,12 @@ enum SceneComposer {
         return fallback
     }
 
-    /// Number of float4 in `SoundFormExtra` (Shaders.metal): 5 header vectors, 8 palette colours and 16 band vectors.
-    static let soundFormVectors = 29
+    /// Number of float4 in `SoundFormExtra` (Shaders.metal): 7 header vectors, 8 palette colours and 16 band vectors.
+    static let soundFormVectors = 31
     /// First palette vector of `SoundFormExtra`.
-    static let soundFormPalette = 5
+    static let soundFormPalette = 7
     /// First band vector of `SoundFormExtra`.
-    static let soundFormBands = 13
+    static let soundFormBands = 15
     /// Seconds of analysis that `withAudio` averages into each `SoundForm` band, so the outline moves like a liquid,
     /// not at the frame rate of the analysis.
     static let soundFormSmoothing = 0.12
@@ -1400,7 +1400,8 @@ enum SceneComposer {
     /// `SoundFormExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands and the mean level each frame.
     /// e[0] = (centre x, centre y, width, height) in canvas fractions; e[1] = (roundness exponent, bulge, refraction px,
     /// rim px); e[2] = (cycle s, seed, colour count, flow); e[3] = (glow, fill, band count, amount); e[4] = (reach,
-    /// chroma, mean level, mirror); e[5...12] = palette; e[13...28] = band levels.
+    /// chroma, mean level, mirror); e[5] = (shape 0 form | 1 lobes, lobe count, spin, centre line); e[6] = edge
+    /// colour of the lobes; e[7...14] = palette; e[15...30] = band levels.
     private static func soundFormExtended(_ props: Props) -> [SIMD4<Float>] {
         var block = [SIMD4<Float>](repeating: .zero, count: soundFormVectors)
         let center = props.vec2("center", SIMD2(0.5, 0.5))
@@ -1424,6 +1425,10 @@ enum SceneComposer {
                          min(max(props.number("amount", 1), 0), 1))
         block[4] = SIMD4(max(props.number("reach", 1), 0), max(props.number("chroma", 0.5), 0), 0,
                          props.bool("mirror", false) ? 1 : 0)
+        block[5] = SIMD4(props.string("shape", "form") == "lobes" ? 1 : 0,
+                         Float(min(max(Int(props.number("lobes", 7).rounded()), 1), 15)),
+                         props.number("spin", 0.6), max(props.number("line", 1), 0))
+        block[6] = props.color("edgeColor", "#6f8fd6")
         return block
     }
 
