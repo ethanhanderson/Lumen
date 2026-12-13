@@ -95,6 +95,9 @@
                               "dispersion" : 1,
                               "dispersionColor" : 0.55,
                               "dispersionShift" : 0.4,
+                              "edgePull" : 0.1,
+                              "edgeReach" : 0.45,
+                              "edgeWobble" : 0.5,
                               "focusCenter" : 0.9,
                               "focusEdges" : 0,
                               "grainMixer" : 0,
@@ -394,7 +397,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55,
-          "gain" : 0.04,
+          "gain" : 0.08,
           "max" : 1,
           "min" : 0
         },
@@ -404,7 +407,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.4,
-          "gain" : 0.08,
+          "gain" : 0.16,
           "max" : 1,
           "min" : -1
         },
@@ -414,8 +417,8 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.04,
-          "max" : 0.4,
+          "gain" : 0.08,
+          "max" : 0.45,
           "min" : 0
         },
         "target" : "th-lens.swirl"
@@ -424,8 +427,8 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.02,
-          "max" : 0.1,
+          "gain" : 0.04,
+          "max" : 0.15,
           "min" : -1
         },
         "target" : "th-lens.lensBulge"
@@ -434,11 +437,21 @@
         "audio" : {
           "band" : "level",
           "base" : 0.15,
-          "gain" : 0.05,
-          "max" : 0.3,
+          "gain" : 0.1,
+          "max" : 0.35,
           "min" : 0
         },
         "target" : "th-lens.spread"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.1,
+          "gain" : 1,
+          "max" : 0.9,
+          "min" : 0
+        },
+        "target" : "th-lens.edgePull"
       }
     ]
   }

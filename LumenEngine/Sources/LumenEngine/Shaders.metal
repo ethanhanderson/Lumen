@@ -1666,14 +1666,32 @@ float lensValueNoise(float2 st) {
     return mix(mix(ha, hb, uu.x), mix(hc, hd, uu.x), uu.y);
 }
 
+// Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, 0).
+struct LensExtra { float4 e[1]; };
+
+/// The edge pull: the scene's edges stretch toward the frame as if a gravity there pulled on them. A rounded-box
+/// distance follows the frame; inside a band of width `reach` from the edge each point reads from nearer the centre
+/// (by up to a quarter of `pull` at the edge), so the picture there is drawn outward. A negative pull pinches the
+/// edges in. `wobble` varies the pull around the frame, so the pull is not a plain zoom. 0 pull returns `uv`.
+float2 lensEdgePull(float2 uv, float pull, float reach, float wobble) {
+    if (pull == 0.0) { return uv; }
+    float2 q = (uv - float2(0.5)) * 2.0;
+    float r = pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0);
+    float w = smoothstep(1.0 - clamp(reach, 0.05, 1.0), 1.15, r);
+    float around = lensValueNoise(float2(atan2(q.y, q.x) * 1.6 + 4.0, 2.7));
+    float k = pull * 0.25 * w * w * (1.0 + wobble * (around - 0.5) * 2.0);
+    return float2(0.5) + (uv - float2(0.5)) * (1.0 - k);
+}
+
 fragment float4 fragment_LensDistortion(
     FSIn in [[stage_in]],
     constant ShaderUniforms& u [[buffer(0)]],
+    constant LensExtra& x [[buffer(1)]],
     layer2d child [[texture(0)]],
     sampler samp [[sampler(0)]]
 ) {
     // ── Stage 1: lensGeometry ──
-    float2 uv = in.uv;
+    float2 uv = lensEdgePull(in.uv, x.e[0].x, x.e[0].y, x.e[0].z);
     float aspect = u.aspect;
     float invAspect = 1.0 / aspect;
     float inradius = 0.5 * min(aspect, 1.0);

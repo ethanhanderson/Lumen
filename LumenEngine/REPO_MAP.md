@@ -95,6 +95,7 @@ All engine tests: `swift test`. One file: `swift test --filter <ClassOrSuite>`.
 - `VectorOutline`, `OutlineGrid`, `VectorShapeBuffers`, `outlineDistance` (including the `exactBand` contract on the CPU and the GPU) — `VectorOutlineTests.swift` — `--filter VectorOutlineTests`; Glass on an `.svg` source (routing, `shape.svgUrl`, bindings of both pipeline variants, agreement with the analytic circle and the sampled field, lower thirds) — `VectorGlassTests.swift` — `--filter VectorGlassTests`
 - analogue video passes (`AnalogVideo`, `fragment_AnalogSignal`, `fragment_VHSTape`, `fragment_CRT`, `fragment_Dither`) — `AnalogVideoTests.swift` — `--filter AnalogVideoTests`
 - component shaders through `ShaderRenderer` — `DistressFocusPeakTests.swift`, `FilmGrainLookTests.swift`, `GradientMapDefocusTests.swift`, `GradientMapWorkflowTests.swift`, `HalationWaveWarpTests.swift`, `InkFringeTests.swift`, `ParityBatchTests.swift`, `ShardGLRenderTests.swift`, `WarpTests.swift`
+- `LensDistortion` native edge pull (`edgePull`, `edgeReach`, `edgeWobble`; `LensExtra` at `[[buffer(1)]]`, not in the web original) — `LensEdgePullTests.swift` — `--filter LensEdgePullTests`
 - `OutputTransform`, `OutputEncoding`, glass edge coverage — `OutputTransformTests.swift` — `--filter OutputTransformTests`
 - `lumenctl` — no test. Smoke check: `swift run lumenctl` prints the usage.
 - verifiers — `./scripts/verify.sh` (includes `./scripts/api-check.sh`)

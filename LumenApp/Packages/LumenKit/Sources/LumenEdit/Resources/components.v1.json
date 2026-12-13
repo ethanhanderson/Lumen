@@ -1868,6 +1868,30 @@
       "name" : "LensDistortion",
       "props" : [
         {
+          "defaultValue" : 0,
+          "detail" : "Gravity pull on the scene's edges (native, not in the web original): positive draws the picture near the frame outward, as if pulled; negative pinches it in; 0 is off",
+          "name" : "edgePull",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.35,
+          "detail" : "Width of the band along the frame that the edge pull acts on, as a fraction of the distance from the centre to the edge",
+          "name" : "edgeReach",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.4,
+          "detail" : "How much the edge pull varies around the frame (0 = the same all round)",
+          "name" : "edgeWobble",
+          "types" : [
+            "number"
+          ]
+        },
+        {
           "defaultValue" : {
             "x" : 0.5,
             "y" : 0.5
