@@ -96,6 +96,22 @@ final class SoundFormTests: XCTestCase {
         XCTAssertGreaterThan(quiet - loud, 6, "quiet top \(quiet), loud top \(loud)")
     }
 
+    func testTheBlobsAreOneConnectedShapeThatGrowsWhenLoud() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // The blobs shape: every column along the centre row, inside the form's span, is covered (no gaps between
+        // blobs), and loud bands make the form taller.
+        let props = ##""shape":"blobs","lobes":5,"line":0,"glow":0,"refraction":0,"spin":0,"bulge":0.8,"mirror":true,"palette":["#ff0000"],"edgeColor":"#ff0000""##
+        let quiet = try render(scene(props), time: 1, audio: steady(0))
+        let plain = try render(scene(#""amount":0"#))
+        for column in 36...92 {
+            let p = quiet.pixels[64 * 128 + column], g = plain.pixels[64 * 128 + column]
+            XCTAssertGreaterThan(abs(p.x - g.x) + abs(p.y - g.y) + abs(p.z - g.z), 0.05, "column \(column) is not covered")
+        }
+        let quietTop = topEdge(quiet, column: 64)
+        let loudTop = topEdge(try render(scene(props), time: 1, audio: steady(1)), column: 64)
+        XCTAssertGreaterThan(quietTop - loudTop, 6, "quiet top \(quietTop), loud top \(loudTop)")
+    }
+
     func testTheSameTimeGivesTheSamePicture() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
         let props = ##""cycle":0.5,"palette":["#ff0000","#00ff00","#0000ff"]"##

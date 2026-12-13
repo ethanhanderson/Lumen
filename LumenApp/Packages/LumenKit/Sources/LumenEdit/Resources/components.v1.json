@@ -2376,7 +2376,7 @@
         },
         {
           "defaultValue" : "form",
-          "detail" : "form: one rounded glass form; lobes: a row of soft lens lobes on a centre line, like a sound wave drawn as spinning discs",
+          "detail" : "form: one rounded glass form; lobes: a row of soft lens lobes on a centre line, like a sound wave drawn as spinning discs; blobs: one connected form of merging blobs on a centre line, with satellites that pinch off and rejoin",
           "name" : "shape",
           "types" : [
             "string"
@@ -2384,7 +2384,7 @@
         },
         {
           "defaultValue" : 7,
-          "detail" : "Number of lobes across the width in the lobes shape (1 to 15)",
+          "detail" : "Number of lobes or blobs across the width in the lobes and blobs shapes (1 to 15)",
           "name" : "lobes",
           "types" : [
             "number"
@@ -2392,7 +2392,7 @@
         },
         {
           "defaultValue" : 0.6,
-          "detail" : "How fast each lobe turns about its vertical axis in the lobes shape (radians per second; edge-on its core goes dark)",
+          "detail" : "Lobes: how fast each lobe turns about its vertical axis (radians per second; edge-on its core goes dark). Blobs: how fast the satellites orbit their blobs",
           "name" : "spin",
           "types" : [
             "number"
@@ -2400,7 +2400,7 @@
         },
         {
           "defaultValue" : "#6f8fd6",
-          "detail" : "Colour of the soft outer glow of the lobes and of the centre line's glow (lobes shape)",
+          "detail" : "Colour of the soft outer glow and rim of the lobes and blobs shapes, and of the centre line's glow",
           "name" : "edgeColor",
           "types" : [
             "color"
@@ -2408,7 +2408,7 @@
         },
         {
           "defaultValue" : 1,
-          "detail" : "Brightness of the centre line in the lobes shape (0 = none)",
+          "detail" : "Brightness of the centre line in the lobes and blobs shapes (0 = none)",
           "name" : "line",
           "types" : [
             "number"

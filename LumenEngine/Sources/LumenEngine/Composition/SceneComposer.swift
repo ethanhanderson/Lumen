@@ -1400,7 +1400,7 @@ enum SceneComposer {
     /// `SoundFormExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands and the mean level each frame.
     /// e[0] = (centre x, centre y, width, height) in canvas fractions; e[1] = (roundness exponent, bulge, refraction px,
     /// rim px); e[2] = (cycle s, seed, colour count, flow); e[3] = (glow, fill, band count, amount); e[4] = (reach,
-    /// chroma, mean level, mirror); e[5] = (shape 0 form | 1 lobes, lobe count, spin, centre line); e[6] = edge
+    /// chroma, mean level, mirror); e[5] = (shape 0 form | 1 lobes | 2 blobs, lobe count, spin, centre line); e[6] = edge
     /// colour of the lobes; e[7...14] = palette; e[15...30] = band levels.
     private static func soundFormExtended(_ props: Props) -> [SIMD4<Float>] {
         var block = [SIMD4<Float>](repeating: .zero, count: soundFormVectors)
@@ -1425,7 +1425,7 @@ enum SceneComposer {
                          min(max(props.number("amount", 1), 0), 1))
         block[4] = SIMD4(max(props.number("reach", 1), 0), max(props.number("chroma", 0.5), 0), 0,
                          props.bool("mirror", false) ? 1 : 0)
-        block[5] = SIMD4(props.string("shape", "form") == "lobes" ? 1 : 0,
+        block[5] = SIMD4(Self.soundFormShape(props.string("shape", "form")),
                          Float(min(max(Int(props.number("lobes", 7).rounded()), 1), 15)),
                          props.number("spin", 0.6), max(props.number("line", 1), 0))
         block[6] = props.color("edgeColor", "#6f8fd6")
@@ -1475,6 +1475,15 @@ enum SceneComposer {
     }
 
     /// The analysis bands averaged over the `soundFormSmoothing` seconds before `time` (5 frames, newer ones weigh more).
+    /// The shape code of a SoundForm `shape` name: 0 form, 1 lobes, 2 blobs.
+    static func soundFormShape(_ name: String) -> Float {
+        switch name {
+        case "lobes": return 1
+        case "blobs": return 2
+        default: return 0
+        }
+    }
+
     /// The result depends only on (analysis, time).
     static func soundFormSource(_ analysis: AudioAnalysis, time: Double) -> [Float] {
         let weights: [Float] = [5, 4, 3, 2, 1]

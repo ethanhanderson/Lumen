@@ -3331,6 +3331,65 @@ float4 soundFormLobes(constant SoundFormExtra& x, float2 q, float2 halfSize, flo
     return float4(rgb, 1.0 - keep);
 }
 
+/// One blob of the blobs shape: its centre, its radii and its band level. Blob `i` of `count` sits at its slot along the
+/// centre line and drifts about it; its height follows its band under an envelope that tapers to the ends.
+struct SoundFormBlob { float2 c; float2 r; float level; };
+
+SoundFormBlob soundFormBlob(constant SoundFormExtra& x, int i, int count, float2 halfSize, float t) {
+    float spacing = 2.0 * halfSize.x / float(count);
+    float h = hash21(float2(float(i), 3.0 + x.e[2].y));
+    float slot = -halfSize.x + spacing * (float(i) + 0.5);
+    float u = slot / max(halfSize.x, 1.0);
+    float lv = soundFormLevel(x, x.e[4].w > 0.5 ? abs(u) : 0.5 + 0.5 * u);
+    float env = exp(-2.0 * u * u);
+    float drift = spacing * 0.3 * sin(t * (0.45 + 0.35 * h) + float(i) * 2.1);
+    SoundFormBlob b;
+    b.c = float2(slot + drift, halfSize.y * 0.05 * sin(t * (0.9 + 0.5 * h) + float(i) * 1.3) * (0.4 + lv));
+    b.r = float2(spacing * (0.42 + 0.22 * lv), halfSize.y * env * (0.28 + x.e[1].y * lv * 1.2) + 4.0);
+    b.level = lv;
+    return b;
+}
+
+/// The blobs field at `q`: a sum of soft elliptical blobs (each 0.5 at its radius) that merge where they meet, two
+/// satellites per blob that orbit it and pinch off and rejoin as the sound moves (`spin` sets their speed), and a
+/// thin bridge along the centre line, so the whole form stays one connected shape. The edge is the 0.5 contour.
+float soundFormBlobField(constant SoundFormExtra& x, float2 q, float2 halfSize, float t) {
+    int count = clamp(int(x.e[5].y), 1, 15);
+    float f = 0.0;
+    for (int i = 0; i < count; i++) {
+        SoundFormBlob b = soundFormBlob(x, i, count, halfSize, t);
+        float2 d = (q - b.c) / b.r;
+        f += exp(-dot(d, d) * 0.6931);
+        for (int j = 0; j < 2; j++) {
+            float a = t * x.e[5].z * (0.8 + 0.5 * hash21(float2(float(i), float(j) + 9.0))) + float(j) * 3.1416
+                + float(i) * 0.9;
+            float2 sc = b.c + float2(cos(a) * b.r.x * 1.0, sin(a) * b.r.y * (0.85 + 0.5 * b.level));
+            float sr = min(b.r.x, b.r.y) * (0.4 + 0.3 * b.level) + 2.0;
+            float2 sd = (q - sc) / sr;
+            f += 0.8 * exp(-dot(sd, sd) * 0.6931);
+        }
+    }
+    float bridgeY = (q.y) / (halfSize.y * 0.06 + 3.0);
+    f += 0.7 * exp(-bridgeY * bridgeY * 0.6931) * (1.0 - smoothstep(halfSize.x * 0.7, halfSize.x * 1.0, abs(q.x)));
+    return f;
+}
+
+/// The colour inside the blobs at `q`: the blobs' palette colours, each blob one colour of the cycle, blended by how
+/// much each blob adds to the field there, so colours flow into each other where blobs merge.
+float3 soundFormBlobColor(constant SoundFormExtra& x, float2 q, float2 halfSize, float t) {
+    int count = clamp(int(x.e[5].y), 1, 15);
+    float3 sum = float3(0.0);
+    float weight = 1e-4;
+    for (int i = 0; i < count; i++) {
+        SoundFormBlob b = soundFormBlob(x, i, count, halfSize, t);
+        float2 d = (q - b.c) / (b.r * 1.3);
+        float w = exp(-dot(d, d) * 0.6931);
+        sum += soundFormColor(x, t, i % 5) * w;
+        weight += w;
+    }
+    return sum / weight;
+}
+
 fragment float4 fragment_SoundForm(
     FSIn in [[stage_in]],
     constant ShaderUniforms& u [[buffer(0)]],
@@ -3352,6 +3411,47 @@ fragment float4 fragment_SoundForm(
     float flow = x.e[2].w;
     float t = u.time;
     float2 q = pos - center;
+    if (x.e[5].x > 1.5) {
+        // Blobs: one connected form. The field's gradient gives the edge distance and the surface normal.
+        float e = 1.5;
+        float f = soundFormBlobField(x, q, halfSize, t);
+        float2 grad = float2(soundFormBlobField(x, q + float2(e, 0.0), halfSize, t) - f,
+                             soundFormBlobField(x, q + float2(0.0, e), halfSize, t) - f) / e;
+        float gl = max(length(grad), 1e-4);
+        float dist = (f - 0.5) / gl;
+        float2 normal = -grad / gl;
+        // The picture bends toward the form's edge, as much as the sound is loud.
+        float reachPx = max(x.e[4].x, 0.0) * halfSize.y * 0.5 + 1.0;
+        float2 shift = -normal * x.e[1].z * amount * (0.2 + 1.2 * level) * exp(-abs(dist) / reachPx);
+        float chromaB = x.e[4].y * (0.6 + 1.4 * level);
+        float2 uvB = shift / canvas;
+        float4 gB = sampleLayer(child, samp, in.uv + uvB).c;
+        float4 picture = float4(sampleLayer(child, samp, in.uv + uvB * (1.0 + chromaB)).c.r, gB.g,
+                                sampleLayer(child, samp, in.uv + uvB * (1.0 - chromaB)).c.b, gB.a);
+        float3 edgeC = x.e[6].rgb;
+        float3 col = soundFormBlobColor(x, q, halfSize, t);
+        // Inside: the colour brightens toward the thick middle and shimmers slowly; a band of the edge colour lines
+        // the rim, and a soft highlight sits on the upper-left of the surface.
+        float depth = saturate(dist / max(halfSize.y * 0.35, 1.0));
+        float shimmer = valueNoise(q / max(halfSize.y * 0.6, 1.0) + float2(t * flow * 3.0, -t * flow * 2.0));
+        // Shallow parts take a deeper, more saturated tone, so the form reads as a rounded body.
+        float3 fill = mix(mix(col, col * col, 0.55), col * 1.1, sqrt(depth))
+            * (0.95 + 0.2 * (shimmer - 0.5) + 0.2 * level);
+        float rimPx = x.e[1].w;
+        float rimBand = exp(-max(dist, 0.0) / max(rimPx, 0.5));
+        fill = mix(fill, edgeC * 1.3 + col * 0.2, rimBand * 0.7);
+        float lit = pow(saturate(dot(normal, normalize(float2(0.6, 0.8)))), 3.0) * (1.0 - depth);
+        fill += float3(1.0) * lit * 0.25;
+        float cover = smoothstep(-1.0, 1.0, dist) * x.e[3].y * amount;
+        float glowOut = x.e[3].x * (0.25 + 0.75 * level) * exp(min(dist, 0.0) / max(rimPx * 2.5, 1.0))
+            * (1.0 - smoothstep(-1.0, 1.0, dist));
+        float lineK = x.e[5].w * (1.0 - smoothstep(halfSize.x * 0.75, halfSize.x * 1.05, abs(q.x)));
+        float core = exp(-abs(q.y) / 0.9) * lineK * (1.0 - 0.6 * smoothstep(0.0, 6.0, dist));
+        float4 outC = picture * (1.0 - cover) + float4(fill, 1.0) * cover;
+        outC.rgb += (edgeC * glowOut + mix(col, float3(1.0), 0.6) * core) * amount;
+        outC.a = max(outC.a, saturate(cover + glowOut * amount + core * amount));
+        return writeLayer(mixLayer(source, Premul{outC}, saturate(amount * 4.0)));
+    }
     if (x.e[5].x > 0.5) {
         float3 lead = soundFormColor(x, t, 0);
         float3 accent = soundFormColor(x, t, 1);
