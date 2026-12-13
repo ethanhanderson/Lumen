@@ -1128,6 +1128,8 @@ enum SceneComposer {
         case .audioSpectrum:
             uniforms.color = props.color("color", "#ffffff")
             extended = audioSpectrumExtended(props, color: uniforms.color)
+        case .soundForm:
+            extended = soundFormExtended(props)
         case .analogSignal, .vhsTape, .crt, .dither:
             AnalogVideo.pack(drawKind, props: props, uniforms: &uniforms, extended: &extended)
         case .group, .stub, .inkFringe:
@@ -1335,6 +1337,7 @@ enum SceneComposer {
         case .smudgeStroke: return "fragment_SmudgeStroke"
         case .line: return "fragment_Line"
         case .audioSpectrum: return "fragment_AudioSpectrum"
+        case .soundForm: return "fragment_SoundForm"
         case .analogSignal: return "fragment_AnalogSignal"
         case .vhsTape: return "fragment_VHSTape"
         case .crt: return "fragment_CRT"
@@ -1384,18 +1387,57 @@ enum SceneComposer {
         return fallback
     }
 
-    /// A copy of `ir` whose `AudioSpectrum` draws carry the bands of the audio at `time`, resampled to each
+    /// Number of float4 in `SoundFormExtra` (Shaders.metal): 5 header vectors, 8 palette colours and 16 band vectors.
+    static let soundFormVectors = 29
+    /// First palette vector of `SoundFormExtra`.
+    static let soundFormPalette = 5
+    /// First band vector of `SoundFormExtra`.
+    static let soundFormBands = 13
+    /// Seconds of analysis that `withAudio` averages into each `SoundForm` band, so the outline moves like a liquid,
+    /// not at the frame rate of the analysis.
+    static let soundFormSmoothing = 0.12
+
+    /// `SoundFormExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands and the mean level each frame.
+    /// e[0] = (centre x, centre y, width, height) in canvas fractions; e[1] = (roundness exponent, bulge, refraction px,
+    /// rim px); e[2] = (cycle s, seed, colour count, flow); e[3] = (glow, fill, band count, amount); e[4] = (reach,
+    /// chroma, mean level, 0); e[5...12] = palette; e[13...28] = band levels.
+    private static func soundFormExtended(_ props: Props) -> [SIMD4<Float>] {
+        var block = [SIMD4<Float>](repeating: .zero, count: soundFormVectors)
+        let center = props.vec2("center", SIMD2(0.5, 0.5))
+        block[0] = SIMD4(center.x, center.y, max(props.number("width", 0.4), 0.01), max(props.number("height", 0.2), 0.01))
+        block[1] = SIMD4(min(max(props.number("roundness", 4), 2), 12), max(props.number("bulge", 0.6), 0),
+                         props.number("refraction", 24), max(props.number("rim", 10), 0.5))
+        var colors: [SIMD4<Float>] = []
+        if case .array(let list)? = props.raw["palette"] {
+            for value in list.prefix(8) {
+                if case .string(let hex) = value { colors.append(Props(raw: ["c": .string(hex)]).color("c", "#ffffff")) }
+            }
+        }
+        if colors.isEmpty {
+            colors = ["#ff5a36", "#ffb453", "#fff6e8", "#7f8fa3"].map { Props(raw: ["c": .string($0)]).color("c", $0) }
+        }
+        for (i, color) in colors.enumerated() { block[soundFormPalette + i] = color }
+        block[2] = SIMD4(max(props.number("cycle", 4), 0.1), props.number("seed", 0), Float(colors.count),
+                         props.number("flow", 0.15))
+        let bands = Float(min(max(Int(props.number("bandCount", 32).rounded()), 2), 64))
+        block[3] = SIMD4(max(props.number("glow", 0.4), 0), min(max(props.number("fill", 0.85), 0), 1), bands,
+                         min(max(props.number("amount", 1), 0), 1))
+        block[4] = SIMD4(max(props.number("reach", 1), 0), max(props.number("chroma", 0.5), 0), 0, 0)
+        return block
+    }
+
+    /// A copy of `ir` whose `AudioSpectrum` and `SoundForm` draws carry the bands of the audio at `time`, resampled to each
     /// node's band count by `spectrumBars`. No analysis leaves the bands 0. Bands enter the frame here, never through
     /// a recompose (I-AUD-1). A draw whose bands did not change equals last frame's, so the step cache reuses it.
     static func withAudio(_ ir: CompositionIR, analysis: AudioAnalysis?, time: Double) -> CompositionIR {
         guard let analysis else { return ir }
-        var result = withRippleAudio(ir, analysis: analysis, time: time)
+        var result = withSoundFormAudio(withRippleAudio(ir, analysis: analysis, time: time), analysis: analysis, time: time)
+        let source = analysis.frame(at: time).bands
         let indices = result.steps.indices.filter {
             if case .draw(let call) = result.steps[$0] { return call.component == "AudioSpectrum" && call.extended.count == audioSpectrumVectors }
             return false
         }
         guard !indices.isEmpty else { return result }
-        let source = analysis.frame(at: time).bands
         for index in indices {
             guard case .draw(var call) = result.steps[index] else { continue }
             let count = min(max(Int(call.extended[0].y), 1), 64)
@@ -1405,6 +1447,39 @@ enum SceneComposer {
             result.steps[index] = .draw(call)
         }
         return result
+    }
+
+    /// A copy of `ir` whose `SoundForm` draws carry the smoothed bands (`soundFormSource`, resampled to each node's band
+    /// count) and their mean level (e[4].z) (I-AUD-1).
+    static func withSoundFormAudio(_ ir: CompositionIR, analysis: AudioAnalysis, time: Double) -> CompositionIR {
+        var result = ir
+        var smoothed: [Float]?
+        for index in result.steps.indices {
+            guard case .draw(var call) = result.steps[index], call.component == "SoundForm",
+                  call.extended.count == soundFormVectors else { continue }
+            let source = smoothed ?? soundFormSource(analysis, time: time)
+            smoothed = source
+            let bars = spectrumBars(source, count: min(max(Int(call.extended[3].z), 2), 64))
+            for slot in 0..<16 { call.extended[soundFormBands + slot] = .zero }
+            for band in 0..<bars.count { call.extended[soundFormBands + band / 4][band % 4] = bars[band] }
+            call.extended[4].z = bars.isEmpty ? 0 : bars.reduce(0, +) / Float(bars.count)
+            result.steps[index] = .draw(call)
+        }
+        return result
+    }
+
+    /// The analysis bands averaged over the `soundFormSmoothing` seconds before `time` (5 frames, newer ones weigh more).
+    /// The result depends only on (analysis, time).
+    static func soundFormSource(_ analysis: AudioAnalysis, time: Double) -> [Float] {
+        let weights: [Float] = [5, 4, 3, 2, 1]
+        var sum: [Float] = []
+        for (k, weight) in weights.enumerated() {
+            let bands = analysis.frame(at: max(time - soundFormSmoothing * Double(k) / 4, 0)).bands
+            if sum.isEmpty { sum = [Float](repeating: 0, count: bands.count) }
+            for i in 0..<min(bands.count, sum.count) { sum[i] += bands[i] * weight }
+        }
+        let total = weights.reduce(0, +)
+        return sum.map { $0 / total }
     }
 
     /// The analysis bands resampled to `count` bars. Each bar is a triangle-weighted mean of the source bands within one

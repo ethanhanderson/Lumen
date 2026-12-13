@@ -3200,6 +3200,183 @@ fragment float4 fragment_Ripple(
     return writeLayer(p);
 }
 
+// ── SoundForm (native, no web original) ─────────────────────────────────────────────────────
+// A liquid gradient form that the sound shapes, after a looping motion study: a rounded-square form with a light
+// band that sweeps and turns through it, colour fringes on its glass rim, and colours that drift through a palette.
+// It is a filter: the child picture shows through the form, bent like glass, and bends toward the form when it is loud.
+// The top and bottom edges follow the spectrum (band 0 at the left), so the form replaces a bar visualizer.
+// Coordinates: canvas (design) pixels, y down. The extra block is `SoundFormExtra`; `SceneComposer.soundFormExtended`
+// documents each vector, and `SceneComposer.withAudio` writes the bands (e[13...28]) and the mean level (e[4].z).
+
+struct SoundFormExtra {
+    float4 e[29];
+};
+
+/// The band level at `s` (0 left edge, 1 right edge): a soft average over the nearest seven bands (weights 1 to 4),
+/// smooth between bands, so the outline rises in rounded lobes and not in steps.
+float soundFormLevel(constant SoundFormExtra& x, float s) {
+    int n = clamp(int(x.e[3].z), 2, 64);
+    float level = 0.0;
+    for (int k = -3; k <= 3; k++) {
+        float pos = saturate(s + float(k) * 1.2 / float(n)) * float(n - 1);
+        int i = min(int(pos), n - 2);
+        float t = pos - float(i);
+        t = t * t * (3.0 - 2.0 * t);
+        float a = x.e[13 + i / 4][i % 4];
+        float b = x.e[13 + (i + 1) / 4][(i + 1) % 4];
+        level += mix(a, b, t) * (4.0 - abs(float(k)));
+    }
+    return level / 16.0;
+}
+
+/// The shape metric at `q` (px from the centre): 1 on the outline, below 1 inside. A superellipse whose half height at
+/// each x grows with the band there (`bulge`), whose half width grows with the mean level, and whose outline wobbles
+/// slowly with `wobble` noise.
+float soundFormMetric(constant SoundFormExtra& x, float2 q, float2 halfSize, float time, float wobble) {
+    float s = saturate(0.5 + 0.5 * q.x / max(halfSize.x, 1.0));
+    float bulge = x.e[1].y;
+    float2 h = float2(halfSize.x * (1.0 + 0.2 * bulge * x.e[4].z), halfSize.y * (1.0 + bulge * soundFormLevel(x, s)));
+    float n = x.e[1].x;
+    float2 a = abs(q) / max(h, float2(1.0));
+    float m = pow(pow(a.x, n) + pow(a.y, n), 1.0 / n);
+    float angle = atan2(q.y / max(h.y, 1.0), q.x / max(h.x, 1.0));
+    float2 ring = float2(cos(angle), sin(angle)) * 1.3;
+    return m * (1.0 + wobble * (valueNoise(ring + float2(time * 0.35, 3.1)) - 0.5));
+}
+
+/// Colour `k` of the random sequence through `count` palette colours: each block of `count` steps is a shuffle
+/// (from the seed), and a block that would start with the colour that ended the last one swaps its first two. So no
+/// colour shows twice in a row, and every colour comes back once per block.
+int soundFormShuffle(int block, int i, int count, float seed) {
+    int p[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    for (int j = count - 1; j > 0; j--) {
+        int r = min(int(hash21(float2(float(block) * 1.37 + seed * 7.13, float(j) * 3.71 + 0.5)) * float(j + 1)), j);
+        int keep = p[j];
+        p[j] = p[r];
+        p[r] = keep;
+    }
+    return p[clamp(i, 0, 7)];
+}
+
+int soundFormPick(int k, int count, float seed) {
+    if (count <= 1) { return 0; }
+    int block = k >= 0 ? k / count : (k - count + 1) / count;
+    int i = k - block * count;
+    if (count == 2) { return (k + int(hash21(float2(seed, 1.0)) * 2.0)) & 1; }
+    if (i < 2 && soundFormShuffle(block, 0, count, seed) == soundFormShuffle(block - 1, count - 1, count, seed)) {
+        return soundFormShuffle(block, 1 - i, count, seed);
+    }
+    return soundFormShuffle(block, i, count, seed);
+}
+
+/// The palette colour `offset` steps after the current one at `time`, crossfading into the next in the last part of
+/// each cycle.
+float3 soundFormColor(constant SoundFormExtra& x, float time, int offset) {
+    int count = clamp(int(x.e[2].z), 1, 8);
+    float steps = time / max(x.e[2].x, 0.1) + x.e[2].y * 0.37;
+    int k = int(floor(steps)) + offset;
+    float fade = smoothstep(0.55, 1.0, fract(steps));
+    float3 a = x.e[5 + soundFormPick(k, count, x.e[2].y)].rgb;
+    float3 b = x.e[5 + soundFormPick(k + 1, count, x.e[2].y)].rgb;
+    return mix(a, b, fade);
+}
+
+fragment float4 fragment_SoundForm(
+    FSIn in [[stage_in]],
+    constant ShaderUniforms& u [[buffer(0)]],
+    constant SoundFormExtra& x [[buffer(1)]],
+    layer2d child [[texture(0)]],
+    sampler samp [[sampler(0)]]
+) {
+    float amount = x.e[3].w;
+    Premul source = sampleLayer(child, samp, in.uv);
+    if (amount <= 0.0) {
+        return writeLayer(source);
+    }
+    float2 canvas = u.viewport / max(u.frame.x, 1e-3);
+    float2 pos = in.uv * canvas;
+    float2 center = x.e[0].xy * canvas;
+    // The form grows into place with `amount`.
+    float2 halfSize = x.e[0].zw * canvas * 0.5 * (0.8 + 0.2 * amount);
+    float level = x.e[4].z;
+    float flow = x.e[2].w;
+    float t = u.time;
+    float2 q = pos - center;
+    float wobble = 0.05;
+    float m = soundFormMetric(x, q, halfSize, t, wobble);
+    float minHalf = max(min(halfSize.x, halfSize.y), 1.0);
+
+    // The outline normal, from the metric's slope (one pixel steps).
+    float2 grad = float2(soundFormMetric(x, q + float2(1.0, 0.0), halfSize, t, wobble) - soundFormMetric(x, q - float2(1.0, 0.0), halfSize, t, wobble),
+                         soundFormMetric(x, q + float2(0.0, 1.0), halfSize, t, wobble) - soundFormMetric(x, q - float2(0.0, 1.0), halfSize, t, wobble));
+    float slope = max(length(grad) * 0.5, 1e-5);
+    float2 normal = grad / max(length(grad), 1e-6);
+    // Signed distance to the outline in px (negative inside), from the metric and its slope.
+    float dist = (m - 1.0) / slope;
+
+    // Glass: inside, the picture bends outward near the rim like a lens. Outside, it is pulled toward the form as far as
+    // `reach` half heights, as much as the sound is loud.
+    float refraction = x.e[1].z * amount;
+    float2 shift = float2(0.0);
+    if (dist < 0.0) {
+        float lens = 1.0 - smoothstep(0.0, minHalf * 0.9, -dist);
+        shift = normal * refraction * lens * lens;
+    } else {
+        float reach = max(x.e[4].x, 0.0) * minHalf;
+        float pull = reach > 0.0 ? exp(-dist / reach) * smoothstep(0.0, 6.0, dist) : 0.0;
+        shift = -normal * refraction * (0.25 + 1.5 * level) * pull;
+    }
+    float chroma = x.e[4].y * (0.6 + 1.4 * level);
+    float2 uvShift = shift / canvas;
+    float4 g = sampleLayer(child, samp, in.uv + uvShift).c;
+    Premul bent = Premul{float4(sampleLayer(child, samp, in.uv + uvShift * (1.0 + chroma)).c.r, g.g,
+                                sampleLayer(child, samp, in.uv + uvShift * (1.0 - chroma)).c.b, g.a)};
+
+    // The gradient inside, as in the study: a dark core, and colour that glows in from the rim in layers (accent, then
+    // the lead colour, then the third, brightest at the edge), stronger on the side that a slow light turns toward. A
+    // soft light band sweeps and turns across the form; the sound widens it and pushes all of the light brighter.
+    float3 lead = soundFormColor(x, t, 0);
+    float3 accent = soundFormColor(x, t, 1);
+    float3 third = soundFormColor(x, t, 2);
+    float depth = saturate(-dist / (minHalf * 0.85));
+    float sideTurn = t * flow * 0.9 + x.e[2].y;
+    float facing = 0.55 + 0.45 * dot(normal, float2(cos(sideTurn), sin(sideTurn)));
+    float edge = pow(1.0 - depth, 1.6) * (0.55 + 0.45 * facing) * (0.8 + 0.6 * level);
+    float3 core = lead * 0.035 + float3(0.006, 0.007, 0.012);
+    float3 fillColor = core;
+    fillColor = mix(fillColor, accent * 0.5, smoothstep(0.05, 0.5, edge));
+    fillColor = mix(fillColor, lead * 1.1, smoothstep(0.35, 0.8, edge));
+    fillColor = mix(fillColor, third * 1.15, smoothstep(0.82, 1.1, edge));
+    float2 p = q / float2(halfSize.x, halfSize.y * (1.0 + x.e[1].y * level));
+    float turn = 0.7 + 0.5 * sin(t * flow * 1.7 + x.e[2].y) + 0.6 * level;
+    float2 axis = float2(cos(turn), sin(turn));
+    float warp = (valueNoise(p * 1.1 + float2(t * flow, -t * flow * 0.6)) - 0.5) * 0.9;
+    float v = dot(p, axis) + warp;
+    float sweep = 0.8 * sin(t * flow * 2.3 + x.e[2].y * 1.9);
+    float width = 0.3 + 0.3 * level;
+    float band = exp(-pow((v - sweep) / width, 2.0));
+    float3 bandColor = mix(accent, lead, smoothstep(-width, width, v - sweep));
+    fillColor = mix(fillColor, bandColor * (0.8 + 0.6 * level), band * (0.55 + 0.35 * level) * (1.0 - edge * 0.5));
+
+    // Rim: a thin bright line on the outline with colour fringes, warm at the edge and cool just inside it (red rings
+    // wider than blue), brighter with the sound.
+    float rimPx = x.e[1].w;
+    float ca = rimPx * (0.5 + 1.2 * level);
+    float3 rimDist = float3(-dist + ca * 0.35, -dist, -dist - ca * 0.35);
+    float3 rimMask = exp(-max(rimDist, float3(0.0)) / (rimPx * 0.6)) * step(float3(0.0), rimDist + 0.75);
+    float3 rimColor = rimMask * mix(float3(1.0), third, 0.4) * (0.35 + 0.8 * level);
+
+    float aa = 1.0;
+    float cover = (1.0 - smoothstep(-aa, aa, dist)) * x.e[3].y * amount;
+    Premul result = Premul{bent.c * (1.0 - cover) + float4(fillColor, 1.0) * cover};
+    result.c.rgb += rimColor * cover;
+    // Glow: soft light outside the outline in the accent colour, as wide as `glow` half heights.
+    float glowWidth = max(x.e[3].x, 1e-3) * minHalf;
+    float glow = dist > 0.0 ? exp(-dist / glowWidth) : 1.0 - cover;
+    result.c.rgb += mix(accent, lead, 0.4) * glow * (0.12 + 0.6 * level) * amount * step(1e-4, x.e[3].x) * result.c.a;
+    return writeLayer(mixLayer(source, result, saturate(amount * 4.0)));
+}
+
 // ── Warp (native, no web original) ───────────────────────────────────────────────────────────
 // The envelope warps of Photoshop Warp Text and Illustrator Envelope Distort: a named style with a
 // Bend, then Horizontal and Vertical Distortion (perspective), inside a box placed on the canvas.

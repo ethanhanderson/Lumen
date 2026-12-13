@@ -42,6 +42,7 @@ enum DrawKind: String, Sendable {
     case focusPeak
     case line
     case audioSpectrum
+    case soundForm
     case analogSignal
     case vhsTape
     case crt
@@ -97,6 +98,7 @@ enum ComponentRegistry {
         ComponentRecord(name: "Smudge", status: .ported),
         ComponentRecord(name: "SmudgeStroke", status: .ported),
         ComponentRecord(name: "SolidColor", status: .ported),
+        ComponentRecord(name: "SoundForm", status: .ported),
         ComponentRecord(name: "Text", status: .ported),
         ComponentRecord(name: "VHSTape", status: .ported),
         ComponentRecord(name: "TextTexture", status: .ported),
@@ -137,6 +139,7 @@ enum ComponentRegistry {
         "Smudge": .smudge,
         "SmudgeStroke": .smudgeStroke,
         "SolidColor": .solid,
+        "SoundForm": .soundForm,
         "Text": .text,
         "TextTexture": .textTexture,
         "VHSTape": .vhsTape,

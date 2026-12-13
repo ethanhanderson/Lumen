@@ -2361,6 +2361,155 @@
       ]
     },
     {
+      "name" : "SoundForm",
+      "props" : [
+        {
+          "defaultValue" : {
+            "x" : 0.5,
+            "y" : 0.5
+          },
+          "detail" : "Centre of the form, 0 to 1, y down",
+          "name" : "center",
+          "types" : [
+            "object"
+          ]
+        },
+        {
+          "defaultValue" : 0.4,
+          "detail" : "Width of the form at rest, as a fraction of the canvas width",
+          "name" : "width",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.2,
+          "detail" : "Height of the form at rest, as a fraction of the canvas height",
+          "name" : "height",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 4,
+          "detail" : "Superellipse exponent of the outline: 2 is an ellipse, higher is a squarer form (2 to 12)",
+          "name" : "roundness",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.6,
+          "detail" : "How much a loud band grows the top and bottom edges above it, as a fraction of the height (band 0 at the left)",
+          "name" : "bulge",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 32,
+          "detail" : "Number of spectrum bands across the form (2 to 64)",
+          "name" : "bandCount",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : [
+            "#ff5a36",
+            "#ffb453",
+            "#fff6e8",
+            "#7f8fa3"
+          ],
+          "detail" : "Up to 8 colours; the form moves through them in a random order (seeded, never the same colour twice in a row)",
+          "name" : "palette",
+          "types" : [
+            "array"
+          ]
+        },
+        {
+          "defaultValue" : 4,
+          "detail" : "Seconds each palette colour leads before the form fades to the next",
+          "name" : "cycle",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Seed of the colour order and of the band motion",
+          "name" : "seed",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.15,
+          "detail" : "Speed of the light band that sweeps and turns inside the form",
+          "name" : "flow",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.85,
+          "detail" : "Opacity of the gradient inside the form; below 1 the bent picture shows through",
+          "name" : "fill",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 24,
+          "detail" : "How far the form bends the picture, in canvas px: outward inside the rim, toward the form outside it when loud",
+          "name" : "refraction",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1,
+          "detail" : "How far outside the outline the picture bends toward the form, in half heights of the form",
+          "name" : "reach",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.5,
+          "detail" : "Colour split of the bent picture (red bends further than blue); grows with the sound",
+          "name" : "chroma",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 10,
+          "detail" : "Width of the colour fringes inside the outline, in canvas px",
+          "name" : "rim",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.4,
+          "detail" : "Width of the soft light outside the outline, in half heights of the form (0 = none)",
+          "name" : "glow",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1,
+          "detail" : "Strength of the whole effect, 0 to 1; 0 shows the picture unchanged, and the form grows into place as it rises",
+          "name" : "amount",
+          "types" : [
+            "number"
+          ]
+        }
+      ]
+    },
+    {
       "name" : "Text",
       "props" : [
         {

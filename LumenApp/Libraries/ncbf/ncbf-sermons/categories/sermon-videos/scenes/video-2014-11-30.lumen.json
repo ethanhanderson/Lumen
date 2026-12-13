@@ -119,194 +119,83 @@
                                 "type" : "LensDistortion"
                               }
                             ],
-                            "id" : "th-rings",
+                            "id" : "th-vibrance",
                             "props" : {
-                              "amplitude" : 0,
-                              "audio" : {
-                                "band" : "level",
-                                "gain" : 0,
-                                "trail" : 3
-                              },
-                              "center" : {
-                                "x" : 0.5,
-                                "y" : 0.625
-                              },
-                              "chroma" : 0.9,
-                              "crest" : 0,
-                              "decay" : 0.25,
-                              "edges" : "mirror",
-                              "glow" : {
-                                "amount" : 0.2,
-                                "colors" : [
-                                  "#FFB453",
-                                  "#FF5A36"
-                                ],
-                                "gain" : 1.2,
-                                "threshold" : 0.45
-                              },
-                              "gravity" : 0,
-                              "gravityHold" : 150,
-                              "gravityReach" : 120,
-                              "inner" : 150,
-                              "pattern" : "field",
-                              "source" : {
-                                "bands" : 40,
-                                "shape" : "bars",
-                                "width" : 0.56
-                              },
-                              "speed" : 0.6,
-                              "wavelength" : 200
+                              "intensity" : 0.35
                             },
-                            "type" : "Ripple"
+                            "type" : "Vibrance"
                           }
                         ],
-                        "id" : "th-vibrance",
+                        "id" : "th-bloom",
                         "props" : {
-                          "intensity" : 0.35
+                          "dispersion" : 0.4,
+                          "intensity" : 0.25,
+                          "knee" : 0.6,
+                          "mist" : 0.1,
+                          "mistRadius" : 0.8,
+                          "radius" : 0.7,
+                          "saturation" : 1.2,
+                          "shoulder" : 0.5,
+                          "threshold" : 0.85,
+                          "tint" : "#fff4e0",
+                          "veil" : 0.05
                         },
-                        "type" : "Vibrance"
+                        "type" : "Bloom"
                       }
                     ],
-                    "id" : "th-bloom",
+                    "id" : "th-stock",
                     "props" : {
-                      "dispersion" : 0.4,
-                      "intensity" : 0.25,
-                      "knee" : 0.6,
-                      "mist" : 0.1,
-                      "mistRadius" : 0.8,
-                      "radius" : 0.7,
-                      "saturation" : 1.2,
-                      "shoulder" : 0.5,
-                      "threshold" : 0.85,
-                      "tint" : "#fff4e0",
-                      "veil" : 0.05
+                      "halation" : 0.25,
+                      "halationRadius" : 40,
+                      "stock" : "vivid100",
+                      "strength" : 0.9,
+                      "weave" : 0
                     },
-                    "type" : "Bloom"
-                  }
-                ],
-                "id" : "th-stock",
-                "props" : {
-                  "halation" : 0.25,
-                  "halationRadius" : 40,
-                  "stock" : "vivid100",
-                  "strength" : 0.9,
-                  "weave" : 0
-                },
-                "type" : "FilmStock"
-              },
-              {
-                "children" : [
-
-                ],
-                "id" : "th-shade",
-                "props" : {
-                  "color" : "#0a0c14",
-                  "opacity" : 0.24
-                },
-                "type" : "SolidColor"
-              },
-              {
-                "children" : [
+                    "type" : "FilmStock"
+                  },
                   {
                     "children" : [
-                      {
-                        "children" : [
 
-                        ],
-                        "id" : "th-bars",
-                        "props" : {
-                          "bandCount" : 40,
-                          "barWidth" : 0.62,
-                          "center" : {
-                            "x" : 0.5,
-                            "y" : 0.625
-                          },
-                          "color" : "#FFFFFF",
-                          "floor" : 0.04,
-                          "gain" : 1.2,
-                          "glow" : 0,
-                          "height" : 0.22,
-                          "mirror" : true,
-                          "roundness" : 0,
-                          "style" : "bars",
-                          "tips" : {
-
-                          },
-                          "width" : 0.56
-                        },
-                        "type" : "AudioSpectrum"
-                      }
                     ],
-                    "id" : "th-bars-bleed",
+                    "id" : "th-shade",
                     "props" : {
-                      "core" : 1,
-                      "gain" : 14,
-                      "level" : 0.45,
-                      "points" : [
-                        {
-                          "amount" : 3,
-                          "coreBlur" : 0,
-                          "reach" : 3,
-                          "x" : 0.5,
-                          "y" : 0.5
-                        }
-                      ],
-                      "radius" : 2.5
+                      "color" : "#0a0c14",
+                      "opacity" : 0.24
                     },
-                    "type" : "Bleed"
+                    "type" : "SolidColor"
                   }
                 ],
-                "id" : "th-bars-ink",
+                "id" : "th-form",
                 "props" : {
-                  "alphaRamp" : 0.2,
-                  "amount" : 1,
-                  "opacity" : 0,
-                  "stops" : [
-                    {
-                      "color" : "#FFF6E8",
-                      "position" : 0
-                    },
-                    {
-                      "color" : "#FFF6E8",
-                      "position" : 1
-                    }
-                  ],
-                  "transparent" : true
-                },
-                "type" : "GradientMap"
-              },
-              {
-                "children" : [
-
-                ],
-                "id" : "th-bars-tips",
-                "props" : {
-                  "bandCount" : 40,
-                  "barWidth" : 0.62,
+                  "amount" : 0,
+                  "bandCount" : 24,
+                  "bulge" : 0.9,
                   "center" : {
                     "x" : 0.5,
                     "y" : 0.625
                   },
-                  "color" : "#FFF6E8",
-                  "floor" : 0.04,
-                  "gain" : 1.2,
-                  "glow" : 0,
-                  "height" : 0.22,
-                  "mirror" : true,
-                  "roundness" : 0,
-                  "style" : "bars",
-                  "tips" : {
-                    "colors" : [
-                      "#FFB453",
-                      "#FF5A36"
-                    ],
-                    "length" : 0.45,
-                    "only" : true,
-                    "threshold" : 0.5
-                  },
-                  "width" : 0.56
+                  "chroma" : 0.6,
+                  "cycle" : 3.5,
+                  "fill" : 0.8,
+                  "flow" : 0.18,
+                  "glow" : 0.5,
+                  "height" : 0.15,
+                  "palette" : [
+                    "#FF4A2E",
+                    "#FFA62B",
+                    "#FFD9A0",
+                    "#F0643C",
+                    "#7FA38F",
+                    "#D9822B"
+                  ],
+                  "reach" : 1.2,
+                  "refraction" : 30,
+                  "rim" : 8,
+                  "roundness" : 5,
+                  "seed" : 3,
+                  "width" : 0.42
                 },
-                "type" : "AudioSpectrum"
+                "type" : "SoundForm"
               },
               {
                 "children" : [
@@ -860,26 +749,6 @@
         "keys" : [
           {
             "bezier" : [
-              0.16,
-              1,
-              0.3,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5.9,
-            "v" : 0.001
-          },
-          {
-            "t" : 6.7,
-            "v" : 1
-          }
-        ],
-        "target" : "th-bars-ink.opacity"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
               0.7,
               0,
               0.15,
@@ -1067,26 +936,6 @@
             ],
             "ease" : "bezier",
             "t" : 5,
-            "v" : 0
-          },
-          {
-            "t" : 6.4,
-            "v" : 85
-          }
-        ],
-        "target" : "th-rings.audio.gain"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
-              0.7,
-              0,
-              0.15,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
             "v" : 900
           },
           {
@@ -1140,41 +989,21 @@
         "keys" : [
           {
             "bezier" : [
-              0.7,
-              0,
-              0.15,
-              1
-            ],
-            "ease" : "bezier",
-            "t" : 5,
-            "v" : 0
-          },
-          {
-            "t" : 6.4,
-            "v" : 40
-          }
-        ],
-        "target" : "th-rings.gravity"
-      },
-      {
-        "keys" : [
-          {
-            "bezier" : [
               0.16,
               1,
               0.3,
               1
             ],
             "ease" : "bezier",
-            "t" : 5.9,
-            "v" : 0.001
+            "t" : 5.6,
+            "v" : 0
           },
           {
-            "t" : 6.7,
+            "t" : 6.6,
             "v" : 1
           }
         ],
-        "target" : "th-bars-tips.opacity"
+        "target" : "th-form.amount"
       }
     ]
   }

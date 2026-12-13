@@ -213,7 +213,7 @@ final class PassExecutor {
     }
 
     private static let alwaysTimeEntries: Set<String> = [
-        "fragment_Watercolor", "fragment_WaveWarp", "fragment_Warp", "fragment_AnalogSignal", "fragment_VHSTape",
+        "fragment_Watercolor", "fragment_WaveWarp", "fragment_Warp", "fragment_AnalogSignal", "fragment_VHSTape", "fragment_SoundForm",
     ]
 
     /// True when the step's picture can change with the clock alone.
