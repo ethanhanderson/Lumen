@@ -369,7 +369,7 @@
             "props" : {
               "dispersion" : 0,
               "edgePull" : 0.1,
-              "edgeReach" : 0.4,
+              "edgeReach" : 0.18,
               "edgeWobble" : 0.5,
               "focusCenter" : 0,
               "focusEdges" : 0,
@@ -466,8 +466,8 @@
       {
         "audio" : {
           "band" : "level",
-          "base" : 0.05,
-          "gain" : 0.5
+          "base" : 0.1,
+          "gain" : 1
         },
         "target" : "th-pull.edgePull"
       }
