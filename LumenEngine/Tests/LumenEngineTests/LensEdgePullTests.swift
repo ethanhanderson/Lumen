@@ -45,4 +45,21 @@ final class LensEdgePullTests: XCTestCase {
         // A negative pull pinches the edge in.
         XCTAssertLessThan(lineColumn(try render(scene(lineX: 0.92, #","edgePull":-1,"edgeReach":0.5,"edgeWobble":0"#))), edge)
     }
+
+    func testThePullHasNoSeamOnTheLeftMiddle() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // Thin vertical stripes along the left edge: with wobble, the rows just above and below the centre row read
+        // from nearly the same place, so the stripes do not break across the left middle (where atan2 jumps).
+        let stripes = ##"{"type":"Line","id":"l0","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.020,"y":-0.5},"pointB":{"x":0.020,"y":1.5}}},{"type":"Line","id":"l1","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.045,"y":-0.5},"pointB":{"x":0.045,"y":1.5}}},{"type":"Line","id":"l2","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.070,"y":-0.5},"pointB":{"x":0.070,"y":1.5}}},{"type":"Line","id":"l3","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.095,"y":-0.5},"pointB":{"x":0.095,"y":1.5}}},{"type":"Line","id":"l4","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.120,"y":-0.5},"pointB":{"x":0.120,"y":1.5}}},{"type":"Line","id":"l5","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.145,"y":-0.5},"pointB":{"x":0.145,"y":1.5}}},{"type":"Line","id":"l6","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.170,"y":-0.5},"pointB":{"x":0.170,"y":1.5}}},{"type":"Line","id":"l7","props":{"color":"#ffffff","thickness":0.008,"capStart":"square","capEnd":"square","pointA":{"x":0.195,"y":-0.5},"pointB":{"x":0.195,"y":1.5}}}"##
+        let json = """
+        {"schemaVersion":1,"canvas":{"width":128,"height":128},
+         "root":{"type":"LensDistortion","id":"lens","props":{"spread":0,"focusCenter":0,"edgePull":1,"edgeReach":0.6,"edgeWobble":1},"children":[
+          {"type":"Group","id":"plate","children":[{"type":"SolidColor","id":"grey","props":{"color":"#000000"}},\(stripes)]}]}}
+        """
+        let frame = try render(json)
+        for x in 0..<28 {
+            let above = frame.pixels[63 * 128 + x].x, below = frame.pixels[64 * 128 + x].x
+            XCTAssertLessThan(abs(above - below), 0.25, "column \(x): \(above) above, \(below) below")
+        }
+    }
 }

@@ -1678,7 +1678,9 @@ float2 lensEdgePull(float2 uv, float pull, float reach, float wobble) {
     float2 q = (uv - float2(0.5)) * 2.0;
     float r = pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0);
     float w = smoothstep(1.0 - clamp(reach, 0.05, 1.0), 1.15, r);
-    float around = lensValueNoise(float2(atan2(q.y, q.x) * 1.6 + 4.0, 2.7));
+    // Noise over the direction (a point on a circle), not over the angle: atan2 jumps from pi to -pi on the left
+    // middle, and noise of the angle would tear the picture there.
+    float around = lensValueNoise(normalize(q + float2(1e-6, 0.0)) * 1.6 + float2(4.0, 2.7));
     float k = pull * 0.25 * w * w * (1.0 + wobble * (around - 0.5) * 2.0);
     return float2(0.5) + (uv - float2(0.5)) * (1.0 - k);
 }
