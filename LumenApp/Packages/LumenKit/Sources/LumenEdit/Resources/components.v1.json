@@ -2249,6 +2249,22 @@
           ]
         },
         {
+          "defaultValue" : 0,
+          "detail" : "Pull toward the source, px at full sound (0 = none): the picture is drawn in toward the bars and the pull travels outward with the sound",
+          "name" : "gravity",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 200,
+          "detail" : "Distance over which the gravity pull decays, px (it falls to about a third each reach)",
+          "name" : "gravityReach",
+          "types" : [
+            "number"
+          ]
+        },
+        {
           "defaultValue" : {
 
           },

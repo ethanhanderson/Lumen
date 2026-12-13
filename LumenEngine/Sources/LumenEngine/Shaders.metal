@@ -2998,7 +2998,7 @@ fragment float4 fragment_WaveWarp(
 // p0 = (centre x, centre y (uv, y down), wavelength px, amplitude px).
 // p1 = (speed cycles/s outward, phase deg, decay per ring, edges: 0 clamp, 1 mirror, 2 transparent).
 // p2 = (crest 0..1, chroma 0..1, 0, 0).
-// p2 = (crest 0..1, chroma 0..3, pattern: 0 rings, 1 field, field inner distance px).
+// p2 = (crest 0..1, chroma 0..3, pattern: 0 rings, 1 field, field inner distance px). p3 = (gravity px, gravity reach px, 0, 0).
 // RippleExtra e[0] = (audio on, gain px, trail s, band); e[241] = source (0 point | 1 bars, bands, width uv, 0).
 // Point: e[1..16] = 64 peak levels, sample k around time - k * trail / 63.
 // Bars: band b, sample k (around time - k * trail / 23) is float b * 24 + k from e[1].
@@ -3064,6 +3064,7 @@ fragment float4 fragment_Ripple(
     float wavelength = max(u.p0.z, 1.0);
     float speed = u.p1.x;
     float amplitude = u.p0.w;
+    float level = 0.0;
     if (x.e[0].x > 0.5) {
         // A ring carries the level of the moment it left the source: the delay is the distance over the ring speed.
         // Past the reach (trail x ring speed) the history has no level, so the sound fades out there.
@@ -3071,8 +3072,8 @@ fragment float4 fragment_Ripple(
         float delay = velocity > 1e-3 ? r / velocity : 0.0;
         float reach = 1.0 - smoothstep(0.85, 1.0, delay / max(x.e[0].z, 1e-3));
         float s = halfWidth > 0.0 ? (nearX - (u.p0.x - halfWidth)) / (2.0 * halfWidth) : 0.5;
-        float level = bars ? rippleBarLevel(x, s, delay) : rippleLevel(x, delay);
-        amplitude += x.e[0].y * level * reach;
+        level = (bars ? rippleBarLevel(x, s, delay) : rippleLevel(x, delay)) * reach;
+        amplitude += x.e[0].y * level;
     }
     float phase = (r / wavelength - speed * u.time + u.p1.y / 360.0) * 6.2831853;
     bool field = u.p2.z > 0.5;
@@ -3095,6 +3096,14 @@ fragment float4 fragment_Ripple(
         strength = amplitude * envelope;
         float2 dir = d / max(r, 1e-3);
         shift = dir * cos(phase) * strength / canvas;
+    }
+    if (u.p3.x > 0.0) {
+        // Gravity: the picture is drawn in toward the source, as much as the sound carried to this distance, and the
+        // pull decays exponentially (reach px per e-fold) as it travels away. It fades in close to the source, where
+        // the direction to the source has no meaning.
+        float reachPx = max(u.p3.y, 1.0);
+        float pull = u.p3.x * (x.e[0].x > 0.5 ? level : 1.0) * exp(-r / reachPx) * smoothstep(0.0, 0.25 * reachPx, r);
+        shift -= d / max(r, 1e-3) * pull / canvas;
     }
     float2 uv = in.uv - shift;
     int edges = int(rint(u.p1.w));

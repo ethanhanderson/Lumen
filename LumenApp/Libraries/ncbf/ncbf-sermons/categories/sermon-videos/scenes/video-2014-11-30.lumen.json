@@ -135,6 +135,8 @@
                               "crest" : 0,
                               "decay" : 0.25,
                               "edges" : "mirror",
+                              "gravity" : 0,
+                              "gravityReach" : 260,
                               "inner" : 150,
                               "pattern" : "field",
                               "source" : {
@@ -1086,6 +1088,26 @@
           }
         ],
         "target" : "th-series.fontWeight"
+      },
+      {
+        "keys" : [
+          {
+            "bezier" : [
+              0.7,
+              0,
+              0.15,
+              1
+            ],
+            "ease" : "bezier",
+            "t" : 5,
+            "v" : 0
+          },
+          {
+            "t" : 6.4,
+            "v" : 45
+          }
+        ],
+        "target" : "th-rings.gravity"
       }
     ]
   }

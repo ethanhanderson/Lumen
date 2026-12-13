@@ -1115,6 +1115,7 @@ enum SceneComposer {
             )
             uniforms.p2 = SIMD4(min(max(props.number("crest", 0), 0), 1), min(max(props.number("chroma", 0), 0), 3),
                                  props.string("pattern", "rings") == "field" ? 1 : 0, max(props.number("inner", 0), 0))
+            uniforms.p3 = SIMD4(max(props.number("gravity", 0), 0), max(props.number("gravityReach", 200), 1), 0, 0)
             extended = rippleExtended(props)
         case .line:
             let a = props.vec2("pointA", SIMD2(0.2, 0.5))
@@ -1360,7 +1361,7 @@ enum SceneComposer {
     }
 
     /// A copy of `ir` whose `AudioSpectrum` draws carry the bands of the audio at `time`, resampled to each
-    /// node's band count by averaging. No analysis leaves the bands 0. Bands enter the frame here, never through
+    /// node's band count by `spectrumBars`. No analysis leaves the bands 0. Bands enter the frame here, never through
     /// a recompose (I-AUD-1). A draw whose bands did not change equals last frame's, so the step cache reuses it.
     static func withAudio(_ ir: CompositionIR, analysis: AudioAnalysis?, time: Double) -> CompositionIR {
         guard let analysis else { return ir }
@@ -1375,16 +1376,33 @@ enum SceneComposer {
             guard case .draw(var call) = result.steps[index] else { continue }
             let count = min(max(Int(call.extended[0].y), 1), 64)
             for slot in 0..<16 { call.extended[4 + slot] = .zero }
-            for band in 0..<count where !source.isEmpty {
-                let low = band * source.count / count
-                let high = min(max(low + 1, (band + 1) * source.count / count), source.count)
-                var sum: Float = 0
-                for value in source[low..<high] { sum += value }
-                call.extended[4 + band / 4][band % 4] = sum / Float(high - low)
-            }
+            let bars = spectrumBars(source, count: count)
+            for band in 0..<bars.count { call.extended[4 + band / 4][band % 4] = bars[band] }
             result.steps[index] = .draw(call)
         }
         return result
+    }
+
+    /// The analysis bands resampled to `count` bars. Each bar is a triangle-weighted mean of the source bands within one
+    /// bar width (at least one source band) of its centre, so neighbouring bars overlap and each bar reads at least two
+    /// source bands when there are more bands than bars: a single silent source band (a notch in the recording's
+    /// spectrum) does not leave a bar that never moves. Equal counts map one to one. Empty for an empty source.
+    static func spectrumBars(_ source: [Float], count: Int) -> [Float] {
+        guard !source.isEmpty, count > 0 else { return [] }
+        let step = Double(source.count) / Double(count)
+        let radius = max(step, 1)
+        return (0..<count).map { bar in
+            let center = (Double(bar) + 0.5) * step
+            let first = max(Int((center - radius).rounded(.down)), 0)
+            let last = min(Int((center + radius).rounded(.up)), source.count - 1)
+            var sum = 0.0, weight = 0.0
+            for i in first...last {
+                let w = max(1 - abs(Double(i) + 0.5 - center) / radius, 0)
+                sum += w * Double(source[i])
+                weight += w
+            }
+            return weight > 0 ? Float(sum / weight) : 0
+        }
     }
 
     /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector, 240 vectors of level history and 1 source vector.
@@ -1445,7 +1463,7 @@ enum SceneComposer {
     }
 
     /// Writes the history of each spectrum band of a bars-source Ripple: band b, sample k is the peak of that band (the
-    /// analysis bands averaged down to the source's band count, as `AudioSpectrum` draws them) in the window of width
+    /// analysis bands resampled by `spectrumBars`, as `AudioSpectrum` draws them) in the window of width
     /// `trail / 23` around `time - k * trail / 23`. A wave that left bar b k samples ago carries that bar's height then.
     private static func fillRippleBarHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
         let count = Int(block[rippleVectors - 1].y)
@@ -1459,15 +1477,8 @@ enum SceneComposer {
             let last = Int((max(center + step / 2, 0) * analysis.frameRate).rounded(.down))
             if first <= last { frameTimes += (first...last).map { Double($0) / analysis.frameRate } }
             for frameTime in frameTimes {
-                let source = analysis.frame(at: frameTime).bands
-                guard !source.isEmpty else { continue }
-                for b in 0..<count {
-                    let low = b * source.count / count
-                    let high = min(max(low + 1, (b + 1) * source.count / count), source.count)
-                    var sum: Float = 0
-                    for value in source[low..<high] { sum += value }
-                    peaks[b] = max(peaks[b], sum / Float(high - low))
-                }
+                let bars = spectrumBars(analysis.frame(at: frameTime).bands, count: count)
+                for b in 0..<bars.count { peaks[b] = max(peaks[b], bars[b]) }
             }
             for b in 0..<count {
                 let i = b * rippleBarHistory + k

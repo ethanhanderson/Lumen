@@ -204,10 +204,22 @@ final class RippleTests: XCTestCase {
             return e[1 + i / 4][i % 4]
         }
         // Sample k is around 2.0 - k * 2.3 / 23 = 2.0 - k / 10 s: k 0 is now (silent), k 10 is 1.0 s (the burst on band 0).
+        // Bars equal bands in number, so each sample is its own band.
         XCTAssertEqual(sample(0, 0), 0, accuracy: 1e-4)
         XCTAssertEqual(sample(0, 10), 1, accuracy: 1e-4)
         XCTAssertEqual(sample(1, 10), 0, accuracy: 1e-4)
         XCTAssertEqual(sample(2, 10), 0, accuracy: 1e-4)
+    }
+
+    func testSpectrumBarsBridgeASilentSourceBand() {
+        // 48 analysis bands to 40 bars: bar 37 sits on source band 44. With band 44 silent and the rest loud, the bar
+        // still reads its neighbour band 45, so it moves.
+        var source = [Float](repeating: 1, count: 48)
+        source[44] = 0
+        let bars = SceneComposer.spectrumBars(source, count: 40)
+        XCTAssertEqual(bars.count, 40)
+        XCTAssertGreaterThan(bars.min() ?? 0, 0.3)
+        XCTAssertEqual(SceneComposer.spectrumBars([0.2, 0.4, 0.6], count: 3), [0.2, 0.4, 0.6])
     }
 
     func testBarsSourceWavesLeaveOnlyTheLoudBars() throws {
@@ -249,5 +261,17 @@ final class RippleTests: XCTestCase {
         }
         XCTAssertGreaterThan(changed, 50, "the field bends the line")
         XCTAssertGreaterThan(drifted, 50, "the field drifts with speed")
+    }
+
+    func testGravityDrawsThePictureTowardTheSource() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // Source at x 32, line at x 96 (64 px out). Gravity 10 px with reach 64 pulls the line toward the source by
+        // about 10 * exp(-1) px; a far reach pulls it more.
+        let still = lineX(try render(scene(#""amplitude":0"#), size: 128))
+        let pulled = lineX(try render(scene(#""amplitude":0,"gravity":10,"gravityReach":64"#), size: 128))
+        let further = lineX(try render(scene(#""amplitude":0,"gravity":10,"gravityReach":400"#), size: 128))
+        XCTAssertEqual(still, 96, accuracy: 0.3)
+        XCTAssertLessThan(pulled, still - 2)
+        XCTAssertLessThan(further, pulled - 1)
     }
 }
