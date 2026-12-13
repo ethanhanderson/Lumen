@@ -1103,21 +1103,6 @@ enum SceneComposer {
                 props.number("turbulence", 0),
                 props.string("edges", "clamp") == "transparent" ? 1 : 0
             )
-        case .ripple:
-            let center = props.vec2("center", SIMD2(0.5, 0.5))
-            uniforms.p0 = SIMD4(center.x, center.y, props.number("wavelength", 80), props.number("amplitude", 6))
-            let edges: [String: Float] = ["clamp": 0, "mirror": 1, "transparent": 2]
-            uniforms.p1 = SIMD4(
-                props.number("speed", 0.5),
-                props.number("phase", 0),
-                props.number("decay", 0.15),
-                edges[props.string("edges", "clamp")] ?? 0
-            )
-            uniforms.p2 = SIMD4(min(max(props.number("crest", 0), 0), 1), min(max(props.number("chroma", 0), 0), 3),
-                                 props.string("pattern", "rings") == "field" ? 1 : 0, max(props.number("inner", 0), 0))
-            uniforms.p3 = SIMD4(max(props.number("gravity", 0), 0), max(props.number("gravityReach", 200), 1),
-                                 max(props.number("gravityHold", 0), 0), 0)
-            extended = rippleExtended(props)
         case .line:
             let a = props.vec2("pointA", SIMD2(0.2, 0.5))
             let b = props.vec2("pointB", SIMD2(0.8, 0.5))
@@ -1128,8 +1113,6 @@ enum SceneComposer {
         case .audioSpectrum:
             uniforms.color = props.color("color", "#ffffff")
             extended = audioSpectrumExtended(props, color: uniforms.color)
-        case .soundForm:
-            extended = soundFormExtended(props)
         case .analogSignal, .vhsTape, .crt, .dither:
             AnalogVideo.pack(drawKind, props: props, uniforms: &uniforms, extended: &extended)
         case .group, .stub, .inkFringe:
@@ -1324,7 +1307,6 @@ enum SceneComposer {
         case .halation: return "fragment_Halation"
         case .inkFringe: return "fragment_InkFringe"
         case .waveWarp: return "fragment_WaveWarp"
-        case .ripple: return "fragment_Ripple"
         case .warp: return "fragment_Warp"
         case .gradientMap: return "fragment_GradientMap"
         case .defocus: return "fragment_Defocus"
@@ -1337,7 +1319,6 @@ enum SceneComposer {
         case .smudgeStroke: return "fragment_SmudgeStroke"
         case .line: return "fragment_Line"
         case .audioSpectrum: return "fragment_AudioSpectrum"
-        case .soundForm: return "fragment_SoundForm"
         case .analogSignal: return "fragment_AnalogSignal"
         case .vhsTape: return "fragment_VHSTape"
         case .crt: return "fragment_CRT"
@@ -1347,9 +1328,8 @@ enum SceneComposer {
         }
     }
 
-    /// Number of float4 in `AudioSpectrumExtra` (Shaders.metal): 4 header vectors, 16 band vectors (64 bands) and
-    /// 3 tip vectors.
-    static let audioSpectrumVectors = 23
+    /// Number of float4 in `AudioSpectrumExtra` (Shaders.metal): 4 header vectors and 16 band vectors (64 bands).
+    static let audioSpectrumVectors = 20
 
     /// `AudioSpectrumExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands each frame.
     private static func audioSpectrumExtended(_ props: Props, color: SIMD4<Float>) -> [SIMD4<Float>] {
@@ -1362,88 +1342,21 @@ enum SceneComposer {
                          min(max(props.number("glow", 0), 0), 1))
         block[2] = color
         block[3] = SIMD4(center.x, center.y, props.number("width", 0.8), props.number("height", 0.3))
-        if let tips = props.object("tips"), let (c1, c2) = twoColors(tips) {
-            block[20] = c1
-            block[21] = c2
-            block[22] = SIMD4(1, min(max(tipNumber(tips, "threshold", 0.45), 0), 1), min(max(tipNumber(tips, "length", 0.35), 0.01), 1),
-                             tips["only"] == .bool(true) ? 1 : 0)
-        }
         return block
     }
 
-    /// The first two colours of an object's `colors` list, linear (a single colour fills both). Nil without one.
-    private static func twoColors(_ object: [String: JSONValue]) -> (SIMD4<Float>, SIMD4<Float>)? {
-        guard case .array(let list)? = object["colors"] else { return nil }
-        let colors = list.compactMap { value -> SIMD4<Float>? in
-            guard case .string(let hex) = value else { return nil }
-            return Props(raw: ["c": .string(hex)]).color("c", hex)
-        }
-        guard let first = colors.first else { return nil }
-        return (first, colors.count > 1 ? colors[1] : first)
-    }
-
-    private static func tipNumber(_ object: [String: JSONValue], _ key: String, _ fallback: Float) -> Float {
-        if case .number(let v)? = object[key] { return Float(v) }
-        return fallback
-    }
-
-    /// Number of float4 in `SoundFormExtra` (Shaders.metal): 7 header vectors, 8 palette colours and 16 band vectors.
-    static let soundFormVectors = 31
-    /// First palette vector of `SoundFormExtra`.
-    static let soundFormPalette = 7
-    /// First band vector of `SoundFormExtra`.
-    static let soundFormBands = 15
-    /// Seconds of analysis that `withAudio` averages into each `SoundForm` band, so the outline moves like a liquid,
-    /// not at the frame rate of the analysis.
-    static let soundFormSmoothing = 0.12
-
-    /// `SoundFormExtra` (Shaders.metal) with every band 0. `withAudio` writes the bands and the mean level each frame.
-    /// e[0] = (centre x, centre y, width, height) in canvas fractions; e[1] = (roundness exponent, bulge, refraction px,
-    /// rim px); e[2] = (cycle s, seed, colour count, flow); e[3] = (glow, fill, band count, amount); e[4] = (reach,
-    /// chroma, mean level, mirror); e[5] = (shape 0 form | 1 lobes | 2 blobs, lobe count, spin, centre line); e[6] = edge
-    /// colour of the lobes; e[7...14] = palette; e[15...30] = band levels.
-    private static func soundFormExtended(_ props: Props) -> [SIMD4<Float>] {
-        var block = [SIMD4<Float>](repeating: .zero, count: soundFormVectors)
-        let center = props.vec2("center", SIMD2(0.5, 0.5))
-        block[0] = SIMD4(center.x, center.y, max(props.number("width", 0.4), 0.01), max(props.number("height", 0.2), 0.01))
-        block[1] = SIMD4(min(max(props.number("roundness", 4), 2), 12), max(props.number("bulge", 0.6), 0),
-                         props.number("refraction", 24), max(props.number("rim", 10), 0.5))
-        var colors: [SIMD4<Float>] = []
-        if case .array(let list)? = props.raw["palette"] {
-            for value in list.prefix(8) {
-                if case .string(let hex) = value { colors.append(Props(raw: ["c": .string(hex)]).color("c", "#ffffff")) }
-            }
-        }
-        if colors.isEmpty {
-            colors = ["#ff5a36", "#ffb453", "#fff6e8", "#7f8fa3"].map { Props(raw: ["c": .string($0)]).color("c", $0) }
-        }
-        for (i, color) in colors.enumerated() { block[soundFormPalette + i] = color }
-        block[2] = SIMD4(max(props.number("cycle", 4), 0.1), props.number("seed", 0), Float(colors.count),
-                         props.number("flow", 0.15))
-        let bands = Float(min(max(Int(props.number("bandCount", 32).rounded()), 2), 64))
-        block[3] = SIMD4(max(props.number("glow", 0.4), 0), min(max(props.number("fill", 0.85), 0), 1), bands,
-                         min(max(props.number("amount", 1), 0), 1))
-        block[4] = SIMD4(max(props.number("reach", 1), 0), max(props.number("chroma", 0.5), 0), 0,
-                         props.bool("mirror", false) ? 1 : 0)
-        block[5] = SIMD4(Self.soundFormShape(props.string("shape", "form")),
-                         Float(min(max(Int(props.number("lobes", 7).rounded()), 1), 15)),
-                         props.number("spin", 0.6), max(props.number("line", 1), 0))
-        block[6] = props.color("edgeColor", "#6f8fd6")
-        return block
-    }
-
-    /// A copy of `ir` whose `AudioSpectrum` and `SoundForm` draws carry the bands of the audio at `time`, resampled to each
+    /// A copy of `ir` whose `AudioSpectrum` draws carry the bands of the audio at `time`, resampled to each
     /// node's band count by `spectrumBars`. No analysis leaves the bands 0. Bands enter the frame here, never through
     /// a recompose (I-AUD-1). A draw whose bands did not change equals last frame's, so the step cache reuses it.
     static func withAudio(_ ir: CompositionIR, analysis: AudioAnalysis?, time: Double) -> CompositionIR {
         guard let analysis else { return ir }
-        var result = withSoundFormAudio(withRippleAudio(ir, analysis: analysis, time: time), analysis: analysis, time: time)
-        let source = analysis.frame(at: time).bands
-        let indices = result.steps.indices.filter {
-            if case .draw(let call) = result.steps[$0] { return call.component == "AudioSpectrum" && call.extended.count == audioSpectrumVectors }
+        let indices = ir.steps.indices.filter {
+            if case .draw(let call) = ir.steps[$0] { return call.component == "AudioSpectrum" && call.extended.count == audioSpectrumVectors }
             return false
         }
-        guard !indices.isEmpty else { return result }
+        guard !indices.isEmpty else { return ir }
+        let source = analysis.frame(at: time).bands
+        var result = ir
         for index in indices {
             guard case .draw(var call) = result.steps[index] else { continue }
             let count = min(max(Int(call.extended[0].y), 1), 64)
@@ -1453,48 +1366,6 @@ enum SceneComposer {
             result.steps[index] = .draw(call)
         }
         return result
-    }
-
-    /// A copy of `ir` whose `SoundForm` draws carry the smoothed bands (`soundFormSource`, resampled to each node's band
-    /// count) and their mean level (e[4].z) (I-AUD-1).
-    static func withSoundFormAudio(_ ir: CompositionIR, analysis: AudioAnalysis, time: Double) -> CompositionIR {
-        var result = ir
-        var smoothed: [Float]?
-        for index in result.steps.indices {
-            guard case .draw(var call) = result.steps[index], call.component == "SoundForm",
-                  call.extended.count == soundFormVectors else { continue }
-            let source = smoothed ?? soundFormSource(analysis, time: time)
-            smoothed = source
-            let bars = spectrumBars(source, count: min(max(Int(call.extended[3].z), 2), 64))
-            for slot in 0..<16 { call.extended[soundFormBands + slot] = .zero }
-            for band in 0..<bars.count { call.extended[soundFormBands + band / 4][band % 4] = bars[band] }
-            call.extended[4].z = bars.isEmpty ? 0 : bars.reduce(0, +) / Float(bars.count)
-            result.steps[index] = .draw(call)
-        }
-        return result
-    }
-
-    /// The analysis bands averaged over the `soundFormSmoothing` seconds before `time` (5 frames, newer ones weigh more).
-    /// The shape code of a SoundForm `shape` name: 0 form, 1 lobes, 2 blobs.
-    static func soundFormShape(_ name: String) -> Float {
-        switch name {
-        case "lobes": return 1
-        case "blobs": return 2
-        default: return 0
-        }
-    }
-
-    /// The result depends only on (analysis, time).
-    static func soundFormSource(_ analysis: AudioAnalysis, time: Double) -> [Float] {
-        let weights: [Float] = [5, 4, 3, 2, 1]
-        var sum: [Float] = []
-        for (k, weight) in weights.enumerated() {
-            let bands = analysis.frame(at: max(time - soundFormSmoothing * Double(k) / 4, 0)).bands
-            if sum.isEmpty { sum = [Float](repeating: 0, count: bands.count) }
-            for i in 0..<min(bands.count, sum.count) { sum[i] += bands[i] * weight }
-        }
-        let total = weights.reduce(0, +)
-        return sum.map { $0 / total }
     }
 
     /// The analysis bands resampled to `count` bars. Each bar is a triangle-weighted mean of the source bands within one
@@ -1517,110 +1388,6 @@ enum SceneComposer {
             }
             return weight > 0 ? Float(sum / weight) : 0
         }
-    }
-
-    /// Number of float4 in `RippleExtra` (Shaders.metal): 1 header vector, 240 vectors of level history, 1 source vector
-    /// and 3 glow vectors.
-    static let rippleVectors = 245
-    /// Index of the source vector in `RippleExtra`.
-    static let rippleSource = 241
-    /// Samples of the single-band history of a point source (vectors 1...16).
-    static let rippleHistory = 64
-    /// Samples of each band's history of a bars source; band b, sample k is float `b * rippleBarHistory + k` from vector 1.
-    static let rippleBarHistory = 24
-    /// Most bands a bars source carries (`rippleBarBands * rippleBarHistory` floats fill the 240 history vectors).
-    static let rippleBarBands = 40
-
-    /// `RippleExtra` (Shaders.metal) with every history sample 0. Header: (audio on, gain px, trail s, band index:
-    /// 0 level, 1 low, 2 mid, 3 high). Source (last vector): (0 point | 1 bars, bands, width uv, 0). `withAudio` writes
-    /// the history each frame.
-    private static func rippleExtended(_ props: Props) -> [SIMD4<Float>] {
-        var block = [SIMD4<Float>](repeating: .zero, count: rippleVectors)
-        if let source = props.object("source"), case .string("bars")? = source["shape"] {
-            func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = source[k] { return Float(v) }; return d }
-            block[rippleSource] = SIMD4(1, min(max(num("bands", 40).rounded(), 1), Float(rippleBarBands)), max(num("width", 0.8), 0), 0)
-        }
-        if let glow = props.object("glow"), let (c1, c2) = twoColors(glow) {
-            block[242] = c1
-            block[243] = c2
-            block[244] = SIMD4(max(tipNumber(glow, "amount", 0.3), 0), min(max(tipNumber(glow, "threshold", 0.45), 0), 1),
-                               max(tipNumber(glow, "gain", 1), 0), 0)
-        }
-        guard let audio = props.object("audio") else { return block }
-        func num(_ k: String, _ d: Float) -> Float { if case .number(let v)? = audio[k] { return Float(v) }; return d }
-        var band: Float = 1
-        if case .string(let name)? = audio["band"] {
-            band = ["level": Float(0), "low": 1, "mid": 2, "high": 3][name] ?? 1
-        }
-        block[0] = SIMD4(1, num("gain", 20), max(num("trail", 4), 0.1), band)
-        return block
-    }
-
-    /// A copy of `ir` whose `Ripple` draws with an `audio` prop carry the level history at `time` (I-AUD-1).
-    private static func withRippleAudio(_ ir: CompositionIR, analysis: AudioAnalysis, time: Double) -> CompositionIR {
-        var result = ir
-        for index in ir.steps.indices {
-            guard case .draw(var call) = ir.steps[index], call.component == "Ripple",
-                  call.extended.count == rippleVectors, call.extended[0].x > 0.5 else { continue }
-            if call.extended[rippleSource].x > 0.5 {
-                fillRippleBarHistory(&call.extended, analysis: analysis, time: time)
-            } else {
-                fillRippleHistory(&call.extended, analysis: analysis, time: time)
-            }
-            result.steps[index] = .draw(call)
-        }
-        return result
-    }
-
-    /// Writes the band level history of a Ripple: sample k is the peak level in the window of width `trail / 63` around
-    /// `time - k * trail / 63`, so a ring that left the centre k samples ago carries the loudness of that moment. The peak
-    /// (not one read) keeps a short beat in the history from one frame to the next, while the sample grid moves with `time`.
-    private static func fillRippleHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
-        let bands: [TimelineAudioDrive.Band] = [.level, .low, .mid, .high]
-        let band = bands[min(max(Int(block[0].w), 0), 3)]
-        let step = Double(block[0].z) / Double(rippleHistory - 1)
-        for k in 0..<rippleHistory {
-            let center = time - Double(k) * step
-            block[1 + k / 4][k % 4] = peakLevel(analysis, band: band, from: center - step / 2, to: center + step / 2)
-        }
-    }
-
-    /// Writes the history of each spectrum band of a bars-source Ripple: band b, sample k is the peak of that band (the
-    /// analysis bands resampled by `spectrumBars`, as `AudioSpectrum` draws them) in the window of width
-    /// `trail / 23` around `time - k * trail / 23`. A wave that left bar b k samples ago carries that bar's height then.
-    private static func fillRippleBarHistory(_ block: inout [SIMD4<Float>], analysis: AudioAnalysis, time: Double) {
-        let count = Int(block[rippleSource].y)
-        let step = Double(block[0].z) / Double(rippleBarHistory - 1)
-        var peaks = [Float](repeating: 0, count: count)
-        for k in 0..<rippleBarHistory {
-            let center = time - Double(k) * step
-            for b in 0..<count { peaks[b] = 0 }
-            var frameTimes = [center - step / 2, center + step / 2]
-            let first = Int((max(center - step / 2, 0) * analysis.frameRate).rounded(.up))
-            let last = Int((max(center + step / 2, 0) * analysis.frameRate).rounded(.down))
-            if first <= last { frameTimes += (first...last).map { Double($0) / analysis.frameRate } }
-            for frameTime in frameTimes {
-                let bars = spectrumBars(analysis.frame(at: frameTime).bands, count: count)
-                for b in 0..<bars.count { peaks[b] = max(peaks[b], bars[b]) }
-            }
-            for b in 0..<count {
-                let i = b * rippleBarHistory + k
-                block[1 + i / 4][i % 4] = peaks[b]
-            }
-        }
-    }
-
-    /// The highest level of `band` from `start` to `end`: the two ends and every analysis frame between them.
-    private static func peakLevel(_ analysis: AudioAnalysis, band: TimelineAudioDrive.Band, from start: Double, to end: Double) -> Float {
-        var peak = max(analysis.frame(at: start).value(band), analysis.frame(at: end).value(band))
-        let first = Int((max(start, 0) * analysis.frameRate).rounded(.up))
-        let last = Int((max(end, 0) * analysis.frameRate).rounded(.down))
-        if first <= last {
-            for index in first...last {
-                peak = max(peak, analysis.frame(at: Double(index) / analysis.frameRate).value(band))
-            }
-        }
-        return Float(peak)
     }
 
     /// `WarpExtra` (25 float4, Shaders.metal): envelope edges and shifts, liquify bulges and pulls, flow, crisp.

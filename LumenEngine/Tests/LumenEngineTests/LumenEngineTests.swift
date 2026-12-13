@@ -7,7 +7,7 @@ import XCTest
 
 final class LumenEngineTests: XCTestCase {
     func testLibraryListsScenesAndParameters() {
-        XCTAssertEqual(ShaderRenderer.listShaders().count, 38)
+        XCTAssertEqual(ShaderRenderer.listShaders().count, 36)
         XCTAssertEqual(ShaderRenderer.listParameters(shader: "SolidColor").first?.name, "color")
         XCTAssertEqual(ShaderRenderer.listParameters(shader: "Glass").isEmpty, false)
         let spec = LoopSpec(size: RenderSize(width: 1280, height: 720), fps: 30, duration: 42)
@@ -16,13 +16,13 @@ final class LumenEngineTests: XCTestCase {
 
     func testCatalogHasTwoHundredComponents() {
         let catalog = ShaderRenderer.componentCatalog
-        XCTAssertEqual(catalog.count, 38)
+        XCTAssertEqual(catalog.count, 36)
         let real = catalog.filter(\.isRealPort)
-        XCTAssertEqual(real.count, 38)
+        XCTAssertEqual(real.count, 36)
         XCTAssertTrue(catalog.allSatisfy { !$0.sourcePath.isEmpty })
         let tier1 = [
             "Bloom", "ChromaticAberration", "DropShadow", "FilmGrain", "FilmStock", "Glass", "Glow",
-            "Group", "Halation", "ImageTexture", "LensDistortion", "Line", "Paper", "Ripple", "Saturation",
+            "Group", "Halation", "ImageTexture", "LensDistortion", "Line", "Paper", "Saturation",
             "SolidColor", "Text", "TextTexture", "Vibrance", "Warp", "Watercolor", "WaveWarp"
         ]
         for name in tier1 {

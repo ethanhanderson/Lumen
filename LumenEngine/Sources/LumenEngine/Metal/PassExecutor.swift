@@ -213,7 +213,7 @@ final class PassExecutor {
     }
 
     private static let alwaysTimeEntries: Set<String> = [
-        "fragment_Watercolor", "fragment_WaveWarp", "fragment_Warp", "fragment_AnalogSignal", "fragment_VHSTape", "fragment_SoundForm",
+        "fragment_Watercolor", "fragment_WaveWarp", "fragment_Warp", "fragment_AnalogSignal", "fragment_VHSTape",
     ]
 
     /// True when the step's picture can change with the clock alone.
@@ -221,16 +221,10 @@ final class PassExecutor {
         guard case .draw(let call) = step else { return false }
         if Self.alwaysTimeEntries.contains(call.entry) { return true }
         if SimulationHistory.catalog[call.component] != nil { return true }
-        return Self.propsUseClock(call)
-    }
-
-    /// True when a draw whose entry reads the clock only through a prop has that prop on.
-    private static func propsUseClock(_ call: DrawCall) -> Bool {
         switch call.entry {
         case "fragment_FilmGrain": return call.uniforms.p0.z > 0
         case "fragment_TextTexture": return call.uniforms.p2.y > 0.5
         case "fragment_FilmStock": return call.uniforms.p0.w != 0
-        case "fragment_Ripple": return call.uniforms.p1.x != 0
         case "fragment_Bloom": return call.uniforms.p1.z > 0
         case "fragment_CRT": return call.uniforms.p3.x > 0 && call.uniforms.p3.y != 0
         default: return false
