@@ -102,15 +102,14 @@ final class LensEdgePullTests: XCTestCase {
         XCTAssertLessThan(try spread(0.5, 56...72), 0.05, "middle")
     }
 
-    func testABoxPullsOnlyTheEdgesOfWhatIsInIt() throws {
+    func testAThinnerBottomReachPullsTheBottomLess() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
-        // A box over the middle 40%: a line near its right edge moves out, a line through its centre stays.
-        let box = #","edgeReach":0.3,"edgeWobble":0,"edgeBoxX":0.5,"edgeBoxY":0.5,"edgeBoxWidth":0.4,"edgeBoxHeight":0.4"#
-        let nearEdge = lineColumn(try render(scene(lineX: 0.68, #","edgePull":3"# + box)))
-        let plainEdge = lineColumn(try render(scene(lineX: 0.68, "")))
-        XCTAssertGreaterThan(nearEdge, plainEdge + 2, "edge line at \(nearEdge), plain at \(plainEdge)")
-        let middle = lineColumn(try render(scene(lineX: 0.5, #","edgePull":3"# + box)))
-        let plainMiddle = lineColumn(try render(scene(lineX: 0.5, "")))
-        XCTAssertLessThanOrEqual(abs(middle - plainMiddle), 1, "middle line at \(middle), plain at \(plainMiddle)")
+        // A vertical line near the right edge moves out more on a top row, where the band is thick, than on a bottom
+        // row, where it is thin.
+        let frame = try render(scene(lineX: 0.8, #","edgePull":3,"edgeReach":0.6,"edgeReachBottom":0.05,"edgeWobble":0"#))
+        func column(_ y: Int) -> Int { (0..<128).max { frame.pixels[y * 128 + $0].x < frame.pixels[y * 128 + $1].x } ?? 0 }
+        let plain = lineColumn(try render(scene(lineX: 0.8, "")))
+        XCTAssertGreaterThan(column(20), column(108) + 2, "top row at \(column(20)), bottom row at \(column(108))")
+        XCTAssertLessThanOrEqual(abs(column(108) - plain), 1, "bottom row at \(column(108)), plain at \(plain)")
     }
 }

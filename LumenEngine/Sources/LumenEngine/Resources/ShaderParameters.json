@@ -857,6 +857,11 @@
       "detail": "How far in from the frame the edge pull reaches: the pull falls off smoothly toward the centre over about this fraction of the distance from the edge to the centre (no hard band edge)"
     },
     {
+      "name": "edgeReachBottom",
+      "default": -1,
+      "detail": "The edge pull's reach at the bottom of the frame: the reach eases from edgeReach at the top to this at the bottom, so the pulled band can be thick at the top and thin at the bottom. Below 0 = the same as edgeReach"
+    },
+    {
       "name": "edgeWobble",
       "default": 0.4,
       "detail": "How much the edge pull varies around the frame (0 = the same all round)"
@@ -870,26 +875,6 @@
       "name": "edgeChroma",
       "default": 0,
       "detail": "Colour split at the frame edges (native, not in the web original): splits the picture into hues along the direction from the centre, where the edge pull reaches (edgeReach); as a percent of the frame height; 0 is off"
-    },
-    {
-      "name": "edgeBoxX",
-      "default": 0.5,
-      "detail": "Centre x of the box the edge pull works around, as a fraction of the frame width (used when edgeBoxWidth is above 0)"
-    },
-    {
-      "name": "edgeBoxY",
-      "default": 0.5,
-      "detail": "Centre y of the box the edge pull works around, as a fraction of the frame height, from the top"
-    },
-    {
-      "name": "edgeBoxWidth",
-      "default": 0,
-      "detail": "Width of the box the edge pull works around, as a fraction of the frame width: the pull stretches the outer edges of what is in the box and holds steady past it. 0 = the whole frame"
-    },
-    {
-      "name": "edgeBoxHeight",
-      "default": 0,
-      "detail": "Height of the box the edge pull works around, as a fraction of the frame height"
     },
     {
       "name": "center",

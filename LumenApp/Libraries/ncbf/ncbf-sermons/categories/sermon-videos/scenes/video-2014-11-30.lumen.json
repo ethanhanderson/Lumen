@@ -329,6 +329,33 @@
 
                     },
                     "type" : "Group"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-lettermark",
+                    "props" : {
+                      "anchorX" : "left",
+                      "baseline" : true,
+                      "center" : {
+                        "x" : 0.460538,
+                        "y" : 0.907418
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Fraunces",
+                      "fontSize" : 0.061022,
+                      "fontWeight" : 600,
+                      "letterSpacing" : -0.05,
+                      "lineHeight" : 1,
+                      "opacity" : 0.7,
+                      "opticalSize" : 144,
+                      "soft" : 0,
+                      "text" : "NCBF",
+                      "textAlign" : "left",
+                      "wonk" : 1
+                    },
+                    "type" : "Text"
                   }
                 ],
                 "id" : "th-stack",
@@ -343,64 +370,13 @@
               "dispersion" : 0,
               "edgeChroma" : 1,
               "edgePull" : 0.1,
-              "edgeReach" : 0.18,
+              "edgeReach" : 0.32,
+              "edgeReachBottom" : 0.05,
               "edgeTiltShift" : 0.6,
               "edgeWobble" : 0.5,
               "focusCenter" : 0,
               "focusEdges" : 0,
               "lensBulge" : 0,
-              "spread" : 0,
-              "swirl" : 0,
-              "transform" : {
-                "edges" : "mirror"
-              }
-            },
-            "type" : "LensDistortion"
-          },
-          {
-            "children" : [
-              {
-                "children" : [
-
-                ],
-                "id" : "th-lettermark",
-                "props" : {
-                  "anchorX" : "left",
-                  "baseline" : true,
-                  "center" : {
-                    "x" : 0.460538,
-                    "y" : 0.907418
-                  },
-                  "color" : "#FFF6E8",
-                  "fontFamily" : "Fraunces",
-                  "fontSize" : 0.061022,
-                  "fontWeight" : 600,
-                  "letterSpacing" : -0.05,
-                  "lineHeight" : 1,
-                  "opacity" : 0.7,
-                  "opticalSize" : 144,
-                  "soft" : 0,
-                  "text" : "NCBF",
-                  "textAlign" : "left",
-                  "wonk" : 1
-                },
-                "type" : "Text"
-              }
-            ],
-            "id" : "th-pull-mark",
-            "props" : {
-              "dispersion" : 0,
-              "edgeBoxHeight" : 0.05,
-              "edgeBoxWidth" : 0.09,
-              "edgeBoxX" : 0.5,
-              "edgeBoxY" : 0.89,
-              "edgeChroma" : 0.15,
-              "edgePull" : 0.1,
-              "edgeReach" : 0.3,
-              "edgeTiltShift" : 0.6,
-              "edgeWobble" : 0.5,
-              "focusCenter" : 0,
-              "focusEdges" : 0,
               "spread" : 0,
               "swirl" : 0,
               "transform" : {
@@ -505,22 +481,6 @@
           "gain" : 1.5
         },
         "target" : "th-pull.edgeChroma"
-      },
-      {
-        "audio" : {
-          "band" : "level",
-          "base" : 0.1,
-          "gain" : 1.5
-        },
-        "target" : "th-pull-mark.edgePull"
-      },
-      {
-        "audio" : {
-          "band" : "level",
-          "base" : 0.15,
-          "gain" : 0.3
-        },
-        "target" : "th-pull-mark.edgeChroma"
       }
     ]
   }

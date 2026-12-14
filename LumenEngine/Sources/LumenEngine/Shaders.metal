@@ -1667,21 +1667,19 @@ float lensValueNoise(float2 st) {
 }
 
 // Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, 0),
-// e[1] = (edgeTiltShift, edgeChroma, 0, 0), e[2] = the box the pull works around: (centre x, centre y, half width,
-// half height) in uv, the whole frame when the half width is 0.
-struct LensExtra { float4 e[3]; };
-
-/// The edge pull's box: the given one, or the whole frame.
-float4 lensEdgeBox(float4 box) { return box.z > 0.0 ? box : float4(0.5, 0.5, 0.5, 0.5); }
+// e[1] = (edgeTiltShift, edgeChroma, edgeReachBottom, 0); a negative edgeReachBottom means the same as edgeReach.
+struct LensExtra { float4 e[2]; };
 
 /// How much of the edge pull reaches `uv`: exp(-2(1 - d) / reach) on the same rounded-box distance as the pull, 1 on
-/// the frame (or the box). The edge colour split follows it, so the split sits in the pulled band.
-float lensEdgeFalloff(float2 uv, float reach, float4 box) {
-    float4 b = lensEdgeBox(box);
-    float2 q = (uv - b.xy) / max(b.zw, float2(1e-4));
+/// the frame. The edge colour split follows it, so the split sits in the pulled band.
+/// The pull's reach at `uv`: edgeReach at the top of the frame, easing to edgeReachBottom at the bottom.
+float lensEdgeReach(float2 uv, float reach, float reachBottom) {
+    return reachBottom < 0.0 ? reach : mix(reach, reachBottom, smoothstep(0.0, 1.0, uv.y));
+}
+
+float lensEdgeFalloff(float2 uv, float reach) {
+    float2 q = (uv - float2(0.5)) * 2.0;
     float d = pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0);
-    // Past a set box the falloff holds at its edge value, so the band does not grow without end outside it.
-    if (box.z > 0.0) { d = min(d, 1.0); }
     return exp(-2.0 * (1.0 - d) / max(reach, 0.05));
 }
 
@@ -1693,23 +1691,18 @@ float lensEdgeFalloff(float2 uv, float reach, float4 box) {
 /// there is no cap on the pull, a stronger pull keeps drawing the edges further out, and it eases off as the log
 /// grows. The centre keeps its place (s ≈ d there). A negative pull uses 1 + |c|·f instead and pinches the edges
 /// in. `wobble` varies c around the frame, so the pull is not a plain zoom. 0 pull returns `uv`.
-float2 lensEdgePull(float2 uv, float pull, float reach, float wobble, float4 box) {
+float2 lensEdgePull(float2 uv, float pull, float reach, float wobble) {
     if (pull == 0.0) { return uv; }
-    float4 b = lensEdgeBox(box);
-    float2 q = (uv - b.xy) / max(b.zw, float2(1e-4));
+    float2 q = (uv - float2(0.5)) * 2.0;
     float d = max(pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0), 1e-5);
     float a = 2.0 / max(reach, 0.05);
     // Noise over the direction (a point on a circle), not over the angle: atan2 jumps from pi to -pi on the left
     // middle, and noise of the angle would tear the picture there.
     float around = lensValueNoise(normalize(q + float2(1e-6, 0.0)) * 1.6 + float2(4.0, 2.7));
     float c = abs(pull) * max(1.0 + wobble * (around - 0.5) * 2.0, 0.0);
-    // A set box pulls only around itself: past its edge the local scale holds at its edge value (1 / (1 + c) for a
-    // pull), so the box's outer edges stretch out a set way and the picture beyond is not dragged in without end.
-    float inside = box.z > 0.0 ? min(d, 1.0) : d;
-    float eased = (log(1.0 + c * exp(a * (inside - 1.0))) - log(1.0 + c * exp(-a))) / a;
-    float s = pull > 0.0 ? inside - eased : inside + eased;
-    if (d > inside) { s += (d - inside) * (pull > 0.0 ? 1.0 / (1.0 + c) : 1.0 + c / (1.0 + c)); }
-    return b.xy + q * (s / d) * b.zw;
+    float eased = (log(1.0 + c * exp(a * (d - 1.0))) - log(1.0 + c * exp(-a))) / a;
+    float s = pull > 0.0 ? d - eased : d + eased;
+    return float2(0.5) + q * (s / d) * 0.5;
 }
 
 fragment float4 fragment_LensDistortion(
@@ -1720,7 +1713,7 @@ fragment float4 fragment_LensDistortion(
     sampler samp [[sampler(0)]]
 ) {
     // ── Stage 1: lensGeometry ──
-    float2 uv = lensEdgePull(in.uv, x.e[0].x, x.e[0].y, x.e[0].z, x.e[2]);
+    float2 uv = lensEdgePull(in.uv, x.e[0].x, lensEdgeReach(in.uv, x.e[0].y, x.e[1].z), x.e[0].z);
     float aspect = u.aspect;
     float invAspect = 1.0 / aspect;
     float inradius = 0.5 * min(aspect, 1.0);
@@ -1797,7 +1790,7 @@ fragment float4 fragment_LensDistortion(
     float edgeChroma = max(x.e[1].y, 0.0);
     if (edgeChroma > 0.0) {
         float2 out = float2((in.uv.x - 0.5) * aspect, in.uv.y - 0.5);
-        axis = axis + out / max(length(out), 1e-5) * (0.01 * edgeChroma * min(lensEdgeFalloff(in.uv, x.e[0].y, x.e[2]), 1.5));
+        axis = axis + out / max(length(out), 1e-5) * (0.01 * edgeChroma * min(lensEdgeFalloff(in.uv, lensEdgeReach(in.uv, x.e[0].y, x.e[1].z)), 1.5));
     }
     axis = float2(axis.x * invAspect, axis.y);
     float grainMixer = u.color.z;
