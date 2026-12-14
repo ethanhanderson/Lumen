@@ -374,7 +374,7 @@
               "edgePullBottom" : 15,
               "edgeReach" : 0.18,
               "edgeReachBottom" : 0.08,
-              "edgeTiltShift" : 0.6,
+              "edgeTiltShift" : 0.35,
               "edgeTiltShiftBottom" : 3,
               "edgeTiltShiftBottomFrom" : 0.76,
               "edgeWobble" : 0.5,
@@ -481,8 +481,8 @@
       {
         "audio" : {
           "band" : "level",
-          "base" : 0.8,
-          "gain" : 1.5
+          "base" : 0.5,
+          "gain" : 0.9
         },
         "target" : "th-pull.edgeChroma"
       }
