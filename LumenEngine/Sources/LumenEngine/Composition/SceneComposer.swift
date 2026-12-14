@@ -331,7 +331,7 @@ enum SceneComposer {
         // shape only; the result here already has them.
         if node.type != "Glass" { result = applyFilters(node.filters, to: result, state: &state) }
         // Library layer `transform` (scale / rotation / anchor / offset): the result is resampled at
-        // the transformed UV. ImageTexture keeps its own offset and edge handling, so it is skipped.
+        // the transformed UV. ImageTexture samples its photo at the transformed UV itself (offset, edges, scale, rotation), so it is skipped.
         if !isRoot, node.type != "ImageTexture", let key = result,
            let transform = nodeTransform(node.props?["transform"]) {
             let moved = "\(key):xform"
@@ -429,6 +429,18 @@ enum SceneComposer {
 
     /// Uniforms for `fragment_NodeTransform`, or nil when the transform is the identity
     /// (`needsTransformation` in kit/uvTransform.ts). Edges default to transparent, as in the library.
+    /// The scale and rotation of an ImageTexture `transform` about its anchor (fragment_Image `imageLayerUV`):
+    /// (scale, rotation in degrees, anchorX, anchorY), or zero when they leave the photo as it is.
+    private static func imageScaleRotation(_ transform: [String: JSONValue]) -> SIMD4<Float> {
+        func num(_ key: String, _ fallback: Float) -> Float {
+            if case .number(let value)? = transform[key] { return Float(value) }
+            return fallback
+        }
+        let scale = num("scale", 1), rotation = num("rotation", 0)
+        guard scale != 1 || rotation != 0 else { return .zero }
+        return SIMD4(max(scale, 0.0001), rotation, num("anchorX", 0.5), num("anchorY", 0.5))
+    }
+
     private static func nodeTransform(_ value: JSONValue?) -> NodeUniforms? {
         guard case .object(let t)? = value else { return nil }
         func num(_ key: String, _ fallback: Float) -> Float {
@@ -571,6 +583,7 @@ enum SceneComposer {
                 if case .string(let value) = transform["edges"] {
                     edges = value
                 }
+                uniforms.p2 = imageScaleRotation(transform)
             }
             uniforms.p1.x = offsetX
             uniforms.p1.y = offsetY

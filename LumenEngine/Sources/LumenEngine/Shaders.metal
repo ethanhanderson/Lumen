@@ -392,13 +392,27 @@ fragment float4 fragment_NodeTransform(
     return writeLayer(sampleLayer(child, samp, t));
 }
 
+// ImageTexture layer `transform` scale and rotation (p2 = scale, rotation in degrees, anchorX, anchorY; scale 0 = none).
+// The web feeds the transformed UV to the photo's own sample (acceptsUVContext), so the photo is sampled once at
+// the moved UV instead of being resampled by a second NodeTransform pass. The offset stays in `imageUV`.
+float2 imageLayerUV(float2 uv, constant ShaderUniforms& u) {
+    if (u.p2.x > 0.0) {
+        float rad = u.p2.y * 0.017453292519943295;
+        float cs = cos(rad), sn = sin(rad);
+        float2 c = (uv - u.p2.zw) / u.p2.x;
+        float sqx = c.x * u.aspect;
+        uv = float2((sqx * cs - c.y * sn) / u.aspect, sqx * sn + c.y * cs) + u.p2.zw;
+    }
+    return imageUV(uv, u.p0.x, u.p0.yz, u.viewport, u.p1.xy);
+}
+
 fragment float4 fragment_Image(
     FSIn in [[stage_in]],
     constant ShaderUniforms& u [[buffer(0)]],
     layer2d child [[texture(0)]],
     sampler samp [[sampler(0)]]
 ) {
-    float2 uv = imageUV(in.uv, u.p0.x, u.p0.yz, u.viewport, u.p1.xy);
+    float2 uv = imageLayerUV(in.uv, u);
     // edges: 0 transparent outside the photo, 1 stretch (clamp).
     if (u.p1.z < 0.5 && (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0)) {
         return writeLayer(clearLayer());
@@ -407,8 +421,8 @@ fragment float4 fragment_Image(
     // last row or column of an odd-sized canvas (the 2x2 quad reaches past the edge), where they picked a
     // coarse mip and smeared distant content into the border.
     float2 px = 1.0 / max(u.viewport, float2(1.0));
-    float2 gx = imageUV(in.uv + float2(px.x, 0.0), u.p0.x, u.p0.yz, u.viewport, u.p1.xy) - uv;
-    float2 gy = imageUV(in.uv + float2(0.0, px.y), u.p0.x, u.p0.yz, u.viewport, u.p1.xy) - uv;
+    float2 gx = imageLayerUV(in.uv + float2(px.x, 0.0), u) - uv;
+    float2 gy = imageLayerUV(in.uv + float2(0.0, px.y), u) - uv;
     uv = clamp(uv, float2(0.0), float2(1.0));
     // A photo or a text raster holds premultiplied sRGB-encoded bytes, so the filter and the mips never mix the
     // black of transparent texels into an edge (I-REN-7). Convert to straight for the colour decode.

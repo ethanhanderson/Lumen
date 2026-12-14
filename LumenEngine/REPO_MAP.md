@@ -79,6 +79,7 @@ All engine tests: `swift test`. One file: `swift test --filter <ClassOrSuite>`.
 - `SceneDocument`, `SceneFiles` — `SceneFileTests.swift`; app library scenes — `SceneLibraryTests.swift`
 - `SceneTimeline`, `TimelineEvaluator` — `TimelineTests.swift`
 - `PipelineCache.prewarm`, `IRStep.pipelineKeys` — `PipelinePrewarmTests.swift` — `--filter PipelinePrewarmTests`
+- ImageTexture `transform` scale and rotation in `fragment_Image` (`imageLayerUV`, p2), also under a timeline track — `ImageTransformTests.swift` — `--filter ImageTransformTests`
 - `FragmentVariant`, lens variants and demand boxes (I-REN-14) — `FragmentVariantTests.swift` — `--filter FragmentVariantTests`
 - `SceneComposer` pass rules — `StepReuseTests.swift` (also `releaseIdle`), `BloomTests.swift`, `GlassInteractionTests.swift`, `WipeTests.swift`, `TextTextureTests.swift`
 - Text wrap `width` and `textTransform` — `TextLayoutTests.swift` (`swift test --filter TextLayoutTests`)
