@@ -1,0 +1,14 @@
+{
+  "id" : "series-special-occasions",
+  "media" : "video",
+  "name" : "Special Occasions",
+  "scenes" : [
+    "scenes/video-2016-06-19.lumen.json",
+    "scenes/video-2017-01-01.lumen.json",
+    "scenes/video-2017-05-14.lumen.json",
+    "scenes/video-2019-06-16.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

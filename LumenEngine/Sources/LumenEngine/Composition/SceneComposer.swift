@@ -130,13 +130,14 @@ extension IRStep {
     /// A key that the executor does not request costs one compile. A key that is missing costs one compile on the render
     /// thread, so `PipelinePrewarmTests` renders library scenes and counts those.
     func pipelineKeys(rttFormat: MTLPixelFormat, destinationFormats: [MTLPixelFormat]) -> [PipelineKey] {
-        func fragments(entry: String, targetKey: String?, blend: Bool, vectorShape: Bool = false) -> [PipelineKey] {
+        func fragments(entry: String, targetKey: String?, blend: Bool, vectorShape: Bool = false, variant: UInt32 = 0) -> [PipelineKey] {
             let formats = targetKey == nil ? destinationFormats : [rttFormat]
-            return formats.map { .render(entry: entry, format: $0, blend: blend, vectorShape: vectorShape) }
+            return formats.map { .render(entry: entry, format: $0, blend: blend, vectorShape: vectorShape, variant: variant) }
         }
         switch self {
         case .draw(let call):
-            var keys = fragments(entry: call.entry, targetKey: call.targetKey, blend: false, vectorShape: call.vectorKey != nil)
+            var keys = fragments(entry: call.entry, targetKey: call.targetKey, blend: false, vectorShape: call.vectorKey != nil,
+                                 variant: FragmentVariant.constant(for: call, enabled: true))
             if SimulationHistory.catalog[call.component] != nil {
                 keys += Self.kernelKeys(["kernelHistory_\(call.component)", "kernelClearTexture"])
             }
@@ -608,6 +609,14 @@ enum SceneComposer {
             }
         case .lens:
             uniforms = lensUniforms(props)
+            // `LensExtra` (Shaders.metal): the native edge pull, tilt shift and edge colour split.
+            extended = [
+                SIMD4(props.number("edgePull", 0), props.number("edgeReach", 0.35), max(props.number("edgeWobble", 0.4), 0),
+                      max(props.number("edgePullBottom", 1), 0)),
+                SIMD4(max(props.number("edgeTiltShift", 0), 0), max(props.number("edgeChroma", 0), 0), props.number("edgeReachBottom", -1),
+                      props.number("edgeTiltShiftBottom", -1)),
+                SIMD4(props.number("edgeChromaBottom", 1), props.number("edgeTiltShiftBottomFrom", 0), 0, 0),
+            ]
         case .glass:
             let shape = glassShape(props, state: &state)
             let blur = props.number("blur", 0)
@@ -1346,7 +1355,7 @@ enum SceneComposer {
     }
 
     /// A copy of `ir` whose `AudioSpectrum` draws carry the bands of the audio at `time`, resampled to each
-    /// node's band count by averaging. No analysis leaves the bands 0. Bands enter the frame here, never through
+    /// node's band count by `spectrumBars`. No analysis leaves the bands 0. Bands enter the frame here, never through
     /// a recompose (I-AUD-1). A draw whose bands did not change equals last frame's, so the step cache reuses it.
     static func withAudio(_ ir: CompositionIR, analysis: AudioAnalysis?, time: Double) -> CompositionIR {
         guard let analysis else { return ir }
@@ -1361,16 +1370,33 @@ enum SceneComposer {
             guard case .draw(var call) = result.steps[index] else { continue }
             let count = min(max(Int(call.extended[0].y), 1), 64)
             for slot in 0..<16 { call.extended[4 + slot] = .zero }
-            for band in 0..<count where !source.isEmpty {
-                let low = band * source.count / count
-                let high = min(max(low + 1, (band + 1) * source.count / count), source.count)
-                var sum: Float = 0
-                for value in source[low..<high] { sum += value }
-                call.extended[4 + band / 4][band % 4] = sum / Float(high - low)
-            }
+            let bars = spectrumBars(source, count: count)
+            for band in 0..<bars.count { call.extended[4 + band / 4][band % 4] = bars[band] }
             result.steps[index] = .draw(call)
         }
         return result
+    }
+
+    /// The analysis bands resampled to `count` bars. Each bar is a triangle-weighted mean of the source bands within one
+    /// bar width (at least one source band) of its centre, so neighbouring bars overlap and each bar reads at least two
+    /// source bands when there are more bands than bars: a single silent source band (a notch in the recording's
+    /// spectrum) does not leave a bar that never moves. Equal counts map one to one. Empty for an empty source.
+    static func spectrumBars(_ source: [Float], count: Int) -> [Float] {
+        guard !source.isEmpty, count > 0 else { return [] }
+        let step = Double(source.count) / Double(count)
+        let radius = max(step, 1)
+        return (0..<count).map { bar in
+            let center = (Double(bar) + 0.5) * step
+            let first = max(Int((center - radius).rounded(.down)), 0)
+            let last = min(Int((center + radius).rounded(.up)), source.count - 1)
+            var sum = 0.0, weight = 0.0
+            for i in first...last {
+                let w = max(1 - abs(Double(i) + 0.5 - center) / radius, 0)
+                sum += w * Double(source[i])
+                weight += w
+            }
+            return weight > 0 ? Float(sum / weight) : 0
+        }
     }
 
     /// `WarpExtra` (25 float4, Shaders.metal): envelope edges and shifts, liquify bulges and pulls, flow, crisp.

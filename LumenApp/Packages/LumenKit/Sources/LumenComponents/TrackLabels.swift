@@ -72,6 +72,8 @@ public enum TrackLabels {
         "distance": "Distance", "spread": "Spread", "threshold": "Threshold", "level": "Level",
         "mirror": "Mirror", "mode": "Mode", "phase": "Phase", "seed": "Seed", "skew": "Skew",
         "stretch": "Stretch", "text": "Text", "weight": "Weight", "from": "From", "to": "To",
+        "transform": "Transform", "offset": "Offset", "perspective": "Perspective", "bias": "Bias", "swirl": "Swirl",
+        "lens": "Lens", "bulge": "Bulge", "font": "Font", "focus": "Focus", "dispersion": "Dispersion", "shift": "Shift", "audio": "Audio", "edge": "Edge", "pull": "Pull", "chroma": "Chroma",
     ]
 
     private static func word(_ token: String) -> String {

@@ -1,0 +1,18 @@
+{
+  "id" : "series-conflict-resolution",
+  "media" : "video",
+  "name" : "Conflict Resolution (2016)",
+  "scenes" : [
+    "scenes/video-2016-07-10.lumen.json",
+    "scenes/video-2016-07-31.lumen.json",
+    "scenes/video-2016-08-07.lumen.json",
+    "scenes/video-2016-08-14.lumen.json",
+    "scenes/video-2016-08-21.lumen.json",
+    "scenes/video-2016-08-28.lumen.json",
+    "scenes/video-2016-09-18.lumen.json",
+    "scenes/video-2016-10-02.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

@@ -18,6 +18,20 @@ struct AudioSpectrumTests {
         return AudioAnalysis(frameRate: 10, bandCount: bands, duration: Double(frames) / 10, levels: levels, bands: values)
     }
 
+    // MARK: Resampling
+
+    @Test("a silent source band does not leave a bar that never moves")
+    func silentBandDoesNotKillABar() {
+        // 48 bands into 40 bars; band 45 is a notch (always 0), the others are loud.
+        var source = [Float](repeating: 1, count: 48)
+        source[45] = 0
+        let bars = SceneComposer.spectrumBars(source, count: 40)
+        #expect(bars.count == 40)
+        #expect(bars.allSatisfy { $0 > 0.4 })
+        #expect(SceneComposer.spectrumBars([0.1, 0.2, 0.3], count: 3) == [0.1, 0.2, 0.3])
+        #expect(SceneComposer.spectrumBars([], count: 4).isEmpty)
+    }
+
     // MARK: AudioAnalysis
 
     @Test("encoded data reads back equal")

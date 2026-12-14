@@ -1,0 +1,31 @@
+{
+  "id" : "series-miscellaneous",
+  "media" : "video",
+  "name" : "Miscellaneous",
+  "scenes" : [
+    "scenes/video-2015-03-08.lumen.json",
+    "scenes/video-2015-03-22.lumen.json",
+    "scenes/video-2015-06-14.lumen.json",
+    "scenes/video-2015-07-05-miscellaneous.lumen.json",
+    "scenes/video-2015-08-09.lumen.json",
+    "scenes/video-2016-06-26.lumen.json",
+    "scenes/video-2016-09-25.lumen.json",
+    "scenes/video-2017-03-05.lumen.json",
+    "scenes/video-2017-05-07.lumen.json",
+    "scenes/video-2017-06-25.lumen.json",
+    "scenes/video-2018-06-03.lumen.json",
+    "scenes/video-2018-09-23.lumen.json",
+    "scenes/video-2019-01-20.lumen.json",
+    "scenes/video-2019-04-28.lumen.json",
+    "scenes/video-2019-05-19.lumen.json",
+    "scenes/video-2019-07-21.lumen.json",
+    "scenes/video-2019-07-28.lumen.json",
+    "scenes/video-2019-12-01.lumen.json",
+    "scenes/video-2020-05-24.lumen.json",
+    "scenes/video-2021-01-24.lumen.json",
+    "scenes/video-2021-01-31.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

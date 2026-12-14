@@ -5,7 +5,9 @@ import Metal
 enum PipelineKey: Hashable, Sendable {
     /// `vectorShape` sets function constant 0 (`kGlassVectorShape`, I-VEC-LIVE) of the fragment: Glass reads a live outline
     /// instead of a sampled field. It is part of the key, so the two variants are two pipelines.
-    case render(entry: String, format: MTLPixelFormat, blend: Bool, vertexEntry: String = "vertexFullscreen", vectorShape: Bool = false)
+    /// `variant` sets function constant 1 (`kFragmentVariant`, I-REN-14): the feature mask of `FragmentVariant`.
+    case render(entry: String, format: MTLPixelFormat, blend: Bool, vertexEntry: String = "vertexFullscreen", vectorShape: Bool = false,
+                variant: UInt32 = 0)
     case compute(name: String)
 }
 
@@ -34,13 +36,15 @@ final class PipelineCache: @unchecked Sendable {
 
     /// `blend` draws the fragment "over" the target. Every fragment returns premultiplied colour (I-REN-7), so the
     /// one blend is the premultiplied over: source factor one, destination one minus source alpha.
-    func pipeline(entry: String, format: MTLPixelFormat, blend: Bool, vertexEntry: String = "vertexFullscreen", vectorShape: Bool = false) throws -> MTLRenderPipelineState {
-        let key = PipelineKey.render(entry: entry, format: format, blend: blend, vertexEntry: vertexEntry, vectorShape: vectorShape)
+    func pipeline(entry: String, format: MTLPixelFormat, blend: Bool, vertexEntry: String = "vertexFullscreen", vectorShape: Bool = false,
+                  variant: UInt32 = 0) throws -> MTLRenderPipelineState {
+        let key = PipelineKey.render(entry: entry, format: format, blend: blend, vertexEntry: vertexEntry, vectorShape: vectorShape, variant: variant)
         if let cached = cachedRender(key) {
             return cached
         }
         countMiss()
-        let pipeline = try device.makeRenderPipelineState(descriptor: try renderDescriptor(entry: entry, format: format, blend: blend, vertexEntry: vertexEntry, vectorShape: vectorShape))
+        let pipeline = try device.makeRenderPipelineState(descriptor: try renderDescriptor(
+            entry: entry, format: format, blend: blend, vertexEntry: vertexEntry, vectorShape: vectorShape, variant: variant))
         return storeRender(pipeline, for: key)
     }
 
@@ -107,8 +111,9 @@ final class PipelineCache: @unchecked Sendable {
     private func compile(_ key: PipelineKey) {
         defer { finish(key) }
         switch key {
-        case .render(let entry, let format, let blend, let vertexEntry, let vectorShape):
-            guard let descriptor = try? renderDescriptor(entry: entry, format: format, blend: blend, vertexEntry: vertexEntry, vectorShape: vectorShape),
+        case .render(let entry, let format, let blend, let vertexEntry, let vectorShape, let variant):
+            guard let descriptor = try? renderDescriptor(entry: entry, format: format, blend: blend, vertexEntry: vertexEntry,
+                                                          vectorShape: vectorShape, variant: variant),
                   let pipeline = try? device.makeRenderPipelineState(descriptor: descriptor) else { return }
             _ = storeRender(pipeline, for: key)
         case .compute(let name):
@@ -124,7 +129,8 @@ final class PipelineCache: @unchecked Sendable {
     }
 
     /// Pipeline Metal docs: `MTLLibrary.makeFunction(name:constantValues:)` and `MTLFunctionConstantValues.setConstantValue(_:type:index:)`.
-    private func renderDescriptor(entry: String, format: MTLPixelFormat, blend: Bool, vertexEntry: String, vectorShape: Bool) throws -> MTLRenderPipelineDescriptor {
+    private func renderDescriptor(entry: String, format: MTLPixelFormat, blend: Bool, vertexEntry: String, vectorShape: Bool,
+                                  variant: UInt32) throws -> MTLRenderPipelineDescriptor {
         guard let vertex = library.makeFunction(name: vertexEntry) else {
             throw LumenEngineError.missingFunction(vertexEntry)
         }
@@ -133,6 +139,9 @@ final class PipelineCache: @unchecked Sendable {
         let constants = MTLFunctionConstantValues()
         var vector = vectorShape
         constants.setConstantValue(&vector, type: .bool, index: 0)
+        // Function constant 1 is `kFragmentVariant` (I-REN-14). 0 for a fragment without variants, which does not read it.
+        var mask = variant
+        constants.setConstantValue(&mask, type: .uint, index: 1)
         guard let fragment = try? library.makeFunction(name: entry, constantValues: constants) else {
             throw LumenEngineError.missingFunction(entry)
         }

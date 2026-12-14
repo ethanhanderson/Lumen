@@ -1,0 +1,17 @@
+{
+  "id" : "series-open-forums",
+  "media" : "video",
+  "name" : "Open Forums (Q&A)",
+  "scenes" : [
+    "scenes/video-2017-04-30.lumen.json",
+    "scenes/video-2018-08-12.lumen.json",
+    "scenes/video-2018-12-30.lumen.json",
+    "scenes/video-2019-03-03.lumen.json",
+    "scenes/video-2019-10-06.lumen.json",
+    "scenes/video-2020-02-02.lumen.json",
+    "scenes/video-2020-06-21.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

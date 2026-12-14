@@ -847,6 +847,56 @@
   ],
   "LensDistortion": [
     {
+      "name": "edgePull",
+      "default": 0,
+      "detail": "Gravity pull on the scene's edges (native, not in the web original): positive draws the picture near the frame outward, as if pulled; negative pinches it in; 0 is off. No upper limit: a larger value keeps pulling further, easing off smoothly, and the picture never folds over"
+    },
+    {
+      "name": "edgePullBottom",
+      "default": 1,
+      "detail": "Scale of the edge pull at the bottom of the frame: the pull is edgePull over the top half and eases to edgePull times this at the bottom (1 = the same all over)"
+    },
+    {
+      "name": "edgeReach",
+      "default": 0.35,
+      "detail": "How far in from the frame the edge pull reaches: the pull falls off smoothly toward the centre over about this fraction of the distance from the edge to the centre (no hard band edge)"
+    },
+    {
+      "name": "edgeReachBottom",
+      "default": -1,
+      "detail": "The edge pull's reach at the bottom of the frame: the reach eases from edgeReach at the top to this at the bottom, so the pulled band can be thick at the top and thin at the bottom. Below 0 = the same as edgeReach"
+    },
+    {
+      "name": "edgeWobble",
+      "default": 0.4,
+      "detail": "How much the edge pull varies around the frame (0 = the same all round)"
+    },
+    {
+      "name": "edgeTiltShift",
+      "default": 0,
+      "detail": "Tilt shift (native, not in the web original): blur that grows from a sharp middle band toward the top and bottom of the frame, as a percent of the frame height; 0 is off"
+    },
+    {
+      "name": "edgeTiltShiftBottom",
+      "default": -1,
+      "detail": "Tilt shift for the bottom half of the frame, in the same units as edgeTiltShift (0 keeps the bottom sharp). Below 0 = the same as edgeTiltShift"
+    },
+    {
+      "name": "edgeTiltShiftBottomFrom",
+      "default": 0,
+      "detail": "Where the bottom tilt shift starts, as a fraction of the way from the middle of the frame to the bottom edge (0.8 keeps all but the lowest band sharp). 0 = the same ramp as the top"
+    },
+    {
+      "name": "edgeChroma",
+      "default": 0,
+      "detail": "Colour split at the frame edges (native, not in the web original): splits the picture into hues along the direction from the centre, where the edge pull reaches (edgeReach); as a percent of the frame height; 0 is off"
+    },
+    {
+      "name": "edgeChromaBottom",
+      "default": 1,
+      "detail": "Scale of the edge colour split at the bottom of the frame: edgeChroma over the top half, easing to edgeChroma times this at the bottom, the split held to the same most as at the frame edge (1 = the same all over)"
+    },
+    {
       "name": "center",
       "default": {
         "x": 0.5,

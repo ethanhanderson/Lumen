@@ -1,0 +1,13 @@
+{
+  "id" : "series-hell-judgment",
+  "media" : "video",
+  "name" : "Hell, Judgment, and the Afterlife (2019)",
+  "scenes" : [
+    "scenes/video-2019-09-15.lumen.json",
+    "scenes/video-2019-09-29.lumen.json",
+    "scenes/video-2019-10-13.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

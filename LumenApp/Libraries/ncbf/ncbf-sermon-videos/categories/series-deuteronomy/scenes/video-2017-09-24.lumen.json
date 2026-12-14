@@ -1,0 +1,503 @@
+{
+  "assets" : {
+    "folder" : "sermon-videos",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "audio" : {
+    "end" : 1618,
+    "file" : "~/Movies/NCBF Sermons/10 - Deuteronomy (2017-2020)/2017-09-24 - Do the Ten Commandments Still Apply - Geoff Volker [924171911335].mp3",
+    "start" : 62
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 30,
+    "height" : 1080,
+    "toneMapping" : "linear",
+    "width" : 1920
+  },
+  "export" : {
+    "still" : {
+      "enabled" : true,
+      "mime" : "image/png"
+    },
+    "video" : {
+      "enabled" : true,
+      "mime" : "video/mp4"
+    }
+  },
+  "id" : "video-2017-09-24",
+  "meta" : {
+    "kind" : "video",
+    "name" : "2017-09-24 · Do the Ten Commandments Still Apply?",
+    "summary" : "Audio-only sermon video: the title card held for the whole sermon; the voice drives the lens fringes and a gravity pull on the frame edges. Layout: mark top.",
+    "tags" : [
+      "sermon-video",
+      "deuteronomy",
+      "layout-mark-top"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+
+                                        ],
+                                        "id" : "th-photo",
+                                        "props" : {
+                                          "objectFit" : "cover",
+                                          "transform" : {
+                                            "edges" : "mirror",
+                                            "offsetX" : 0,
+                                            "offsetY" : 0,
+                                            "scale" : 1
+                                          },
+                                          "url" : "golden-hazy-mountain-range.jpg"
+                                        },
+                                        "type" : "ImageTexture"
+                                      }
+                                    ],
+                                    "id" : "th-defocus",
+                                    "props" : {
+                                      "radius" : 0,
+                                      "toRadius" : 0
+                                    },
+                                    "type" : "Defocus"
+                                  }
+                                ],
+                                "id" : "th-lens",
+                                "props" : {
+                                  "angle" : 0,
+                                  "bias" : 0,
+                                  "center" : {
+                                    "x" : 0.5,
+                                    "y" : 0.5
+                                  },
+                                  "count" : 40,
+                                  "dispersion" : 1,
+                                  "dispersionColor" : 0.55000000000000004,
+                                  "dispersionShift" : 0.40000000000000002,
+                                  "edgePull" : 0,
+                                  "edgeReach" : 0.45000000000000001,
+                                  "edgeWobble" : 0.5,
+                                  "focusCenter" : 0.90000000000000002,
+                                  "focusEdges" : 0,
+                                  "grainMixer" : 0,
+                                  "grainOverlay" : 0,
+                                  "lensBulge" : 0,
+                                  "lensCircle" : 0,
+                                  "noise" : 0.69999999999999996,
+                                  "noiseFrequency" : 0.34999999999999998,
+                                  "noiseOffset" : 3,
+                                  "perspective" : 0.5,
+                                  "spread" : 0.20000000000000001,
+                                  "swirl" : 0.10000000000000001,
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0,
+                                    "scale" : 1.0800000000000001
+                                  }
+                                },
+                                "type" : "LensDistortion"
+                              }
+                            ],
+                            "id" : "th-vibrance",
+                            "props" : {
+                              "intensity" : 0.29999999999999999
+                            },
+                            "type" : "Vibrance"
+                          }
+                        ],
+                        "id" : "th-bloom",
+                        "props" : {
+                          "dispersion" : 0.40000000000000002,
+                          "intensity" : 0.20000000000000001,
+                          "knee" : 0.59999999999999998,
+                          "mist" : 0.10000000000000001,
+                          "mistRadius" : 0.80000000000000004,
+                          "radius" : 0.69999999999999996,
+                          "saturation" : 1.2,
+                          "shoulder" : 0.5,
+                          "threshold" : 0.84999999999999998,
+                          "tint" : "#fff0f6",
+                          "veil" : 0.050000000000000003
+                        },
+                        "type" : "Bloom"
+                      }
+                    ],
+                    "id" : "th-stock",
+                    "props" : {
+                      "halation" : 0.20000000000000001,
+                      "halationRadius" : 40,
+                      "stock" : "pastel400",
+                      "strength" : 0.80000000000000004,
+                      "weave" : 0
+                    },
+                    "type" : "FilmStock"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-shade",
+                    "props" : {
+                      "color" : "#0c0a10",
+                      "opacity" : 0.26000000000000001
+                    },
+                    "type" : "SolidColor"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "th-top-shade",
+                        "props" : {
+                          "color" : "#0a0c14",
+                          "opacity" : 0.40000000000000002,
+                          "wipe" : {
+                            "angle" : -90,
+                            "feather" : 900,
+                            "position" : 0.5
+                          }
+                        },
+                        "type" : "SolidColor"
+                      },
+                      {
+                        "children" : [
+                          {
+                            "id" : "th-hook-1",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.21024000000000001,
+                                "y" : 0.29371999999999998
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.22597,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Do the Ten",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-2",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.10629,
+                                "y" : 0.45855000000000001
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.19650000000000001,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Commandments",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.19375999999999999,
+                                "y" : 0.62283999999999995
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.22597,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Still Apply?",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          }
+                        ],
+                        "id" : "th-hook",
+                        "props" : {
+
+                        },
+                        "type" : "Group"
+                      },
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "id" : "th-series",
+                                "props" : {
+                                  "anchorX" : "left",
+                                  "center" : {
+                                    "x" : 0.35393000000000002,
+                                    "y" : 0.85363999999999995
+                                  },
+                                  "color" : "#FFFAF2",
+                                  "fontFamily" : "DM Serif Display",
+                                  "fontSize" : 0.087999999999999995,
+                                  "fontWeight" : 400,
+                                  "letterSpacing" : -0.014999999999999999,
+                                  "lineHeight" : 1,
+                                  "text" : "Deuteronomy",
+                                  "textAlign" : "left",
+                                  "transform" : {
+                                    "offsetX" : 0,
+                                    "offsetY" : 0,
+                                    "scale" : 1
+                                  }
+                                },
+                                "type" : "Text"
+                              }
+                            ],
+                            "id" : "th-series-bleed",
+                            "props" : {
+                              "core" : 1,
+                              "gain" : 14,
+                              "level" : 0.45000000000000001,
+                              "points" : [
+                                {
+                                  "amount" : 3,
+                                  "coreBlur" : 0,
+                                  "reach" : 3,
+                                  "x" : 0.5,
+                                  "y" : 0.5
+                                }
+                              ],
+                              "radius" : 3.5
+                            },
+                            "type" : "Bleed"
+                          }
+                        ],
+                        "id" : "th-series-ink",
+                        "props" : {
+                          "alphaRamp" : 0.20000000000000001,
+                          "stops" : [
+                            {
+                              "color" : "#FFFAF2",
+                              "position" : 0
+                            },
+                            {
+                              "color" : "#FFFAF2",
+                              "position" : 1
+                            }
+                          ],
+                          "transparent" : true
+                        },
+                        "type" : "GradientMap"
+                      }
+                    ],
+                    "id" : "th-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  },
+                  {
+                    "children" : [
+
+                    ],
+                    "id" : "th-lettermark",
+                    "props" : {
+                      "anchorX" : "left",
+                      "baseline" : true,
+                      "center" : {
+                        "x" : 0.460538,
+                        "y" : 0.13500000000000001
+                      },
+                      "color" : "#FFF6E8",
+                      "fontFamily" : "Fraunces",
+                      "fontSize" : 0.061022,
+                      "fontWeight" : 600,
+                      "letterSpacing" : -0.050000000000000003,
+                      "lineHeight" : 1,
+                      "opacity" : 0.69999999999999996,
+                      "opticalSize" : 144,
+                      "soft" : 0,
+                      "text" : "NCBF",
+                      "textAlign" : "left",
+                      "wonk" : 1
+                    },
+                    "type" : "Text"
+                  }
+                ],
+                "id" : "th-stack",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "th-pull",
+            "props" : {
+              "dispersion" : 0,
+              "edgeChroma" : 1,
+              "edgeChromaBottom" : 25,
+              "edgePull" : 0.10000000000000001,
+              "edgePullBottom" : 6,
+              "edgeReach" : 0.17999999999999999,
+              "edgeReachBottom" : 0.080000000000000002,
+              "edgeTiltShift" : 0.34999999999999998,
+              "edgeTiltShiftBottom" : 3,
+              "edgeTiltShiftBottomFrom" : 0.76000000000000001,
+              "edgeWobble" : 0.5,
+              "focusCenter" : 0,
+              "focusEdges" : 0,
+              "lensBulge" : 0,
+              "spread" : 0,
+              "swirl" : 0,
+              "transform" : {
+                "edges" : "mirror"
+              }
+            },
+            "type" : "LensDistortion"
+          }
+        ],
+        "id" : "th-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0.5,
+          "chroma" : 0.29999999999999999,
+          "grainSize" : 2.7999999999999998,
+          "sharpness" : 0.29999999999999999,
+          "strength" : 0.90000000000000002
+        },
+        "type" : "FilmGrain"
+      }
+    ],
+    "id" : "th-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1,
+  "timeline" : {
+    "tracks" : [
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.55000000000000004,
+          "gain" : 0.072249999999999995,
+          "max" : 1,
+          "min" : 0
+        },
+        "target" : "th-lens.dispersionColor"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.40000000000000002,
+          "gain" : 0.14449999999999999,
+          "max" : 1,
+          "min" : -1
+        },
+        "target" : "th-lens.dispersionShift"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0,
+          "gain" : 0.036119999999999999,
+          "max" : 0.14999999999999999,
+          "min" : -0.59999999999999998
+        },
+        "target" : "th-lens.lensBulge"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.20000000000000001,
+          "gain" : 0.090310000000000001,
+          "max" : 0.40000000000000002,
+          "min" : 0.050000000000000003
+        },
+        "target" : "th-lens.spread"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.10000000000000001,
+          "gain" : 0.072249999999999995,
+          "max" : 0.33000000000000002,
+          "min" : -0.14999999999999999
+        },
+        "target" : "th-lens.swirl"
+      },
+      {
+        "target" : "th-photo.transform.scale",
+        "wave" : {
+          "amplitude" : 0.029999999999999999,
+          "base" : 1.0600000000000001,
+          "rate" : 0.0080000000000000002,
+          "shape" : "sin"
+        }
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.5,
+          "gain" : 0.81281000000000003
+        },
+        "target" : "th-pull.edgeChroma"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.10000000000000001,
+          "gain" : 0.90312000000000003
+        },
+        "target" : "th-pull.edgePull"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id" : "series-1-thessalonians-2015",
+  "media" : "video",
+  "name" : "1 Thessalonians - Geoff Volker (2015-2016)",
+  "scenes" : [
+    "scenes/video-2015-07-12.lumen.json",
+    "scenes/video-2015-07-19.lumen.json",
+    "scenes/video-2015-07-26.lumen.json",
+    "scenes/video-2015-08-23.lumen.json",
+    "scenes/video-2015-09-06.lumen.json",
+    "scenes/video-2015-09-27.lumen.json",
+    "scenes/video-2015-10-11.lumen.json",
+    "scenes/video-2015-10-18.lumen.json",
+    "scenes/video-2015-11-08.lumen.json",
+    "scenes/video-2015-12-13.lumen.json",
+    "scenes/video-2016-01-03.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

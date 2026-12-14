@@ -1,0 +1,17 @@
+{
+  "id" : "series-ephesians",
+  "media" : "video",
+  "name" : "Ephesians (2020-2022)",
+  "scenes" : [
+    "scenes/video-2020-06-28.lumen.json",
+    "scenes/video-2021-02-21.lumen.json",
+    "scenes/video-2021-02-28.lumen.json",
+    "scenes/video-2021-03-07.lumen.json",
+    "scenes/video-2021-04-25.lumen.json",
+    "scenes/video-2021-05-02.lumen.json",
+    "scenes/video-2021-05-09.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

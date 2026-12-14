@@ -1,0 +1,12 @@
+{
+  "id" : "series-unity",
+  "media" : "video",
+  "name" : "Unity (2019)",
+  "scenes" : [
+    "scenes/video-2019-06-30.lumen.json",
+    "scenes/video-2019-07-14.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

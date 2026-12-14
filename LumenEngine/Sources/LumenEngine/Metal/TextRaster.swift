@@ -163,7 +163,11 @@ enum TextRaster {
     /// to limit later passes to it. nil when the text is empty.
     static func bounds(_ spec: TextSpec, width: Int, height: Int, designHeight: Float = 0) -> (Int, Int, Int, Int)? {
         guard !spec.text.isEmpty else { return nil }
-        let laid = layout(spec, width: width, height: height, designHeight: designHeight)
+        return box(of: layout(spec, width: width, height: height, designHeight: designHeight), width: width, height: height)
+    }
+
+    /// The padded glyph box of `laid` (see `bounds`).
+    private static func box(of laid: Layout, width: Int, height: Int) -> (Int, Int, Int, Int)? {
         var minX = CGFloat.greatestFiniteMagnitude, maxX = -CGFloat.greatestFiniteMagnitude
         var minY = CGFloat.greatestFiniteMagnitude, maxY = -CGFloat.greatestFiniteMagnitude
         for entry in laid.lines {
@@ -187,7 +191,12 @@ enum TextRaster {
     /// `shapeEdges` false keeps the plain Core Graphics coverage (for tests).
     static func bytes(_ spec: TextSpec, width: Int, height: Int, designHeight: Float = 0, shapeEdges: Bool = true) -> [UInt8]? {
         let rowBytes = width * 4
-        var bytes = [UInt8](repeating: 0, count: rowBytes * height)
+        // memset, not `Array(repeating:count:)`: a Debug build fills that one element at a time.
+        let byteCount = rowBytes * height
+        var bytes = [UInt8](unsafeUninitializedCapacity: byteCount) { buffer, count in
+            if let base = buffer.baseAddress { memset(base, 0, byteCount) }
+            count = byteCount
+        }
         let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
         guard let context = CGContext(
             data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: rowBytes,
@@ -204,26 +213,51 @@ enum TextRaster {
         }
         // The glyphs were drawn opaque, so the alpha channel is the coverage. Shape it, then apply the colour
         // and its alpha. The colour is written from the exact encoded values, premultiplied (I-REN-7).
+        let table = pixelTable(spec, shapeEdges: shapeEdges)
+        if let box = box(of: laid, width: width, height: height) { apply(table, to: &bytes, width: width, box: box) }
+        return bytes
+    }
+
+    /// One packed RGBA pixel (premultiplied, sRGB-encoded) for each coverage value 0...255.
+    private static func pixelTable(_ spec: TextSpec, shapeEdges: Bool) -> [UInt32] {
         let rgb = SIMD3(spec.color.x, spec.color.y, spec.color.z)
         let encoded = [spec.color.x, spec.color.y, spec.color.z].map { WorkingColor.linearToSRGB($0) }
         let colorAlpha = min(max(spec.color.w, 0), 1)
-        var table = [Float](repeating: 0, count: 256)
+        var packed = [UInt32](repeating: 0, count: 256)
         for value in 1..<256 {
             let coverage = Float(value) / 255
-            table[value] = (shapeEdges ? shapeCoverage(coverage, rgb: rgb) : coverage) * colorAlpha
+            let alpha = (shapeEdges ? shapeCoverage(coverage, rgb: rgb) : coverage) * colorAlpha
+            var pixel = UInt32(UInt8(min(max((alpha * 255).rounded(), 0), 255))) << 24
+            for channel in 0..<3 {
+                pixel |= UInt32(UInt8(min(max((encoded[channel] * alpha * 255).rounded(), 0), 255))) << (8 * UInt32(channel))
+            }
+            packed[value] = pixel
         }
-        bytes.withUnsafeMutableBufferPointer { buffer in
-            for pixel in 0..<(width * height) {
-                let base = pixel * 4
-                let value = Int(buffer[base + 3])
-                guard value > 0 else { continue }
-                let alpha = table[value]
-                for channel in 0..<3 {
-                    buffer[base + channel] = UInt8(min(max((encoded[channel] * alpha * 255).rounded(), 0), 255))
+        return packed
+    }
+
+    /// Replaces each covered pixel of `box` (only the glyph box can hold coverage) with its table entry.
+    /// Raw pointers and `while` loops, no generic iterators: the Debug build of the app runs this code too,
+    /// and a per-channel loop there cost about 0.3 s per text raster, which froze the live preview while a
+    /// text prop animated.
+    private static func apply(_ table: [UInt32], to bytes: inout [UInt8], width: Int, box: (Int, Int, Int, Int)) {
+        let (x0, y0, x1, y1) = box
+        bytes.withUnsafeMutableBytes { raw in
+            guard let start = raw.baseAddress?.assumingMemoryBound(to: UInt32.self) else { return }
+            table.withUnsafeBufferPointer { lut in
+                guard let entries = lut.baseAddress else { return }
+                var row = y0
+                while row < y1 {
+                    var pointer = start + row * width + x0
+                    let end = start + row * width + x1
+                    while pointer < end {
+                        let value = pointer.pointee >> 24
+                        if value != 0 { pointer.pointee = entries[Int(value)] }
+                        pointer += 1
+                    }
+                    row += 1
                 }
-                buffer[base + 3] = UInt8(min(max((alpha * 255).rounded(), 0), 255))
             }
         }
-        return bytes
     }
 }
