@@ -43,10 +43,16 @@ public final class ShaderRenderer {
         get { executor.stepCacheEnabled }
         set { executor.stepCacheEnabled = newValue }
     }
-    /// Limiting the passes of text layers to the box their glyphs reach (`PassExecutor.regionsEnabled`). Tests turn it off to compare.
+    /// Limiting passes to the box that holds their content or that later passes read (`PassExecutor.regionsEnabled`). Tests turn
+    /// it off to compare.
     var regionsEnabled: Bool {
         get { executor.regionsEnabled }
         set { executor.regionsEnabled = newValue }
+    }
+    /// Fragments built without the features a draw does not use (`PassExecutor.variantsEnabled`, I-REN-14). Tests turn it off to compare.
+    var variantsEnabled: Bool {
+        get { executor.variantsEnabled }
+        set { executor.variantsEnabled = newValue }
     }
     /// Milliseconds the timeline evaluation and composition took for the last frame.
     public private(set) var lastComposeMs: Double = 0
@@ -56,6 +62,8 @@ public final class ShaderRenderer {
     /// Vector Glass shapes of the last frame that were bound with their real outline (tests).
     var lastFrameVectorShapes: Int { executor.lastFrameVectorShapes }
     var lastFrameStepCounts: (executed: Int, skipped: Int) { (executor.lastFrameExecutedSteps, executor.lastFrameSkippedSteps) }
+    /// Steps of the last frame drawn only inside the box a later transform reads (`PassExecutor.demandBoxes`, tests).
+    var lastFrameDemandBoxes: Int { executor.lastFrameDemandBoxes }
     /// True when the scene has a timeline or `auto-animate` props: each frame recomposes.
     private var animated = false
     /// The last evaluated document and its IR, so a frame with unchanged props skips the compose.

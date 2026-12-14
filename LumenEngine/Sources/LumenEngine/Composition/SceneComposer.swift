@@ -130,13 +130,14 @@ extension IRStep {
     /// A key that the executor does not request costs one compile. A key that is missing costs one compile on the render
     /// thread, so `PipelinePrewarmTests` renders library scenes and counts those.
     func pipelineKeys(rttFormat: MTLPixelFormat, destinationFormats: [MTLPixelFormat]) -> [PipelineKey] {
-        func fragments(entry: String, targetKey: String?, blend: Bool, vectorShape: Bool = false) -> [PipelineKey] {
+        func fragments(entry: String, targetKey: String?, blend: Bool, vectorShape: Bool = false, variant: UInt32 = 0) -> [PipelineKey] {
             let formats = targetKey == nil ? destinationFormats : [rttFormat]
-            return formats.map { .render(entry: entry, format: $0, blend: blend, vectorShape: vectorShape) }
+            return formats.map { .render(entry: entry, format: $0, blend: blend, vectorShape: vectorShape, variant: variant) }
         }
         switch self {
         case .draw(let call):
-            var keys = fragments(entry: call.entry, targetKey: call.targetKey, blend: false, vectorShape: call.vectorKey != nil)
+            var keys = fragments(entry: call.entry, targetKey: call.targetKey, blend: false, vectorShape: call.vectorKey != nil,
+                                 variant: FragmentVariant.constant(for: call, enabled: true))
             if SimulationHistory.catalog[call.component] != nil {
                 keys += Self.kernelKeys(["kernelHistory_\(call.component)", "kernelClearTexture"])
             }

@@ -20,13 +20,14 @@ Toolchain: Swift tools 6.4, macOS 27 (Metal 4.1 shaders), Metal only, warnings a
   - `SceneFiles.swift`, `TextSpec.swift`, `FontCatalog.swift`, `GeneratedPorts.swift`
 - **composition** — `Sources/LumenEngine/Composition/` — scene graph to pass list (IR). Any node takes a keyframeable `enabled` switch (I-CMP-ENABLED).
   - `SceneComposer.swift` — `enum SceneComposer { compose(_:appliesToneMap:) throws -> CompositionIR; withAudio(_:analysis:time:) }` (private `validate` checks pass reads; the `wipe` prop adds one `fragment_LinearWipe` step, I-CMP-WIPE), `enum IRStep` (6 kinds; `pipelineKeys(rttFormat:destinationFormats:)` lists its pipelines, also on `CompositionIR`, I-REN-12), `DrawCall`, `BloomCall`, `BloomChainCall`, `InkFieldCall`, `HaloFieldCall`, `MediaJob`
+  - `FragmentVariant.swift` — `enum FragmentVariant { all; enum Lens (feature bits); constant(for:enabled:); mask(for:) }`: the function-constant mask of a draw (I-REN-14)
   - `AnalogVideo.swift` — `enum AnalogVideo { pack(_:props:uniforms:extended:) }`: props to uniforms of the analogue video passes `AnalogSignal` (VHS Productions A01–A12, A16, A17), `VHSTape` (A13), `CRT` (E01–E06, flat and face on) and `Dither` (A15); ported from VHS Productions (MIT, Dmitry Kurash). The layouts in its doc comments are the contract with `fragment_AnalogSignal` (`AnalogSignalExtra` at `[[buffer(1)]]`), `fragment_VHSTape`, `fragment_CRT` and `fragment_Dither`.
 - **GPU execution** — `Sources/LumenEngine/Metal/` — runs the IR on Metal.
   - `MetalContext.swift` — `final class MetalContext { shared(device:); library; pipelines; rttPixelFormat = .rgba16Float; previewPixelFormat = .bgra8Unorm_srgb }`, `enum LumenEngineError`
-  - `PassExecutor.swift` — `final class PassExecutor`, `enum BindSlot`, `struct FragmentResources` (the only bind path)
+  - `PassExecutor.swift` — `final class PassExecutor`, `enum BindSlot`, `struct FragmentResources` (the only bind path); demand boxes for a pass read only by a `fragment_NodeTransform` (`demandBoxes`, `transformReadBox`, I-REN-14)
   - `MediaUploads.swift` — `final class MediaUploads: Sendable { start(_:_:) -> Bool; uploadBytes(...); uploadMipped(...) }` — the only executor state that leaves the render thread (I-REN-6)
   - `MediaDecodeSize.swift` — `enum MediaDecodeSize { maxEdge(requested:canvasLongEdge:) }` (I-REN-8); `MediaDiskCache.swift` — `enum MediaDiskCache { contentHash(of:stamp:); name(contentHash:settings:kind:); read(_:bytesPerPixel:); write(_:width:height:payload:); configure(directory:disabled:); flush() }` (decoded photos and shape fields in `~/Library/Caches/Lumen/Media`, I-REN-9)
-  - `PipelineCache.swift` — `enum PipelineKey { render(entry:format:blend:vertexEntry:vectorShape:), compute(name:) }` (`vectorShape` sets function constant 0, Glass only; every fragment is specialized because Glass declares the constant), `PipelineCache { pipeline(...); compute(name:); prewarm(_:) }` (async compile, returns at once)
+  - `PipelineCache.swift` — `enum PipelineKey { render(entry:format:blend:vertexEntry:vectorShape:variant:), compute(name:) }` (`vectorShape` sets function constant 0, Glass only; `variant` sets function constant 1, the feature mask of `fragment_LensDistortion`, I-REN-14; every fragment is specialized because Glass declares the constant), `PipelineCache { pipeline(...); compute(name:); prewarm(_:) }` (async compile, returns at once)
   - `TexturePool.swift`, `MediaByteCache.swift`, `MediaTextureCache.swift`, `BlurKit.swift`, `TextRaster.swift`, `PixelOps.swift`, `FrameReadback.swift`
   - `SimulationHistory.swift` — ping-pong history buffers; no `kernelHistory_<Name>` exists yet, so no state advances
 - **uniforms** — `Sources/LumenEngine/Uniforms/UniformStore.swift` — `enum UniformStore { layout(_:); pack(_:); shaderFields }`, `struct NodeUniforms { pack(time:viewport:pixelScale:) }`, `enum FieldType`
@@ -78,6 +79,7 @@ All engine tests: `swift test`. One file: `swift test --filter <ClassOrSuite>`.
 - `SceneDocument`, `SceneFiles` — `SceneFileTests.swift`; app library scenes — `SceneLibraryTests.swift`
 - `SceneTimeline`, `TimelineEvaluator` — `TimelineTests.swift`
 - `PipelineCache.prewarm`, `IRStep.pipelineKeys` — `PipelinePrewarmTests.swift` — `--filter PipelinePrewarmTests`
+- `FragmentVariant`, lens variants and demand boxes (I-REN-14) — `FragmentVariantTests.swift` — `--filter FragmentVariantTests`
 - `SceneComposer` pass rules — `StepReuseTests.swift` (also `releaseIdle`), `BloomTests.swift`, `GlassInteractionTests.swift`, `WipeTests.swift`, `TextTextureTests.swift`
 - Text wrap `width` and `textTransform` — `TextLayoutTests.swift` (`swift test --filter TextLayoutTests`)
 - Text edge shaping (web v5 `TEXT_EDGE_GAMMA`, `TextRaster.shapeCoverage`) — `TextEdgeShapingTests.swift` — `--filter TextEdgeShapingTests`

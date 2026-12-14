@@ -154,6 +154,10 @@ final class PassExecutor {
     var stepCacheEnabled = ProcessInfo.processInfo.environment["SHADER_NO_STEP_CACHE"] == nil
     /// What the last frame executed or kept, by target key.
     private var previousStepByTarget: [String: IRStep] = [:]
+    /// The demand box (`demandBoxes`) each recorded step was drawn with, by target key.
+    private var previousDemandBox: [String: PixelBox] = [:]
+    /// Steps of the last frame that had a demand box (tests).
+    private(set) var lastFrameDemandBoxes = 0
     private var previousMedia: [String: ObjectIdentifier] = [:]
     /// Holds the textures of `previousMedia`, so a freed texture cannot give its identity to a new one (a scene edit replaces a raster under the same key).
     private var previousMediaTextures: [AnyObject] = []
@@ -190,7 +194,11 @@ final class PassExecutor {
         func covers(width: Int, height: Int) -> Bool { x0 <= 0 && y0 <= 0 && x1 >= width && y1 >= height }
     }
 
-    /// Passes of a text layer draw only inside the box its glyphs can reach (`SHADER_NO_REGIONS=1` turns it off).
+    /// Fragments built without the features a draw does not use (`FragmentVariant`, I-REN-14). False builds them with every
+    /// feature (`SHADER_NO_VARIANTS=1` sets it too). Tests compare both.
+    var variantsEnabled = ProcessInfo.processInfo.environment["SHADER_NO_VARIANTS"] == nil
+    /// Passes of a text layer draw only inside the box its glyphs can reach, and a pass that only a transform reads draws only the
+    /// box the transform samples (`demandBoxes`) (`SHADER_NO_REGIONS=1` turns both off).
     var regionsEnabled = ProcessInfo.processInfo.environment["SHADER_NO_REGIONS"] == nil
     /// Box of each text raster of this frame, by media key, and the boxes already measured (by raster identity).
     private var textBoxByKey: [String: PixelBox] = [:]
@@ -205,6 +213,7 @@ final class PassExecutor {
 
     func invalidateStepCache() {
         previousStepByTarget = [:]
+        previousDemandBox = [:]
         previousMedia = [:]
         previousMediaTextures = []
         validKeys = []
@@ -262,7 +271,7 @@ final class PassExecutor {
     /// Decides which steps to encode. `run[i]` is false for a step whose last result is reused. `retain` lists the
     /// render targets that stay bound after this frame.
     private func planFrame(_ steps: [IRStep], target: MTLTexture) -> (run: [Bool], retain: Set<String>, boxes: [PixelBox?]) {
-        let boxes = regionsEnabled ? regionBoxes(steps, width: target.width, height: target.height) : [PixelBox?](repeating: nil, count: steps.count)
+        let (boxes, demand) = frameBoxes(steps, target: target)
         let everything = [Bool](repeating: true, count: steps.count)
         guard stepCacheEnabled else {
             invalidateStepCache()
@@ -293,7 +302,8 @@ final class PassExecutor {
         // Dirty: the step's result differs from last frame's.
         var dirty = [Bool](repeating: true, count: steps.count)
         for (index, step) in steps.enumerated() {
-            guard let key = step.target, !dependsOnClock(step), previousStepByTarget[key] == step else {
+            // A demand box that moved leaves pixels outside the old box unfilled, so the step draws again.
+            guard let key = step.target, !dependsOnClock(step), previousStepByTarget[key] == step, previousDemandBox[key] == demand[index] else {
                 if ProcessInfo.processInfo.environment["SHADER_STEP_DEBUG"] != nil, index < 30 {
                     let why = step.target == nil ? "destination" : dependsOnClock(step) ? "clock" : previousStepByTarget[step.target!] == nil ? "no previous" : "call changed"
                     FileHandle.standardError.write(Data("  dirty[\(index)] \(why)\n".utf8))
@@ -337,6 +347,7 @@ final class PassExecutor {
             // A clean step that was not drawn keeps its record: its result is what it was when it was last drawn.
             if needed[index] || !dirty[index] {
                 previousStepByTarget[key] = step
+                previousDemandBox[key] = demand[index]
                 if writesPersistentTexture(step), needed[index] || validKeys.contains(key) { valid.formUnion(writtenKeys(step)) }
             }
         }
@@ -413,6 +424,78 @@ final class PassExecutor {
             }
         }
         return result
+    }
+
+    /// The scissor box of each step (its region box, else its demand box) and its demand box alone, for the dirty check.
+    private func frameBoxes(_ steps: [IRStep], target: MTLTexture) -> (boxes: [PixelBox?], demand: [PixelBox?]) {
+        let none = [PixelBox?](repeating: nil, count: steps.count)
+        guard regionsEnabled else { lastFrameDemandBoxes = 0; return (none, none) }
+        var boxes = regionBoxes(steps, width: target.width, height: target.height)
+        let demand = demandBoxes(steps, width: target.width, height: target.height)
+        for index in steps.indices where boxes[index] == nil { boxes[index] = demand[index] }
+        lastFrameDemandBoxes = demand.compactMap { $0 }.count
+        return (boxes, demand)
+    }
+
+    /// For each step, the box of its target that the later steps read, or nil when they can read all of it (I-REN-14).
+    /// Only a draw whose every reader is a `fragment_NodeTransform` gets one: the transform is affine, so the corners of
+    /// the frame give the box it samples, widened by 2 pixels for the bilinear taps. The pass clears its target and draws
+    /// only inside the box; the pixels it skips are never read. A transform that wraps (mirror or repeat edges) past the
+    /// texture can read anywhere, so it gives no box.
+    private func demandBoxes(_ steps: [IRStep], width: Int, height: Int) -> [PixelBox?] {
+        var readers: [String: [DrawCall]] = [:]
+        var otherReads: Set<String> = []
+        for step in steps {
+            if case .draw(let call) = step, call.entry == "fragment_NodeTransform", call.reads.count == 1 {
+                readers[call.reads[0], default: []].append(call)
+            } else {
+                otherReads.formUnion(step.reads)
+            }
+        }
+        var result = [PixelBox?](repeating: nil, count: steps.count)
+        let aspect = height > 0 ? Float(width) / Float(height) : 1
+        for (index, step) in steps.enumerated() {
+            guard case .draw(let call) = step, call.cacheKey == nil, let key = call.targetKey,
+                  !otherReads.contains(key), !pool.mipKeys.contains(key), let calls = readers[key] else { continue }
+            var box: PixelBox?
+            for reader in calls {
+                guard let read = Self.transformReadBox(reader.uniforms, aspect: aspect, width: width, height: height) else { box = nil; break }
+                box = box.map { $0.union(read) } ?? read
+            }
+            if let box, !box.covers(width: width, height: height) { result[index] = box }
+        }
+        return result
+    }
+
+    /// The pixels of its input that `fragment_NodeTransform` samples with these uniforms (p0 = scale, rotation in degrees,
+    /// offset; p1 = anchor, edges), or nil when it can sample outside the texture's unit square under mirror or repeat edges.
+    static func transformReadBox(_ u: NodeUniforms, aspect: Float, width: Int, height: Int) -> PixelBox? {
+        let scale = u.p0.x
+        guard scale != 0, scale.isFinite else { return nil }
+        let rad = u.p0.y * 0.017453292519943295
+        let cs = cos(rad), sn = sin(rad)
+        let anchor = SIMD2(u.p1.x, u.p1.y)
+        var lo = SIMD2<Float>(repeating: .infinity), hi = SIMD2<Float>(repeating: -.infinity)
+        for corner in [SIMD2<Float>(0, 0), SIMD2(1, 0), SIMD2(0, 1), SIMD2(1, 1)] {
+            let cx = (corner.x - anchor.x) / scale, cy = (corner.y - anchor.y) / scale
+            let sqx = cx * aspect
+            let t = SIMD2(((sqx * cs - cy * sn) / aspect) - u.p0.z + anchor.x, (sqx * sn + cy * cs) - u.p0.w + anchor.y)
+            lo = simd_min(lo, t)
+            hi = simd_max(hi, t)
+        }
+        let edges = Int(u.p1.z + 0.5)
+        let inside = lo.x >= 0 && lo.y >= 0 && hi.x <= 1 && hi.y <= 1
+        // 0: the sampler clamps; 1: outside reads nothing. Both read only inside the unit square.
+        if !inside, edges != 0, edges != 1 { return nil }
+        lo = simd_clamp(lo, SIMD2(repeating: 0), SIMD2(repeating: 1))
+        hi = simd_clamp(hi, SIMD2(repeating: 0), SIMD2(repeating: 1))
+        guard lo.x.isFinite, hi.x.isFinite, lo.y.isFinite, hi.y.isFinite else { return nil }
+        let margin = 2
+        return PixelBox(
+            x0: max(Int((lo.x * Float(width)).rounded(.down)) - margin, 0),
+            y0: max(Int((lo.y * Float(height)).rounded(.down)) - margin, 0),
+            x1: min(Int((hi.x * Float(width)).rounded(.up)) + margin, width),
+            y1: min(Int((hi.y * Float(height)).rounded(.up)) + margin, height))
     }
 
     /// A simulation keeps state between frames, so its step runs every frame.
@@ -812,7 +895,8 @@ final class PassExecutor {
         guard let encoder = renderEncoder(target: target, commandBuffer: commandBuffer, clear: true) else {
             throw LumenEngineError.commandBuffer("Draw encoder was not created.")
         }
-        let pipeline = try pipelines.pipeline(entry: call.entry, format: target.pixelFormat, blend: false, vectorShape: call.vectorKey != nil)
+        let pipeline = try pipelines.pipeline(entry: call.entry, format: target.pixelFormat, blend: false, vectorShape: call.vectorKey != nil,
+                                              variant: FragmentVariant.constant(for: call, enabled: variantsEnabled))
         encoder.setRenderPipelineState(pipeline)
         limit(encoder, to: box, target: target)
         let vector = try outlineBuffers(for: call)
