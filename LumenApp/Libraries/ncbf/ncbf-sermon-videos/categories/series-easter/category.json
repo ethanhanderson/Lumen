@@ -1,0 +1,16 @@
+{
+  "id" : "series-easter",
+  "media" : "video",
+  "name" : "Easter & Holy Week",
+  "scenes" : [
+    "scenes/video-2015-04-05.lumen.json",
+    "scenes/video-2017-04-16.lumen.json",
+    "scenes/video-2018-04-01.lumen.json",
+    "scenes/video-2019-04-14.lumen.json",
+    "scenes/video-2019-04-21.lumen.json",
+    "scenes/video-2021-04-04.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

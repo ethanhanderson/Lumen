@@ -85,16 +85,18 @@ struct SceneFormatTests {
 @Suite("Libraries (real folders)")
 struct LibraryTests {
     /// The design files and folders that the shipped `Libraries/` holds after the split of 2026-12-03 (I-APP-DB-4):
-    /// folder `ncbf` with `ncbf-brand`, `ncbf-live`, `ncbf-sermons`, and folder `examples` with `examples`.
+    /// folder `ncbf` with `ncbf-brand`, `ncbf-live`, `ncbf-sermons` (and since 2026-12-14 `ncbf-sermon-videos`), and folder
+    /// `examples` with `examples`.
     /// WAITS FOR THE DATA MOVE: it fails while `Libraries/` has the old layout (`ncbf` as one library).
     @Test("I-APP-LIB-2: the shipped libraries load with no error issues, in the folders of the split")
     func shippedLibrariesHaveNoErrors() {
         let found = LibraryLoader.discover(in: [librariesFolder])
-        #expect(Set(found.libraries.map(\.id)) == ["ncbf-brand", "ncbf-live", "ncbf-sermons", "examples"])
+        #expect(Set(found.libraries.map(\.id)) == ["ncbf-brand", "ncbf-live", "ncbf-sermons", "ncbf-sermon-videos", "examples"])
         #expect(Set(found.folders.map(\.id)) == ["ncbf", "examples"])
         #expect(found.issues.filter { $0.severity == .error }.map(\.description) == [])
         let folderOfLibrary = Dictionary(uniqueKeysWithValues: found.libraries.map { ($0.id, $0.folderID) })
-        #expect(folderOfLibrary["ncbf-brand"] == "ncbf" && folderOfLibrary["ncbf-live"] == "ncbf" && folderOfLibrary["ncbf-sermons"] == "ncbf")
+        #expect(folderOfLibrary["ncbf-brand"] == "ncbf" && folderOfLibrary["ncbf-live"] == "ncbf" && folderOfLibrary["ncbf-sermons"] == "ncbf"
+                && folderOfLibrary["ncbf-sermon-videos"] == "ncbf")
         #expect(folderOfLibrary["examples"] == "examples")
     }
 
@@ -127,13 +129,13 @@ struct LibraryTests {
     }
 
     /// The literal counts of the shipped layout.
-    @Test("the shipped libraries hold 554 scenes: 541 in the NCBF folder and 13 examples")
+    @Test("the shipped libraries hold 800 scenes: 787 in the NCBF folder and 13 examples")
     func shippedSceneCounts() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         func count(_ folder: String) -> Int { found.libraries.filter { $0.folderID == folder }.reduce(0) { $0 + $1.sceneCount } }
-        #expect(count("ncbf") == 541)
+        #expect(count("ncbf") == 787)
         #expect(count("examples") == 13)
-        #expect(found.libraries.reduce(0) { $0 + $1.sceneCount } == 554)
+        #expect(found.libraries.reduce(0) { $0 + $1.sceneCount } == 800)
         let pages = Dictionary(uniqueKeysWithValues: found.libraries.flatMap { library in library.categories.map { ("\(library.id)/\($0.manifest.id)", $0.scenes.count) } })
         #expect(pages["ncbf-brand/social"] == 5 && pages["ncbf-live/live"] == 4 && pages["ncbf-live/overlays"] == 4 && pages["ncbf-live/services"] == 6 && pages["ncbf-live/thumbnails"] == 2)
         #expect(pages["ncbf-sermons/covers"] == 39 && pages.keys.filter { $0.hasPrefix("ncbf-sermons/series-") }.count == 39)

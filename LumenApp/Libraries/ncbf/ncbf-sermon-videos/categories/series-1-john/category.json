@@ -1,0 +1,17 @@
+{
+  "id" : "series-1-john",
+  "media" : "video",
+  "name" : "1 John (2021-2022)",
+  "scenes" : [
+    "scenes/video-2021-01-03.lumen.json",
+    "scenes/video-2021-01-10.lumen.json",
+    "scenes/video-2021-01-17.lumen.json",
+    "scenes/video-2021-03-14.lumen.json",
+    "scenes/video-2021-03-21.lumen.json",
+    "scenes/video-2021-04-11.lumen.json",
+    "scenes/video-2021-04-18.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

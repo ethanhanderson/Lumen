@@ -1,0 +1,12 @@
+{
+  "id" : "series-gods-dwelling",
+  "media" : "video",
+  "name" : "God’s Dwelling with His People (2019)",
+  "scenes" : [
+    "scenes/video-2019-03-31.lumen.json",
+    "scenes/video-2019-04-07.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

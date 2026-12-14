@@ -1,0 +1,12 @@
+{
+  "id" : "series-jonah",
+  "media" : "video",
+  "name" : "Jonah (2020)",
+  "scenes" : [
+    "scenes/video-2020-01-19.lumen.json",
+    "scenes/video-2020-01-26.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

@@ -1,0 +1,12 @@
+{
+  "id" : "series-grace-and-law",
+  "media" : "video",
+  "name" : "Saturday Night Theology: Grace and Law (2015)",
+  "scenes" : [
+    "scenes/video-2015-10-24.lumen.json",
+    "scenes/video-2015-10-24-2.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

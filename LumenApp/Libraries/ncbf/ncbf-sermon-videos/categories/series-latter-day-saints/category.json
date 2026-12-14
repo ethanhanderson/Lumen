@@ -1,0 +1,12 @@
+{
+  "id" : "series-latter-day-saints",
+  "media" : "video",
+  "name" : "Sharing the Gospel with Latter-day Saints (2018)",
+  "scenes" : [
+    "scenes/video-2018-09-30.lumen.json",
+    "scenes/video-2018-10-07.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

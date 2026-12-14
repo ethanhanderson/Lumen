@@ -1,0 +1,12 @@
+{
+  "id" : "series-1-peter",
+  "media" : "video",
+  "name" : "1 Peter (2015)",
+  "scenes" : [
+    "scenes/video-2015-06-21.lumen.json",
+    "scenes/video-2015-07-05-1-peter.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

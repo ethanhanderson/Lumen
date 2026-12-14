@@ -1,0 +1,16 @@
+{
+  "id" : "series-christmas",
+  "media" : "video",
+  "name" : "Christmas",
+  "scenes" : [
+    "scenes/video-2014-12-21.lumen.json",
+    "scenes/video-2016-12-25.lumen.json",
+    "scenes/video-2018-11-25.lumen.json",
+    "scenes/video-2018-12-23.lumen.json",
+    "scenes/video-2019-12-22.lumen.json",
+    "scenes/video-2020-12-20.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

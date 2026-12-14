@@ -12,7 +12,9 @@
     }
   },
   "audio" : {
-    "file" : "~/Movies/NCBF Sermons/01 - Sorting Out God's Will (2014-2015)/2014-11-30 - Can You Know God's Will - Geoff Volker [113014133584].mp3"
+    "end" : 2590,
+    "file" : "~/Movies/NCBF Sermons/01 - Sorting Out God's Will (2014-2015)/2014-11-30 - Can You Know God's Will - Geoff Volker [113014133584].mp3",
+    "start" : 0
   },
   "canvas" : {
     "colorSpace" : "p3-linear",
@@ -28,17 +30,19 @@
       "mime" : "image/png"
     },
     "video" : {
-      "enabled" : false
+      "enabled" : true,
+      "mime" : "video/mp4"
     }
   },
   "id" : "video-2014-11-30",
   "meta" : {
     "kind" : "video",
     "name" : "2014-11-30 · Can You Know God’s Will?",
-    "summary" : "Audio-only sermon video: the thumbnail title card morphs into an audio visualizer (same photo; shaders, blur, exposure and type animate)",
+    "summary" : "Audio-only sermon video: the title card held for the whole sermon; the voice drives the lens fringes and a gravity pull on the frame edges. Layout: title top.",
     "tags" : [
       "sermon-video",
-      "sorting-gods-will-2014"
+      "sorting-gods-will-2014",
+      "layout-title-top"
     ]
   },
   "root" : {

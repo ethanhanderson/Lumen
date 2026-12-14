@@ -1,0 +1,14 @@
+{
+  "id" : "series-job",
+  "media" : "video",
+  "name" : "Job (2018)",
+  "scenes" : [
+    "scenes/video-2018-10-14.lumen.json",
+    "scenes/video-2018-10-21.lumen.json",
+    "scenes/video-2018-10-28.lumen.json",
+    "scenes/video-2018-12-02.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}

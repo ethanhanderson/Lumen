@@ -1,0 +1,12 @@
+{
+  "id" : "series-homelessness",
+  "media" : "video",
+  "name" : "Homelessness (2016)",
+  "scenes" : [
+    "scenes/video-2016-11-27.lumen.json",
+    "scenes/video-2016-12-04.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The video of each audio-only sermon in the series",
+  "symbol" : "waveform"
+}
