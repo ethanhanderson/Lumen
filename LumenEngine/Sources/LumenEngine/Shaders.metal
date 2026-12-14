@@ -1666,8 +1666,17 @@ float lensValueNoise(float2 st) {
     return mix(mix(ha, hb, uu.x), mix(hc, hd, uu.x), uu.y);
 }
 
-// Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, 0).
-struct LensExtra { float4 e[1]; };
+// Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, 0),
+// e[1] = (edgeTiltShift, edgeChroma, 0, 0).
+struct LensExtra { float4 e[2]; };
+
+/// How much of the edge pull reaches `uv`: exp(-2(1 - d) / reach) on the same rounded-box distance as the pull, 1 on
+/// the frame. The edge colour split follows it, so the split sits in the pulled band.
+float lensEdgeFalloff(float2 uv, float reach) {
+    float2 q = (uv - float2(0.5)) * 2.0;
+    float d = pow(pow(abs(q.x), 6.0) + pow(abs(q.y), 6.0), 1.0 / 6.0);
+    return exp(-2.0 * (1.0 - d) / max(reach, 0.05));
+}
 
 /// The edge pull: the scene's edges stretch toward the frame as if a gravity there pulled on them. `d` is a
 /// rounded-box distance that follows the frame (1 on the edge). A point at distance d reads from distance
@@ -1772,6 +1781,12 @@ fragment float4 fragment_LensDistortion(
         float ts = sin(turn);
         axis = float2(tc * axis.x + ts * axis.y, -ts * axis.x + tc * axis.y);
     }
+    // Edge colour split (native): a radial fan at the frame, faded in by the pull's falloff, split into hues below.
+    float edgeChroma = max(x.e[1].y, 0.0);
+    if (edgeChroma > 0.0) {
+        float2 out = float2((in.uv.x - 0.5) * aspect, in.uv.y - 0.5);
+        axis = axis + out / max(length(out), 1e-5) * (0.01 * edgeChroma * min(lensEdgeFalloff(in.uv, x.e[0].y), 1.5));
+    }
     axis = float2(axis.x * invAspect, axis.y);
     float grainMixer = u.color.z;
     if (grainMixer > 0.0) {
@@ -1789,17 +1804,22 @@ fragment float4 fragment_LensDistortion(
     float dispShift = u.p2.x;
     float icMask = 1.0 - smoothstep(0.5 * inradius, 1.1 * inradius, radius);
     float dispAmt = u.p1.w * mix(clamp(1.0 + dispShift, 0.0, 1.0), clamp(1.0 - dispShift, 0.0, 1.0), icMask);
-    float dispPower = pow(dispAmt, 0.8);
+    float dispPower = edgeChroma > 0.0 ? max(pow(dispAmt, 0.8), 0.9) : pow(dispAmt, 0.8);
     float warpedRadius = length(warped);
     // L(0.4 * PI) in lensParts.ts.
     float swirlAngle = u.p3.x * 1.2566370614359172 * strength * spread * min(1.0, inradius / max(warpedRadius, 1e-4));
     float texel = max((baseDeriv.x + baseDeriv.y) * 0.5, 1e-6);
     float fanPx = (2.0 * length(axis) + abs(swirlAngle) * warpedRadius) / texel;
-    float tapsF = clamp(ceil(fanPx * biasPower) + 1.0, 2.0, countF);
+    // Tilt shift (native): a disc blur that grows from a sharp middle band toward the top and bottom of the frame.
+    float tiltY = abs(in.uv.y - 0.5) * 2.0;
+    float tiltR = 0.01 * max(x.e[1].x, 0.0) * smoothstep(0.3, 1.0, tiltY) * smoothstep(0.3, 1.0, tiltY);
+    float tiltPx = tiltR / texel;
+    float tiltTaps = tiltPx > 0.5 ? 24.0 : 0.0;
+    float tapsF = clamp(max(ceil(fanPx * biasPower) + 1.0, tiltTaps), 2.0, countF);
     // One tap per pixel up to the cap. Past it the taps spread out, and each reads the input's mip level
     // that matches the spacing (a box prefilter), so a 300 px fan costs 64 taps and not 300.
     float tapSpacing = max(fanPx * biasPower / max(tapsF - 1.0, 1.0), 1.0);
-    float tapLod = log2(tapSpacing);
+    float tapLod = max(log2(tapSpacing), tiltTaps > 0.0 ? log2(max(2.0 * tiltPx / sqrt(tapsF), 1.0)) : 0.0);
     float invCount = 1.0 / tapsF;
     float invSpan = 1.0 / max(tapsF - 1.0, 1.0);
 
@@ -1820,6 +1840,11 @@ fragment float4 fragment_LensDistortion(
         float ss = sin(sa);
         float tx = tap0.x * aspect;
         float2 sampleUV = float2((sc * tx - ss * tap0.y) * invAspect, ss * tx + sc * tap0.y) + c;
+        if (tiltTaps > 0.0) {
+            // Golden-angle spiral: the taps cover the disc evenly whatever their count.
+            float ga = layer * 2.39996323;
+            sampleUV = sampleUV + float2(cos(ga) * invAspect, sin(ga)) * (tiltR * sqrt((layer + 0.5) * invCount));
+        }
         // Edge-extend instead of fading to white: a white frame ring, weighted per channel by the
         // dispersion hues, was a saturated colored border on every banner.
         float4 tapC = sampleLayerLevel(child, samp, sampleUV, tapLod).c;

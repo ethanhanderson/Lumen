@@ -1892,6 +1892,22 @@
           ]
         },
         {
+          "defaultValue" : 0,
+          "detail" : "Tilt shift (native, not in the web original): blur that grows from a sharp middle band toward the top and bottom of the frame, as a percent of the frame height; 0 is off",
+          "name" : "edgeTiltShift",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Colour split at the frame edges (native, not in the web original): splits the picture into hues along the direction from the centre, where the edge pull reaches (edgeReach); as a percent of the frame height; 0 is off",
+          "name" : "edgeChroma",
+          "types" : [
+            "number"
+          ]
+        },
+        {
           "defaultValue" : {
             "x" : 0.5,
             "y" : 0.5

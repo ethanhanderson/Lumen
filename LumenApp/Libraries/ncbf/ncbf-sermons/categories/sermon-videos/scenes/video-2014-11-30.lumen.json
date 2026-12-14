@@ -368,8 +368,10 @@
             "id" : "th-pull",
             "props" : {
               "dispersion" : 0,
+              "edgeChroma" : 1,
               "edgePull" : 0.1,
               "edgeReach" : 0.18,
+              "edgeTiltShift" : 0.6,
               "edgeWobble" : 0.5,
               "focusCenter" : 0,
               "focusEdges" : 0,
@@ -470,6 +472,14 @@
           "gain" : 1
         },
         "target" : "th-pull.edgePull"
+      },
+      {
+        "audio" : {
+          "band" : "level",
+          "base" : 0.8,
+          "gain" : 1.5
+        },
+        "target" : "th-pull.edgeChroma"
       }
     ]
   }

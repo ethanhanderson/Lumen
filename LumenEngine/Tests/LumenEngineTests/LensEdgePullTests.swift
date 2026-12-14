@@ -81,4 +81,24 @@ final class LensEdgePullTests: XCTestCase {
             XCTAssertLessThanOrEqual(runs, 1, "pull \(pull) shows the line \(runs) times")
         }
     }
+
+    func testTiltShiftBlursTheTopAndKeepsTheMiddleSharp() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // A sharp vertical line: with tilt shift its centre row stays sharp and its top rows spread out.
+        let frame = try render(scene(lineX: 0.5, #","edgeTiltShift":6"#))
+        func peak(_ y: Int) -> Float { (60..<68).map { frame.pixels[y * 128 + $0].x }.max() ?? 0 }
+        XCTAssertGreaterThan(peak(64), 0.9, "middle")
+        XCTAssertLessThan(peak(4), 0.7, "top")
+    }
+
+    func testEdgeChromaSplitsColourAtTheEdgeOnly() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // A white line near the edge picks up colour (channels differ); one in the middle stays white.
+        func spread(_ lineX: Double, _ col: ClosedRange<Int>) throws -> Float {
+            let frame = try render(scene(lineX: lineX, #","edgeChroma":4,"edgeReach":0.4"#))
+            return col.map { let p = frame.pixels[64 * 128 + $0]; return max(p.x, p.y, p.z) - min(p.x, p.y, p.z) }.max() ?? 0
+        }
+        XCTAssertGreaterThan(try spread(0.95, 112...127), 0.15, "edge")
+        XCTAssertLessThan(try spread(0.5, 56...72), 0.05, "middle")
+    }
 }
