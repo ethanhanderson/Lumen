@@ -390,9 +390,13 @@
             "id" : "th-pull-mark",
             "props" : {
               "dispersion" : 0,
-              "edgeChroma" : 1,
-              "edgePull" : 0.5,
-              "edgeReach" : 0.18,
+              "edgeBoxHeight" : 0.05,
+              "edgeBoxWidth" : 0.09,
+              "edgeBoxX" : 0.5,
+              "edgeBoxY" : 0.89,
+              "edgeChroma" : 0.15,
+              "edgePull" : 0.1,
+              "edgeReach" : 0.3,
               "edgeTiltShift" : 0.6,
               "edgeWobble" : 0.5,
               "focusCenter" : 0,
@@ -505,16 +509,16 @@
       {
         "audio" : {
           "band" : "level",
-          "base" : 0.5,
-          "gain" : 5
+          "base" : 0.1,
+          "gain" : 1.5
         },
         "target" : "th-pull-mark.edgePull"
       },
       {
         "audio" : {
           "band" : "level",
-          "base" : 0.8,
-          "gain" : 1.5
+          "base" : 0.15,
+          "gain" : 0.3
         },
         "target" : "th-pull-mark.edgeChroma"
       }

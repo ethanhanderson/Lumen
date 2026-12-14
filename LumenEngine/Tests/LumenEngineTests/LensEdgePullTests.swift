@@ -101,4 +101,16 @@ final class LensEdgePullTests: XCTestCase {
         XCTAssertGreaterThan(try spread(0.95, 112...127), 0.15, "edge")
         XCTAssertLessThan(try spread(0.5, 56...72), 0.05, "middle")
     }
+
+    func testABoxPullsOnlyTheEdgesOfWhatIsInIt() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        // A box over the middle 40%: a line near its right edge moves out, a line through its centre stays.
+        let box = #","edgeReach":0.3,"edgeWobble":0,"edgeBoxX":0.5,"edgeBoxY":0.5,"edgeBoxWidth":0.4,"edgeBoxHeight":0.4"#
+        let nearEdge = lineColumn(try render(scene(lineX: 0.68, #","edgePull":3"# + box)))
+        let plainEdge = lineColumn(try render(scene(lineX: 0.68, "")))
+        XCTAssertGreaterThan(nearEdge, plainEdge + 2, "edge line at \(nearEdge), plain at \(plainEdge)")
+        let middle = lineColumn(try render(scene(lineX: 0.5, #","edgePull":3"# + box)))
+        let plainMiddle = lineColumn(try render(scene(lineX: 0.5, "")))
+        XCTAssertLessThanOrEqual(abs(middle - plainMiddle), 1, "middle line at \(middle), plain at \(plainMiddle)")
+    }
 }

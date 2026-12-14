@@ -1908,6 +1908,38 @@
           ]
         },
         {
+          "defaultValue" : 0.5,
+          "detail" : "Centre x of the box the edge pull works around, as a fraction of the frame width (used when edgeBoxWidth is above 0)",
+          "name" : "edgeBoxX",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0.5,
+          "detail" : "Centre y of the box the edge pull works around, as a fraction of the frame height, from the top",
+          "name" : "edgeBoxY",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Width of the box the edge pull works around, as a fraction of the frame width: the pull stretches the outer edges of what is in the box and holds steady past it. 0 = the whole frame",
+          "name" : "edgeBoxWidth",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
+          "detail" : "Height of the box the edge pull works around, as a fraction of the frame height",
+          "name" : "edgeBoxHeight",
+          "types" : [
+            "number"
+          ]
+        },
+        {
           "defaultValue" : {
             "x" : 0.5,
             "y" : 0.5

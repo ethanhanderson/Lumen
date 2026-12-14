@@ -612,6 +612,8 @@ enum SceneComposer {
             extended = [
                 SIMD4(props.number("edgePull", 0), props.number("edgeReach", 0.35), max(props.number("edgeWobble", 0.4), 0), 0),
                 SIMD4(max(props.number("edgeTiltShift", 0), 0), max(props.number("edgeChroma", 0), 0), 0, 0),
+                SIMD4(props.number("edgeBoxX", 0.5), props.number("edgeBoxY", 0.5),
+                      max(props.number("edgeBoxWidth", 0), 0) * 0.5, max(props.number("edgeBoxHeight", 0), 0) * 0.5),
             ]
         case .glass:
             let shape = glassShape(props, state: &state)
