@@ -1669,7 +1669,8 @@ float lensValueNoise(float2 st) {
 // Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, edgePullBottom),
 // e[1] = (edgeTiltShift, edgeChroma, edgeReachBottom, edgeTiltShiftBottom); a negative edgeReachBottom or
 // edgeTiltShiftBottom means the same as edgeReach or edgeTiltShift.
-struct LensExtra { float4 e[2]; };
+// e[2] = (edgeChromaBottom, edgeTiltShiftBottomFrom, 0, 0).
+struct LensExtra { float4 e[3]; };
 
 /// How much of the edge pull reaches `uv`: exp(-2(1 - d) / reach) on the same rounded-box distance as the pull, 1 on
 /// the frame. The edge colour split follows it, so the split sits in the pulled band.
@@ -1797,7 +1798,8 @@ fragment float4 fragment_LensDistortion(
     float edgeChroma = max(x.e[1].y, 0.0);
     if (edgeChroma > 0.0) {
         float2 out = float2((in.uv.x - 0.5) * aspect, in.uv.y - 0.5);
-        axis = axis + out / max(length(out), 1e-5) * (0.01 * edgeChroma * min(lensEdgeFalloff(in.uv, lensEdgeReach(in.uv, x.e[0].y, x.e[1].z)), 1.5));
+        axis = axis + out / max(length(out), 1e-5) * (0.01 * edgeChroma * min(lensEdgeFalloff(in.uv, lensEdgeReach(in.uv, x.e[0].y, x.e[1].z))
+                * mix(1.0, max(x.e[2].x, 0.0), smoothstep(0.5, 1.0, in.uv.y)), 1.5));
     }
     axis = float2(axis.x * invAspect, axis.y);
     float grainMixer = u.color.z;
@@ -1825,7 +1827,12 @@ fragment float4 fragment_LensDistortion(
     // Tilt shift (native): a disc blur that grows from a sharp middle band toward the top and bottom of the frame.
     float tiltY = abs(in.uv.y - 0.5) * 2.0;
     float tiltAmount = (in.uv.y > 0.5 && x.e[1].w >= 0.0) ? x.e[1].w : x.e[1].x;
-    float tiltR = 0.01 * max(tiltAmount, 0.0) * smoothstep(0.3, 1.0, tiltY) * smoothstep(0.3, 1.0, tiltY);
+    // A set edgeTiltShiftBottomFrom starts the bottom blur lower down (and ramps it in once, not squared), so it can sit
+    // on one band near the bottom edge.
+    float tiltWeight = (in.uv.y > 0.5 && x.e[2].y > 0.0)
+        ? smoothstep(x.e[2].y, 1.0, tiltY)
+        : smoothstep(0.3, 1.0, tiltY) * smoothstep(0.3, 1.0, tiltY);
+    float tiltR = 0.01 * max(tiltAmount, 0.0) * tiltWeight;
     float tiltPx = tiltR / texel;
     float tiltTaps = tiltPx > 0.5 ? 24.0 : 0.0;
     float tapsF = clamp(max(ceil(fanPx * biasPower) + 1.0, tiltTaps), 2.0, countF);

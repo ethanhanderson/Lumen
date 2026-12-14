@@ -1925,8 +1925,24 @@
         },
         {
           "defaultValue" : 0,
+          "detail" : "Where the bottom tilt shift starts, as a fraction of the way from the middle of the frame to the bottom edge (0.8 keeps all but the lowest band sharp). 0 = the same ramp as the top",
+          "name" : "edgeTiltShiftBottomFrom",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 0,
           "detail" : "Colour split at the frame edges (native, not in the web original): splits the picture into hues along the direction from the centre, where the edge pull reaches (edgeReach); as a percent of the frame height; 0 is off",
           "name" : "edgeChroma",
+          "types" : [
+            "number"
+          ]
+        },
+        {
+          "defaultValue" : 1,
+          "detail" : "Scale of the edge colour split at the bottom of the frame: edgeChroma over the top half, easing to edgeChroma times this at the bottom, the split held to the same most as at the frame edge (1 = the same all over)",
+          "name" : "edgeChromaBottom",
           "types" : [
             "number"
           ]

@@ -129,4 +129,12 @@ final class LensEdgePullTests: XCTestCase {
         let top = column(frame, 8) - column(plain, 8), bottom = column(frame, 110) - column(plain, 110)
         XCTAssertGreaterThan(bottom, top + 2, "top moved \(top), bottom moved \(bottom)")
     }
+
+    func testABottomTiltShiftStartKeepsTheBandAboveItSharp() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let frame = try render(scene(lineX: 0.5, #","edgeTiltShift":0,"edgeTiltShiftBottom":8,"edgeTiltShiftBottomFrom":0.8"#))
+        func peak(_ y: Int) -> Float { (60..<68).map { frame.pixels[y * 128 + $0].x }.max() ?? 0 }
+        XCTAssertGreaterThan(peak(108), 0.9, "above the start")
+        XCTAssertLessThan(peak(126), 0.7, "at the bottom edge")
+    }
 }
