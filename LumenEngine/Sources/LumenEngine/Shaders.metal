@@ -1641,10 +1641,45 @@ fragment float4 fragment_GlassOver(
 // p2 = dispersionShift, dispersionColor, focusCenter, focusEdges; p3 = swirl, noise,
 // noiseFrequency, noiseOffset; color = lensBulge, lensCircle, grainMixer, grainOverlay.
 
+// I-REN-14: function constant 1 is the draw's feature mask (`FragmentVariant`). Each bit says a feature may be in use; a
+// clear bit removes that code from the pipeline, so the compiler needs fewer registers. A bit is clear only when the
+// feature's own runtime test is false for every pixel of the draw, so a variant gives the pixels of the full shader.
+// No value set (a host that sets nothing): every feature is in.
+constant uint kFragmentVariantSet [[function_constant(1)]];
+constant uint kFragmentVariant = is_function_constant_defined(kFragmentVariantSet) ? kFragmentVariantSet : 0xFFFFFFFFu;
+constant bool kLensEdgePull = (kFragmentVariant & 1u) != 0u;
+constant bool kLensEdgeChroma = (kFragmentVariant & 2u) != 0u;
+constant bool kLensTiltShift = (kFragmentVariant & 4u) != 0u;
+constant bool kLensCircle = (kFragmentVariant & 8u) != 0u;
+constant bool kLensNoise = (kFragmentVariant & 16u) != 0u;
+constant bool kLensGrainMixer = (kFragmentVariant & 32u) != 0u;
+constant bool kLensGrainOverlay = (kFragmentVariant & 64u) != 0u;
+constant bool kLensSwirl = (kFragmentVariant & 128u) != 0u;
+constant bool kLensBias = (kFragmentVariant & 256u) != 0u;
+
 // The web caps the fan at 50 taps (LENS_MAX_SAMPLES). A banner fan is 100+ px long, so 24 to 50 taps
 // leave a speckled, banded edge. Taps follow the fan length in pixels, up to this cap; past it each tap
 // reads a mip level that matches the spacing.
 constant float kLensMaxTaps = 64.0;
+// (cos, sin) of tap i × 2.39996323 (the golden angle) for the tilt-shift spiral, one per tap up to kLensMaxTaps.
+constant float2 kLensGoldenDir[64] = {
+    float2(1.000000000, 0.000000000), float2(-0.737368878, 0.675490294), float2(0.087425725, -0.996171041), float2(0.608438860, 0.793600752),
+    float2(-0.984713485, -0.174181951), float2(0.843755296, -0.536728051), float2(-0.259604306, 0.965715074), float2(-0.460907023, -0.887448430),
+    float2(0.939321296, 0.343038633), float2(-0.924345557, 0.381556406), float2(0.423845998, -0.905734271), float2(0.299283862, 0.954164121),
+    float2(-0.865211208, -0.501407584), float2(0.976675774, -0.214719426), float2(-0.575129432, 0.818062428), float2(-0.128510686, -0.991708124),
+    float2(0.764648993, 0.644446986), float2(-0.999146054, 0.041317822), float2(0.708829418, -0.705379938), float2(-0.046191451, 0.998932605),
+    float2(-0.640709141, -0.767783691), float2(0.991069412, 0.133346993), float2(-0.820858340, 0.571131846), float2(0.219481375, -0.975616690),
+    float2(0.497180869, 0.867646923), float2(-0.952692775, -0.303934987), float2(0.907791137, -0.419422523), float2(-0.386061089, 0.922473217),
+    float2(-0.338452272, -0.940983560), float2(0.885189434, 0.465230767), float2(-0.966970007, 0.254890182), float2(0.540837745, -0.841126942),
+    float2(0.169376164, 0.985551478), float2(-0.790623169, -0.612303033), float2(0.996585675, -0.082565077), float2(-0.679079353, 0.734064869),
+    float2(0.004878287, -0.999988101), float2(0.671885159, 0.740655340), float2(-0.995732700, -0.092284293), float2(0.796559448, -0.604560208),
+    float2(-0.178983594, 0.983852059), float2(-0.532605585, -0.846363569), float2(0.964437159, 0.264312253), float2(-0.889686307, 0.456572311),
+    float2(0.347616830, -0.937636678), float2(0.377042643, 0.926195900), float2(-0.903655852, -0.428259386), float2(0.955612760, -0.294625614),
+    float2(-0.505622366, 0.862754903), float2(-0.209952366, -0.977711616), float2(0.815247048, 0.579113332), float2(-0.992323236, 0.123671320),
+    float2(0.648169495, -0.761496097), float2(0.036443209, 0.999335726), float2(-0.701913671, -0.712262029), float2(0.998695384, 0.051063981),
+    float2(-0.770900119, 0.636956048), float2(0.138180128, -0.990407114), float2(0.567120667, 0.823634718), float2(-0.974534388, -0.224238102),
+    float2(0.870061990, -0.492942323), float2(-0.308578879, 0.951198757), float2(-0.414989066, -0.909826398), float2(0.920578924, 0.390556584)
+};
 
 // valueNoiseStmts: hash21 value noise (0.3183099, 0.3678794, 19.19).
 float lensValueNoise(float2 st) {
@@ -1721,7 +1756,9 @@ fragment float4 fragment_LensDistortion(
     sampler samp [[sampler(0)]]
 ) {
     // ── Stage 1: lensGeometry ──
-    float2 uv = lensEdgePull(in.uv, lensEdgePullAt(in.uv, x.e[0].x, x.e[0].w), lensEdgeReach(in.uv, x.e[0].y, x.e[1].z), x.e[0].z);
+    float2 uv = kLensEdgePull
+        ? lensEdgePull(in.uv, lensEdgePullAt(in.uv, x.e[0].x, x.e[0].w), lensEdgeReach(in.uv, x.e[0].y, x.e[1].z), x.e[0].z)
+        : in.uv;
     float aspect = u.aspect;
     float invAspect = 1.0 / aspect;
     float inradius = 0.5 * min(aspect, 1.0);
@@ -1746,7 +1783,7 @@ fragment float4 fragment_LensDistortion(
         float bulgeScale = (lensBulge > 0.0 ? mapPos : mapNeg) / rn;
         warped = warped * bulgeScale;
     }
-    if (lensCircle > 0.0) {
+    if (kLensCircle && lensCircle > 0.0) {
         float wr = length(warped);
         float2 dir = warped / max(wr, 1e-5);
         float2 halfBox = float2(aspect, 1.0) * 0.5;
@@ -1787,7 +1824,7 @@ fragment float4 fragment_LensDistortion(
     strength = strength * (1.0 - smoothstep(0.0, margin, length(outside)));
     float2 axis = spreadDir * (reach * strength);
     float noise = u.p3.y;
-    if (noise > 0.0) {
+    if (kLensNoise && noise > 0.0) {
         float turnNoise = lensValueNoise(fromCenter * (u.p3.z * 18.0) + float2(u.p3.w * 30.0));
         float turn = (turnNoise - 0.5) * 2.0 * noise;
         float tc = cos(turn);
@@ -1795,7 +1832,7 @@ fragment float4 fragment_LensDistortion(
         axis = float2(tc * axis.x + ts * axis.y, -ts * axis.x + tc * axis.y);
     }
     // Edge colour split (native): a radial fan at the frame, faded in by the pull's falloff, split into hues below.
-    float edgeChroma = max(x.e[1].y, 0.0);
+    float edgeChroma = kLensEdgeChroma ? max(x.e[1].y, 0.0) : 0.0;
     if (edgeChroma > 0.0) {
         float2 out = float2((in.uv.x - 0.5) * aspect, in.uv.y - 0.5);
         axis = axis + out / max(length(out), 1e-5) * (0.01 * edgeChroma * min(lensEdgeFalloff(in.uv, lensEdgeReach(in.uv, x.e[0].y, x.e[1].z))
@@ -1803,7 +1840,7 @@ fragment float4 fragment_LensDistortion(
     }
     axis = float2(axis.x * invAspect, axis.y);
     float grainMixer = u.color.z;
-    if (grainMixer > 0.0) {
+    if (kLensGrainMixer && grainMixer > 0.0) {
         float grainSeed = lensValueNoise(grainUV);
         float2 jit = fract(grainSeed * float2(157.31, 113.57)) * 2.0 - float2(1.0);
         axis = axis + jit * (0.3 * grainMixer * length(axis));
@@ -1834,7 +1871,7 @@ fragment float4 fragment_LensDistortion(
         : smoothstep(0.3, 1.0, tiltY) * smoothstep(0.3, 1.0, tiltY);
     float tiltR = 0.01 * max(tiltAmount, 0.0) * tiltWeight;
     float tiltPx = tiltR / texel;
-    float tiltTaps = tiltPx > 0.5 ? 24.0 : 0.0;
+    float tiltTaps = (kLensTiltShift && tiltPx > 0.5) ? 24.0 : 0.0;
     float tapsF = clamp(max(ceil(fanPx * biasPower) + 1.0, tiltTaps), 2.0, countF);
     // One tap per pixel up to the cap. Past it the taps spread out, and each reads the input's mip level
     // that matches the spacing (a box prefilter), so a 300 px fan costs 64 taps and not 300.
@@ -1851,19 +1888,26 @@ fragment float4 fragment_LensDistortion(
         float layer = float(i);
         float hue = hueBase + layer * invCount;
         float t0 = layer * invSpan;
-        float curved = pow(biasNeg ? 1.0 - t0 : t0, biasPower);
-        float spreadT = biasNeg ? 1.0 - curved : curved;
+        float spreadT = t0;
+        if (kLensBias) {
+            float curved = pow(biasNeg ? 1.0 - t0 : t0, biasPower);
+            spreadT = biasNeg ? 1.0 - curved : curved;
+        }
         float fanPos = 1.0 - 2.0 * spreadT;
         float2 tap0 = baseUV + axis * fanPos - c;
-        float sa = swirlAngle * fanPos;
-        float sc = cos(sa);
-        float ss = sin(sa);
+        float sc = 1.0;
+        float ss = 0.0;
+        if (kLensSwirl) {
+            float sa = swirlAngle * fanPos;
+            sc = cos(sa);
+            ss = sin(sa);
+        }
         float tx = tap0.x * aspect;
         float2 sampleUV = float2((sc * tx - ss * tap0.y) * invAspect, ss * tx + sc * tap0.y) + c;
-        if (tiltTaps > 0.0) {
+        if (kLensTiltShift && tiltTaps > 0.0) {
             // Golden-angle spiral: the taps cover the disc evenly whatever their count.
-            float ga = layer * 2.39996323;
-            sampleUV = sampleUV + float2(cos(ga) * invAspect, sin(ga)) * (tiltR * sqrt((layer + 0.5) * invCount));
+            float2 golden = kLensGoldenDir[i];
+            sampleUV = sampleUV + float2(golden.x * invAspect, golden.y) * (tiltR * sqrt((layer + 0.5) * invCount));
         }
         // Edge-extend instead of fading to white: a white frame ring, weighted per channel by the
         // dispersion hues, was a saturated colored border on every banner.
@@ -1887,7 +1931,7 @@ fragment float4 fragment_LensDistortion(
 
     // ── Stage 4: grainOverlay ──
     float grainOverlay = u.color.w;
-    if (grainOverlay > 0.0) {
+    if (kLensGrainOverlay && grainOverlay > 0.0) {
         float c1 = 0.5403023058681398;   // cos(1)
         float s1 = 0.8414709848078965;   // sin(1)
         float c2 = -0.4161468365471424;  // cos(2)
