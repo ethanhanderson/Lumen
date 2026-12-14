@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078979999999999995,
-                                "y" : 0.14219999999999999
+                                "x" : 0.11186,
+                                "y" : 0.16084999999999999
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.16258,
+                              "fontSize" : 0.21557000000000001,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Does God Bless Those",
+                              "text" : "Does God Bless",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.11466999999999999,
-                                "y" : 0.2802
+                                "x" : 0.16597999999999999,
+                                "y" : 0.33990999999999999
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.18697,
+                              "fontSize" : 0.24790000000000001,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Who Reject Him?",
+                              "text" : "Those Who",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.14144000000000001,
+                                "y" : 0.53095000000000003
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.24790000000000001,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Reject Him?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.35393000000000002,
-                                    "y" : 0.49288999999999999
+                                    "y" : 0.77975000000000005
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.075079999999999994,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.15015999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.037539999999999997,
           "max" : 0.45000000000000001,
           "min" : -0.29999999999999999
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.093850000000000003,
           "max" : 0.29999999999999999,
           "min" : 0
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.075079999999999994,
           "max" : 0.34999999999999998,
           "min" : -0.13
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.84462000000000004
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.93847000000000003
         },
         "target" : "th-pull.edgePull"
       }

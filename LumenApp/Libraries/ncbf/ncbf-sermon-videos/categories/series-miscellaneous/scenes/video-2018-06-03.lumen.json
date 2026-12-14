@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.075359999999999996,
-                                "y" : 0.38299
+                                "x" : 0.19656000000000001,
+                                "y" : 0.38289000000000001
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.27855000000000002,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "CAN DEAD MEN",
+                              "text" : "CAN DEAD",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,8 +222,8 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.23250000000000001,
-                                "y" : 0.59577000000000002
+                                "x" : 0.077810000000000004,
+                                "y" : 0.60321999999999998
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
@@ -233,7 +233,7 @@
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "BELIEVE?",
+                              "text" : "MEN BELIEVE?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +260,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.29664000000000001,
-                                    "y" : 0.80147999999999997
+                                    "y" : 0.80893000000000004
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +409,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.45000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.084659999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +419,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.16932,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +429,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.04233,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +439,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.16,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10582999999999999,
           "max" : 0.35999999999999999,
           "min" : 0.01
         },
@@ -449,7 +449,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.59999999999999998,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.084659999999999999,
           "max" : 0.82999999999999996,
           "min" : 0.34999999999999998
         },
@@ -468,7 +468,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.95245000000000002
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +476,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.0582800000000001
         },
         "target" : "th-pull.edgePull"
       }

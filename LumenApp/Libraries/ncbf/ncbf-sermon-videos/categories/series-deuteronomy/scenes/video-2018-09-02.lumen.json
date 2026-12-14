@@ -196,12 +196,12 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.14957000000000001,
-                                "y" : 0.15648000000000001
+                                "x" : 0.11405,
+                                "y" : 0.16372
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.20315,
+                              "fontSize" : 0.22373999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080740000000000006,
-                                "y" : 0.34913
+                                "x" : 0.19350999999999999,
+                                "y" : 0.39677000000000001
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.17665,
+                              "fontSize" : 0.25729999999999997,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "What God Has Done",
+                              "text" : "What God",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.21093999999999999,
+                                "y" : 0.58269000000000004
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.25729999999999997,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Has Done",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.35393000000000002,
-                                    "y" : 0.51644999999999996
+                                    "y" : 0.77988000000000002
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.099739999999999995,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.19947000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.049869999999999998,
           "max" : 0.5,
           "min" : -0.25
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.12467,
           "max" : 0.32000000000000001,
           "min" : 0
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.080000000000000002,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.099739999999999995,
           "max" : 0.31,
           "min" : -0.17000000000000001
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.1220300000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.24671
         },
         "target" : "th-pull.edgePull"
       }

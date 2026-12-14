@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077420000000000003,
-                                "y" : 0.46203
+                                "x" : 0.085690000000000002,
+                                "y" : 0.32386999999999999
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.15478,
+                              "fontSize" : 0.24238000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "CAN CHRISTIANS DISAGREE",
+                              "text" : "CAN CHRISTIANS",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.16793,
-                                "y" : 0.58947000000000005
+                                "x" : 0.091050000000000006,
+                                "y" : 0.51663999999999999
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.17799999999999999,
+                              "fontSize" : 0.27872999999999998,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "AND STAY UNITED?",
+                              "text" : "DISAGREE AND",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.11282,
+                                "y" : 0.72221000000000002
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.27872999999999998,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "STAY UNITED?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.29664000000000001,
-                                    "y" : 0.31805
+                                    "y" : 0.14987
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10493,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.20985000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.05246,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.28000000000000003,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.13116,
           "max" : 0.47999999999999998,
           "min" : 0.13
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10493,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.1804300000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.31158
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079769999999999994,
-                                "y" : 0.16306999999999999
+                                "x" : 0.12367,
+                                "y" : 0.17601
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.21618999999999999,
+                              "fontSize" : 0.25202000000000002,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Jesus Fulfills the",
+                              "text" : "Jesus Fulfills",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.0785,
-                                "y" : 0.33971000000000001
+                                "x" : 0.25197999999999998,
+                                "y" : 0.38216
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.24035999999999999,
+                              "fontSize" : 0.28653000000000001,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Old Testament",
+                              "text" : "the Old",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.13259000000000001,
+                                "y" : 0.58782999999999996
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.28653000000000001,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Testament",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.39151000000000002,
-                                    "y" : 0.53469999999999995
+                                    "y" : 0.79991999999999996
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.073209999999999997,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.14641999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.036609999999999997,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.091509999999999994,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.073209999999999997,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.82362999999999997
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.91515000000000002
         },
         "target" : "th-pull.edgePull"
       }

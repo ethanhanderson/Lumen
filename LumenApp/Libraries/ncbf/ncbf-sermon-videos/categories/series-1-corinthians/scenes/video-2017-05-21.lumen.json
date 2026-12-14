@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077670000000000003,
-                                "y" : 0.15853999999999999
+                                "x" : 0.077270000000000005,
+                                "y" : 0.17115
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20363999999999999,
+                              "fontSize" : 0.23857999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "CAN YOU DIVORCE AN",
+                              "text" : "CAN YOU DIVORCE",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076899999999999996,
-                                "y" : 0.30943999999999999
+                                "x" : 0.081070000000000003,
+                                "y" : 0.35983999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18623999999999999,
+                              "fontSize" : 0.25681999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "UNBELIEVING SPOUSE?",
+                              "text" : "AN UNBELIEVING",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.24964,
+                                "y" : 0.56128
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.27437,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "SPOUSE?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.31589,
-                                    "y" : 0.48174
+                                    "y" : 0.76458999999999999
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.064670000000000005,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.12933,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.032329999999999998,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.28000000000000003,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.080829999999999999,
           "max" : 0.47999999999999998,
           "min" : 0.13
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.064670000000000005,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.72750999999999999
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.80833999999999995
         },
         "target" : "th-pull.edgePull"
       }

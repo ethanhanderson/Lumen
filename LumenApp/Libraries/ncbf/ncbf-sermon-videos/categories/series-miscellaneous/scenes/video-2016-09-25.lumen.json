@@ -196,12 +196,12 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.16553999999999999,
-                                "y" : 0.4723
+                                "x" : 0.074120000000000005,
+                                "y" : 0.34420000000000001
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.17047000000000001,
+                              "fontSize" : 0.21707000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079850000000000004,
-                                "y" : 0.59506000000000003
+                                "x" : 0.16755999999999999,
+                                "y" : 0.51809000000000005
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.14824000000000001,
+                              "fontSize" : 0.24962999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "ACCOMPANY SAVING FAITH?",
+                              "text" : "ACCOMPANY",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.13375000000000001,
+                                "y" : 0.70345000000000002
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.24962999999999999,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "SAVING FAITH?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.29664000000000001,
-                                    "y" : 0.32292999999999999
+                                    "y" : 0.17887
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.06148,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.12296,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.03074,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.076850000000000002,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.06148,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.69164000000000003
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.76849000000000001
         },
         "target" : "th-pull.edgePull"
       }

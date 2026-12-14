@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.11479,
-                                "y" : 0.45571
+                                "x" : 0.22627,
+                                "y" : 0.33737
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.22813,
+                              "fontSize" : 0.26584000000000002,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHY DOES JESUS",
+                              "text" : "WHY DOES",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076689999999999994,
-                                "y" : 0.61960999999999999
+                                "x" : 0.12887999999999999,
+                                "y" : 0.53376999999999997
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.19838,
+                              "fontSize" : 0.25161,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "PRAY TO THE FATHER?",
+                              "text" : "JESUS PRAY TO",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.15912000000000001,
+                                "y" : 0.73028999999999999
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26584000000000002,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "THE FATHER?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.36287000000000003,
-                                    "y" : 0.28236
+                                    "y" : 0.15040999999999999
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.062700000000000006,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.12540000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.031350000000000003,
           "max" : 0.5,
           "min" : -0.25
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.078369999999999995,
           "max" : 0.32000000000000001,
           "min" : 0
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.080000000000000002,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.062700000000000006,
           "max" : 0.31,
           "min" : -0.17000000000000001
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.70537000000000005
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.78373999999999999
         },
         "target" : "th-pull.edgePull"
       }

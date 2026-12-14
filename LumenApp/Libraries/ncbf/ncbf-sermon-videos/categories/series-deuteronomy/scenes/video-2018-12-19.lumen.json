@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078700000000000006,
-                                "y" : 0.15253
+                                "x" : 0.19041,
+                                "y" : 0.15173
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.20837,
+                              "fontSize" : 0.21837999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "How Do You Spot",
+                              "text" : "How Do You",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077539999999999998,
-                                "y" : 0.36174000000000001
+                                "x" : 0.18925,
+                                "y" : 0.32216
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.21504000000000001,
+                              "fontSize" : 0.22040999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "a False Prophet?",
+                              "text" : "Spot a False",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.24229000000000001,
+                                "y" : 0.54535999999999996
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.23483999999999999,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Prophet?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.35393000000000002,
-                                    "y" : 0.58906999999999998
+                                    "y" : 0.78424000000000005
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.088459999999999997,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.17691999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.044229999999999998,
           "max" : 0.45000000000000001,
           "min" : -0.29999999999999999
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11058,
           "max" : 0.29999999999999999,
           "min" : 0
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.088459999999999997,
           "max" : 0.34999999999999998,
           "min" : -0.13
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.99519999999999997
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.10578
         },
         "target" : "th-pull.edgePull"
       }

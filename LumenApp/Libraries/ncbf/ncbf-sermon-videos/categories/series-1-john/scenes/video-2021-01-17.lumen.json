@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077280000000000001,
-                                "y" : 0.42159999999999997
+                                "x" : 0.13922999999999999,
+                                "y" : 0.30152000000000001
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.16291,
+                              "fontSize" : 0.24459,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "IS LOVE AN OLD COMMAND",
+                              "text" : "IS LOVE AN OLD",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.21829999999999999,
-                                "y" : 0.55857000000000001
+                                "x" : 0.1404,
+                                "y" : 0.49117
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18734999999999999,
+                              "fontSize" : 0.25364999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "OR A NEW ONE?",
+                              "text" : "COMMAND OR",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.19850999999999999,
+                                "y" : 0.68442000000000003
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.25478000000000001,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "A NEW ONE?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.4158,
-                                    "y" : 0.72626999999999997
+                                    "y" : 0.87585000000000002
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.11153,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.22305,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.055759999999999997,
           "max" : 0.45000000000000001,
           "min" : -0.29999999999999999
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.13941000000000001,
           "max" : 0.29999999999999999,
           "min" : 0
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.11153,
           "max" : 0.34999999999999998,
           "min" : -0.13
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.2546600000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.3940600000000001
         },
         "target" : "th-pull.edgePull"
       }

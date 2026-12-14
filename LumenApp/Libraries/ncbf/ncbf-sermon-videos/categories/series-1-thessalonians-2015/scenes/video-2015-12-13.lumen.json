@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.44519999999999998,
-                                "y" : 0.40566999999999998
+                                "x" : 0.26062999999999997,
+                                "y" : 0.38207000000000002
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.26840999999999998,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "IS",
+                              "text" : "IS JOY A",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.08097,
-                                "y" : 0.59638999999999998
+                                "x" : 0.13563,
+                                "y" : 0.60795999999999994
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.2334,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "JOY A COMMAND?",
+                              "text" : "COMMAND?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +258,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.28105000000000002,
-                                    "y" : 0.78029000000000004
+                                    "y" : 0.81530000000000002
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Archivo",
@@ -406,7 +406,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.088039999999999993,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +416,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.17609,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +426,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.044019999999999997,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +436,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11006000000000001,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -446,7 +446,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.088039999999999993,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -465,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.99050000000000005
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +473,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.1005499999999999
         },
         "target" : "th-pull.edgePull"
       }

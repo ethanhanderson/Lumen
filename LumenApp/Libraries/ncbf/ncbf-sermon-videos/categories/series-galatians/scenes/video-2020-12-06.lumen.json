@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.081059999999999993,
-                                "y" : 0.38435999999999998
+                                "x" : 0.25047000000000003,
+                                "y" : 0.38207000000000002
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.25479000000000002,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "ARE YOU FREE TO",
+                              "text" : "ARE YOU",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.36692999999999998,
-                                "y" : 0.59180999999999995
+                                "x" : 0.12,
+                                "y" : 0.60795999999999994
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.29299999999999998,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "SIN?",
+                              "text" : "FREE TO SIN?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +258,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.36401,
-                                    "y" : 0.79668000000000005
+                                    "y" : 0.81530000000000002
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Archivo",
@@ -406,7 +406,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.098750000000000004,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +416,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.19749,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +426,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.049369999999999997,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +436,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.28000000000000003,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.12343,
           "max" : 0.47999999999999998,
           "min" : 0.13
         },
@@ -446,7 +446,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.098750000000000004,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -465,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.1108800000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +473,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.2343200000000001
         },
         "target" : "th-pull.edgePull"
       }

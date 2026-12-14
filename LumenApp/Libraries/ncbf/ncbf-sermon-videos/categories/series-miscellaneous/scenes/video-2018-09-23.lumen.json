@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.07979,
-                                "y" : 0.15493999999999999
+                                "x" : 0.20998,
+                                "y" : 0.18348999999999999
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.20415,
+                              "fontSize" : 0.28747,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "TRUSTING GOD WITH",
+                              "text" : "TRUSTING",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.11212999999999999,
-                                "y" : 0.31919999999999998
+                                "x" : 0.11817999999999999,
+                                "y" : 0.38940999999999998
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.23477000000000001,
+                              "fontSize" : 0.27081,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "ALL YOUR HEART",
+                              "text" : "GOD WITH ALL",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.13736999999999999,
+                                "y" : 0.59518000000000004
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.28747,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "YOUR HEART",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.29664000000000001,
-                                    "y" : 0.50695999999999997
+                                    "y" : 0.80147999999999997
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.091630000000000003,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.18326000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.045809999999999997,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.23999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11454,
           "max" : 0.44,
           "min" : 0.089999999999999997
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.091630000000000003,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.0308299999999999
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.14537
         },
         "target" : "th-pull.edgePull"
       }

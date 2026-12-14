@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.075639999999999999,
-                                "y" : 0.42342999999999997
+                                "x" : 0.14435000000000001,
+                                "y" : 0.31019999999999998
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.16095999999999999,
+                              "fontSize" : 0.2802,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "FELLOWSHIP WITH CHRIST",
+                              "text" : "FELLOWSHIP",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.14696000000000001,
-                                "y" : 0.55547999999999997
+                                "x" : 0.10746,
+                                "y" : 0.50595000000000001
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.18509999999999999,
+                              "fontSize" : 0.24857000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "IN HIS SUFFERINGS",
+                              "text" : "WITH CHRIST IN",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.10112,
+                                "y" : 0.68891999999999998
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.24374999999999999,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "HIS SUFFERINGS",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.29664000000000001,
-                                    "y" : 0.72075
+                                    "y" : 0.87483
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10611,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.21223,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.053060000000000003,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.13264000000000001,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10611,
           "max" : 0.42999999999999999,
           "min" : -0.050000000000000003
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.1937899999999999
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.32643
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,12 +196,12 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.30104999999999998,
-                                "y" : 0.44692999999999999
+                                "x" : 0.29766999999999999,
+                                "y" : 0.33552999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.25689000000000001,
+                              "fontSize" : 0.26124999999999998,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077439999999999995,
-                                "y" : 0.62997999999999998
+                                "x" : 0.21671000000000001,
+                                "y" : 0.53378999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.22338,
+                              "fontSize" : 0.26124999999999998,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "CHURCHES DIVIDE?",
+                              "text" : "CHURCHES",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.29359000000000002,
+                                "y" : 0.73204999999999998
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26124999999999998,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "DIVIDE?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.31589,
-                                    "y" : 0.26319999999999999
+                                    "y" : 0.15023
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.083070000000000005,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.16614000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.041529999999999997,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10384,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.083070000000000005,
           "max" : 0.42999999999999999,
           "min" : -0.050000000000000003
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.93452000000000002
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.0383599999999999
         },
         "target" : "th-pull.edgePull"
       }

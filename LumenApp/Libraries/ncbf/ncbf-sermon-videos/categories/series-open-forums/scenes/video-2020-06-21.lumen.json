@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.074740000000000001,
-                                "y" : 0.40994999999999998
+                                "x" : 0.17224,
+                                "y" : 0.30492999999999998
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.19431000000000001,
+                              "fontSize" : 0.26641999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "DOES EVERY BELIEVER",
+                              "text" : "DOES EVERY",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080780000000000005,
-                                "y" : 0.56688000000000005
+                                "x" : 0.12010999999999999,
+                                "y" : 0.49325999999999998
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.22345999999999999,
+                              "fontSize" : 0.25485999999999998,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "HAVE A MINISTRY?",
+                              "text" : "BELIEVER HAVE",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.15351000000000001,
+                                "y" : 0.68149000000000004
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.26641999999999999,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "A MINISTRY?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.32390999999999998,
-                                    "y" : 0.74565000000000003
+                                    "y" : 0.87538000000000005
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10734,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.21468000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.053670000000000002,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.13417999999999999,
           "max" : 0.40000000000000002,
           "min" : 0.050000000000000003
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10734,
           "max" : 0.33000000000000002,
           "min" : -0.14999999999999999
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.2075800000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.3417600000000001
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.12817000000000001,
-                                "y" : 0.16771
+                                "x" : 0.22581999999999999,
+                                "y" : 0.18137
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.23507,
+                              "fontSize" : 0.27389000000000002,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Sabbath Rest",
+                              "text" : "Sabbath",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078719999999999998,
-                                "y" : 0.34059
+                                "x" : 0.12884999999999999,
+                                "y" : 0.38081999999999999
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.20441000000000001,
+                              "fontSize" : 0.23816999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Fulfilled in Christ",
+                              "text" : "Rest Fulfilled",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.21869,
+                                "y" : 0.57740000000000002
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.27389000000000002,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "in Christ",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.35393000000000002,
-                                    "y" : 0.51819000000000004
+                                    "y" : 0.78073000000000004
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.059740000000000001,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.11949,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.029870000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.23999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.074679999999999996,
           "max" : 0.44,
           "min" : 0.089999999999999997
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.059740000000000001,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.67212000000000005
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.74680000000000002
         },
         "target" : "th-pull.edgePull"
       }

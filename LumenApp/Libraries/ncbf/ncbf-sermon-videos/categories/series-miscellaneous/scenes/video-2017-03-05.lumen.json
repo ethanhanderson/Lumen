@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079769999999999994,
-                                "y" : 0.41888999999999998
+                                "x" : 0.13614999999999999,
+                                "y" : 0.30624000000000001
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.21883,
+                              "fontSize" : 0.26951999999999998,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "WHO SHOULD CARE",
+                              "text" : "WHO SHOULD",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.074649999999999994,
-                                "y" : 0.57550999999999997
+                                "x" : 0.11464000000000001,
+                                "y" : 0.49336000000000002
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.19741,
+                              "fontSize" : 0.23436999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "FOR AGING PARENTS?",
+                              "text" : "CARE FOR AGING",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.22037000000000001,
+                                "y" : 0.68015999999999999
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.26951999999999998,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "PARENTS?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.29664000000000001,
-                                    "y" : 0.74512
+                                    "y" : 0.87514000000000003
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.059670000000000001,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.11934,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.029829999999999999,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.074590000000000004,
           "max" : 0.34999999999999998,
           "min" : 0
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.059670000000000001,
           "max" : 0.42999999999999999,
           "min" : -0.050000000000000003
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.67127000000000003
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.74585000000000001
         },
         "target" : "th-pull.edgePull"
       }

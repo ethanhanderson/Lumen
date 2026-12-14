@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.12056,
-                                "y" : 0.43506
+                                "x" : 0.22661000000000001,
+                                "y" : 0.33856999999999998
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.23447999999999999,
+                              "fontSize" : 0.2336,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "What Can the",
+                              "text" : "What Can",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078729999999999994,
-                                "y" : 0.60565000000000002
+                                "x" : 0.27771000000000001,
+                                "y" : 0.51929000000000003
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.20388999999999999,
+                              "fontSize" : 0.2336,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Law Actually Do?",
+                              "text" : "the Law",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.17272999999999999,
+                                "y" : 0.69411999999999996
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.21690000000000001,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Actually Do?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.35393000000000002,
-                                    "y" : 0.24041000000000001
+                                    "y" : 0.14423
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.074490000000000001,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.14896999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.037240000000000002,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.093109999999999998,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.17999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.074490000000000001,
           "max" : 0.40999999999999998,
           "min" : -0.070000000000000007
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.83796000000000004
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.93106999999999995
         },
         "target" : "th-pull.edgePull"
       }

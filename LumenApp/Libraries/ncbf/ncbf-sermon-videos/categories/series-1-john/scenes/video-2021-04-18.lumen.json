@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076550000000000007,
-                                "y" : 0.15976000000000001
+                                "x" : 0.20308000000000001,
+                                "y" : 0.18681
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20702999999999999,
+                              "fontSize" : 0.28194000000000002,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "IS SATAN’S KINGDOM",
+                              "text" : "IS SATAN’S",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077289999999999998,
-                                "y" : 0.33000000000000002
+                                "x" : 0.12556999999999999,
+                                "y" : 0.39304
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.23648,
+                              "fontSize" : 0.26315,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "OUT OF CONTROL?",
+                              "text" : "KINGDOM OUT",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.12678,
+                                "y" : 0.59765000000000001
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.27699000000000001,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "OF CONTROL?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.4158,
-                                    "y" : 0.51998999999999995
+                                    "y" : 0.80188999999999999
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.093700000000000006,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.18740999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.046850000000000003,
           "max" : 0.5,
           "min" : -0.25
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11713,
           "max" : 0.32000000000000001,
           "min" : 0
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.080000000000000002,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.093700000000000006,
           "max" : 0.31,
           "min" : -0.17000000000000001
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.0541700000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.1713
         },
         "target" : "th-pull.edgePull"
       }

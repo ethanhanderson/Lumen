@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079839999999999994,
-                                "y" : 0.46221000000000001
+                                "x" : 0.098379999999999995,
+                                "y" : 0.32506000000000002
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.15432999999999999,
+                              "fontSize" : 0.24660000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "WILL GOD JUDGE BELIEVERS",
+                              "text" : "WILL GOD JUDGE",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.17627000000000001,
-                                "y" : 0.58931999999999995
+                                "x" : 0.10387,
+                                "y" : 0.52098
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.17749000000000001,
+                              "fontSize" : 0.28359000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "BY THEIR WORKS?",
+                              "text" : "BELIEVERS BY",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.098360000000000003,
+                                "y" : 0.72538999999999998
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.27039000000000002,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "THEIR WORKS?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.32390999999999998,
-                                    "y" : 0.31838
+                                    "y" : 0.14962
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.45000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.079810000000000006,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.15962000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.039910000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.16,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.099760000000000001,
           "max" : 0.35999999999999999,
           "min" : 0.01
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.59999999999999998,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.079810000000000006,
           "max" : 0.82999999999999996,
           "min" : 0.34999999999999998
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.89786999999999995
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.99763000000000002
         },
         "target" : "th-pull.edgePull"
       }

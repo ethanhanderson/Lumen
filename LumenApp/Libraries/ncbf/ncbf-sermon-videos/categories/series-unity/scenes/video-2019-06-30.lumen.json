@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.07492,
-                                "y" : 0.41350999999999999
+                                "x" : 0.15898999999999999,
+                                "y" : 0.30213000000000001
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.18753,
+                              "fontSize" : 0.2591,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "MERCY OVER REVENGE",
+                              "text" : "MERCY OVER",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.16785,
-                                "y" : 0.56537999999999999
+                                "x" : 0.19339999999999999,
+                                "y" : 0.49406
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.21567,
+                              "fontSize" : 0.2591,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "IN THE CHURCH",
+                              "text" : "REVENGE IN",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.17451,
+                                "y" : 0.68598999999999999
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.2591,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "THE CHURCH",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.42497000000000001,
-                                    "y" : 0.73977999999999999
+                                    "y" : 0.87566999999999995
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10641,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 1,
-          "gain" : 0.16,
+          "gain" : 0.21282000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.053199999999999997,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.32000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.13300999999999999,
           "max" : 0.52000000000000002,
           "min" : 0.17000000000000001
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10641,
           "max" : 0.53000000000000003,
           "min" : 0.050000000000000003
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.1971000000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.3301099999999999
         },
         "target" : "th-pull.edgePull"
       }

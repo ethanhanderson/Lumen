@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078579999999999997,
-                                "y" : 0.43730999999999998
+                                "x" : 0.077359999999999998,
+                                "y" : 0.32540000000000002
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.12416000000000001,
+                              "fontSize" : 0.23072999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "CAN YOU DENY THE RESURRECTION",
+                              "text" : "CAN YOU DENY THE",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.17338999999999999,
-                                "y" : 0.54454999999999998
+                                "x" : 0.07646,
+                                "y" : 0.49530999999999997
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.14277999999999999,
+                              "fontSize" : 0.21249000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "AND KEEP THE GOSPEL?",
+                              "text" : "RESURRECTION AND",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.076189999999999994,
+                                "y" : 0.66469
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.22877,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "KEEP THE GOSPEL?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.31589,
-                                    "y" : 0.69657000000000002
+                                    "y" : 0.84696000000000005
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.076490000000000002,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 1,
-          "gain" : 0.16,
+          "gain" : 0.15298,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.038249999999999999,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.32000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.095610000000000001,
           "max" : 0.52000000000000002,
           "min" : 0.17000000000000001
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.076490000000000002,
           "max" : 0.53000000000000003,
           "min" : 0.050000000000000003
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.86053000000000002
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.95613999999999999
         },
         "target" : "th-pull.edgePull"
       }

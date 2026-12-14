@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077829999999999996,
-                                "y" : 0.15351999999999999
+                                "x" : 0.077090000000000006,
+                                "y" : 0.17671999999999999
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18973999999999999,
+                              "fontSize" : 0.25397999999999998,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "CAN CHRISTIANS PRAY",
+                              "text" : "CAN CHRISTIANS",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.07775,
-                                "y" : 0.30321999999999999
+                                "x" : 0.075740000000000002,
+                                "y" : 0.37037999999999999
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.19644,
+                              "fontSize" : 0.25558999999999998,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "CURSES ON ENEMIES?",
+                              "text" : "PRAY CURSES ON",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.20152999999999999,
+                                "y" : 0.57777999999999996
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.29208000000000001,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "ENEMIES?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.18859000000000001,
-                                    "y" : 0.47782000000000002
+                                    "y" : 0.78603999999999996
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Archivo",
@@ -410,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.085040000000000004,
           "max" : 1,
           "min" : 0
         },
@@ -420,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 1,
-          "gain" : 0.16,
+          "gain" : 0.17007,
           "max" : 1,
           "min" : -1
         },
@@ -430,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.042520000000000002,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -440,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.32000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10630000000000001,
           "max" : 0.52000000000000002,
           "min" : 0.17000000000000001
         },
@@ -450,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.085040000000000004,
           "max" : 0.53000000000000003,
           "min" : 0.050000000000000003
         },
@@ -469,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.95667000000000002
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -477,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.06297
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.11992,
-                                "y" : 0.47370000000000001
+                                "x" : 0.073690000000000005,
+                                "y" : 0.35674
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.15961,
+                              "fontSize" : 0.23305999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "HOW SHOULD YOU HELP",
+                              "text" : "HOW SHOULD YOU",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078409999999999994,
-                                "y" : 0.59326000000000001
+                                "x" : 0.1212,
+                                "y" : 0.53402000000000005
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.13880000000000001,
+                              "fontSize" : 0.24307999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "SOMEONE WHO WON’T WORK?",
+                              "text" : "HELP SOMEONE",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.079780000000000004,
+                                "y" : 0.70984000000000003
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.21138000000000001,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "WHO WON’T WORK?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.30214000000000002,
-                                    "y" : 0.32805000000000001
+                                    "y" : 0.18593000000000001
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.45000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.06515,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.13031000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.032579999999999998,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.16,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.081439999999999999,
           "max" : 0.35999999999999999,
           "min" : 0.01
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.59999999999999998,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.06515,
           "max" : 0.82999999999999996,
           "min" : 0.34999999999999998
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.73297000000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.81440999999999997
         },
         "target" : "th-pull.edgePull"
       }

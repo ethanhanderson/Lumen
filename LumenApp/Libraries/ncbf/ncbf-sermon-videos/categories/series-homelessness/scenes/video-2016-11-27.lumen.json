@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077280000000000001,
-                                "y" : 0.16625000000000001
+                                "x" : 0.13899,
+                                "y" : 0.18165000000000001
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.23718,
+                              "fontSize" : 0.28211000000000003,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "SHOULD YOU GIVE",
+                              "text" : "SHOULD YOU",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079769999999999994,
-                                "y" : 0.33750000000000002
+                                "x" : 0.16764000000000001,
+                                "y" : 0.38956000000000002
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.22123000000000001,
+                              "fontSize" : 0.28211000000000003,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "TO THE HOMELESS?",
+                              "text" : "GIVE TO THE",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.16322999999999999,
+                                "y" : 0.59746999999999995
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.28211000000000003,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "HOMELESS?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.30214000000000002,
-                                    "y" : 0.52049000000000001
+                                    "y" : 0.80188000000000004
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.054710000000000002,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.10942,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.027349999999999999,
           "max" : 0.5,
           "min" : -0.25
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.068390000000000006,
           "max" : 0.32000000000000001,
           "min" : 0
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.080000000000000002,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.054710000000000002,
           "max" : 0.31,
           "min" : -0.17000000000000001
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.61548000000000003
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.68386000000000002
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080860000000000001,
-                                "y" : 0.40544999999999998
+                                "x" : 0.22416,
+                                "y" : 0.30602000000000001
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20544999999999999,
+                              "fontSize" : 0.25685000000000002,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHY MUST TONGUES",
+                              "text" : "WHY MUST",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077670000000000003,
-                                "y" : 0.57506000000000002
+                                "x" : 0.18536,
+                                "y" : 0.50114000000000003
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.23627000000000001,
+                              "fontSize" : 0.25685000000000002,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "BE INTERPRETED?",
+                              "text" : "TONGUES BE",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.13638,
+                                "y" : 0.69098999999999999
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.24224999999999999,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "INTERPRETED?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.31589,
-                                    "y" : 0.75778000000000001
+                                    "y" : 0.87575999999999998
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.089319999999999997,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.17863999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.044659999999999998,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11165,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.089319999999999997,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.00482
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.1164700000000001
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.074690000000000006,
-                                "y" : 0.15214
+                                "x" : 0.27459,
+                                "y" : 0.17838000000000001
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.19597000000000001,
+                              "fontSize" : 0.28815000000000002,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "DID THE MIRACULOUS",
+                              "text" : "DID THE",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,12 +222,38 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.24740999999999999,
-                                "y" : 0.31029000000000001
+                                "x" : 0.11409999999999999,
+                                "y" : 0.38397999999999999
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.22536,
+                              "fontSize" : 0.28476000000000001,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "MIRACULOUS",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.17704,
+                                "y" : 0.59489000000000003
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.28815000000000002,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.32390999999999998,
-                                    "y" : 0.49474000000000001
+                                    "y" : 0.80142999999999998
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.11884,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 1,
-          "gain" : 0.16,
+          "gain" : 0.23768,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.059420000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.32000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.14854999999999999,
           "max" : 0.52000000000000002,
           "min" : 0.17000000000000001
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.11884,
           "max" : 0.53000000000000003,
           "min" : 0.050000000000000003
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.33697
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.48552
         },
         "target" : "th-pull.edgePull"
       }

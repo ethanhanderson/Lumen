@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079759999999999998,
-                                "y" : 0.39538000000000001
+                                "x" : 0.14646999999999999,
+                                "y" : 0.29133999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.2278,
+                              "fontSize" : 0.22839000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "WHO QUALIFIES TO",
+                              "text" : "WHO QUALIFIES",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.073980000000000004,
-                                "y" : 0.59328000000000003
+                                "x" : 0.30062,
+                                "y" : 0.49975999999999998
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.22245999999999999,
+                              "fontSize" : 0.25235000000000002,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "LEAD THE CHURCH?",
+                              "text" : "TO LEAD",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.15604000000000001,
+                                "y" : 0.68700000000000006
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.25235000000000002,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "THE CHURCH?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.24507999999999999,
-                                    "y" : 0.77168999999999999
+                                    "y" : 0.87594000000000005
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.085550000000000001,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.1711,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.042770000000000002,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10693999999999999,
           "max" : 0.34999999999999998,
           "min" : 0
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.17999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.085550000000000001,
           "max" : 0.40999999999999998,
           "min" : -0.070000000000000007
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.96243000000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.0693699999999999
         },
         "target" : "th-pull.edgePull"
       }

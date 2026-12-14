@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077660000000000007,
-                                "y" : 0.15862999999999999
+                                "x" : 0.28151999999999999,
+                                "y" : 0.18292
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20388999999999999,
+                              "fontSize" : 0.27116000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "SHOULD THE CHURCH",
+                              "text" : "SHOULD",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,12 +221,37 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079649999999999999,
-                                "y" : 0.32704
+                                "x" : 0.1643,
+                                "y" : 0.38823999999999997
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.23447999999999999,
+                              "fontSize" : 0.27116000000000001,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "THE CHURCH",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.077299999999999994,
+                                "y" : 0.58079999999999998
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.23579,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.28150999999999998,
-                                    "y" : 0.51632
+                                    "y" : 0.77054
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.072370000000000004,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.14474000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.03619,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.090459999999999999,
           "max" : 0.40000000000000002,
           "min" : 0.050000000000000003
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.072370000000000004,
           "max" : 0.33000000000000002,
           "min" : -0.14999999999999999
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.81416999999999995
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.90463000000000005
         },
         "target" : "th-pull.edgePull"
       }

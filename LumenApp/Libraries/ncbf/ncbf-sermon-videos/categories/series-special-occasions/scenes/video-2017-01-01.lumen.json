@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.081040000000000001,
-                                "y" : 0.17297999999999999
+                                "x" : 0.25720999999999999,
+                                "y" : 0.16924
                               },
                               "color" : "#FBE8DA",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.25004999999999999,
+                              "fontSize" : 0.23943,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Will God Keep",
+                              "text" : "Will God",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.07843,
-                                "y" : 0.41909000000000002
+                                "x" : 0.24972,
+                                "y" : 0.35415999999999997
                               },
                               "color" : "#FBE8DA",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.25081999999999999,
+                              "fontSize" : 0.23943,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "His Promises?",
+                              "text" : "Keep His",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.20296,
+                                "y" : 0.59006999999999998
+                              },
+                              "color" : "#FBE8DA",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.23943,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Promises?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.31222,
-                                    "y" : 0.61795
+                                    "y" : 0.78471000000000002
                                   },
                                   "color" : "#FBE8DA",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.058009999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.11602999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.029010000000000001,
           "max" : 0.45000000000000001,
           "min" : -0.29999999999999999
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.072520000000000001,
           "max" : 0.29999999999999999,
           "min" : 0
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.058009999999999999,
           "max" : 0.34999999999999998,
           "min" : -0.13
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.65264
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.72516000000000003
         },
         "target" : "th-pull.edgePull"
       }

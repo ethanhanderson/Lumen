@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079060000000000005,
-                                "y" : 0.42685000000000001
+                                "x" : 0.1671,
+                                "y" : 0.30593999999999999
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.15017,
+                              "fontSize" : 0.21012,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Is It Wrong to Complain",
+                              "text" : "Is It Wrong to",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.14679,
-                                "y" : 0.58880999999999994
+                                "x" : 0.14248,
+                                "y" : 0.50478999999999996
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.17269000000000001,
+                              "fontSize" : 0.18271000000000001,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "About Suffering?",
+                              "text" : "Complain About",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.23658999999999999,
+                                "y" : 0.69925000000000004
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.21012,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Suffering?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.4637,
-                                    "y" : 0.28142
+                                    "y" : 0.14915
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.1321,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.26419999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.066049999999999998,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.23999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.16511999999999999,
           "max" : 0.44,
           "min" : 0.089999999999999997
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.1321,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.4861200000000001
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.6512500000000001
         },
         "target" : "th-pull.edgePull"
       }

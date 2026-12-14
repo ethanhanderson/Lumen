@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076859999999999998,
-                                "y" : 0.45246999999999998
+                                "x" : 0.16294,
+                                "y" : 0.33790999999999999
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18819,
+                              "fontSize" : 0.27226,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "IS INTIMACY WITH GOD",
+                              "text" : "IS INTIMACY",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076609999999999998,
-                                "y" : 0.60411999999999999
+                                "x" : 0.10209,
+                                "y" : 0.53119000000000005
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20338000000000001,
+                              "fontSize" : 0.23674999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "BASED ON FEELINGS?",
+                              "text" : "WITH GOD BASED",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.12181,
+                                "y" : 0.72480999999999995
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.27226,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "ON FEELINGS?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.18859000000000001,
-                                    "y" : 0.29480000000000001
+                                    "y" : 0.14988000000000001
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Archivo",
@@ -410,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.081759999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -420,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 1,
-          "gain" : 0.16,
+          "gain" : 0.16352,
           "max" : 1,
           "min" : -1
         },
@@ -430,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.04088,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -440,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.32000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.1022,
           "max" : 0.52000000000000002,
           "min" : 0.17000000000000001
         },
@@ -450,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.081759999999999999,
           "max" : 0.53000000000000003,
           "min" : 0.050000000000000003
         },
@@ -469,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.91978000000000004
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -477,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.02197
         },
         "target" : "th-pull.edgePull"
       }

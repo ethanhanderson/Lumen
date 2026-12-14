@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076300000000000007,
-                                "y" : 0.43651000000000001
+                                "x" : 0.22924,
+                                "y" : 0.33894999999999997
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.22214999999999999,
+                              "fontSize" : 0.26978000000000002,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "DOES GOD ANSWER",
+                              "text" : "DOES GOD",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.095899999999999999,
-                                "y" : 0.61892999999999998
+                                "x" : 0.12333,
+                                "y" : 0.53374999999999995
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.25546999999999997,
+                              "fontSize" : 0.24334,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "EVERY PRAYER?",
+                              "text" : "ANSWER EVERY",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.25452999999999998,
+                                "y" : 0.72879000000000005
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26978000000000002,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "PRAYER?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.36287000000000003,
-                                    "y" : 0.26533000000000001
+                                    "y" : 0.15057000000000001
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.061769999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.12354,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.030890000000000001,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.077210000000000001,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.061769999999999999,
           "max" : 0.45000000000000001,
           "min" : -0.029999999999999999
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.69491000000000003
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.77212999999999998
         },
         "target" : "th-pull.edgePull"
       }

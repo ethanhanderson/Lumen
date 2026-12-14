@@ -196,17 +196,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080949999999999994,
-                                "y" : 0.16691
+                                "x" : 0.17050000000000001,
+                                "y" : 0.19463
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.22684000000000001,
+                              "fontSize" : 0.32000000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHY READ 1 JOHN?",
+                              "text" : "WHY READ",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-2",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.24717,
+                                "y" : 0.43181000000000003
+                              },
+                              "color" : "#FFFAF2",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.32000000000000001,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "1 JOHN?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -233,7 +258,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.4158,
-                                    "y" : 0.35349999999999998
+                                    "y" : 0.65119000000000005
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "Archivo",
@@ -381,7 +406,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.089499999999999996,
           "max" : 1,
           "min" : 0
         },
@@ -391,7 +416,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.17899000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -401,7 +426,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.044749999999999998,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -411,7 +436,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11187,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -421,7 +446,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.17999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.089499999999999996,
           "max" : 0.40999999999999998,
           "min" : -0.070000000000000007
         },
@@ -440,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.00684
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -448,7 +473,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.1187100000000001
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078640000000000002,
-                                "y" : 0.36258000000000001
+                                "x" : 0.19578000000000001,
+                                "y" : 0.33695999999999998
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.21823999999999999,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Is Desire Always",
+                              "text" : "Is Desire",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.37164000000000003,
-                                "y" : 0.59221999999999997
+                                "x" : 0.079689999999999997,
+                                "y" : 0.56418999999999997
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.25097999999999998,
+                              "fontSize" : 0.29593000000000003,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Sin?",
+                              "text" : "Always Sin?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +256,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.35393000000000002,
-                                    "y" : 0.78205999999999998
+                                    "y" : 0.83645000000000003
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +403,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.081030000000000005,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +413,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.16206999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +423,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.04052,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +433,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10129000000000001,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -443,7 +443,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.081030000000000005,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -462,7 +462,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.91163000000000005
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +470,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.01292
         },
         "target" : "th-pull.edgePull"
       }

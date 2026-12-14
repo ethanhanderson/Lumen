@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080790000000000001,
-                                "y" : 0.41526999999999997
+                                "x" : 0.084739999999999996,
+                                "y" : 0.30595
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.19019,
+                              "fontSize" : 0.25214999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHAT DO YOU DO WITH",
+                              "text" : "WHAT DO YOU DO",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080860000000000001,
-                                "y" : 0.56838
+                                "x" : 0.084659999999999999,
+                                "y" : 0.49057000000000001
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20544999999999999,
+                              "fontSize" : 0.23236000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "A TROUBLED HEART?",
+                              "text" : "WITH A TROUBLED",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.28817999999999999,
+                                "y" : 0.68081999999999998
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26721,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "HEART?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.36287000000000003,
-                                    "y" : 0.74245000000000005
+                                    "y" : 0.87414000000000003
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.054390000000000001,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.10879,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.027199999999999998,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.23999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.067989999999999995,
           "max" : 0.44,
           "min" : 0.089999999999999997
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.054390000000000001,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.61194000000000004
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.67993000000000003
         },
         "target" : "th-pull.edgePull"
       }

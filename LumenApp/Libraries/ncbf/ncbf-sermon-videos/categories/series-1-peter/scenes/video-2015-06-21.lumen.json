@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080879999999999994,
-                                "y" : 0.43944
+                                "x" : 0.14099999999999999,
+                                "y" : 0.33376
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20999999999999999,
+                              "fontSize" : 0.26089000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHAT DOES IT MEAN",
+                              "text" : "WHAT DOES IT",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.082780000000000006,
-                                "y" : 0.61253000000000002
+                                "x" : 0.14371999999999999,
+                                "y" : 0.53176000000000001
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.24149999999999999,
+                              "fontSize" : 0.26089000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "TO LIVE FOR GOD?",
+                              "text" : "MEAN TO LIVE",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.24495,
+                                "y" : 0.72977000000000003
+                              },
+                              "color" : "#F7E6CE",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26089000000000001,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "FOR GOD?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.40411999999999998,
-                                    "y" : 0.27345999999999998
+                                    "y" : 0.14940000000000001
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.082170000000000007,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.16435,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.041090000000000002,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10272000000000001,
           "max" : 0.40000000000000002,
           "min" : 0.050000000000000003
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.082170000000000007,
           "max" : 0.33000000000000002,
           "min" : -0.14999999999999999
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.92444000000000004
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.0271600000000001
         },
         "target" : "th-pull.edgePull"
       }

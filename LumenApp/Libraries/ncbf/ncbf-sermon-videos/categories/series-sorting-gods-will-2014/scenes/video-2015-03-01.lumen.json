@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080680000000000002,
-                                "y" : 0.42354000000000003
+                                "x" : 0.20302999999999999,
+                                "y" : 0.30615999999999999
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.16339999999999999,
+                              "fontSize" : 0.25718000000000002,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHAT DOES SPIRIT-FILLED",
+                              "text" : "WHAT DOES",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,12 +221,37 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.22087000000000001,
-                                "y" : 0.56089
+                                "x" : 0.14208999999999999,
+                                "y" : 0.50151999999999997
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18790999999999999,
+                              "fontSize" : 0.25718000000000002,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "SPIRIT-FILLED",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.13586000000000001,
+                                "y" : 0.69254000000000004
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.24514,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.18859000000000001,
-                                    "y" : 0.72575999999999996
+                                    "y" : 0.87700999999999996
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Archivo",
@@ -410,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10471,
           "max" : 1,
           "min" : 0
         },
@@ -420,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.20942,
           "max" : 1,
           "min" : -1
         },
@@ -430,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.052350000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -440,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.28000000000000003,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.13089000000000001,
           "max" : 0.47999999999999998,
           "min" : 0.13
         },
@@ -450,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.10471,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -469,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.17798
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -477,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.3088599999999999
         },
         "target" : "th-pull.edgePull"
       }

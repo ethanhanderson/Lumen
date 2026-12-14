@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.17666999999999999,
-                                "y" : 0.14199000000000001
+                                "x" : 0.096500000000000002,
+                                "y" : 0.17871999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.16633999999999999,
+                              "fontSize" : 0.27356000000000003,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "WHEN SHOULD YOU",
+                              "text" : "WHEN SHOULD",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077590000000000006,
-                                "y" : 0.26608999999999999
+                                "x" : 0.081110000000000002,
+                                "y" : 0.37814999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.14465,
+                              "fontSize" : 0.26613999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "CONFRONT A BELIEVER’S SIN?",
+                              "text" : "YOU CONFRONT",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.079750000000000001,
+                                "y" : 0.57189000000000001
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.23788000000000001,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "A BELIEVER’S SIN?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.24507999999999999,
-                                    "y" : 0.42213000000000001
+                                    "y" : 0.76073999999999997
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.093359999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.18670999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.046679999999999999,
           "max" : 0.45000000000000001,
           "min" : -0.29999999999999999
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.1167,
           "max" : 0.29999999999999999,
           "min" : 0
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.093359999999999999,
           "max" : 0.34999999999999998,
           "min" : -0.13
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.05027
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.1669700000000001
         },
         "target" : "th-pull.edgePull"
       }

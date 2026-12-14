@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080780000000000005,
-                                "y" : 0.35292000000000001
+                                "x" : 0.25186999999999998,
+                                "y" : 0.28121000000000002
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.18797,
+                              "fontSize" : 0.19958999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Why Jesus Cleared",
+                              "text" : "Why Jesus",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,12 +220,36 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.20985999999999999,
-                                "y" : 0.55237000000000003
+                                "x" : 0.31424000000000002,
+                                "y" : 0.48171000000000003
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.21617,
+                              "fontSize" : 0.19958999999999999,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Cleared",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.23211999999999999,
+                                "y" : 0.63785000000000003
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.19958999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.34637000000000001,
-                                    "y" : 0.78188000000000002
+                                    "y" : 0.85768
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.080049999999999996,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.16009999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.040030000000000003,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.23999999999999999,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10006,
           "max" : 0.44,
           "min" : 0.089999999999999997
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.080049999999999996,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.90056999999999998
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.0006299999999999
         },
         "target" : "th-pull.edgePull"
       }

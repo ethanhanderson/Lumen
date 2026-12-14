@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078270000000000006,
-                                "y" : 0.38999
+                                "x" : 0.28405999999999998,
+                                "y" : 0.38718000000000002
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.27664,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Is Hell Really",
+                              "text" : "Is Hell",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,8 +220,8 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.32000000000000001,
-                                "y" : 0.67147999999999997
+                                "x" : 0.080159999999999995,
+                                "y" : 0.61585000000000001
                               },
                               "color" : "#F7E6CE",
                               "fontFamily" : "DM Serif Display",
@@ -229,7 +229,7 @@
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Fair?",
+                              "text" : "Really Fair?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +256,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.1895,
-                                    "y" : 0.18618000000000001
+                                    "y" : 0.17515
                                   },
                                   "color" : "#F7E6CE",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +403,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.45000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.12526999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +413,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.25054999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +423,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.062640000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +433,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.16,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.15659000000000001,
           "max" : 0.35999999999999999,
           "min" : 0.01
         },
@@ -443,7 +443,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.59999999999999998,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.12526999999999999,
           "max" : 0.82999999999999996,
           "min" : 0.34999999999999998
         },
@@ -462,7 +462,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.4093199999999999
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +470,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.56592
         },
         "target" : "th-pull.edgePull"
       }

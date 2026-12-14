@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080759999999999998,
-                                "y" : 0.45722000000000002
+                                "x" : 0.19819000000000001,
+                                "y" : 0.34665000000000001
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18121000000000001,
+                              "fontSize" : 0.25903999999999999,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHEN DOES SCRIPTURE",
+                              "text" : "WHEN DOES",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080790000000000001,
-                                "y" : 0.60157000000000005
+                                "x" : 0.077420000000000003,
+                                "y" : 0.53113999999999995
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18995999999999999,
+                              "fontSize" : 0.22525000000000001,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "ALLOW REMARRIAGE?",
+                              "text" : "SCRIPTURE ALLOW",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.11724,
+                                "y" : 0.71594000000000002
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.25903999999999999,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "REMARRIAGE?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.18859000000000001,
-                                    "y" : 0.30207000000000001
+                                    "y" : 0.16341
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Archivo",
@@ -410,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.088539999999999994,
           "max" : 1,
           "min" : 0
         },
@@ -420,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.17707999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -430,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.044269999999999997,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -440,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11068,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -450,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.088539999999999994,
           "max" : 0.45000000000000001,
           "min" : -0.029999999999999999
         },
@@ -469,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.99609000000000003
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -477,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.10676
         },
         "target" : "th-pull.edgePull"
       }

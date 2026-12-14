@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.07553,
-                                "y" : 0.43797999999999998
+                                "x" : 0.24267,
+                                "y" : 0.34393000000000001
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.16491,
+                              "fontSize" : 0.22186,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "IS CHRIST’S LAW-KEEPING",
+                              "text" : "IS CHRIST’S",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.075939999999999994,
-                                "y" : 0.55930000000000002
+                                "x" : 0.074779999999999999,
+                                "y" : 0.50007999999999997
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.14974999999999999,
+                              "fontSize" : 0.19292000000000001,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "NEEDED FOR JUSTIFICATION?",
+                              "text" : "LAW-KEEPING NEEDED",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.074260000000000007,
+                                "y" : 0.65256000000000003
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.21193000000000001,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "FOR JUSTIFICATION?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.32390999999999998,
-                                    "y" : 0.71214
+                                    "y" : 0.82728000000000002
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.055370000000000003,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.11074000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.027689999999999999,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.28000000000000003,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.069220000000000004,
           "max" : 0.47999999999999998,
           "min" : 0.13
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.055370000000000003,
           "max" : 0.23000000000000001,
           "min" : -0.25
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.62294000000000005
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.69215000000000004
         },
         "target" : "th-pull.edgePull"
       }

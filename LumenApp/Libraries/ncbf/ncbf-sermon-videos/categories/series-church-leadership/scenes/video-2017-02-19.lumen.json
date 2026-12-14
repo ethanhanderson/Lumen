@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.079719999999999999,
-                                "y" : 0.42498999999999998
+                                "x" : 0.15654000000000001,
+                                "y" : 0.32569999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.27151999999999998,
+                              "fontSize" : 0.25246000000000002,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "WHAT MAKES A",
+                              "text" : "WHAT MAKES",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076020000000000004,
-                                "y" : 0.61426000000000003
+                                "x" : 0.19796,
+                                "y" : 0.51302000000000003
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.23857999999999999,
+                              "fontSize" : 0.25246000000000002,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "QUALIFIED ELDER?",
+                              "text" : "A QUALIFIED",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.31828000000000001,
+                                "y" : 0.73307
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.25246000000000002,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "ELDER?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.24507999999999999,
-                                    "y" : 0.24101
+                                    "y" : 0.14824999999999999
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.061249999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.1225,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.030620000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.076560000000000003,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.061249999999999999,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.68903999999999999
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.76559999999999995
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.076020000000000004,
-                                "y" : 0.13536999999999999
+                                "x" : 0.074039999999999995,
+                                "y" : 0.16037999999999999
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.14702000000000001,
+                              "fontSize" : 0.22003,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "FORGIVING OTHERS BECAUSE",
+                              "text" : "FORGIVING OTHERS",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,18 +222,44 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.18017,
-                                "y" : 0.25702000000000003
+                                "x" : 0.15049999999999999,
+                                "y" : 0.33648
                               },
                               "color" : "#FFF6E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.16907,
+                              "fontSize" : 0.25302999999999998,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "YOU ARE FORGIVEN",
+                              "text" : "BECAUSE YOU",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.13996,
+                                "y" : 0.5242
+                              },
+                              "color" : "#FFF6E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.25302999999999998,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "ARE FORGIVEN",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.42497000000000001,
-                                    "y" : 0.42003000000000001
+                                    "y" : 0.71675
                                   },
                                   "color" : "#FFF6E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.093950000000000006,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.18789,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : -0.34999999999999998,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.046969999999999998,
           "max" : -0.20000000000000001,
           "min" : -0.94999999999999996
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.14000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11743000000000001,
           "max" : 0.34000000000000002,
           "min" : 0
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.23999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.093950000000000006,
           "max" : 0.46999999999999997,
           "min" : -0.01
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.05688
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.17431
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.12275,
-                                "y" : 0.45474999999999999
+                                "x" : 0.18401999999999999,
+                                "y" : 0.33509
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.23125999999999999,
+                              "fontSize" : 0.26016,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "PEACE THAT THE",
+                              "text" : "PEACE THAT",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,17 +221,42 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080839999999999995,
-                                "y" : 0.62073999999999996
+                                "x" : 0.20028000000000001,
+                                "y" : 0.53256999999999999
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.2011,
+                              "fontSize" : 0.26016,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WORLD CANNOT GIVE",
+                              "text" : "THE WORLD",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.15421000000000001,
+                                "y" : 0.73006000000000004
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26016,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "CANNOT GIVE",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.36287000000000003,
-                                    "y" : 0.28027999999999997
+                                    "y" : 0.15018000000000001
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.81999999999999995,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.054980000000000001,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.10997,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.027490000000000001,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.22,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.068729999999999999,
           "max" : 0.41999999999999998,
           "min" : 0.070000000000000007
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.050000000000000003,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.054980000000000001,
           "max" : 0.28000000000000003,
           "min" : -0.20000000000000001
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.61856
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 0.68728999999999996
         },
         "target" : "th-pull.edgePull"
       }

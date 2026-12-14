@@ -196,18 +196,18 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.075759999999999994,
-                                "y" : 0.42526000000000003
+                                "x" : 0.25042999999999999,
+                                "y" : 0.30887999999999999
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.15643000000000001,
+                              "fontSize" : 0.27428000000000002,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
                               "lineHeight" : 1,
                               "opticalSize" : 96,
-                              "text" : "BIBLICAL LOVE CONFRONTS",
+                              "text" : "BIBLICAL",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -222,12 +222,38 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.20419999999999999,
-                                "y" : 0.55393000000000003
+                                "x" : 0.076770000000000005,
+                                "y" : 0.49908999999999998
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "Bricolage Grotesque",
-                              "fontSize" : 0.1799,
+                              "fontSize" : 0.23851,
+                              "fontWeight" : 800,
+                              "fontWidth" : 75,
+                              "letterSpacing" : -0.025000000000000001,
+                              "lineHeight" : 1,
+                              "opticalSize" : 96,
+                              "text" : "LOVE CONFRONTS",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.076249999999999998,
+                                "y" : 0.68330000000000002
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "Bricolage Grotesque",
+                              "fontSize" : 0.25770999999999999,
                               "fontWeight" : 800,
                               "fontWidth" : 75,
                               "letterSpacing" : -0.025000000000000001,
@@ -260,7 +286,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.24507999999999999,
-                                    "y" : 0.71736999999999995
+                                    "y" : 0.87412999999999996
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "Bricolage Grotesque",
@@ -409,7 +435,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.55000000000000004,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.089969999999999994,
           "max" : 1,
           "min" : 0
         },
@@ -419,7 +445,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.17993000000000001,
           "max" : 1,
           "min" : -1
         },
@@ -429,7 +455,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.044979999999999999,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -439,7 +465,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.20000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.11246,
           "max" : 0.40000000000000002,
           "min" : 0.050000000000000003
         },
@@ -449,7 +475,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.089969999999999994,
           "max" : 0.33000000000000002,
           "min" : -0.14999999999999999
         },
@@ -468,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.0121199999999999
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -476,7 +502,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.1245700000000001
         },
         "target" : "th-pull.edgePull"
       }

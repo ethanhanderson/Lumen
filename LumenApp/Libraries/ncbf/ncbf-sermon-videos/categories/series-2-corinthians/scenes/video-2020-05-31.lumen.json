@@ -196,17 +196,17 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080750000000000002,
-                                "y" : 0.45200000000000001
+                                "x" : 0.16572999999999999,
+                                "y" : 0.33509
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.18101,
+                              "fontSize" : 0.26016,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
                               "lineHeight" : 1,
-                              "text" : "WHERE DOES COMFORT",
+                              "text" : "WHERE DOES",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -221,12 +221,37 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.22169,
-                                "y" : 0.60285999999999995
+                                "x" : 0.23754,
+                                "y" : 0.53256999999999999
                               },
                               "color" : "#FFF1DC",
                               "fontFamily" : "Archivo",
-                              "fontSize" : 0.20816000000000001,
+                              "fontSize" : 0.26016,
+                              "fontWeight" : 900,
+                              "fontWidth" : 62,
+                              "letterSpacing" : -0.02,
+                              "lineHeight" : 1,
+                              "text" : "COMFORT",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.15218000000000001,
+                                "y" : 0.73006000000000004
+                              },
+                              "color" : "#FFF1DC",
+                              "fontFamily" : "Archivo",
+                              "fontSize" : 0.26016,
                               "fontWeight" : 900,
                               "fontWidth" : 62,
                               "letterSpacing" : -0.02,
@@ -258,7 +283,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.31635000000000002,
-                                    "y" : 0.29566999999999999
+                                    "y" : 0.15018000000000001
                                   },
                                   "color" : "#FFF1DC",
                                   "fontFamily" : "Archivo",
@@ -406,7 +431,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.45000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.13247999999999999,
           "max" : 1,
           "min" : 0
         },
@@ -416,7 +441,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.26495999999999997,
           "max" : 1,
           "min" : -1
         },
@@ -426,7 +451,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.066239999999999993,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -436,7 +461,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.16,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.1656,
           "max" : 0.35999999999999999,
           "min" : 0.01
         },
@@ -446,7 +471,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.59999999999999998,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.13247999999999999,
           "max" : 0.82999999999999996,
           "min" : 0.34999999999999998
         },
@@ -465,7 +490,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.49038
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -473,7 +498,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.65598
         },
         "target" : "th-pull.edgePull"
       }

@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.078479999999999994,
-                                "y" : 0.43165999999999999
+                                "x" : 0.30997000000000002,
+                                "y" : 0.33210000000000001
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.24399000000000001,
+                              "fontSize" : 0.25657999999999997,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Doubt or Faith",
+                              "text" : "Doubt",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,40 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.077090000000000006,
-                                "y" : 0.62353000000000003
+                                "x" : 0.18436,
+                                "y" : 0.52939999999999998
                               },
                               "color" : "#F7F2E8",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.25438,
+                              "fontSize" : 0.25657999999999997,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "at Christmas?",
+                              "text" : "or Faith at",
+                              "textAlign" : "left",
+                              "transform" : {
+                                "offsetX" : 0,
+                                "offsetY" : 0,
+                                "scale" : 1
+                              }
+                            },
+                            "type" : "Text"
+                          },
+                          {
+                            "id" : "th-hook-3",
+                            "props" : {
+                              "anchorX" : "left",
+                              "center" : {
+                                "x" : 0.14960999999999999,
+                                "y" : 0.72670999999999997
+                              },
+                              "color" : "#F7F2E8",
+                              "fontFamily" : "DM Serif Display",
+                              "fontSize" : 0.25657999999999997,
+                              "fontWeight" : 400,
+                              "letterSpacing" : -0.014999999999999999,
+                              "lineHeight" : 1,
+                              "text" : "Christmas?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +280,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.39151000000000002,
-                                    "y" : 0.25322
+                                    "y" : 0.14923
                                   },
                                   "color" : "#F7F2E8",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +427,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.45000000000000001,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.082460000000000006,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +437,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.40000000000000002,
-          "gain" : 0.16,
+          "gain" : 0.16492999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +447,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.041230000000000003,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +457,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.16,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.10308,
           "max" : 0.35999999999999999,
           "min" : 0.01
         },
@@ -443,7 +467,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.59999999999999998,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.082460000000000006,
           "max" : 0.82999999999999996,
           "min" : 0.34999999999999998
         },
@@ -462,7 +486,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 0.92773000000000005
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +494,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.03081
         },
         "target" : "th-pull.edgePull"
       }

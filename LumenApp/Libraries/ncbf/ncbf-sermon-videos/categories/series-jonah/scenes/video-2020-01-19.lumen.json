@@ -196,16 +196,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.080979999999999996,
-                                "y" : 0.36414999999999997
+                                "x" : 0.19578000000000001,
+                                "y" : 0.34277999999999997
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.23441999999999999,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Why Did Jonah",
+                              "text" : "Why Did",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -220,16 +220,16 @@
                             "props" : {
                               "anchorX" : "left",
                               "center" : {
-                                "x" : 0.33473999999999998,
-                                "y" : 0.60492999999999997
+                                "x" : 0.085629999999999998,
+                                "y" : 0.63810999999999996
                               },
                               "color" : "#FFFAF2",
                               "fontFamily" : "DM Serif Display",
-                              "fontSize" : 0.26957999999999999,
+                              "fontSize" : 0.29999999999999999,
                               "fontWeight" : 400,
                               "letterSpacing" : -0.014999999999999999,
                               "lineHeight" : 1,
-                              "text" : "Run?",
+                              "text" : "Jonah Run?",
                               "textAlign" : "left",
                               "transform" : {
                                 "offsetX" : 0,
@@ -256,7 +256,7 @@
                                   "anchorX" : "left",
                                   "center" : {
                                     "x" : 0.43712000000000001,
-                                    "y" : 0.80574000000000001
+                                    "y" : 0.85019
                                   },
                                   "color" : "#FFFAF2",
                                   "fontFamily" : "DM Serif Display",
@@ -403,7 +403,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.12,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.097129999999999994,
           "max" : 1,
           "min" : 0
         },
@@ -413,7 +413,7 @@
         "audio" : {
           "band" : "level",
           "base" : 1,
-          "gain" : 0.16,
+          "gain" : 0.19425999999999999,
           "max" : 1,
           "min" : -1
         },
@@ -423,7 +423,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0,
-          "gain" : 0.040000000000000001,
+          "gain" : 0.048570000000000002,
           "max" : 0.14999999999999999,
           "min" : -0.59999999999999998
         },
@@ -433,7 +433,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.32000000000000001,
-          "gain" : 0.10000000000000001,
+          "gain" : 0.12141,
           "max" : 0.52000000000000002,
           "min" : 0.17000000000000001
         },
@@ -443,7 +443,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.29999999999999999,
-          "gain" : 0.080000000000000002,
+          "gain" : 0.097129999999999994,
           "max" : 0.53000000000000003,
           "min" : 0.050000000000000003
         },
@@ -462,7 +462,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.5,
-          "gain" : 0.90000000000000002
+          "gain" : 1.09273
         },
         "target" : "th-pull.edgeChroma"
       },
@@ -470,7 +470,7 @@
         "audio" : {
           "band" : "level",
           "base" : 0.10000000000000001,
-          "gain" : 1
+          "gain" : 1.21414
         },
         "target" : "th-pull.edgePull"
       }
