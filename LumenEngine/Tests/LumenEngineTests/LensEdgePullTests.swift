@@ -112,4 +112,21 @@ final class LensEdgePullTests: XCTestCase {
         XCTAssertGreaterThan(column(20), column(108) + 2, "top row at \(column(20)), bottom row at \(column(108))")
         XCTAssertLessThanOrEqual(abs(column(108) - plain), 1, "bottom row at \(column(108)), plain at \(plain)")
     }
+
+    func testABottomTiltShiftOfZeroKeepsTheBottomSharp() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let frame = try render(scene(lineX: 0.5, #","edgeTiltShift":6,"edgeTiltShiftBottom":0"#))
+        func peak(_ y: Int) -> Float { (60..<68).map { frame.pixels[y * 128 + $0].x }.max() ?? 0 }
+        XCTAssertLessThan(peak(4), 0.7, "top")
+        XCTAssertGreaterThan(peak(123), 0.9, "bottom")
+    }
+
+    func testABottomPullScaleBendsTheBottomAndLeavesTheTop() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let frame = try render(scene(lineX: 0.8, #","edgePull":0.3,"edgePullBottom":6,"edgeReach":0.5,"edgeWobble":0"#))
+        let plain = try render(scene(lineX: 0.8, ""))
+        func column(_ f: FrameReadback, _ y: Int) -> Int { (0..<128).max { f.pixels[y * 128 + $0].x < f.pixels[y * 128 + $1].x } ?? 0 }
+        let top = column(frame, 8) - column(plain, 8), bottom = column(frame, 110) - column(plain, 110)
+        XCTAssertGreaterThan(bottom, top + 2, "top moved \(top), bottom moved \(bottom)")
+    }
 }

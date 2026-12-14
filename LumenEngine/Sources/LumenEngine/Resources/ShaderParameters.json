@@ -852,6 +852,11 @@
       "detail": "Gravity pull on the scene's edges (native, not in the web original): positive draws the picture near the frame outward, as if pulled; negative pinches it in; 0 is off. No upper limit: a larger value keeps pulling further, easing off smoothly, and the picture never folds over"
     },
     {
+      "name": "edgePullBottom",
+      "default": 1,
+      "detail": "Scale of the edge pull at the bottom of the frame: the pull is edgePull over the top half and eases to edgePull times this at the bottom (1 = the same all over)"
+    },
+    {
       "name": "edgeReach",
       "default": 0.35,
       "detail": "How far in from the frame the edge pull reaches: the pull falls off smoothly toward the centre over about this fraction of the distance from the edge to the centre (no hard band edge)"
@@ -870,6 +875,11 @@
       "name": "edgeTiltShift",
       "default": 0,
       "detail": "Tilt shift (native, not in the web original): blur that grows from a sharp middle band toward the top and bottom of the frame, as a percent of the frame height; 0 is off"
+    },
+    {
+      "name": "edgeTiltShiftBottom",
+      "default": -1,
+      "detail": "Tilt shift for the bottom half of the frame, in the same units as edgeTiltShift (0 keeps the bottom sharp). Below 0 = the same as edgeTiltShift"
     },
     {
       "name": "edgeChroma",

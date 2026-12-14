@@ -610,8 +610,10 @@ enum SceneComposer {
             uniforms = lensUniforms(props)
             // `LensExtra` (Shaders.metal): the native edge pull, tilt shift and edge colour split.
             extended = [
-                SIMD4(props.number("edgePull", 0), props.number("edgeReach", 0.35), max(props.number("edgeWobble", 0.4), 0), 0),
-                SIMD4(max(props.number("edgeTiltShift", 0), 0), max(props.number("edgeChroma", 0), 0), props.number("edgeReachBottom", -1), 0),
+                SIMD4(props.number("edgePull", 0), props.number("edgeReach", 0.35), max(props.number("edgeWobble", 0.4), 0),
+                      max(props.number("edgePullBottom", 1), 0)),
+                SIMD4(max(props.number("edgeTiltShift", 0), 0), max(props.number("edgeChroma", 0), 0), props.number("edgeReachBottom", -1),
+                      props.number("edgeTiltShiftBottom", -1)),
             ]
         case .glass:
             let shape = glassShape(props, state: &state)

@@ -1666,12 +1666,19 @@ float lensValueNoise(float2 st) {
     return mix(mix(ha, hb, uu.x), mix(hc, hd, uu.x), uu.y);
 }
 
-// Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, 0),
-// e[1] = (edgeTiltShift, edgeChroma, edgeReachBottom, 0); a negative edgeReachBottom means the same as edgeReach.
+// Edge pull (native, not in the web original): e[0] = (edgePull, edgeReach, edgeWobble, edgePullBottom),
+// e[1] = (edgeTiltShift, edgeChroma, edgeReachBottom, edgeTiltShiftBottom); a negative edgeReachBottom or
+// edgeTiltShiftBottom means the same as edgeReach or edgeTiltShift.
 struct LensExtra { float4 e[2]; };
 
 /// How much of the edge pull reaches `uv`: exp(-2(1 - d) / reach) on the same rounded-box distance as the pull, 1 on
 /// the frame. The edge colour split follows it, so the split sits in the pulled band.
+/// The pull's strength at `uv`: edgePull over the top half of the frame, easing to edgePull × edgePullBottom at the
+/// bottom, so a strong bottom scale leaves the middle rows alone.
+float lensEdgePullAt(float2 uv, float pull, float bottomScale) {
+    return pull * mix(1.0, bottomScale, smoothstep(0.5, 1.0, uv.y));
+}
+
 /// The pull's reach at `uv`: edgeReach at the top of the frame, easing to edgeReachBottom at the bottom.
 float lensEdgeReach(float2 uv, float reach, float reachBottom) {
     return reachBottom < 0.0 ? reach : mix(reach, reachBottom, smoothstep(0.0, 1.0, uv.y));
@@ -1713,7 +1720,7 @@ fragment float4 fragment_LensDistortion(
     sampler samp [[sampler(0)]]
 ) {
     // ── Stage 1: lensGeometry ──
-    float2 uv = lensEdgePull(in.uv, x.e[0].x, lensEdgeReach(in.uv, x.e[0].y, x.e[1].z), x.e[0].z);
+    float2 uv = lensEdgePull(in.uv, lensEdgePullAt(in.uv, x.e[0].x, x.e[0].w), lensEdgeReach(in.uv, x.e[0].y, x.e[1].z), x.e[0].z);
     float aspect = u.aspect;
     float invAspect = 1.0 / aspect;
     float inradius = 0.5 * min(aspect, 1.0);
@@ -1817,7 +1824,8 @@ fragment float4 fragment_LensDistortion(
     float fanPx = (2.0 * length(axis) + abs(swirlAngle) * warpedRadius) / texel;
     // Tilt shift (native): a disc blur that grows from a sharp middle band toward the top and bottom of the frame.
     float tiltY = abs(in.uv.y - 0.5) * 2.0;
-    float tiltR = 0.01 * max(x.e[1].x, 0.0) * smoothstep(0.3, 1.0, tiltY) * smoothstep(0.3, 1.0, tiltY);
+    float tiltAmount = (in.uv.y > 0.5 && x.e[1].w >= 0.0) ? x.e[1].w : x.e[1].x;
+    float tiltR = 0.01 * max(tiltAmount, 0.0) * smoothstep(0.3, 1.0, tiltY) * smoothstep(0.3, 1.0, tiltY);
     float tiltPx = tiltR / texel;
     float tiltTaps = tiltPx > 0.5 ? 24.0 : 0.0;
     float tapsF = clamp(max(ceil(fanPx * biasPower) + 1.0, tiltTaps), 2.0, countF);
