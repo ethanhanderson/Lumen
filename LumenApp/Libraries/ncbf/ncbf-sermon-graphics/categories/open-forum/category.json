@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "open-forum",
+  "name": "Open Forum",
+  "summary": "Live graphics of the Open Forum (Q&A) service.",
+  "symbol": "text.bubble",
+  "media": "image",
+  "scenes": [
+    "scenes/open-forum-poster.lumen.json"
+  ]
+}
