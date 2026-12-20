@@ -101,7 +101,8 @@ struct SceneMotionTests {
     /// On 2026-12-06 the image page `ncbf-live/thumbnails` got the still `live-thumbnail`.
     /// On 2026-12-11 the video page `ncbf-sermons/sermon-videos` got its first scene.
     /// On 2026-12-14 the design file `ncbf-sermon-videos` got one moving video scene for each audio-only sermon.
-    @Test("shipped scenes: live, services and sermon videos move; overlays, thumbnails, brand and the other sermon pages do not; examples move except gradient-maps")
+    /// On 2026-12-19 the page `sermon-videos` with the design master moved to `ncbf-sermon-videos`: no `ncbf-sermons` scene moves.
+    @Test("shipped scenes: live, services and sermon videos move; overlays, thumbnails, brand and the sermon series pages do not; examples move except gradient-maps")
     func shippedScenes() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         var counts: [String: Int] = [:]
@@ -113,8 +114,7 @@ struct SceneMotionTests {
                     let expected: Bool
                     switch library.id {
                     case "ncbf-live": expected = !["overlays", "thumbnails"].contains(category.manifest.id)
-                    case "ncbf-sermons": expected = category.manifest.id == "sermon-videos"
-                    case "ncbf-brand": expected = false
+                    case "ncbf-sermons", "ncbf-brand": expected = false
                     case "ncbf-sermon-videos": expected = true
                     default: expected = item.sceneID != "gradient-maps"
                     }
@@ -124,7 +124,8 @@ struct SceneMotionTests {
         }
         #expect(counts["ncbf-live/services"] == 6)
         #expect(counts["examples/effects"] != nil)
-        #expect(counts.filter { $0.key.hasPrefix("ncbf-sermon-videos/") }.values.reduce(0, +) == 246)
+        #expect(counts.filter { $0.key.hasPrefix("ncbf-sermon-videos/") }.values.reduce(0, +) == 247)
+        #expect(counts["ncbf-sermon-videos/sermon-videos"] == 1 && counts["ncbf-sermons/sermon-videos"] == nil)
     }
 }
 

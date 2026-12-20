@@ -1,6 +1,7 @@
 {
   "assets" : "assets",
   "categories" : [
+    "categories/sermon-videos/category.json",
     "categories/series-sorting-gods-will-2014/category.json",
     "categories/series-grace-and-law/category.json",
     "categories/series-1-peter/category.json",
