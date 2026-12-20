@@ -12,7 +12,8 @@ test_id=org.ncbf.LumenTest
 lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 cleanup() {
     pkill -f "$derived/Build/Products/Debug/Lumen.app/Contents/MacOS/Lumen" 2>/dev/null || true
-    "$lsregister" -u "$derived/Build/Products/Debug/Lumen.app" 2>/dev/null || true
+    # The test runner app is registered too, so unregister every app of the build.
+    for app in "$derived"/Build/Products/Debug/*.app; do "$lsregister" -u "$app" 2>/dev/null || true; done
     rm -rf "$derived"
     defaults delete "$test_id" 2>/dev/null || true
 }

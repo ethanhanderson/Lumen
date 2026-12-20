@@ -30,9 +30,14 @@ the CLI is `LumenApp/Packages/LumenKit/.build/release/lumen`.
   write scenes or drive the rendering or export engines.
 - A one-time fix-up (a migration, a bulk rewrite) runs from the scratchpad. Do not commit it as a tool command or a script.
 - Do not edit `.build/` or `xcuserdata/`.
-- Build the app into the default DerivedData folder. Each other build folder adds a `Lumen.app` that Spotlight and Launch
-  Services list. If a task needs its own folder (`-derivedDataPath`), end its name in `.noindex`, and when the task ends,
-  unregister the app with `lsregister -u` and delete the folder (`LumenApp/scripts/launch-time.sh` shows how).
+- Each build folder adds a `Lumen.app` that Spotlight and Launch Services list, and each checkout (a worktree or a clone)
+  gets its own DerivedData folder. Xcode on this Mac keeps DerivedData in `~/Library/Developer/Xcode/DerivedData.noindex`
+  (`IDECustomDerivedDataLocation`), so Spotlight skips those builds. A build folder that you name (`-derivedDataPath`)
+  must also end in `.noindex`. When a task ends, unregister each app of a build folder that you named or of a checkout
+  that you remove with `lsregister -u`, and delete the folder (`LumenApp/scripts/launch-time.sh` shows how).
+- The copy of Lumen that the user opens is `~/Applications/Lumen.app` (LumenApp I-APP-RUN-4). After a change to the app,
+  the engine or the bundled libraries, run `LumenApp/scripts/install-app.sh` from `LumenApp/` before you finish. It
+  replaces the copy whole and removes every other Launch Services record of `org.ncbf.Lumen`.
 
 ## Apple platforms and frameworks
 

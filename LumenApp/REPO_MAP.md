@@ -170,6 +170,7 @@ Across the packages:
 - `Libraries/` scenes in the engine — `../LumenEngine/Tests/LumenEngineTests/SceneLibraryTests.swift`, `TimelineTests.swift` — `swift test --package-path ../LumenEngine --filter SceneLibraryTests`
 - app build — `xcodebuild -project Lumen.xcodeproj -scheme Lumen -configuration Debug build`
 - launch budget (I-APP-RUN-3) — `./scripts/launch-time.sh [budget ms] [runs]` (builds Release; uses its own `LUMEN_STORE`, so it never touches the user store; the first, uncounted launch seeds that store; `LUMEN_LAUNCH_PROFILE` prints each mark)
+- installed copy (I-APP-RUN-4) — `./scripts/install-app.sh` (builds Release, replaces `~/Applications/Lumen.app`, keeps it the only Launch Services record of `org.ncbf.Lumen`; quits and reopens a running Lumen; not in `verify.sh`)
 - `lumen` starts — `Packages/LumenKit/.build/debug/lumen help`
 - verifiers — `./scripts/verify.sh`
 
