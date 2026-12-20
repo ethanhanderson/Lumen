@@ -90,6 +90,32 @@ struct SceneMotionTests {
         #expect(try moves(#"{"type":"Group","children":[{"type":"Watercolor"}]}"#))
     }
 
+    /// The analogue passes seed their noise from the frame number (`fragment_AnalogSignal`, `fragment_VHSTape`, `fragment_CRT`).
+    @Test("the analogue video passes: a signal with a time fault moves, a tape always moves, a tube moves with a turning shutter, a dither never")
+    func analogueComponents() throws {
+        func moves(_ node: String) throws -> Bool { try SceneMotion.isDynamic(scene(root: node)) }
+        let quiet = #""snow":0,"jitter":0,"sway":0"#
+        #expect(try moves(#"{"type":"AnalogSignal"}"#))
+        #expect(try !moves(#"{"type":"AnalogSignal","props":{\#(quiet),"ghost":0.1,"smear":4,"hook":0.2,"slip":0.1,"raster":0.1}}"#))
+        for (key, value) in [("snow", 0.02), ("jitter", 1), ("sway", -2), ("tear", 0.3), ("roll", -1), ("glitch", 0.5), ("degauss", 1), ("static", 0.4)] {
+            let others = ["snow", "jitter", "sway"].filter { $0 != key }.map { #""\#($0)":0"# }
+            let props = (others + [#""\#(key)":\#(value)"#]).joined(separator: ",")
+            #expect(try moves(#"{"type":"AnalogSignal","props":{\#(props)}}"#), "\(key)")
+        }
+        #expect(try !moves(#"{"type":"AnalogSignal","props":{\#(quiet),"glitch":-1,"degauss":-1,"static":-1}}"#))
+        #expect(try moves(#"{"type":"VHSTape"}"#))
+        #expect(try moves(#"{"type":"VHSTape","props":{"wear":0,"tracking":0}}"#))
+        #expect(try !moves(#"{"type":"CRT"}"#))
+        #expect(try moves(#"{"type":"CRT","props":{"shutter":0.5}}"#))
+        #expect(try !moves(#"{"type":"CRT","props":{"shutter":0.5,"shutterSpeed":0}}"#))
+        #expect(try !moves(#"{"type":"CRT","props":{"shutter":0.5,"shutterSpeed":1}}"#))
+        #expect(try !moves(#"{"type":"Dither","props":{"size":2,"levels":24}}"#))
+        // `fps` 0 holds a pass on one frame.
+        #expect(try !moves(#"{"type":"AnalogSignal","props":{"fps":0,"snow":0.2,"roll":1,"glitch":0.5}}"#))
+        #expect(try !moves(#"{"type":"VHSTape","props":{"fps":0}}"#))
+        #expect(try !moves(#"{"type":"CRT","props":{"fps":0,"shutter":0.5}}"#))
+    }
+
     @Test("the loop is the scene duration when it is above 0, else none")
     func loop() throws {
         #expect(try SceneMotion.loopDuration(scene(duration: 24)) == 24)
@@ -102,7 +128,8 @@ struct SceneMotionTests {
     /// On 2026-12-11 the video page `ncbf-sermons/sermon-videos` got its first scene.
     /// On 2026-12-14 the design file `ncbf-sermon-videos` got one moving video scene for each audio-only sermon.
     /// On 2026-12-19 the page `sermon-videos` with the design master moved to `ncbf-sermon-videos`: no `ncbf-sermons` scene moves.
-    /// On 2026-12-19 the design file `ncbf-sermon-graphics` got the sermon title and callout stills: none of them moves.
+    /// On 2026-12-19 the design file `ncbf-sermon-graphics` got the sermon title and callout stills and the Open Forum poster: none of them moves.
+    /// On 2026-12-20 the page `sermon-2026-12-20-virgin-birth` got one analogue pass in each scene, held on one frame (`fps` 0): none moves.
     @Test("shipped scenes: live, services and sermon videos move; overlays, thumbnails, brand and the sermon series pages do not; examples move except gradient-maps")
     func shippedScenes() {
         let found = LibraryLoader.discover(in: [librariesFolder])

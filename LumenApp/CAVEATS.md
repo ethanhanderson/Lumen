@@ -47,7 +47,7 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
   camelCase-split label. The engine's `ShaderParameters.json` has a `detail` text for each prop but no public API for it.
 - C70 — `SceneMotion.isDynamic` copies the clock rules of the engine by hand (`FilmGrain.animated`, `TextTexture`
   `animated` and `fps`, `Bloom.pulse`, `FilmStock.weave`, `WaveWarp.speed`, `Warp.flow.speed`, `Watercolor`,
-  `auto-animate`). A new engine component that reads the clock is a still frame in the page view until the table changes.
+  `AnalogSignal`, `VHSTape`, `CRT.shutter`, `auto-animate`). A new engine component that reads the clock is a still frame in the page view until the table changes.
   The `SimulationHistory.catalog` components are not dynamic by this rule. Proposal: clock data in the engine catalog.
 
 ## Libraries, store and tools

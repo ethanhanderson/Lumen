@@ -40,7 +40,12 @@ public enum SceneMotion {
     /// A component whose shader reads the clock (`u.time` in `Shaders.metal`) through a prop that is on. Read from the engine:
     /// `FilmGrain` and `TextTexture` re-seed each frame when `animated` is on (`TextTexture` defaults to on, at `fps` 12); `Bloom` pulses
     /// when `pulse` is above 0; `FilmStock` sways when `weave` is above 0; `WaveWarp` travels when `speed` is not 0; `Warp` drifts its
-    /// `flow` when `flow.speed` is not 0; `Watercolor` always wobbles. A prop that is missing has the engine default (`ShaderParameters.json`).
+    /// `flow` when `flow.speed` is not 0; `Watercolor` always wobbles. The analogue video passes seed their noise from the frame number:
+    /// `AnalogSignal` moves when `snow`, `jitter`, `sway`, `tear` or `roll` is not 0, or `glitch`, `degauss` or `static` is above 0
+    /// (the defaults `snow` 0.03, `jitter` 0.5 and `sway` 0.6 move); `VHSTape` always moves (its clean signal adds snow each frame,
+    /// whatever `wear`); `CRT` moves when `shutter` is above 0 and `shutterSpeed` is not a whole number (a whole number brings the
+    /// shutter back to the same line each frame); `Dither` never reads the clock. An `fps` of 0 or below holds any of them on one frame.
+    /// A prop that is missing has the engine default (`ShaderParameters.json`).
     private static func usesTheClock(_ node: SceneNode) -> Bool {
         let props = node.props
         func number(_ key: String) -> Double { props[key]?.motionNumber ?? 0 }
@@ -52,6 +57,23 @@ public enum SceneMotion {
         case "WaveWarp": return number("speed") != 0
         case "Warp": return flowSpeed(props["flow"]) != 0
         case "Watercolor": return true
+        default: return analogueUsesTheClock(node.type, props)
+        }
+    }
+
+    /// The analogue video passes of `usesTheClock` (`fragment_AnalogSignal`, `fragment_VHSTape`, `fragment_CRT`, `fragment_Dither`).
+    private static func analogueUsesTheClock(_ type: String, _ props: [String: JSONValue]) -> Bool {
+        func number(_ key: String, _ fallback: Double = 0) -> Double { props[key]?.motionNumber ?? fallback }
+        if ["AnalogSignal", "VHSTape", "CRT"].contains(type), number("fps", 30) <= 0 { return false }
+        switch type {
+        case "AnalogSignal":
+            let unguarded = ["snow": 0.03, "jitter": 0.5, "sway": 0.6, "tear": 0, "roll": 0]
+            if unguarded.contains(where: { number($0.key, $0.value) != 0 }) { return true }
+            return ["glitch", "degauss", "static"].contains { number($0) > 0 }
+        case "VHSTape": return true
+        case "CRT":
+            let speed = number("shutterSpeed", 0.2)
+            return number("shutter") > 0 && speed != speed.rounded()
         default: return false
         }
     }

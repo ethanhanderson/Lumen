@@ -4354,8 +4354,9 @@ fragment float4 fragmentCompositeQuad(
 // from the frame number, so a frame depends only on time.
 
 /// The frame number at `time`. The bias keeps an exact frame time (k / fps, rounded to float) from landing on frame k - 1.
+/// `fps` 0 holds the pass on frame 0, so a still can keep one frame of the noise (the seed picks which).
 float analogFrame(float time, float fps) {
-    return floor(time * fps + 1e-3);
+    return fps > 0.0 ? floor(time * fps + 1e-3) : 0.0;
 }
 
 /// `[[buffer(1)]]` of `fragment_AnalogSignal` (I-SHADER-3).
@@ -4546,8 +4547,9 @@ fragment float4 fragment_AnalogSignal(
     float line = floor(p.y * lines);
 
     // Vertical hold. A frame is two fields a sixtieth of a second apart, and a rolling picture has moved by the second.
-    float roll = fract(rollSpeed * u.time);
-    float roll2 = u.p1.y > 0.5 ? fract(rollSpeed * (u.time + 0.5 / fps)) : roll;
+    float time = fps > 0.0 ? u.time : 0.0;
+    float roll = fract(rollSpeed * time);
+    float roll2 = u.p1.y > 0.5 ? fract(rollSpeed * (time + 0.5 / max(fps, 1.0))) : roll;
     if (hook != 0.0) {
         // The picture is held part-way through a roll, so the bend under its top edge shows.
         roll = fract(roll + 1.0 - hookAt);
@@ -4824,7 +4826,7 @@ fragment float4 fragment_CRT(
     float shutter = u.p3.x;
     if (shutter > 0.0) {
         // A short exposure: the lines the beam has just written blaze, those above are dying away.
-        float frame = analogFrame(u.time, max(u.p2.w, 1.0));
+        float frame = analogFrame(u.time, u.p2.w);
         float shutterAt = fract(u.p3.w + frame * u.p3.y);
         float behind = fract(shutterAt - uv.y);
         em *= mix(1.0, exp(-behind * u.p3.z) * 3.4 + 0.085, shutter);

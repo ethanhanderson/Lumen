@@ -130,6 +130,24 @@ final class AnalogVideoTests: XCTestCase {
         }
     }
 
+    /// `fps` 0 holds a pass on frame 0: a still keeps one frame of the noise, and `seed` picks which.
+    func testFpsZeroHoldsOneFrameThatTheSeedPicks() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let wrappers = [
+            #"AnalogSignal","id":"s","props":{"fps":0,"jitter":6,"tear":0.6,"snow":0.3,"roll":0.6,"glitch":0.6"#,
+            #"VHSTape","id":"t","props":{"fps":0,"tracking":0.85"#,
+            #"CRT","id":"t","props":{"fps":0,"shutter":1"#,
+        ]
+        for wrapper in wrappers {
+            let first = try render(barScene(wrapper + "}"), time: 0), later = try render(barScene(wrapper + "}"), time: 1.7)
+            XCTAssertEqual(maxDifference(first, later), 0, accuracy: 1e-6, "\(wrapper): the picture holds")
+        }
+        for wrapper in wrappers.prefix(2) {
+            let one = try render(barScene(wrapper + #","seed":1}"#)), two = try render(barScene(wrapper + #","seed":2}"#))
+            XCTAssertGreaterThan(maxDifference(one, two), 0.05, "\(wrapper): the seed picks another frame of noise")
+        }
+    }
+
     func testDegaussThumpsOnTheFirstFrame() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
         let off = try render(barScene(#"AnalogSignal","id":"s","props":{"snow":0}"#))

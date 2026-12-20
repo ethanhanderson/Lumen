@@ -196,7 +196,7 @@
         },
         {
           "defaultValue" : 30,
-          "detail" : "Frames a second of the signal: the noise and the faults change once a frame",
+          "detail" : "Frames a second of the signal: the noise and the faults change once a frame (0 holds one frame, for a still)",
           "name" : "fps",
           "types" : [
             "number"
@@ -667,7 +667,7 @@
         },
         {
           "defaultValue" : 30,
-          "detail" : "Frames a second, for the shutter band",
+          "detail" : "Frames a second, for the shutter band (0 holds the band still)",
           "name" : "fps",
           "types" : [
             "number"
@@ -2757,7 +2757,7 @@
         },
         {
           "defaultValue" : 30,
-          "detail" : "Frames a second of the tape",
+          "detail" : "Frames a second of the tape (0 holds one frame, for a still)",
           "name" : "fps",
           "types" : [
             "number"
