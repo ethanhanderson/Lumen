@@ -1,0 +1,11 @@
+{
+  "id" : "sermon-videos",
+  "media" : "video",
+  "name" : "Design Master",
+  "scenes" : [
+    "scenes/video-2014-11-30.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "The design master of the audio sermon videos: the sermon thumbnail title card held for the whole sermon, moved by the voice",
+  "symbol" : "waveform"
+}

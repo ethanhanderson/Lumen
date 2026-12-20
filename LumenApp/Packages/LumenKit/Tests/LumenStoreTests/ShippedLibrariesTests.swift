@@ -123,8 +123,8 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         #expect(all.total == total && all.scenes.count == total)
     }
 
-    /// 800 scenes (787 in the NCBF folder, 13 in `examples`) on 77 pages: the Sermon Series file has a page for each of the 39 series and the page `sermon-videos`;
-    /// the Audio Sermon Videos file has 246 scenes on a page for each of the 27 series with audio-only sermons.
+    /// 800 scenes (787 in the NCBF folder, 13 in `examples`) on 77 pages: the Sermon Series file has the page `covers` and a page for each of the 39 series;
+    /// the Audio Sermon Videos file has the page `sermon-videos` (the design master) and 246 scenes on a page for each of the 27 series with audio-only sermons.
     @Test func theShippedLibrariesHold800ScenesInTheFoldersOfTheSplit() async throws {
         let (db, location) = try makeStore()
         defer { try? FileManager.default.removeItem(at: location.directory) }
