@@ -1,0 +1,13 @@
+{
+  "assets" : "assets",
+  "categories" : [
+    "categories\/sermon-2026-11-08-marys-anointing\/category.json",
+    "categories\/sermon-2026-11-29-transfiguration\/category.json"
+  ],
+  "id" : "ncbf-sermon-graphics",
+  "name" : "Sermon Live Graphics",
+  "order" : 4,
+  "schemaVersion" : 1,
+  "summary" : "Sermon title and callout graphics for the live service, one page for each sermon.",
+  "symbol" : "text.bubble"
+}

@@ -1,0 +1,21 @@
+{
+  "id" : "sermon-2026-11-29-transfiguration",
+  "media" : "image",
+  "name" : "The Transfiguration (2026-11-29)",
+  "scenes" : [
+    "scenes\/transfiguration-title.lumen.json",
+    "scenes\/transfiguration-luke-9-28-36.lumen.json",
+    "scenes\/transfiguration-romans-3-21.lumen.json",
+    "scenes\/transfiguration-luke-9-37-43a.lumen.json",
+    "scenes\/transfiguration-mark-9-29.lumen.json",
+    "scenes\/transfiguration-luke-9-43b-50.lumen.json",
+    "scenes\/transfiguration-mark-9-42.lumen.json",
+    "scenes\/transfiguration-point-1.lumen.json",
+    "scenes\/transfiguration-point-2.lumen.json",
+    "scenes\/transfiguration-point-3.lumen.json",
+    "scenes\/transfiguration-point-4.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "Live graphics of the sermon The Transfiguration, Luke 9:28-50.",
+  "symbol" : "text.bubble"
+}

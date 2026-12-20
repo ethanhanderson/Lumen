@@ -1,0 +1,15 @@
+{
+  "id" : "sermon-2026-11-08-marys-anointing",
+  "media" : "image",
+  "name" : "Mary's Anointing (2026-11-08)",
+  "scenes" : [
+    "scenes\/marys-anointing-title.lumen.json",
+    "scenes\/marys-anointing-john-12-1-10.lumen.json",
+    "scenes\/marys-anointing-matthew-26-6-13.lumen.json",
+    "scenes\/marys-anointing-mark-14-3-9.lumen.json",
+    "scenes\/marys-anointing-luke-7-36-50.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "Live graphics of the sermon Mary's Anointing, John 12:1-10.",
+  "symbol" : "text.bubble"
+}

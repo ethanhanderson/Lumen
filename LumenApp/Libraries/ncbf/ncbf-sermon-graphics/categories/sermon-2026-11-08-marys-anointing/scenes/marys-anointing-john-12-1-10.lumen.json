@@ -1,0 +1,1573 @@
+{
+  "assets" : {
+    "folder" : "marys-anointing",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "id" : "marys-anointing-john-12-1-10",
+  "meta" : {
+    "kind" : "still",
+    "name" : "John 12:1-10 Callout",
+    "summary" : "Scripture callout for Mary's Anointing (John 12:1-10), 2026-11-08: John 12:1-10 on a painted card over the blurred title.",
+    "tags" : [
+      "sermon",
+      "callout",
+      "scripture",
+      "live",
+      "ncbf",
+      "john"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "id" : "series-photo",
+                                        "props" : {
+                                          "objectFit" : "cover",
+                                          "url" : "cliffside-waterfall.jpg"
+                                        },
+                                        "type" : "ImageTexture"
+                                      }
+                                    ],
+                                    "id" : "series-stock",
+                                    "props" : {
+                                      "halation" : 0.29999999999999999,
+                                      "halationRadius" : 28,
+                                      "stock" : "warm200",
+                                      "strength" : 0.90000000000000002,
+                                      "weave" : 0
+                                    },
+                                    "type" : "FilmStock"
+                                  }
+                                ],
+                                "id" : "series-lens",
+                                "props" : {
+                                  "angle" : 0,
+                                  "bias" : 0,
+                                  "center" : {
+                                    "x" : 0.5,
+                                    "y" : 0.5
+                                  },
+                                  "count" : 24,
+                                  "dispersion" : 0.10000000000000001,
+                                  "dispersionColor" : 0.55000000000000004,
+                                  "dispersionShift" : 0,
+                                  "focusCenter" : 0.62,
+                                  "focusEdges" : 0.84999999999999998,
+                                  "grainMixer" : 0,
+                                  "grainOverlay" : 0,
+                                  "lensBulge" : -0.10000000000000001,
+                                  "lensCircle" : 0,
+                                  "noise" : 0,
+                                  "perspective" : 0.34999999999999998,
+                                  "spread" : 0,
+                                  "swirl" : 0,
+                                  "transform" : {
+                                    "edges" : "mirror",
+                                    "offsetX" : 0,
+                                    "offsetY" : 0,
+                                    "scale" : 1
+                                  }
+                                },
+                                "type" : "LensDistortion"
+                              },
+                              {
+                                "id" : "series-exposure",
+                                "props" : {
+                                  "color" : "#000000",
+                                  "opacity" : 0.59999999999999998
+                                },
+                                "type" : "SolidColor"
+                              }
+                            ],
+                            "id" : "series-stack",
+                            "props" : {
+
+                            },
+                            "type" : "Group"
+                          }
+                        ],
+                        "id" : "series-grain",
+                        "props" : {
+                          "animated" : false,
+                          "bias" : 0,
+                          "chroma" : 0,
+                          "grainSize" : 0.80000000000000004,
+                          "strength" : 1
+                        },
+                        "type" : "FilmGrain"
+                      }
+                    ],
+                    "id" : "series-paper",
+                    "props" : {
+                      "displacement" : 0.45000000000000001,
+                      "grainScale" : 0.80000000000000004,
+                      "roughness" : 0.80000000000000004,
+                      "seed" : 4
+                    },
+                    "type" : "Paper"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+                                                      {
+                                                        "id" : "series-wordmark-title",
+                                                        "props" : {
+                                                          "anchorX" : "left",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.32579000000000002,
+                                                            "y" : 0.114041
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Fraunces",
+                                                          "fontSize" : 0.050934,
+                                                          "fontWeight" : 600,
+                                                          "italic" : true,
+                                                          "letterSpacing" : -0.025999999999999999,
+                                                          "lineHeight" : 1,
+                                                          "opticalSize" : 144,
+                                                          "soft" : 0,
+                                                          "text" : "New Covenant",
+                                                          "textAlign" : "left",
+                                                          "wonk" : 1
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-wordmark-subtitle",
+                                                        "props" : {
+                                                          "anchorX" : "left",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.48531400000000002,
+                                                            "y" : 0.114041
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Fraunces",
+                                                          "fontSize" : 0.050934,
+                                                          "fontWeight" : 700,
+                                                          "letterSpacing" : -0.012,
+                                                          "lineHeight" : 1,
+                                                          "opticalSize" : 144,
+                                                          "soft" : 0,
+                                                          "text" : "Bible Fellowship",
+                                                          "textAlign" : "left",
+                                                          "wonk" : 1
+                                                        },
+                                                        "type" : "Text"
+                                                      }
+                                                    ],
+                                                    "id" : "series-wordmark",
+                                                    "props" : {
+
+                                                    },
+                                                    "type" : "Group"
+                                                  }
+                                                ],
+                                                "id" : "series-wordmark-shadow0",
+                                                "props" : {
+                                                  "angle" : 180,
+                                                  "blur" : 5,
+                                                  "color" : "#101A10",
+                                                  "distance" : 0,
+                                                  "intensity" : 1
+                                                },
+                                                "type" : "DropShadow"
+                                              }
+                                            ],
+                                            "id" : "series-wordmark-shadow1",
+                                            "props" : {
+                                              "angle" : 180,
+                                              "blur" : 14,
+                                              "color" : "#101A10",
+                                              "distance" : 0,
+                                              "intensity" : 0.80000000000000004
+                                            },
+                                            "type" : "DropShadow"
+                                          }
+                                        ],
+                                        "id" : "series-wordmark-bloom",
+                                        "props" : {
+                                          "dispersion" : 0,
+                                          "intensity" : 0.25,
+                                          "knee" : 0.59999999999999998,
+                                          "mist" : 0,
+                                          "mistRadius" : 0.69999999999999996,
+                                          "pulse" : 0,
+                                          "radius" : 0.20000000000000001,
+                                          "saturation" : 1,
+                                          "shoulder" : 0.5,
+                                          "threshold" : 0.45000000000000001,
+                                          "tint" : "#FFE9C4",
+                                          "veil" : 0
+                                        },
+                                        "type" : "Bloom"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "children" : [
+                                                      {
+                                                        "id" : "series-title-0-0",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.35494999999999999,
+                                                            "y" : 0.497
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "M",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-0-1",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.43672,
+                                                            "y" : 0.497
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "A",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-0-2",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.49922,
+                                                            "y" : 0.497
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "R",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-0-3",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.56328,
+                                                            "y" : 0.497
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "Y",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-0-4",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.61068,
+                                                            "y" : 0.497
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "'",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-0-5",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.65651000000000004,
+                                                            "y" : 0.497
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "S",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-0",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.28047,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "A",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-1",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.34453,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "N",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-2",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.40859000000000001,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "O",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-3",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.45495000000000002,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "I",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-4",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.50078,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "N",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-5",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.56223999999999996,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "T",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-6",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.60443000000000002,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "I",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-7",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.65025999999999995,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "N",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      },
+                                                      {
+                                                        "id" : "series-title-1-8",
+                                                        "props" : {
+                                                          "anchorX" : "center",
+                                                          "baseline" : true,
+                                                          "center" : {
+                                                            "x" : 0.71431999999999995,
+                                                            "y" : 0.72926000000000002
+                                                          },
+                                                          "color" : "#FFF6E4",
+                                                          "fontFamily" : "Anton",
+                                                          "fontSize" : 0.26169999999999999,
+                                                          "fontWeight" : 400,
+                                                          "letterSpacing" : -0.055,
+                                                          "lineHeight" : 1,
+                                                          "text" : "G",
+                                                          "textAlign" : "center"
+                                                        },
+                                                        "type" : "Text"
+                                                      }
+                                                    ],
+                                                    "id" : "series-title-letters",
+                                                    "props" : {
+
+                                                    },
+                                                    "type" : "Group"
+                                                  }
+                                                ],
+                                                "id" : "series-title-bleed",
+                                                "props" : {
+                                                  "angle" : 0,
+                                                  "core" : 0.59999999999999998,
+                                                  "gain" : 6,
+                                                  "level" : 0.55000000000000004,
+                                                  "radius" : 14,
+                                                  "stretch" : 1
+                                                },
+                                                "type" : "Bleed"
+                                              }
+                                            ],
+                                            "id" : "series-title-paint",
+                                            "props" : {
+                                              "animated" : false,
+                                              "bleed" : 0,
+                                              "dissolve" : 0,
+                                              "dropout" : 0,
+                                              "feather" : 0,
+                                              "grain" : 0,
+                                              "grainChroma" : 0,
+                                              "grainColor" : "#FFF6E4",
+                                              "grainEdge" : 0,
+                                              "grainSize" : 1.2,
+                                              "grainSmooth" : 1,
+                                              "mottle" : 0,
+                                              "opacity" : 0.93999999999999995,
+                                              "patches" : 0,
+                                              "roughness" : 0,
+                                              "roughnessScale" : 4,
+                                              "seed" : 3,
+                                              "softness" : 0.20000000000000001,
+                                              "spatter" : 0,
+                                              "spread" : 0,
+                                              "tooth" : 3,
+                                              "toothAlpha" : 0.080000000000000002,
+                                              "toothClump" : 0.29999999999999999,
+                                              "toothSize" : 1,
+                                              "weight" : 0
+                                            },
+                                            "type" : "TextTexture"
+                                          }
+                                        ],
+                                        "id" : "series-title-shadow0",
+                                        "props" : {
+                                          "angle" : 180,
+                                          "blur" : 28,
+                                          "color" : "#101A10",
+                                          "distance" : 0,
+                                          "intensity" : 1
+                                        },
+                                        "type" : "DropShadow"
+                                      },
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "children" : [
+                                                  {
+                                                    "id" : "series-series-title",
+                                                    "props" : {
+                                                      "anchorX" : "center",
+                                                      "baseline" : true,
+                                                      "center" : {
+                                                        "x" : 0.5,
+                                                        "y" : 0.93000000000000005
+                                                      },
+                                                      "color" : "#FFF6E4",
+                                                      "fontFamily" : "Inter",
+                                                      "fontSize" : 0.059999999999999998,
+                                                      "fontWeight" : 800,
+                                                      "letterSpacing" : -0.080000000000000002,
+                                                      "text" : "GOSPEL OF JOHN",
+                                                      "textAlign" : "center"
+                                                    },
+                                                    "type" : "Text"
+                                                  }
+                                                ],
+                                                "id" : "series-bottom-bleed",
+                                                "props" : {
+                                                  "angle" : 0,
+                                                  "core" : 0.59999999999999998,
+                                                  "gain" : 6,
+                                                  "level" : 0.55000000000000004,
+                                                  "radius" : 14,
+                                                  "stretch" : 1
+                                                },
+                                                "type" : "Bleed"
+                                              }
+                                            ],
+                                            "id" : "series-series-title-paint",
+                                            "props" : {
+                                              "animated" : false,
+                                              "bleed" : 0.34999999999999998,
+                                              "dissolve" : 0,
+                                              "dropout" : 0,
+                                              "feather" : 0,
+                                              "grain" : 0,
+                                              "grainChroma" : 0,
+                                              "grainColor" : "#FFF6E4",
+                                              "grainEdge" : 0,
+                                              "grainSize" : 1.2,
+                                              "grainSmooth" : 1,
+                                              "mottle" : 0,
+                                              "opacity" : 0.96999999999999997,
+                                              "patches" : 0,
+                                              "roughness" : 0,
+                                              "roughnessScale" : 4,
+                                              "seed" : 3,
+                                              "softness" : 0.20000000000000001,
+                                              "spatter" : 0,
+                                              "spread" : 1,
+                                              "tooth" : 1.5,
+                                              "toothAlpha" : 0.080000000000000002,
+                                              "toothClump" : 0.10000000000000001,
+                                              "toothSize" : 1,
+                                              "weight" : 0.80000000000000004
+                                            },
+                                            "type" : "TextTexture"
+                                          }
+                                        ],
+                                        "id" : "series-bottom-shadow0",
+                                        "props" : {
+                                          "angle" : 180,
+                                          "blur" : 28,
+                                          "color" : "#101A10",
+                                          "distance" : 0,
+                                          "intensity" : 1
+                                        },
+                                        "type" : "DropShadow"
+                                      }
+                                    ],
+                                    "id" : "series-title-set",
+                                    "props" : {
+
+                                    },
+                                    "type" : "Group"
+                                  }
+                                ],
+                                "id" : "series-title-bloom",
+                                "props" : {
+                                  "dispersion" : 0,
+                                  "intensity" : 1,
+                                  "knee" : 0.59999999999999998,
+                                  "mist" : 0.29999999999999999,
+                                  "mistRadius" : 0.69999999999999996,
+                                  "pulse" : 0,
+                                  "radius" : 0.59999999999999998,
+                                  "saturation" : 1,
+                                  "shoulder" : 0.5,
+                                  "threshold" : 0.45000000000000001,
+                                  "tint" : "#FFE9C4",
+                                  "veil" : 0
+                                },
+                                "type" : "Bloom"
+                              },
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "children" : [
+                                              {
+                                                "id" : "series-title-0-0-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.35494999999999999,
+                                                    "y" : 0.497
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "M",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-0-1-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.43672,
+                                                    "y" : 0.497
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "A",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-0-2-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.49922,
+                                                    "y" : 0.497
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "R",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-0-3-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.56328,
+                                                    "y" : 0.497
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "Y",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-0-4-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.61068,
+                                                    "y" : 0.497
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "'",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-0-5-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.65651000000000004,
+                                                    "y" : 0.497
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "S",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-0-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.28047,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "A",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-1-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.34453,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "N",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-2-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.40859000000000001,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "O",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-3-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.45495000000000002,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "I",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-4-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.50078,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "N",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-5-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.56223999999999996,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "T",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-6-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.60443000000000002,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "I",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-7-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.65025999999999995,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "N",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              },
+                                              {
+                                                "id" : "series-title-1-8-top",
+                                                "props" : {
+                                                  "anchorX" : "center",
+                                                  "baseline" : true,
+                                                  "center" : {
+                                                    "x" : 0.71431999999999995,
+                                                    "y" : 0.72926000000000002
+                                                  },
+                                                  "color" : "#FFF6E4",
+                                                  "fontFamily" : "Anton",
+                                                  "fontSize" : 0.26169999999999999,
+                                                  "fontWeight" : 400,
+                                                  "letterSpacing" : -0.055,
+                                                  "lineHeight" : 1,
+                                                  "text" : "G",
+                                                  "textAlign" : "center"
+                                                },
+                                                "type" : "Text"
+                                              }
+                                            ],
+                                            "id" : "series-title-letters-top",
+                                            "props" : {
+
+                                            },
+                                            "type" : "Group"
+                                          }
+                                        ],
+                                        "id" : "series-title-bleed-top",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "core" : 0.59999999999999998,
+                                          "gain" : 6,
+                                          "level" : 0.55000000000000004,
+                                          "radius" : 14,
+                                          "stretch" : 1
+                                        },
+                                        "type" : "Bleed"
+                                      }
+                                    ],
+                                    "id" : "series-title-paint-top",
+                                    "props" : {
+                                      "animated" : false,
+                                      "bleed" : 0,
+                                      "dissolve" : 0,
+                                      "dropout" : 0,
+                                      "feather" : 0,
+                                      "grain" : 0,
+                                      "grainChroma" : 0,
+                                      "grainColor" : "#FFF6E4",
+                                      "grainEdge" : 0,
+                                      "grainSize" : 1.2,
+                                      "grainSmooth" : 1,
+                                      "mottle" : 0,
+                                      "opacity" : 0.93999999999999995,
+                                      "patches" : 0,
+                                      "roughness" : 0,
+                                      "roughnessScale" : 4,
+                                      "seed" : 3,
+                                      "softness" : 0.20000000000000001,
+                                      "spatter" : 0,
+                                      "spread" : 0,
+                                      "tooth" : 3,
+                                      "toothAlpha" : 0.080000000000000002,
+                                      "toothClump" : 0.29999999999999999,
+                                      "toothSize" : 1,
+                                      "weight" : 0
+                                    },
+                                    "type" : "TextTexture"
+                                  }
+                                ],
+                                "id" : "series-title-shadow0-top",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              },
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+                                      {
+                                        "children" : [
+                                          {
+                                            "id" : "series-series-title-top",
+                                            "props" : {
+                                              "anchorX" : "center",
+                                              "baseline" : true,
+                                              "center" : {
+                                                "x" : 0.5,
+                                                "y" : 0.93000000000000005
+                                              },
+                                              "color" : "#FFF6E4",
+                                              "fontFamily" : "Inter",
+                                              "fontSize" : 0.059999999999999998,
+                                              "fontWeight" : 800,
+                                              "letterSpacing" : -0.080000000000000002,
+                                              "text" : "GOSPEL OF JOHN",
+                                              "textAlign" : "center"
+                                            },
+                                            "type" : "Text"
+                                          }
+                                        ],
+                                        "id" : "series-bottom-bleed-top",
+                                        "props" : {
+                                          "angle" : 0,
+                                          "core" : 0.59999999999999998,
+                                          "gain" : 6,
+                                          "level" : 0.55000000000000004,
+                                          "radius" : 14,
+                                          "stretch" : 1
+                                        },
+                                        "type" : "Bleed"
+                                      }
+                                    ],
+                                    "id" : "series-series-title-paint-top",
+                                    "props" : {
+                                      "animated" : false,
+                                      "bleed" : 0.34999999999999998,
+                                      "dissolve" : 0,
+                                      "dropout" : 0,
+                                      "feather" : 0,
+                                      "grain" : 0,
+                                      "grainChroma" : 0,
+                                      "grainColor" : "#FFF6E4",
+                                      "grainEdge" : 0,
+                                      "grainSize" : 1.2,
+                                      "grainSmooth" : 1,
+                                      "mottle" : 0,
+                                      "opacity" : 0.96999999999999997,
+                                      "patches" : 0,
+                                      "roughness" : 0,
+                                      "roughnessScale" : 4,
+                                      "seed" : 3,
+                                      "softness" : 0.20000000000000001,
+                                      "spatter" : 0,
+                                      "spread" : 1,
+                                      "tooth" : 1.5,
+                                      "toothAlpha" : 0.080000000000000002,
+                                      "toothClump" : 0.10000000000000001,
+                                      "toothSize" : 1,
+                                      "weight" : 0.80000000000000004
+                                    },
+                                    "type" : "TextTexture"
+                                  }
+                                ],
+                                "id" : "series-bottom-top",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              }
+                            ],
+                            "id" : "series-title-stack",
+                            "props" : {
+
+                            },
+                            "type" : "Group"
+                          }
+                        ],
+                        "id" : "series-title-grain",
+                        "props" : {
+                          "animated" : false,
+                          "bias" : 0,
+                          "chroma" : 0,
+                          "grainSize" : 0.80000000000000004,
+                          "strength" : 0
+                        },
+                        "type" : "FilmGrain"
+                      }
+                    ],
+                    "id" : "series-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "series-root",
+                "props" : {
+
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "series-callout-out-defocus",
+            "props" : {
+              "radius" : 4,
+              "toRadius" : 4
+            },
+            "type" : "Defocus"
+          }
+        ],
+        "id" : "series-callout-out-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0,
+          "chroma" : 0,
+          "grainSize" : 1.2,
+          "strength" : 0.69999999999999996
+        },
+        "type" : "FilmGrain"
+      },
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "id" : "series-callout-fill",
+                "props" : {
+                  "color" : "#3A3626"
+                },
+                "type" : "SolidColor"
+              }
+            ],
+            "id" : "series-callout-body",
+            "props" : {
+              "mask" : {
+                "placement" : {
+                  "grow" : 0.328125,
+                  "mode" : "ink",
+                  "rotation" : 0
+                },
+                "source" : {
+                  "svg" : "<svg xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 630 224\"><rect x=\"0\" y=\"0\" width=\"630\" height=\"224\"\/><\/svg>"
+                },
+                "type" : "alpha"
+              }
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "series-callout-paint",
+        "props" : {
+          "animated" : false,
+          "bleed" : 0,
+          "dissolve" : 0,
+          "dropout" : 0,
+          "feather" : 0,
+          "grain" : 0,
+          "grainChroma" : 0,
+          "grainColor" : "#FFF6E4",
+          "grainEdge" : 0.80000000000000004,
+          "grainSize" : 1.2,
+          "grainSmooth" : 1,
+          "mottle" : 0,
+          "opacity" : 1,
+          "patches" : 0,
+          "roughness" : 0,
+          "roughnessScale" : 4,
+          "seed" : 11,
+          "softness" : 0.90000000000000002,
+          "spatter" : 0,
+          "spread" : 0,
+          "tooth" : 0.69999999999999996,
+          "toothAlpha" : 0.040000000000000001,
+          "toothClump" : 0.20000000000000001,
+          "toothSize" : 1,
+          "weight" : 0
+        },
+        "type" : "TextTexture"
+      },
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "id" : "series-callout-text-0",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.37917000000000001,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "J",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-1",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.40521000000000001,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "o",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-2",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.43176999999999999,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "h",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-3",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.46042,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "n",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-4",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.49375000000000002,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "1",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-5",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.51563000000000003,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "2",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-6",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.53802000000000005,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : ":",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-7",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.55572999999999995,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "1",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-8",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.57499999999999996,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "-",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-9",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.59531000000000001,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "1",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      },
+                      {
+                        "id" : "series-callout-text-10",
+                        "props" : {
+                          "anchorX" : "center",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.61770999999999998,
+                            "y" : 0.54564999999999997
+                          },
+                          "color" : "#FFF6E4",
+                          "fontFamily" : "Anton",
+                          "fontSize" : 0.11,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.055,
+                          "lineHeight" : 1,
+                          "text" : "0",
+                          "textAlign" : "center"
+                        },
+                        "type" : "Text"
+                      }
+                    ],
+                    "id" : "series-callout-text-letters",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
+                  }
+                ],
+                "id" : "series-callout-text-bleed",
+                "props" : {
+                  "angle" : 0,
+                  "core" : 0.59999999999999998,
+                  "gain" : 6,
+                  "level" : 0.55000000000000004,
+                  "radius" : 14,
+                  "stretch" : 1
+                },
+                "type" : "Bleed"
+              }
+            ],
+            "id" : "series-callout-text-paint",
+            "props" : {
+              "animated" : false,
+              "bleed" : 0,
+              "dissolve" : 0,
+              "dropout" : 0,
+              "feather" : 0,
+              "grain" : 0,
+              "grainChroma" : 0,
+              "grainColor" : "#FFF6E4",
+              "grainEdge" : 0,
+              "grainSize" : 1.2,
+              "grainSmooth" : 1,
+              "mottle" : 0,
+              "opacity" : 0.93999999999999995,
+              "patches" : 0,
+              "roughness" : 0,
+              "roughnessScale" : 4,
+              "seed" : 3,
+              "softness" : 0.20000000000000001,
+              "spatter" : 0,
+              "spread" : 0,
+              "tooth" : 3,
+              "toothAlpha" : 0.080000000000000002,
+              "toothClump" : 0.29999999999999999,
+              "toothSize" : 1,
+              "weight" : 0
+            },
+            "type" : "TextTexture"
+          }
+        ],
+        "id" : "series-callout-text-shadow0",
+        "props" : {
+          "angle" : 180,
+          "blur" : 28,
+          "color" : "#101A10",
+          "distance" : 0,
+          "intensity" : 1
+        },
+        "type" : "DropShadow"
+      }
+    ],
+    "id" : "marys-anointing-john-12-1-10-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

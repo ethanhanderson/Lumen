@@ -102,6 +102,7 @@ struct SceneMotionTests {
     /// On 2026-12-11 the video page `ncbf-sermons/sermon-videos` got its first scene.
     /// On 2026-12-14 the design file `ncbf-sermon-videos` got one moving video scene for each audio-only sermon.
     /// On 2026-12-19 the page `sermon-videos` with the design master moved to `ncbf-sermon-videos`: no `ncbf-sermons` scene moves.
+    /// On 2026-12-19 the design file `ncbf-sermon-graphics` got the sermon title and callout stills: none of them moves.
     @Test("shipped scenes: live, services and sermon videos move; overlays, thumbnails, brand and the sermon series pages do not; examples move except gradient-maps")
     func shippedScenes() {
         let found = LibraryLoader.discover(in: [librariesFolder])
@@ -114,7 +115,7 @@ struct SceneMotionTests {
                     let expected: Bool
                     switch library.id {
                     case "ncbf-live": expected = !["overlays", "thumbnails"].contains(category.manifest.id)
-                    case "ncbf-sermons", "ncbf-brand": expected = false
+                    case "ncbf-sermons", "ncbf-brand", "ncbf-sermon-graphics": expected = false
                     case "ncbf-sermon-videos": expected = true
                     default: expected = item.sceneID != "gradient-maps"
                     }
