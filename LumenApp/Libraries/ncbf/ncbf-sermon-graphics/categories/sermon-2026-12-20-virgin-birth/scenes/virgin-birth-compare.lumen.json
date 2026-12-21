@@ -22,11 +22,11 @@
   "export" : {
 
   },
-  "id" : "virgin-birth-term-hebrew",
+  "id" : "virgin-birth-compare",
   "meta" : {
     "kind" : "still",
-    "name" : "Term Callout (Hebrew)",
-    "summary" : "Term callout for The Virgin Birth (Picture/Fulfillment), Isaiah 7:1-25, Isaiah 8:1-4, Matthew 1:18-25, Christmas, 2026-12-20: In Hebrew it refers to a virgin or young woman",
+    "name" : "Compare Callout",
+    "summary" : "Comparison callout for The Virgin Birth (Picture/Fulfillment), Isaiah 7:1-25, Isaiah 8:1-4, Matthew 1:18-25, Christmas, 2026-12-20: the plan's Compare table in one card. Old Covenant / Then: Judah is saved from the threats of Israel and Aram through the birth of Isaiah’s son. New Covenant / Now: Mary, as a virgin, gave birth to Jesus who will save his people from their sins.",
     "tags" : [
       "sermon",
       "live",
@@ -34,7 +34,7 @@
       "christmas",
       "retro",
       "callout",
-      "term"
+      "compare"
     ]
   },
   "root" : {
@@ -568,28 +568,15 @@
             "id" : "series-retro",
             "props" : {
               "colorLag" : 0.8,
-              "degauss" : 0,
-              "degaussSettle" : 12,
               "fps" : 0,
-              "ghost" : 0.015,
-              "glitch" : 0,
-              "glitchHold" : 2,
-              "hook" : 0,
-              "hookAt" : 0,
-              "jitter" : 0,
+              "hold" : 2,
               "lines" : 540,
-              "raster" : 0,
-              "roll" : 0,
-              "seed" : 705,
-              "slip" : 0,
+              "seed" : 163,
               "smear" : 1,
-              "snow" : 0.02,
-              "splitFields" : false,
-              "static" : 0,
-              "sway" : 0,
-              "tear" : 0
+              "tracking" : 0,
+              "wear" : 0.15
             },
-            "type" : "AnalogSignal"
+            "type" : "VHSTape"
           },
           {
             "children" : [
@@ -745,23 +732,23 @@
                     "children" : [
 
                     ],
-                    "id" : "luke-callout-fill",
+                    "id" : "plan-card-fill",
                     "props" : {
                       "color" : "#3A3626"
                     },
                     "type" : "SolidColor"
                   }
                 ],
-                "id" : "luke-callout-body",
+                "id" : "plan-card-body",
                 "props" : {
                   "mask" : {
                     "placement" : {
-                      "grow" : 0.865104,
+                      "grow" : 1,
                       "mode" : "ink",
                       "rotation" : 0
                     },
                     "source" : {
-                      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1661 169\"><rect x=\"0\" y=\"0\" width=\"1661\" height=\"169\"/></svg>"
+                      "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"1919\" y=\"1079\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"100\" y=\"557\" width=\"1720\" height=\"340\"/></svg>"
                     },
                     "type" : "alpha"
                   }
@@ -769,11 +756,9 @@
                 "type" : "Group"
               }
             ],
-            "id" : "luke-callout-paint",
+            "id" : "plan-card-paint",
             "props" : {
               "animated" : false,
-              "bleed" : 0,
-              "dissolve" : 0,
               "dropout" : 0,
               "feather" : 0,
               "grain" : 0,
@@ -782,22 +767,45 @@
               "grainEdge" : 0.8,
               "grainSize" : 1.2,
               "grainSmooth" : 1,
-              "mottle" : 0,
               "opacity" : 1,
-              "patches" : 0,
               "roughness" : 0,
-              "roughnessScale" : 4,
               "seed" : 11,
               "softness" : 0.9,
-              "spatter" : 0,
-              "spread" : 0,
               "tooth" : 0.7,
               "toothAlpha" : 0.04,
-              "toothClump" : 0.2,
-              "toothSize" : 1,
-              "weight" : 0
+              "toothClump" : 0.2
             },
             "type" : "TextTexture"
+          },
+          {
+            "children" : [
+              {
+                "children" : [
+
+                ],
+                "id" : "plan-card-rules-fill",
+                "props" : {
+                  "color" : "#F4DFC6"
+                },
+                "type" : "SolidColor"
+              }
+            ],
+            "id" : "plan-card-rules",
+            "props" : {
+              "mask" : {
+                "placement" : {
+                  "grow" : 1,
+                  "mode" : "ink",
+                  "rotation" : 0
+                },
+                "source" : {
+                  "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"1919\" y=\"1079\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"959\" y=\"607\" width=\"2\" height=\"240\"/></svg>"
+                },
+                "type" : "alpha"
+              },
+              "opacity" : 0.22
+            },
+            "type" : "Group"
           },
           {
             "children" : [
@@ -811,22 +819,21 @@
                             "children" : [
 
                             ],
-                            "id" : "luke-callout-text-0",
+                            "id" : "plan-card-label-0",
                             "props" : {
-                              "anchorX" : "center",
+                              "anchorX" : "left",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.09379,
-                                "y" : 0.5345
+                                "x" : 0.08854,
+                                "y" : 0.59167
                               },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "I",
-                              "textAlign" : "center"
+                              "color" : "#EBA982",
+                              "fontFamily" : "Inter",
+                              "fontSize" : 0.03333,
+                              "fontWeight" : 800,
+                              "letterSpacing" : 0.08,
+                              "text" : "OLD COVENANT / THEN",
+                              "textAlign" : "left"
                             },
                             "type" : "Text"
                           },
@@ -834,22 +841,21 @@
                             "children" : [
 
                             ],
-                            "id" : "luke-callout-text-1",
+                            "id" : "plan-card-label-1",
                             "props" : {
-                              "anchorX" : "center",
+                              "anchorX" : "left",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.10993,
-                                "y" : 0.5345
+                                "x" : 0.52604,
+                                "y" : 0.59167
                               },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "n",
-                              "textAlign" : "center"
+                              "color" : "#EBA982",
+                              "fontFamily" : "Inter",
+                              "fontSize" : 0.03333,
+                              "fontWeight" : 800,
+                              "letterSpacing" : 0.08,
+                              "text" : "NEW COVENANT / NOW",
+                              "textAlign" : "left"
                             },
                             "type" : "Text"
                           },
@@ -857,22 +863,22 @@
                             "children" : [
 
                             ],
-                            "id" : "luke-callout-text-2",
+                            "id" : "plan-card-body-0",
                             "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
+                              "anchorX" : "left",
                               "center" : {
-                                "x" : 0.13788,
-                                "y" : 0.5345
+                                "x" : 0.08854,
+                                "y" : 0.7037
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
+                              "fontSize" : 0.0463,
                               "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "H",
-                              "textAlign" : "center"
+                              "letterSpacing" : -0.01,
+                              "lineHeight" : 1.15,
+                              "text" : "Judah is saved from the threats of Israel and Aram through the birth of Isaiah’s son.",
+                              "textAlign" : "left",
+                              "width" : 0.385
                             },
                             "type" : "Text"
                           },
@@ -880,839 +886,66 @@
                             "children" : [
 
                             ],
-                            "id" : "luke-callout-text-3",
+                            "id" : "plan-card-body-1",
                             "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
+                              "anchorX" : "left",
                               "center" : {
-                                "x" : 0.16032,
-                                "y" : 0.5345
+                                "x" : 0.52604,
+                                "y" : 0.7037
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
+                              "fontSize" : 0.0463,
                               "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "e",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-4",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.18315,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "b",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-5",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.20243,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "r",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-6",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.2225,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "e",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-7",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.25046,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "w",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-8",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.27761,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "i",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-9",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.29021,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "t",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-10",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.31107,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "r",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-11",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.33114,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "e",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-12",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.34964,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "f",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-13",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.36775,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "e",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-14",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.38703,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "r",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-15",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.40711,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "s",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-16",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.43151,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "t",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-17",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.4508,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "o",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-18",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.47954,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "a",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-19",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.50788,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "v",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-20",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.52479,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "i",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-21",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.53779,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "r",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-22",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.55825,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "g",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-23",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.57518,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "i",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-24",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.5917,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "n",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-25",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.62005,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "o",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-26",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.63934,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "r",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-27",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.66531,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "y",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-28",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.68854,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "o",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-29",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.71137,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "u",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-30",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.73381,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "n",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-31",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.75663,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "g",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-32",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.79009,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "w",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-33",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.81803,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "o",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-34",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.84677,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "m",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-35",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.8759,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "a",
-                              "textAlign" : "center"
-                            },
-                            "type" : "Text"
-                          },
-                          {
-                            "children" : [
-
-                            ],
-                            "id" : "luke-callout-text-36",
-                            "props" : {
-                              "anchorX" : "center",
-                              "baseline" : true,
-                              "center" : {
-                                "x" : 0.89833,
-                                "y" : 0.5345
-                              },
-                              "color" : "#F4DFC6",
-                              "fontFamily" : "Anton",
-                              "fontSize" : 0.08313,
-                              "fontWeight" : 400,
-                              "letterSpacing" : -0.055,
-                              "lineHeight" : 1,
-                              "text" : "n",
-                              "textAlign" : "center"
+                              "letterSpacing" : -0.01,
+                              "lineHeight" : 1.15,
+                              "text" : "Mary, as a virgin, gave birth to Jesus who will save his people from their sins.",
+                              "textAlign" : "left",
+                              "width" : 0.385
                             },
                             "type" : "Text"
                           }
                         ],
-                        "id" : "luke-callout-text-letters",
+                        "id" : "plan-card-text",
                         "props" : {
 
                         },
                         "type" : "Group"
                       }
                     ],
-                    "id" : "luke-callout-text-bleed",
+                    "id" : "plan-card-text-bleed",
                     "props" : {
-                      "angle" : 0,
                       "core" : 0.6,
-                      "gain" : 6,
                       "level" : 0.55,
-                      "radius" : 10.58,
-                      "stretch" : 1
+                      "radius" : 6
                     },
                     "type" : "Bleed"
                   }
                 ],
-                "id" : "luke-callout-text-paint",
+                "id" : "plan-card-text-paint",
                 "props" : {
                   "animated" : false,
-                  "bleed" : 0,
-                  "dissolve" : 0,
                   "dropout" : 0,
                   "feather" : 0,
                   "grain" : 0,
                   "grainChroma" : 0,
                   "grainColor" : "#F4DFC6",
-                  "grainEdge" : 0,
                   "grainSize" : 1.2,
                   "grainSmooth" : 1,
-                  "mottle" : 0,
                   "opacity" : 0.94,
-                  "patches" : 0,
                   "roughness" : 0,
-                  "roughnessScale" : 4,
                   "seed" : 3,
                   "softness" : 0.2,
-                  "spatter" : 0,
-                  "spread" : 0,
                   "tooth" : 3,
-                  "toothAlpha" : 0.08,
-                  "toothClump" : 0.3,
-                  "toothSize" : 1,
-                  "weight" : 0
+                  "toothAlpha" : 0.08
                 },
                 "type" : "TextTexture"
               }
             ],
-            "id" : "luke-callout-text-shadow0",
+            "id" : "plan-card-text-shadow0",
             "props" : {
               "angle" : 180,
-              "blur" : 21.16,
+              "blur" : 12,
               "color" : "#101A10",
               "distance" : 0,
               "intensity" : 1
@@ -1720,11 +953,9 @@
             "type" : "DropShadow"
           }
         ],
-        "id" : "luke-callout",
+        "id" : "plan-card",
         "props" : {
-          "transform" : {
-            "offsetY" : 0.175926
-          }
+
         },
         "type" : "Group"
       }
