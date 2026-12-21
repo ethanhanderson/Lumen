@@ -1,185 +1,209 @@
 {
-  "assets": {
-    "fonts": {},
-    "photos": {},
-    "sdf": {},
-    "folder": "open-forum"
+  "assets" : {
+    "folder" : "open-forum",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
   },
-  "canvas": {
-    "colorSpace": "p3-linear",
-    "durationSeconds": 0,
-    "fps": 1,
-    "height": 1080,
-    "toneMapping": "linear",
-    "width": 1920
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "linear",
+    "width" : 1920
   },
-  "export": {},
-  "id": "open-forum-poster",
-  "meta": {
-    "kind": "still",
-    "name": "Open Forum Poster",
-    "summary": "Open Forum poster: the title and the NCBF wordmark with a soft bloom over an alpenglow mountain.",
-    "tags": [
+  "export" : {
+
+  },
+  "id" : "open-forum-poster",
+  "meta" : {
+    "kind" : "still",
+    "name" : "Open Forum Poster",
+    "summary" : "Open Forum poster: the title and the NCBF wordmark with a soft bloom over an alpenglow mountain.",
+    "tags" : [
       "open-forum",
       "poster",
       "live",
       "ncbf"
     ]
   },
-  "root": {
-    "children": [
+  "root" : {
+    "children" : [
       {
-        "children": [
+        "children" : [
           {
-            "children": [
+            "children" : [
               {
-                "children": [
+                "children" : [
                   {
-                    "children": [],
-                    "id": "open-forum-photo",
-                    "props": {
-                      "objectFit": "cover",
-                      "url": "sunset-snowy-mountain-range.jpg"
+                    "children" : [
+
+                    ],
+                    "id" : "open-forum-photo",
+                    "props" : {
+                      "objectFit" : "cover",
+                      "url" : "sunset-snowy-mountain-range.jpg"
                     },
-                    "type": "ImageTexture"
+                    "type" : "ImageTexture"
                   }
                 ],
-                "id": "open-forum-stock",
-                "props": {
-                  "halation": 0.1,
-                  "halationRadius": 20,
-                  "stock": "chrome64",
-                  "strength": 0.6,
-                  "weave": 0
+                "id" : "open-forum-stock",
+                "props" : {
+                  "halation" : 0.1,
+                  "halationRadius" : 20,
+                  "stock" : "chrome64",
+                  "strength" : 0.6,
+                  "weave" : 0
                 },
-                "type": "FilmStock"
+                "type" : "FilmStock"
               },
               {
-                "children": [],
-                "id": "open-forum-shade",
-                "props": {
-                  "color": "#2A2733",
-                  "opacity": 0.25
+                "children" : [
+
+                ],
+                "id" : "open-forum-shade",
+                "props" : {
+                  "color" : "#2A2733",
+                  "opacity" : 0.25
                 },
-                "type": "SolidColor"
+                "type" : "SolidColor"
               },
               {
-                "children": [
+                "children" : [
                   {
-                    "children": [
+                    "children" : [
                       {
-                        "children": [],
-                        "id": "open-forum-title",
-                        "props": {
-                          "center": {
-                            "x": 0.5,
-                            "y": 0.4357
+                        "children" : [
+
+                        ],
+                        "id" : "open-forum-title",
+                        "props" : {
+                          "center" : {
+                            "x" : 0.5,
+                            "y" : 0.4357
                           },
-                          "color": "#F4DAD6",
-                          "fontFamily": "Archivo Black",
-                          "fontSize": 0.215,
-                          "fontWeight": 400,
-                          "letterSpacing": -0.02,
-                          "lineHeight": 1,
-                          "text": "Open Forum",
-                          "textAlign": "center",
-                          "textTransform": "uppercase"
+                          "color" : "#F4DAD6",
+                          "fontFamily" : "Archivo Black",
+                          "fontSize" : 0.215,
+                          "fontWeight" : 400,
+                          "letterSpacing" : -0.02,
+                          "lineHeight" : 1,
+                          "text" : "Open Forum",
+                          "textAlign" : "center",
+                          "textTransform" : "uppercase"
                         },
-                        "type": "Text"
+                        "type" : "Text"
                       },
                       {
-                        "children": [],
-                        "id": "open-forum-wordmark-italic",
-                        "props": {
-                          "anchorX": "left",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.348147,
-                            "y": 0.632734
+                        "children" : [
+
+                        ],
+                        "id" : "open-forum-wordmark-italic",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.348147,
+                            "y" : 0.632734
                           },
-                          "color": "#F4DAD6",
-                          "fontFamily": "Fraunces",
-                          "fontSize": 0.046218,
-                          "fontWeight": 600,
-                          "italic": true,
-                          "letterSpacing": -0.026,
-                          "lineHeight": 1,
-                          "opticalSize": 144,
-                          "soft": 0,
-                          "text": "New Covenant",
-                          "textAlign": "left",
-                          "wonk": 1
+                          "color" : "#F4DAD6",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.046218,
+                          "fontWeight" : 600,
+                          "italic" : true,
+                          "letterSpacing" : -0.026,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "New Covenant",
+                          "textAlign" : "left",
+                          "wonk" : 1
                         },
-                        "type": "Text"
+                        "type" : "Text"
                       },
                       {
-                        "children": [],
-                        "id": "open-forum-wordmark-roman",
-                        "props": {
-                          "anchorX": "left",
-                          "baseline": true,
-                          "center": {
-                            "x": 0.492899,
-                            "y": 0.632734
+                        "children" : [
+
+                        ],
+                        "id" : "open-forum-wordmark-roman",
+                        "props" : {
+                          "anchorX" : "left",
+                          "baseline" : true,
+                          "center" : {
+                            "x" : 0.492899,
+                            "y" : 0.632734
                           },
-                          "color": "#F4DAD6",
-                          "fontFamily": "Fraunces",
-                          "fontSize": 0.046218,
-                          "fontWeight": 700,
-                          "letterSpacing": -0.012,
-                          "lineHeight": 1,
-                          "opticalSize": 144,
-                          "soft": 0,
-                          "text": "Bible Fellowship",
-                          "textAlign": "left",
-                          "wonk": 1
+                          "color" : "#F4DAD6",
+                          "fontFamily" : "Fraunces",
+                          "fontSize" : 0.046218,
+                          "fontWeight" : 700,
+                          "letterSpacing" : -0.012,
+                          "lineHeight" : 1,
+                          "opticalSize" : 144,
+                          "soft" : 0,
+                          "text" : "Bible Fellowship",
+                          "textAlign" : "left",
+                          "wonk" : 1
                         },
-                        "type": "Text"
+                        "type" : "Text"
                       }
                     ],
-                    "id": "open-forum-text",
-                    "props": {},
-                    "type": "Group"
+                    "id" : "open-forum-text",
+                    "props" : {
+
+                    },
+                    "type" : "Group"
                   }
                 ],
-                "id": "open-forum-bloom",
-                "props": {
-                  "dispersion": 0,
-                  "intensity": 2,
-                  "knee": 0.5,
-                  "mist": 0,
-                  "mistRadius": 0.85,
-                  "pulse": 0,
-                  "pulseSpeed": 0.125,
-                  "radius": 0.5,
-                  "saturation": 1.5,
-                  "shoulder": 0.3,
-                  "threshold": 0,
-                  "tint": "#FFFFFF",
-                  "veil": 0
+                "id" : "open-forum-bloom",
+                "props" : {
+                  "dispersion" : 0,
+                  "intensity" : 2,
+                  "knee" : 0.5,
+                  "mist" : 0,
+                  "mistRadius" : 0.85,
+                  "pulse" : 0,
+                  "pulseSpeed" : 0.125,
+                  "radius" : 0.5,
+                  "saturation" : 1.5,
+                  "shoulder" : 0.3,
+                  "threshold" : 0,
+                  "tint" : "#FFFFFF",
+                  "veil" : 0
                 },
-                "type": "Bloom"
+                "type" : "Bloom"
               }
             ],
-            "id": "open-forum-stack",
-            "props": {},
-            "type": "Group"
+            "id" : "open-forum-stack",
+            "props" : {
+
+            },
+            "type" : "Group"
           }
         ],
-        "id": "open-forum-grain",
-        "props": {
-          "animated": false,
-          "bias": 0,
-          "chroma": 0,
-          "grainSize": 0.9,
-          "strength": 0.45
+        "id" : "open-forum-grain",
+        "props" : {
+          "animated" : false,
+          "bias" : 0,
+          "chroma" : 0,
+          "grainSize" : 0.9,
+          "strength" : 0.45
         },
-        "type": "FilmGrain"
+        "type" : "FilmGrain"
       }
     ],
-    "id": "open-forum-root",
-    "props": {},
-    "type": "Group"
+    "id" : "open-forum-root",
+    "props" : {
+
+    },
+    "type" : "Group"
   },
-  "schemaVersion": 1
+  "schemaVersion" : 1
 }
