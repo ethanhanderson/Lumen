@@ -32,7 +32,7 @@
   "meta" : {
     "kind" : "still",
     "name" : "2026-12-20 · Young Woman or Virgin?",
-    "summary" : "YouTube thumbnail for the sermon of 2026-12-20 in Christmas (speaker), layout: speakerRight, lens: prism.",
+    "summary" : "YouTube thumbnail for the sermon of 2026-12-20 in Christmas (speaker), layout: speakerLeft, lens: prism.",
     "tags" : [
       "thumbnail",
       "youtube",
@@ -211,10 +211,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : -0.04,
-                    "offsetY" : 0.11,
+                    "offsetX" : 0.014,
+                    "offsetY" : 0.075,
                     "rotation" : 0,
-                    "scale" : 1.35
+                    "scale" : 1.15
                   }
                 },
                 "type" : "Group"
@@ -229,8 +229,8 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.054,
-                        "y" : 0.25
+                        "x" : 0.51,
+                        "y" : 0.155
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "DM Serif Display",
@@ -251,8 +251,8 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.054,
-                        "y" : 0.41
+                        "x" : 0.51,
+                        "y" : 0.315
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "DM Serif Display",
@@ -273,8 +273,8 @@
                     "props" : {
                       "anchorX" : "left",
                       "center" : {
-                        "x" : 0.054,
-                        "y" : 0.57
+                        "x" : 0.51,
+                        "y" : 0.475
                       },
                       "color" : "#F7F2E8",
                       "fontFamily" : "DM Serif Display",
