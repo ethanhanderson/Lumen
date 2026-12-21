@@ -129,13 +129,13 @@ struct LibraryTests {
     }
 
     /// The literal counts of the shipped layout.
-    @Test("the shipped libraries hold 825 scenes: 812 in the NCBF folder and 13 examples")
+    @Test("the shipped libraries hold 826 scenes: 813 in the NCBF folder and 13 examples")
     func shippedSceneCounts() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         func count(_ folder: String) -> Int { found.libraries.filter { $0.folderID == folder }.reduce(0) { $0 + $1.sceneCount } }
-        #expect(count("ncbf") == 812)
+        #expect(count("ncbf") == 813)
         #expect(count("examples") == 13)
-        #expect(found.libraries.reduce(0) { $0 + $1.sceneCount } == 825)
+        #expect(found.libraries.reduce(0) { $0 + $1.sceneCount } == 826)
         let pages = Dictionary(uniqueKeysWithValues: found.libraries.flatMap { library in library.categories.map { ("\(library.id)/\($0.manifest.id)", $0.scenes.count) } })
         #expect(pages["ncbf-brand/social"] == 5 && pages["ncbf-live/live"] == 4 && pages["ncbf-live/overlays"] == 4 && pages["ncbf-live/services"] == 6 && pages["ncbf-live/thumbnails"] == 2)
         #expect(pages["ncbf-sermons/covers"] == 39 && pages.keys.filter { $0.hasPrefix("ncbf-sermons/series-") }.count == 39)
