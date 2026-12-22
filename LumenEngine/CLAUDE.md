@@ -14,6 +14,12 @@ The app, LumenExport and `scenelib` build against the public API. `./scripts/api
 `api/LumenEngine.json` and fails on a breaking change. For an intended change, run `./scripts/api-check.sh --update`,
 commit the new baseline with the change, update `REPO_MAP.md`, and tell the user.
 
+## Relation to the web library
+
+Match the look of the web `shaders` library, not its implementation: build each shader for Metal on a desktop Mac. The engine
+fixes some web artifacts on purpose (photo edge streaks, small-canvas grain, lens ring and halo, drop-shadow copies). Do not
+bring them back for parity.
+
 ## Web reference renderer
 
 The visual reference is the web `shaders` library (`https://github.com/shader-effects-inc/shaders`).
