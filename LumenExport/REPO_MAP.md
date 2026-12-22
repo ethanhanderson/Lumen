@@ -61,7 +61,6 @@ Across the three Lumen packages (frozen while this conversion runs):
 - LumenExport -> Lumen app (audio) : `AudioAnalyzer.analyze` and `cachedAnalysis` (preview), `AudioTrackSpec`, `VideoJob.audio`, `VideoJob.Range.audio`
 - LumenExport -> Lumen app : `StillExporter`, `VideoExporter`, `StillJob`, `VideoJob`, `SceneSource`, `SceneEdit`, `ExportProgress`, `ExportError` (see the Lumen `REPO_MAP.md`)
 - LumenExport -> scenelib : `StillExporter.export(_:)`, `StillJob`
-- LumenExport -> sermon-thumbnail skill : `lumenexport still` (`render.sh`)
 - Lumen/Libraries -> LumenExport tests : one scene (`youtube`, found by id in `libraryScene`) read by path in `ExportTests.stillWritesTheExactSize` and `StillOptionTests.stillPNG16ExactSizeTagAndDeterminismI4`; loop tests use pinned fixtures
 
 ## Tests

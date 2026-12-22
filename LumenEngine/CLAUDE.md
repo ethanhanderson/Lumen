@@ -1,19 +1,12 @@
 # LumenEngine
 
-Swift package: the Metal rendering engine for the Lumen app (`../LumenApp`). Do not copy engine sources into the app.
-Paths and commands in this file are relative to `LumenEngine/`.
+Swift package: the Metal rendering engine for `../LumenApp`. The app uses it as a package and holds no copy of the sources. The
+scene file format belongs to the app: `../LumenApp/Schemas/scene.v1.schema.json`. Paths here are relative to `LumenEngine/`.
 
-Structure, the public API, the shader interface, data flow and the test map: `REPO_MAP.md`. Rules that span modules:
-`INVARIANTS.md`. Open gaps: `CAVEATS.md`. The scene file format belongs to the app: `../LumenApp/Schemas/scene.v1.schema.json`.
-
-## Build, test, verify
-
-- Build: `swift build`. Test: `swift test`. One suite: `swift test --filter <ClassOrSuite>`.
-- Verifiers: `./scripts/verify.sh` (build with warnings as errors, structure rules, erosion, public API, stub count).
-- Run the CLI: `swift run lumenctl` (prints the usage).
-- Xcode builds the package through the Lumen project. Use the Xcode plugin's MCP tools for Xcode-side builds.
-- Tests read fixture copies in `Tests/LumenEngineTests/Fixtures` and some live app scenes. If a fixture scene changed, run
-  `swift run --package-path ../LumenApp/Tools/SceneLibrary scenelib fixtures`, then `swift test`.
+- Build: `swift build`. Test: `swift test --filter <ClassOrSuite>`, or `swift test` for all.
+- CLI: `swift run lumenctl` prints the usage.
+- Tests read fixture copies in `Tests/LumenEngineTests/Fixtures` and some live app scenes. After a fixture scene changes, run
+  `swift run --package-path ../LumenApp/Tools/SceneLibrary scenelib fixtures`.
 
 ## Public API
 
