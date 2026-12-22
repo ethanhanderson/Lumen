@@ -147,7 +147,7 @@
                 "id" : "th-shade",
                 "props" : {
                   "color" : "#05070c",
-                  "opacity" : 0.5
+                  "opacity" : 0.44999999999999996
                 },
                 "type" : "SolidColor"
               },
@@ -158,7 +158,7 @@
                 "id" : "th-top-shade",
                 "props" : {
                   "color" : "#0a0c14",
-                  "opacity" : 0.62,
+                  "opacity" : 0.36,
                   "wipe" : {
                     "angle" : -90,
                     "feather" : 900,
@@ -206,48 +206,36 @@
                     "children" : [
                       {
                         "children" : [
-                          {
-                            "children" : [
 
-                            ],
-                            "id" : "th-speaker-photo",
-                            "props" : {
-                              "edges" : "transparent",
-                              "objectFit" : "cover",
-                              "url" : "2026-01-18-miscellaneous-speaker-neutral.png"
-                            },
-                            "type" : "ImageTexture"
-                          }
                         ],
-                        "id" : "th-speaker-grade",
+                        "id" : "th-speaker-photo",
                         "props" : {
-                          "amount" : 0,
-                          "stops" : [
-                            {
-                              "color" : "#10160f",
-                              "position" : 0
-                            },
-                            {
-                              "color" : "#8c7a66",
-                              "position" : 0.5
-                            },
-                            {
-                              "color" : "#fff6ea",
-                              "position" : 1
-                            }
-                          ]
+                          "edges" : "transparent",
+                          "objectFit" : "cover",
+                          "url" : "2026-01-18-miscellaneous-speaker-neutral.png"
                         },
-                        "type" : "GradientMap"
+                        "type" : "ImageTexture"
                       }
                     ],
-                    "id" : "th-speaker-shadow",
+                    "id" : "th-speaker-grade",
                     "props" : {
-                      "blur" : 70,
-                      "color" : "#04060a",
-                      "distance" : 0,
-                      "intensity" : 0.7
+                      "amount" : 0,
+                      "stops" : [
+                        {
+                          "color" : "#10160f",
+                          "position" : 0
+                        },
+                        {
+                          "color" : "#8c7a66",
+                          "position" : 0.5
+                        },
+                        {
+                          "color" : "#fff6ea",
+                          "position" : 1
+                        }
+                      ]
                     },
-                    "type" : "DropShadow"
+                    "type" : "GradientMap"
                   }
                 ],
                 "id" : "th-speaker",
@@ -305,7 +293,7 @@
           "chroma" : 0.3,
           "grainSize" : 2.8,
           "sharpness" : 0.3,
-          "strength" : 0.7
+          "strength" : 1.1
         },
         "type" : "FilmGrain"
       }
