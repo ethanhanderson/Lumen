@@ -1,11 +1,11 @@
 ---
 name: lumen-scenes
-description: Read, create and change Lumen scenes through the `lumen` CLI or the `lumen` MCP tools, with live updates in the running Lumen app. Use when the user asks for a new scene, a change to a scene or one of its components (text, colour, photo, effect, timing), a list of the components in a scene, a render of a scene, or to undo a scene change. Do not read or edit `*.lumen.json` files for this.
+description: Read, create and change Lumen scenes through the `lumen` CLI or the `lumen` MCP tools, with live updates in the running Lumen app. Use when the user asks for a new scene, a change to a scene or one of its components (text, colour, photo, effect, timing), a list of the components in a scene, a render of a scene, or to undo a scene change. Use it instead of reading or editing `*.lumen.json` files.
 ---
 
 # Lumen scenes
 
-The scene database is the source of truth. Do not open scene files. The tools give you the data for the task.
+The scene database is the source of truth, and the tools read and write it. The `*.lumen.json` files are exports for git, so they can be out of date.
 
 Two front ends run the same commands:
 - MCP tools `lumen_*` (server `lumen` in `.mcp.json`).
@@ -18,11 +18,11 @@ If the Lumen app runs, the tools talk to it and each edit shows on the canvas at
 1. Find the scene: `scene.find` (`--text`, `--library`, `--category`, `--kind`, `--usesComponent`). The result gives `ref` (`<library>/<scene id>`).
 2. Read the outline: `scene.get --ref <ref>`. Keep the `digest`. Each node has `id`, `type`, `parent`, and a `summary` (the text of a Text, the file of an ImageTexture, the colour of a SolidColor).
 3. Read the nodes you will change: `scene.nodes --ref <ref> --ids a,b`. Each prop has its `spec` (kinds, default, help), its `value`, and `isAnimated`.
-4. Send ONE edit with all operations: `scene.edit` with `expectedDigest` from step 2, a short `label` (the undo name), and `ops`.
+4. Send all the operations in one edit, so that the change is one undo step: `scene.edit` with `expectedDigest` from step 2, a short `label` (the undo name), and `ops`.
 5. Read the result. `persisted` means the database has the change. `live` means the app canvas shows it. Keep the new `digest` for the next edit.
-6. Look at the result: `scene.render --ref <ref> --maxEdge 960 --out <file.png>`, then read the PNG.
+6. Look at the result: `scene.render --ref <ref> --maxEdge 960 --out <file.png>`, then look at the PNG and fix what doesn't look right.
 
-Exit code 4 or failure code `conflict` means the scene changed after you read it. Do step 2 again, then send the edit again. Each failure has a `fix` line: do what it says.
+Exit code 4 or failure code `conflict` means the scene changed after you read it. Do step 2 again, then send the edit again. Each failure has a `fix` line that says what to do.
 
 ## Operations (`ops`)
 
@@ -49,7 +49,7 @@ Rules:
 
 ## Pages and frames
 
-A folder groups design files (`ncbf` holds the design files `ncbf-brand`, `ncbf-live` and `ncbf-sermons`; `examples` holds `examples`). A library is a design file. A category is a page. A scene is a frame on its page (scene pixels, `y` down). The frames have an automatic grid: nothing stores a place, and no command moves a frame. The app draws the grid in the shape of its window; `page.get` and `page.render` use a 1.6:1 shape. The app shows one page with all its frames; a focused frame runs live.
+A folder groups design files (`library.status` lists them). A library is a design file. A category is a page. A scene is a frame on its page (scene pixels, `y` down). The frames have an automatic grid: nothing stores a place, and no command moves a frame. The app draws the grid in the shape of its window; `page.get` and `page.render` use a 1.6:1 shape. The app shows one page with all its frames; a focused frame runs live.
 
 - List the pages: `page.get` (no key). Read one page: `page.get --key ncbf-live/live`. It gives each frame (`ref`, `name`, `rect`, `sceneDigest`) and the page `digest`.
 - See the whole page: `page.render --key ncbf-live/live --maxEdge 1600 --out <file.png>`, then read the PNG.
@@ -65,8 +65,8 @@ A folder groups design files (`ncbf` holds the design files `ncbf-brand`, `ncbf-
 - Move or delete: `scene.organize`.
 - Folders and design files (CLI only): `library.status` lists the libraries with their folder, and the folders. `folder.set --id <id> --name <name> [--summary --symbol --order]`, `folder.delete --id <id>`, `folder.export --id <id> --path <dir>`, `library.create --id <id> --name <name> [--folder <id> ...] --path <library dir>`. `library.organize --action movePage --page <lib/cat> --to <library> [--index n]` moves a page with all its scenes (scene refs change to `<new library>/<scene>`; move the asset folders on disk by hand). `--action deletePage --page <lib/cat>` (cannot be undone), `--action delete --id <library>` (an empty library), `--action setFolder --id <library> [--folder <id>]`. A folder is never part of a scene ref or a page key.
 - Health: `lumen doctor`, `lumen status`. Live events: `lumen watch`.
-- Files for git: `library.export --id ncbf-live --path LumenApp/Libraries/ncbf/ncbf-live` writes only the files that changed (`folder.export --id ncbf --path LumenApp/Libraries/ncbf` writes the `folder.json`). `library.import --path LumenApp/Libraries/ncbf/ncbf-live` brings (a folder directory with a `folder.json` imports the folder and every library in it) file changes (for example from `scenelib`) into the database and lists conflicts.
+- Files for git: `library.export --id ncbf-live --path LumenApp/Libraries/ncbf/ncbf-live` writes only the files that changed (`folder.export --id ncbf --path LumenApp/Libraries/ncbf` writes the `folder.json`). `library.import --path LumenApp/Libraries/ncbf/ncbf-live` brings file changes (for example from `scenelib`) into the database and lists conflicts. Given a folder directory with a `folder.json`, it imports the folder and every library in it.
 
 ## Test copies
 
-A test build of the app must use another bundle identifier and `LUMEN_STORE=<short folder>`. Then give the CLI the same `LUMEN_STORE`. Do not point a test at the user's store.
+A test build of the app must use another bundle identifier and `LUMEN_STORE=<short folder>`. Then give the CLI the same `LUMEN_STORE`. The user's store holds real work, so never point a test at it.
