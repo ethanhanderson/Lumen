@@ -1,0 +1,330 @@
+{
+  "assets" : {
+    "folder" : "understand-the-cost",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "export" : {
+
+  },
+  "id" : "understand-the-cost-overlay-compare",
+  "meta" : {
+    "kind" : "still",
+    "name" : "Compare Livestream Callout",
+    "summary" : "Livestream overlay with a transparent background: the callout card of the slide Compare Callout, its bottom edge at y 995.",
+    "tags" : [
+      "sermon",
+      "live",
+      "ncbf",
+      "luke",
+      "retro",
+      "callout",
+      "compare",
+      "overlay"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+
+                ],
+                "id" : "overlay-backing",
+                "props" : {
+                  "color" : "#2E5058"
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "plan-card-fill",
+                            "props" : {
+                              "color" : "#1F3C44"
+                            },
+                            "type" : "SolidColor"
+                          }
+                        ],
+                        "id" : "plan-card-body",
+                        "props" : {
+                          "mask" : {
+                            "placement" : {
+                              "grow" : 1,
+                              "mode" : "ink",
+                              "rotation" : 0
+                            },
+                            "source" : {
+                              "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"1919\" y=\"1079\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"100\" y=\"606\" width=\"1720\" height=\"248\"/></svg>"
+                            },
+                            "type" : "alpha"
+                          }
+                        },
+                        "type" : "Group"
+                      }
+                    ],
+                    "id" : "plan-card-paint",
+                    "props" : {
+                      "animated" : false,
+                      "dropout" : 0,
+                      "feather" : 0,
+                      "grain" : 0,
+                      "grainChroma" : 0,
+                      "grainColor" : "#F4DFC6",
+                      "grainEdge" : 0.8,
+                      "grainSize" : 1.2,
+                      "grainSmooth" : 1,
+                      "opacity" : 1,
+                      "roughness" : 0,
+                      "seed" : 11,
+                      "softness" : 0.9,
+                      "tooth" : 0.7,
+                      "toothAlpha" : 0.04,
+                      "toothClump" : 0.2
+                    },
+                    "type" : "TextTexture"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+
+                        ],
+                        "id" : "plan-card-rules-fill",
+                        "props" : {
+                          "color" : "#F4DFC6"
+                        },
+                        "type" : "SolidColor"
+                      }
+                    ],
+                    "id" : "plan-card-rules",
+                    "props" : {
+                      "mask" : {
+                        "placement" : {
+                          "grow" : 1,
+                          "mode" : "ink",
+                          "rotation" : 0
+                        },
+                        "source" : {
+                          "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"1919\" y=\"1079\" width=\"1\" height=\"1\" fill-opacity=\"0.004\"/><rect x=\"959\" y=\"652\" width=\"2\" height=\"156\"/></svg>"
+                        },
+                        "type" : "alpha"
+                      },
+                      "opacity" : 0.22
+                    },
+                    "type" : "Group"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "plan-card-label-0",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.08854,
+                                        "y" : 0.62963
+                                      },
+                                      "color" : "#E8B482",
+                                      "fontFamily" : "Inter",
+                                      "fontSize" : 0.036,
+                                      "fontWeight" : 800,
+                                      "letterSpacing" : 0.08,
+                                      "text" : "OLD COVENANT / THEN",
+                                      "textAlign" : "left"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "plan-card-label-1",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.52604,
+                                        "y" : 0.62963
+                                      },
+                                      "color" : "#E8B482",
+                                      "fontFamily" : "Inter",
+                                      "fontSize" : 0.036,
+                                      "fontWeight" : 800,
+                                      "letterSpacing" : 0.08,
+                                      "text" : "NEW COVENANT / NOW",
+                                      "textAlign" : "left"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "plan-card-body-0",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.08854,
+                                        "y" : 0.74444
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.1,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.01,
+                                      "lineHeight" : 1,
+                                      "text" : "1 Kings 18",
+                                      "textAlign" : "left"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "plan-card-body-1",
+                                    "props" : {
+                                      "anchorX" : "left",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.52604,
+                                        "y" : 0.74444
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.1,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.01,
+                                      "lineHeight" : 1,
+                                      "text" : "Matthew 5:43-48",
+                                      "textAlign" : "left"
+                                    },
+                                    "type" : "Text"
+                                  }
+                                ],
+                                "id" : "plan-card-text",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              }
+                            ],
+                            "id" : "plan-card-text-bleed",
+                            "props" : {
+                              "core" : 0.6,
+                              "level" : 0.55,
+                              "radius" : 12
+                            },
+                            "type" : "Bleed"
+                          }
+                        ],
+                        "id" : "plan-card-text-paint",
+                        "props" : {
+                          "animated" : false,
+                          "dropout" : 0,
+                          "feather" : 0,
+                          "grain" : 0,
+                          "grainChroma" : 0,
+                          "grainColor" : "#F4DFC6",
+                          "grainSize" : 1.2,
+                          "grainSmooth" : 1,
+                          "opacity" : 0.94,
+                          "roughness" : 0,
+                          "seed" : 3,
+                          "softness" : 0.2,
+                          "tooth" : 3,
+                          "toothAlpha" : 0.08
+                        },
+                        "type" : "TextTexture"
+                      }
+                    ],
+                    "id" : "plan-card-text-shadow0",
+                    "props" : {
+                      "angle" : 180,
+                      "blur" : 24,
+                      "color" : "#101A10",
+                      "distance" : 0,
+                      "intensity" : 1
+                    },
+                    "type" : "DropShadow"
+                  }
+                ],
+                "id" : "plan-card",
+                "props" : {
+                  "transform" : {
+                    "offsetY" : -0.175926
+                  }
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "overlay-panel",
+            "props" : {
+              "mask" : {
+                "placement" : {
+                  "grow" : 0.895833,
+                  "mode" : "ink",
+                  "rotation" : 0
+                },
+                "source" : {
+                  "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1720 248\"><rect x=\"0\" y=\"0\" width=\"1720\" height=\"248\"/></svg>"
+                },
+                "type" : "alpha"
+              }
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "overlay-place",
+        "props" : {
+          "transform" : {
+            "offsetY" : 0.306481
+          }
+        },
+        "type" : "Group"
+      }
+    ],
+    "id" : "luke-callout-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}

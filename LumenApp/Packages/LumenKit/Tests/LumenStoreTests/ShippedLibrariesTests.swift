@@ -123,21 +123,21 @@ private func firstTextScene() throws -> (library: ShippedData.Library, file: URL
         #expect(all.total == total && all.scenes.count == total)
     }
 
-    /// 832 scenes (819 in the NCBF folder, 13 in `examples`) on 81 pages: the Sermon Series file has the page `covers` and a page for each of the 39 series;
+    /// 851 scenes (838 in the NCBF folder, 13 in `examples`) on 82 pages: the Sermon Series file has the page `covers` and a page for each of the 39 series;
     /// the Audio Sermon Videos file has the page `sermon-videos` (the design master) and 246 scenes on a page for each of the 27 series with audio-only sermons;
-    /// the Sermon Live Graphics file has a page for each of 3 sermons and the page `open-forum` (25 scenes).
-    @Test func theShippedLibrariesHold832ScenesInTheFoldersOfTheSplit() async throws {
+    /// the Sermon Live Graphics file has a page for each of 4 sermons and the page `open-forum` (44 scenes).
+    @Test func theShippedLibrariesHold851ScenesInTheFoldersOfTheSplit() async throws {
         let (db, location) = try makeStore()
         defer { try? FileManager.default.removeItem(at: location.directory) }
         _ = try await importShipped(db)
         let libraries = try await db.libraries()
         #expect(libraries.map(\.id).sorted() == ["examples", "ncbf-brand", "ncbf-live", "ncbf-sermon-graphics", "ncbf-sermon-videos", "ncbf-sermons"])
-        #expect(libraries.filter { $0.folderID == "ncbf" }.reduce(0) { $0 + $1.sceneCount } == 819)
+        #expect(libraries.filter { $0.folderID == "ncbf" }.reduce(0) { $0 + $1.sceneCount } == 838)
         #expect(libraries.filter { $0.folderID == "examples" }.reduce(0) { $0 + $1.sceneCount } == 13)
-        #expect(try await db.scenes(matching: SceneQuery(limit: 500)).total == 832)
+        #expect(try await db.scenes(matching: SceneQuery(limit: 500)).total == 851)
         var pages = 0
         for library in libraries { pages += try await db.categories(in: library.id).count }
-        #expect(pages == 81)
+        #expect(pages == 82)
     }
 
     @Test func exportOfTheUneditedShippedLibrariesIsByteIdentical_I_APP_DB_3() async throws {
