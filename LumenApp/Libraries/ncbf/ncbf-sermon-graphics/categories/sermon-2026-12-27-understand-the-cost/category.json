@@ -1,0 +1,20 @@
+{
+  "id" : "sermon-2026-12-27-understand-the-cost",
+  "media" : "image",
+  "name" : "Understand the Cost (2026-12-27)",
+  "scenes" : [
+    "scenes/understand-the-cost-title.lumen.json",
+    "scenes/understand-the-cost-luke-9-51-56.lumen.json",
+    "scenes/understand-the-cost-ephesians-5-17.lumen.json",
+    "scenes/understand-the-cost-2-timothy-3-16-17.lumen.json",
+    "scenes/understand-the-cost-luke-9-57-62.lumen.json",
+    "scenes/understand-the-cost-matthew-10-34-39.lumen.json",
+    "scenes/understand-the-cost-mark-10-29-31.lumen.json",
+    "scenes/understand-the-cost-point-1.lumen.json",
+    "scenes/understand-the-cost-compare.lumen.json",
+    "scenes/understand-the-cost-context.lumen.json"
+  ],
+  "schemaVersion" : 1,
+  "summary" : "Live graphics of the sermon Understand the Cost, Luke 9:51-62.",
+  "symbol" : "text.bubble"
+}
