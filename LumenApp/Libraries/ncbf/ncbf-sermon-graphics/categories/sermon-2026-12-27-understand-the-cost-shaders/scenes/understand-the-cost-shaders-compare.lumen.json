@@ -721,7 +721,7 @@
                     ],
                     "id" : "plan-card-fill",
                     "props" : {
-                      "color" : "#3A3626"
+                      "color" : "#1F3C44"
                     },
                     "type" : "SolidColor"
                   }
