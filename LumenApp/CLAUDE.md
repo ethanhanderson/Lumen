@@ -15,7 +15,8 @@ The macOS SwiftUI app, bundle ID `org.ncbf.Lumen`. Scene file formats: `Schemas/
 ## Scenes and libraries
 
 - The scene database is the source of truth (I-APP-DB-3). Read and change scenes with the `lumen` tools (skill `lumen-scenes`),
-  not by editing `*.lumen.json` files, which are exports of it.
+  not by editing `*.lumen.json` files, which are exports of it. New scenes and overlays start in the store too, with one page
+  for each sermon.
 - `Libraries/` is the seed of the database and its form in git. After scene edits, write it with
   `lumen library.export --id <library> --path Libraries/<folder>/<library>` before you commit.
 - `scenelib` generates the Examples library and the lower thirds. To change those scenes, change their table in

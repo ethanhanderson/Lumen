@@ -12,7 +12,16 @@
     "scenes/understand-the-cost-mark-10-29-31.lumen.json",
     "scenes/understand-the-cost-point-1.lumen.json",
     "scenes/understand-the-cost-compare.lumen.json",
-    "scenes/understand-the-cost-context.lumen.json"
+    "scenes/understand-the-cost-context.lumen.json",
+    "scenes/understand-the-cost-overlay-luke-9-51-56.lumen.json",
+    "scenes/understand-the-cost-overlay-ephesians-5-17.lumen.json",
+    "scenes/understand-the-cost-overlay-2-timothy-3-16-17.lumen.json",
+    "scenes/understand-the-cost-overlay-luke-9-57-62.lumen.json",
+    "scenes/understand-the-cost-overlay-matthew-10-34-39.lumen.json",
+    "scenes/understand-the-cost-overlay-mark-10-29-31.lumen.json",
+    "scenes/understand-the-cost-overlay-point-1.lumen.json",
+    "scenes/understand-the-cost-overlay-compare.lumen.json",
+    "scenes/understand-the-cost-overlay-context.lumen.json"
   ],
   "schemaVersion" : 1,
   "summary" : "Live graphics of the sermon Understand the Cost, Luke 9:51-62.",

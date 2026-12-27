@@ -130,15 +130,15 @@ struct SceneMotionTests {
     /// On 2026-12-19 the page `sermon-videos` with the design master moved to `ncbf-sermon-videos`: no `ncbf-sermons` scene moves.
     /// On 2026-12-19 the design file `ncbf-sermon-graphics` got the sermon title and callout stills and the Open Forum poster: none of them moves.
     /// On 2026-12-20 the page `sermon-2026-12-20-virgin-birth` got one analogue pass in each scene, held on one frame (`fps` 0): none moves.
-    /// On 2026-12-27 the page `sermon-2026-12-27-understand-the-cost-shaders` got `Watercolor` behind the text of its ten slides. That shader
-    /// always wobbles, so those ten move on the canvas; the live service uses their PNG exports. No other sermon graphic moves.
+    /// On 2026-12-27 the page `sermon-2026-12-27-understand-the-cost` got `Watercolor` behind the text of its ten slides. That shader
+    /// always wobbles, so those ten move on the canvas; the live service uses their PNG exports. Its nine livestream callouts `understand-the-cost-overlay-<slide>` do not. No other sermon graphic moves.
     @Test("shipped scenes: live, services and sermon videos move; overlays, thumbnails, brand and the sermon series pages do not; examples move except gradient-maps")
     func shippedScenes() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         let paintedSlides = Set([
             "title", "luke-9-51-56", "ephesians-5-17", "2-timothy-3-16-17", "luke-9-57-62", "matthew-10-34-39", "mark-10-29-31",
             "point-1", "compare", "context"
-        ].map { "understand-the-cost-shaders-\($0)" })
+        ].map { "understand-the-cost-\($0)" })
         var counts: [String: Int] = [:]
         for library in found.libraries {
             for category in library.categories {

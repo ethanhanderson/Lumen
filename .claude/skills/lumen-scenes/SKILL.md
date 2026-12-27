@@ -13,6 +13,13 @@ Two front ends run the same commands:
 
 If the Lumen app runs, the tools talk to it and each edit shows on the canvas at once (`live: true`). If the app is closed, the tools open the database themselves (`live: false`).
 
+## Where scenes live
+
+- Make each new scene in the app's store from its first version: `scene.create`, then `scene.edit`. Do not design in loose scene files, a scratch store, a generator script or an image editor and bring the result in later.
+- PNG, JPEG, video and `Libraries/` files are exports of the store. Change the scene first, then export again.
+- One page for each sermon. Edit it in place: `scene.history` keeps the older versions. To compare looks, use a temporary duplicate and delete it when the choice is made. Do not leave a second page.
+- Overlays such as livestream callouts are scenes too, on the page of their sermon. `scene.render` always gives an opaque picture. For a transparent PNG, export from the app with alpha, or run `library.export`, then `lumenexport still --scene <exported file> --assets <library>/assets/<folder> --out <file.png> --color sRGB --alpha`.
+
 ## Procedure for a change
 
 1. Find the scene: `scene.find` (`--text`, `--library`, `--category`, `--kind`, `--usesComponent`). The result gives `ref` (`<library>/<scene id>`).

@@ -53,88 +53,79 @@
                             "children" : [
                               {
                                 "children" : [
-                                  {
-                                    "children" : [
 
-                                    ],
-                                    "id" : "series-photo",
-                                    "props" : {
-                                      "objectFit" : "cover",
-                                      "url" : "snowy-alpine-valley-road.jpg"
-                                    },
-                                    "type" : "ImageTexture"
-                                  }
                                 ],
-                                "id" : "series-stock",
+                                "id" : "cost-photo",
                                 "props" : {
-                                  "halation" : 0.29999999999999999,
-                                  "halationRadius" : 28,
-                                  "stock" : "warm200",
-                                  "strength" : 0.90000000000000002,
-                                  "weave" : 0
+                                  "objectFit" : "cover",
+                                  "url" : "snowy-alpine-valley-road.jpg"
                                 },
-                                "type" : "FilmStock"
-                              }
-                            ],
-                            "id" : "series-lens",
-                            "props" : {
-                              "angle" : 0,
-                              "bias" : 0,
-                              "center" : {
-                                "x" : 0.5,
-                                "y" : 0.5
+                                "type" : "ImageTexture"
                               },
-                              "count" : 24,
-                              "dispersion" : 0.10000000000000001,
-                              "dispersionColor" : 0.55000000000000004,
-                              "dispersionShift" : 0,
-                              "focusCenter" : 0.62,
-                              "focusEdges" : 0.84999999999999998,
-                              "grainMixer" : 0,
-                              "grainOverlay" : 0,
-                              "lensBulge" : -0.10000000000000001,
-                              "lensCircle" : 0,
-                              "noise" : 0,
-                              "perspective" : 0.34999999999999998,
-                              "spread" : 0,
-                              "swirl" : 0,
-                              "transform" : {
-                                "edges" : "mirror",
-                                "offsetX" : 0,
-                                "offsetY" : 0,
-                                "scale" : 1
-                              }
-                            },
-                            "type" : "LensDistortion"
-                          },
-                          {
-                            "children" : [
+                              {
+                                "children" : [
 
+                                ],
+                                "id" : "cost-sky-shade",
+                                "props" : {
+                                  "color" : "#000000",
+                                  "opacity" : 0.87,
+                                  "wipe" : {
+                                    "angle" : 270,
+                                    "feather" : 300,
+                                    "position" : 0.505
+                                  }
+                                },
+                                "type" : "SolidColor"
+                              }
                             ],
-                            "id" : "series-exposure",
+                            "id" : "cost-photo-stack",
                             "props" : {
-                              "color" : "#000000",
-                              "opacity" : 0.55000000000000004
+
                             },
-                            "type" : "SolidColor"
+                            "type" : "Group"
                           }
                         ],
-                        "id" : "series-stack",
+                        "id" : "cost-winter-tone",
                         "props" : {
-
+                          "space" : "oklab",
+                          "stops" : [
+                            {
+                              "color" : "#06090C",
+                              "position" : 0
+                            },
+                            {
+                              "color" : "#12222A",
+                              "position" : 0.12
+                            },
+                            {
+                              "color" : "#2E5058",
+                              "position" : 0.38
+                            },
+                            {
+                              "color" : "#8C9A92",
+                              "position" : 0.66
+                            },
+                            {
+                              "color" : "#E2C08E",
+                              "position" : 0.86
+                            },
+                            {
+                              "color" : "#FFEDD0",
+                              "position" : 1
+                            }
+                          ]
                         },
-                        "type" : "Group"
+                        "type" : "GradientMap"
                       }
                     ],
-                    "id" : "series-grain",
+                    "id" : "cost-paint",
                     "props" : {
-                      "animated" : false,
-                      "bias" : 0,
-                      "chroma" : 0,
-                      "grainSize" : 0.80000000000000004,
-                      "strength" : 1
+                      "bleed" : 1,
+                      "paper" : 0.22,
+                      "radius" : 6
                     },
-                    "type" : "FilmGrain"
+                    "type" : "Watercolor"
                   },
                   {
                     "children" : [
@@ -164,11 +155,11 @@
                                                           "baseline" : true,
                                                           "center" : {
                                                             "x" : 0.5,
-                                                            "y" : 0.38800000000000001
+                                                            "y" : 0.388
                                                           },
                                                           "color" : "#F4DFC6",
                                                           "fontFamily" : "Anton",
-                                                          "fontSize" : 0.19700000000000001,
+                                                          "fontSize" : 0.197,
                                                           "fontWeight" : 400,
                                                           "letterSpacing" : -0.02,
                                                           "lineHeight" : 1,
@@ -188,9 +179,9 @@
                                                 "id" : "series-title-bleed",
                                                 "props" : {
                                                   "angle" : 0,
-                                                  "core" : 0.59999999999999998,
+                                                  "core" : 0.6,
                                                   "gain" : 6,
-                                                  "level" : 0.55000000000000004,
+                                                  "level" : 0.55,
                                                   "radius" : 14,
                                                   "stretch" : 1
                                                 },
@@ -211,17 +202,17 @@
                                               "grainSize" : 1.2,
                                               "grainSmooth" : 1,
                                               "mottle" : 0,
-                                              "opacity" : 0.93999999999999995,
+                                              "opacity" : 0.94,
                                               "patches" : 0,
                                               "roughness" : 0,
                                               "roughnessScale" : 4,
                                               "seed" : 3,
-                                              "softness" : 0.20000000000000001,
+                                              "softness" : 0.2,
                                               "spatter" : 0,
                                               "spread" : 0,
                                               "tooth" : 3,
-                                              "toothAlpha" : 0.080000000000000002,
-                                              "toothClump" : 0.29999999999999999,
+                                              "toothAlpha" : 0.08,
+                                              "toothClump" : 0.3,
                                               "toothSize" : 1,
                                               "weight" : 0
                                             },
@@ -265,13 +256,13 @@
                                                       "baseline" : true,
                                                       "center" : {
                                                         "x" : 0.5,
-                                                        "y" : 0.16200000000000001
+                                                        "y" : 0.162
                                                       },
                                                       "color" : "#F4DFC6",
                                                       "fontFamily" : "Inter",
-                                                      "fontSize" : 0.059999999999999998,
+                                                      "fontSize" : 0.06,
                                                       "fontWeight" : 800,
-                                                      "letterSpacing" : -0.050000000000000003,
+                                                      "letterSpacing" : -0.05,
                                                       "text" : "GOSPEL OF LUKE",
                                                       "textAlign" : "center"
                                                     },
@@ -281,9 +272,9 @@
                                                 "id" : "series-bottom-bleed",
                                                 "props" : {
                                                   "angle" : 0,
-                                                  "core" : 0.59999999999999998,
+                                                  "core" : 0.6,
                                                   "gain" : 6,
-                                                  "level" : 0.55000000000000004,
+                                                  "level" : 0.55,
                                                   "radius" : 14,
                                                   "stretch" : 1
                                                 },
@@ -293,7 +284,7 @@
                                             "id" : "series-series-title-paint",
                                             "props" : {
                                               "animated" : false,
-                                              "bleed" : 0.34999999999999998,
+                                              "bleed" : 0.35,
                                               "dissolve" : 0,
                                               "dropout" : 0,
                                               "feather" : 0,
@@ -304,19 +295,19 @@
                                               "grainSize" : 1.2,
                                               "grainSmooth" : 1,
                                               "mottle" : 0,
-                                              "opacity" : 0.96999999999999997,
+                                              "opacity" : 0.97,
                                               "patches" : 0,
                                               "roughness" : 0,
                                               "roughnessScale" : 4,
                                               "seed" : 3,
-                                              "softness" : 0.20000000000000001,
+                                              "softness" : 0.2,
                                               "spatter" : 0,
                                               "spread" : 1,
                                               "tooth" : 1.5,
-                                              "toothAlpha" : 0.080000000000000002,
-                                              "toothClump" : 0.10000000000000001,
+                                              "toothAlpha" : 0.08,
+                                              "toothClump" : 0.1,
                                               "toothSize" : 1,
-                                              "weight" : 0.80000000000000004
+                                              "weight" : 0.8
                                             },
                                             "type" : "TextTexture"
                                           }
@@ -343,14 +334,14 @@
                                 "props" : {
                                   "dispersion" : 0,
                                   "intensity" : 1,
-                                  "knee" : 0.59999999999999998,
-                                  "mist" : 0.29999999999999999,
-                                  "mistRadius" : 0.69999999999999996,
+                                  "knee" : 0.6,
+                                  "mist" : 0.3,
+                                  "mistRadius" : 0.7,
                                   "pulse" : 0,
-                                  "radius" : 0.59999999999999998,
+                                  "radius" : 0.6,
                                   "saturation" : 1,
                                   "shoulder" : 0.5,
-                                  "threshold" : 0.45000000000000001,
+                                  "threshold" : 0.45,
                                   "tint" : "#FFE9C4",
                                   "veil" : 0
                                 },
@@ -374,11 +365,11 @@
                                                   "baseline" : true,
                                                   "center" : {
                                                     "x" : 0.5,
-                                                    "y" : 0.38800000000000001
+                                                    "y" : 0.388
                                                   },
                                                   "color" : "#F4DFC6",
                                                   "fontFamily" : "Anton",
-                                                  "fontSize" : 0.19700000000000001,
+                                                  "fontSize" : 0.197,
                                                   "fontWeight" : 400,
                                                   "letterSpacing" : -0.02,
                                                   "lineHeight" : 1,
@@ -398,9 +389,9 @@
                                         "id" : "series-title-bleed-top",
                                         "props" : {
                                           "angle" : 0,
-                                          "core" : 0.59999999999999998,
+                                          "core" : 0.6,
                                           "gain" : 6,
-                                          "level" : 0.55000000000000004,
+                                          "level" : 0.55,
                                           "radius" : 14,
                                           "stretch" : 1
                                         },
@@ -421,17 +412,17 @@
                                       "grainSize" : 1.2,
                                       "grainSmooth" : 1,
                                       "mottle" : 0,
-                                      "opacity" : 0.93999999999999995,
+                                      "opacity" : 0.94,
                                       "patches" : 0,
                                       "roughness" : 0,
                                       "roughnessScale" : 4,
                                       "seed" : 3,
-                                      "softness" : 0.20000000000000001,
+                                      "softness" : 0.2,
                                       "spatter" : 0,
                                       "spread" : 0,
                                       "tooth" : 3,
-                                      "toothAlpha" : 0.080000000000000002,
-                                      "toothClump" : 0.29999999999999999,
+                                      "toothAlpha" : 0.08,
+                                      "toothClump" : 0.3,
                                       "toothSize" : 1,
                                       "weight" : 0
                                     },
@@ -470,13 +461,13 @@
                                               "baseline" : true,
                                               "center" : {
                                                 "x" : 0.5,
-                                                "y" : 0.16200000000000001
+                                                "y" : 0.162
                                               },
                                               "color" : "#F4DFC6",
                                               "fontFamily" : "Inter",
-                                              "fontSize" : 0.059999999999999998,
+                                              "fontSize" : 0.06,
                                               "fontWeight" : 800,
-                                              "letterSpacing" : -0.050000000000000003,
+                                              "letterSpacing" : -0.05,
                                               "text" : "GOSPEL OF LUKE",
                                               "textAlign" : "center"
                                             },
@@ -486,9 +477,9 @@
                                         "id" : "series-bottom-bleed-top",
                                         "props" : {
                                           "angle" : 0,
-                                          "core" : 0.59999999999999998,
+                                          "core" : 0.6,
                                           "gain" : 6,
-                                          "level" : 0.55000000000000004,
+                                          "level" : 0.55,
                                           "radius" : 14,
                                           "stretch" : 1
                                         },
@@ -498,7 +489,7 @@
                                     "id" : "series-series-title-paint-top",
                                     "props" : {
                                       "animated" : false,
-                                      "bleed" : 0.34999999999999998,
+                                      "bleed" : 0.35,
                                       "dissolve" : 0,
                                       "dropout" : 0,
                                       "feather" : 0,
@@ -509,19 +500,19 @@
                                       "grainSize" : 1.2,
                                       "grainSmooth" : 1,
                                       "mottle" : 0,
-                                      "opacity" : 0.96999999999999997,
+                                      "opacity" : 0.97,
                                       "patches" : 0,
                                       "roughness" : 0,
                                       "roughnessScale" : 4,
                                       "seed" : 3,
-                                      "softness" : 0.20000000000000001,
+                                      "softness" : 0.2,
                                       "spatter" : 0,
                                       "spread" : 1,
                                       "tooth" : 1.5,
-                                      "toothAlpha" : 0.080000000000000002,
-                                      "toothClump" : 0.10000000000000001,
+                                      "toothAlpha" : 0.08,
+                                      "toothClump" : 0.1,
                                       "toothSize" : 1,
-                                      "weight" : 0.80000000000000004
+                                      "weight" : 0.8
                                     },
                                     "type" : "TextTexture"
                                   }
@@ -545,7 +536,7 @@
                           "animated" : false,
                           "bias" : 0,
                           "chroma" : 0,
-                          "grainSize" : 0.80000000000000004,
+                          "grainSize" : 0.8,
                           "strength" : 0
                         },
                         "type" : "FilmGrain"
@@ -558,38 +549,21 @@
                     "type" : "Group"
                   }
                 ],
-                "id" : "series-picture",
+                "id" : "cost-scene",
                 "props" : {
 
                 },
                 "type" : "Group"
               }
             ],
-            "id" : "series-retro",
+            "id" : "cost-ink-fringe",
             "props" : {
-              "colorLag" : 0.80000000000000004,
-              "degauss" : 0,
-              "degaussSettle" : 12,
-              "fps" : 0,
-              "ghost" : 0,
-              "glitch" : 0,
-              "glitchHold" : 2,
-              "hook" : 0,
-              "hookAt" : 0,
-              "jitter" : 0,
-              "lines" : 540,
-              "raster" : 0,
-              "roll" : 0,
-              "seed" : 231,
-              "slip" : 0,
-              "smear" : 1,
-              "snow" : 0.02,
-              "splitFields" : false,
-              "static" : 0,
-              "sway" : 0,
-              "tear" : 0
+              "amount" : 0.7,
+              "sigmaB" : 4.5,
+              "sigmaG" : 0.5,
+              "sigmaR" : 2.2
             },
-            "type" : "AnalogSignal"
+            "type" : "InkFringe"
           },
           {
             "children" : [
@@ -613,14 +587,14 @@
                                       "baseline" : true,
                                       "center" : {
                                         "x" : 0.361485,
-                                        "y" : 0.94516599999999995
+                                        "y" : 0.945166
                                       },
                                       "color" : "#F4DFC6",
                                       "fontFamily" : "Fraunces",
-                                      "fontSize" : 0.040557999999999997,
+                                      "fontSize" : 0.040558,
                                       "fontWeight" : 600,
                                       "italic" : true,
-                                      "letterSpacing" : -0.025999999999999999,
+                                      "letterSpacing" : -0.026,
                                       "lineHeight" : 1,
                                       "opticalSize" : 144,
                                       "soft" : 0,
@@ -639,12 +613,12 @@
                                       "anchorX" : "left",
                                       "baseline" : true,
                                       "center" : {
-                                        "x" : 0.48851299999999998,
-                                        "y" : 0.94516599999999995
+                                        "x" : 0.488513,
+                                        "y" : 0.945166
                                       },
                                       "color" : "#F4DFC6",
                                       "fontFamily" : "Fraunces",
-                                      "fontSize" : 0.040557999999999997,
+                                      "fontSize" : 0.040558,
                                       "fontWeight" : 700,
                                       "letterSpacing" : -0.012,
                                       "lineHeight" : 1,
@@ -681,7 +655,7 @@
                           "blur" : 14,
                           "color" : "#101A10",
                           "distance" : 0,
-                          "intensity" : 0.80000000000000004
+                          "intensity" : 0.8
                         },
                         "type" : "DropShadow"
                       }
@@ -690,14 +664,14 @@
                     "props" : {
                       "dispersion" : 0,
                       "intensity" : 0.25,
-                      "knee" : 0.59999999999999998,
+                      "knee" : 0.6,
                       "mist" : 0,
-                      "mistRadius" : 0.69999999999999996,
+                      "mistRadius" : 0.7,
                       "pulse" : 0,
-                      "radius" : 0.20000000000000001,
+                      "radius" : 0.2,
                       "saturation" : 1,
                       "shoulder" : 0.5,
-                      "threshold" : 0.45000000000000001,
+                      "threshold" : 0.45,
                       "tint" : "#FFE9C4",
                       "veil" : 0
                     },
@@ -708,14 +682,14 @@
                 "props" : {
                   "dispersion" : 0,
                   "intensity" : 1,
-                  "knee" : 0.59999999999999998,
-                  "mist" : 0.29999999999999999,
-                  "mistRadius" : 0.69999999999999996,
+                  "knee" : 0.6,
+                  "mist" : 0.3,
+                  "mistRadius" : 0.7,
                   "pulse" : 0,
-                  "radius" : 0.59999999999999998,
+                  "radius" : 0.6,
                   "saturation" : 1,
                   "shoulder" : 0.5,
-                  "threshold" : 0.45000000000000001,
+                  "threshold" : 0.45,
                   "tint" : "#FFE9C4",
                   "veil" : 0
                 },
@@ -742,9 +716,12 @@
               {
                 "children" : [
                   {
+                    "children" : [
+
+                    ],
                     "id" : "luke-callout-fill",
                     "props" : {
-                      "color" : "#3A3626"
+                      "color" : "#1F3C44"
                     },
                     "type" : "SolidColor"
                   }
@@ -753,7 +730,7 @@
                 "props" : {
                   "mask" : {
                     "placement" : {
-                      "grow" : 0.35416700000000001,
+                      "grow" : 0.354167,
                       "mode" : "ink",
                       "rotation" : 0
                     },
@@ -776,7 +753,7 @@
               "grain" : 0,
               "grainChroma" : 0,
               "grainColor" : "#F4DFC6",
-              "grainEdge" : 0.80000000000000004,
+              "grainEdge" : 0.8,
               "grainSize" : 1.2,
               "grainSmooth" : 1,
               "mottle" : 0,
@@ -785,12 +762,12 @@
               "roughness" : 0,
               "roughnessScale" : 4,
               "seed" : 11,
-              "softness" : 0.90000000000000002,
+              "softness" : 0.9,
               "spatter" : 0,
               "spread" : 0,
-              "tooth" : 0.69999999999999996,
-              "toothAlpha" : 0.040000000000000001,
-              "toothClump" : 0.20000000000000001,
+              "tooth" : 0.7,
+              "toothAlpha" : 0.04,
+              "toothClump" : 0.2,
               "toothSize" : 1,
               "weight" : 0
             },
@@ -805,13 +782,16 @@
                       {
                         "children" : [
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-0",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.36302000000000001,
-                                "y" : 0.54564999999999997
+                                "x" : 0.36302,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -825,13 +805,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-1",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.38750000000000001,
-                                "y" : 0.54564999999999997
+                                "x" : 0.3875,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -845,13 +828,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-2",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.41510000000000002,
-                                "y" : 0.54564999999999997
+                                "x" : 0.4151,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -865,13 +851,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-3",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
                                 "x" : 0.44427,
-                                "y" : 0.54564999999999997
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -885,13 +874,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-4",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
                                 "x" : 0.48229,
-                                "y" : 0.54564999999999997
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -905,13 +897,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-5",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.50468999999999997,
-                                "y" : 0.54564999999999997
+                                "x" : 0.50469,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -925,13 +920,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-6",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.52656000000000003,
-                                "y" : 0.54564999999999997
+                                "x" : 0.52656,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -945,13 +943,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-7",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.55364999999999998,
-                                "y" : 0.54564999999999997
+                                "x" : 0.55365,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -965,13 +966,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-8",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.57813000000000003,
-                                "y" : 0.54564999999999997
+                                "x" : 0.57813,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -985,13 +989,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-9",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.60260000000000002,
-                                "y" : 0.54564999999999997
+                                "x" : 0.6026,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -1005,13 +1012,16 @@
                             "type" : "Text"
                           },
                           {
+                            "children" : [
+
+                            ],
                             "id" : "luke-callout-text-10",
                             "props" : {
                               "anchorX" : "center",
                               "baseline" : true,
                               "center" : {
-                                "x" : 0.63021000000000005,
-                                "y" : 0.54564999999999997
+                                "x" : 0.63021,
+                                "y" : 0.54565
                               },
                               "color" : "#F4DFC6",
                               "fontFamily" : "Anton",
@@ -1035,9 +1045,9 @@
                     "id" : "luke-callout-text-bleed",
                     "props" : {
                       "angle" : 0,
-                      "core" : 0.59999999999999998,
+                      "core" : 0.6,
                       "gain" : 6,
-                      "level" : 0.55000000000000004,
+                      "level" : 0.55,
                       "radius" : 14,
                       "stretch" : 1
                     },
@@ -1058,17 +1068,17 @@
                   "grainSize" : 1.2,
                   "grainSmooth" : 1,
                   "mottle" : 0,
-                  "opacity" : 0.93999999999999995,
+                  "opacity" : 0.94,
                   "patches" : 0,
                   "roughness" : 0,
                   "roughnessScale" : 4,
                   "seed" : 3,
-                  "softness" : 0.20000000000000001,
+                  "softness" : 0.2,
                   "spatter" : 0,
                   "spread" : 0,
                   "tooth" : 3,
-                  "toothAlpha" : 0.080000000000000002,
-                  "toothClump" : 0.29999999999999999,
+                  "toothAlpha" : 0.08,
+                  "toothClump" : 0.3,
                   "toothSize" : 1,
                   "weight" : 0
                 },

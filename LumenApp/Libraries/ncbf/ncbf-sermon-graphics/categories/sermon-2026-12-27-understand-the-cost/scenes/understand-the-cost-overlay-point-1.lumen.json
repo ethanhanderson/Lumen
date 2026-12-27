@@ -1,0 +1,900 @@
+{
+  "assets" : {
+    "folder" : "understand-the-cost",
+    "fonts" : {
+
+    },
+    "photos" : {
+
+    },
+    "sdf" : {
+
+    }
+  },
+  "canvas" : {
+    "colorSpace" : "p3-linear",
+    "durationSeconds" : 0,
+    "fps" : 1,
+    "height" : 1080,
+    "toneMapping" : "aces",
+    "width" : 1920
+  },
+  "export" : {
+
+  },
+  "id" : "understand-the-cost-overlay-point-1",
+  "meta" : {
+    "kind" : "still",
+    "name" : "Point 1 Livestream Callout",
+    "summary" : "Livestream overlay with a transparent background: the callout card of the slide Point 1 Callout, its bottom edge at y 995.",
+    "tags" : [
+      "sermon",
+      "live",
+      "ncbf",
+      "luke",
+      "retro",
+      "callout",
+      "point",
+      "overlay"
+    ]
+  },
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+              {
+                "children" : [
+
+                ],
+                "id" : "overlay-backing",
+                "props" : {
+                  "color" : "#2E5058"
+                },
+                "type" : "SolidColor"
+              },
+              {
+                "children" : [
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+
+                            ],
+                            "id" : "luke-callout-fill",
+                            "props" : {
+                              "color" : "#1F3C44"
+                            },
+                            "type" : "SolidColor"
+                          }
+                        ],
+                        "id" : "luke-callout-body",
+                        "props" : {
+                          "mask" : {
+                            "placement" : {
+                              "grow" : 0.895833,
+                              "mode" : "ink",
+                              "rotation" : 0
+                            },
+                            "source" : {
+                              "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1720 235\"><rect x=\"0\" y=\"0\" width=\"1720\" height=\"235\"/></svg>"
+                            },
+                            "type" : "alpha"
+                          }
+                        },
+                        "type" : "Group"
+                      }
+                    ],
+                    "id" : "luke-callout-paint",
+                    "props" : {
+                      "animated" : false,
+                      "bleed" : 0,
+                      "dissolve" : 0,
+                      "dropout" : 0,
+                      "feather" : 0,
+                      "grain" : 0,
+                      "grainChroma" : 0,
+                      "grainColor" : "#F4DFC6",
+                      "grainEdge" : 0.8,
+                      "grainSize" : 1.2,
+                      "grainSmooth" : 1,
+                      "mottle" : 0,
+                      "opacity" : 1,
+                      "patches" : 0,
+                      "roughness" : 0,
+                      "roughnessScale" : 4,
+                      "seed" : 11,
+                      "softness" : 0.9,
+                      "spatter" : 0,
+                      "spread" : 0,
+                      "tooth" : 0.7,
+                      "toothAlpha" : 0.04,
+                      "toothClump" : 0.2,
+                      "toothSize" : 1,
+                      "weight" : 0
+                    },
+                    "type" : "TextTexture"
+                  },
+                  {
+                    "children" : [
+                      {
+                        "children" : [
+                          {
+                            "children" : [
+                              {
+                                "children" : [
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-0",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.09422,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "L",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-1",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.11556,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "i",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-2",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.13909,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "v",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-3",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.16263,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "i",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-4",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.18561,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "n",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-5",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.21735,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "g",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-6",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.2573,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "a",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-7",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.28849,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "c",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-8",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.32024,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "c",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-9",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.35252,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "o",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-10",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.37934,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "r",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-11",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.40779,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "d",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-12",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.43077,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "i",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-13",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.45376,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "n",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-14",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.4855,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "g",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-15",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.51943,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "t",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-16",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.54624,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "o",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-17",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.58017,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "t",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-18",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.60644,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "h",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-19",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.63818,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "e",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-20",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.68579,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "W",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-21",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.71698,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "i",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-22",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.73175,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "l",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-23",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.74654,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "l",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-24",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.77772,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "o",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-25",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.80344,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "f",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-26",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.83573,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "G",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-27",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.86747,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "o",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  },
+                                  {
+                                    "children" : [
+
+                                    ],
+                                    "id" : "luke-callout-text-28",
+                                    "props" : {
+                                      "anchorX" : "center",
+                                      "baseline" : true,
+                                      "center" : {
+                                        "x" : 0.89976,
+                                        "y" : 0.54797
+                                      },
+                                      "color" : "#F4DFC6",
+                                      "fontFamily" : "Anton",
+                                      "fontSize" : 0.11558,
+                                      "fontWeight" : 400,
+                                      "letterSpacing" : -0.055,
+                                      "lineHeight" : 1,
+                                      "text" : "d",
+                                      "textAlign" : "center"
+                                    },
+                                    "type" : "Text"
+                                  }
+                                ],
+                                "id" : "luke-callout-text-letters",
+                                "props" : {
+
+                                },
+                                "type" : "Group"
+                              }
+                            ],
+                            "id" : "luke-callout-text-bleed",
+                            "props" : {
+                              "angle" : 0,
+                              "core" : 0.6,
+                              "gain" : 6,
+                              "level" : 0.55,
+                              "radius" : 14.71,
+                              "stretch" : 1
+                            },
+                            "type" : "Bleed"
+                          }
+                        ],
+                        "id" : "luke-callout-text-paint",
+                        "props" : {
+                          "animated" : false,
+                          "bleed" : 0,
+                          "dissolve" : 0,
+                          "dropout" : 0,
+                          "feather" : 0,
+                          "grain" : 0,
+                          "grainChroma" : 0,
+                          "grainColor" : "#F4DFC6",
+                          "grainEdge" : 0,
+                          "grainSize" : 1.2,
+                          "grainSmooth" : 1,
+                          "mottle" : 0,
+                          "opacity" : 0.94,
+                          "patches" : 0,
+                          "roughness" : 0,
+                          "roughnessScale" : 4,
+                          "seed" : 3,
+                          "softness" : 0.2,
+                          "spatter" : 0,
+                          "spread" : 0,
+                          "tooth" : 3,
+                          "toothAlpha" : 0.08,
+                          "toothClump" : 0.3,
+                          "toothSize" : 1,
+                          "weight" : 0
+                        },
+                        "type" : "TextTexture"
+                      }
+                    ],
+                    "id" : "luke-callout-text-shadow0",
+                    "props" : {
+                      "angle" : 180,
+                      "blur" : 29.42,
+                      "color" : "#101A10",
+                      "distance" : 0,
+                      "intensity" : 1
+                    },
+                    "type" : "DropShadow"
+                  }
+                ],
+                "id" : "luke-callout",
+                "props" : {
+                  "transform" : {
+                    "offsetY" : 0
+                  }
+                },
+                "type" : "Group"
+              }
+            ],
+            "id" : "overlay-panel",
+            "props" : {
+              "mask" : {
+                "placement" : {
+                  "grow" : 0.895833,
+                  "mode" : "ink",
+                  "rotation" : 0
+                },
+                "source" : {
+                  "svg" : "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1720 236\"><rect x=\"0\" y=\"0\" width=\"1720\" height=\"236\"/></svg>"
+                },
+                "type" : "alpha"
+              }
+            },
+            "type" : "Group"
+          }
+        ],
+        "id" : "overlay-place",
+        "props" : {
+          "transform" : {
+            "offsetY" : 0.312037
+          }
+        },
+        "type" : "Group"
+      }
+    ],
+    "id" : "luke-callout-root",
+    "props" : {
+
+    },
+    "type" : "Group"
+  },
+  "schemaVersion" : 1
+}
