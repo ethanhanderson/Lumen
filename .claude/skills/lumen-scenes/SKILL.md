@@ -20,6 +20,12 @@ If the Lumen app runs, the tools talk to it and each edit shows on the canvas at
 - One page for each sermon. Edit it in place: `scene.history` keeps the older versions. To compare looks, use a temporary duplicate and delete it when the choice is made. Do not leave a second page.
 - Overlays such as livestream callouts are scenes too, on the page of their sermon. `scene.render` always gives an opaque picture. For a transparent PNG, export from the app with alpha, or run `library.export`, then `lumenexport still --scene <exported file> --assets <library>/assets/<folder> --out <file.png> --color sRGB --alpha`.
 
+## Keep it tidy
+
+- Scenes have undo (`scene.history`) and git, so most work needs no backup. Back up the store only before a risky or bulk change.
+- Keep at most one store backup, beside the store, named `Store-backup-<date>-delete-when-replaced`. When you make a new one and it passes its check, remove the old one.
+- At the end of each job, remove what you made along the way: scratch files, test renders, comparison sheets, temporary duplicates and rejected drafts. Do not keep them in case someone wants them.
+
 ## Procedure for a change
 
 1. Find the scene: `scene.find` (`--text`, `--library`, `--category`, `--kind`, `--usesComponent`). The result gives `ref` (`<library>/<scene id>`).
