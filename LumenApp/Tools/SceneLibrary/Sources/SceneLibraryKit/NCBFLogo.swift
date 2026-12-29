@@ -3,8 +3,8 @@ import Synchronization
 
 /// The NCBF logo as live `Text` nodes, set as the Logo Package specification sets it (I-APP-LOGO-1).
 ///
-/// The logo is never an image in a scene: live text takes any colour and any shader effect. The spec is
-/// `Fixtures/logo/Specifications.txt` (a copy of the Logo Package file); the reference pictures are
+/// The logo is always live text in a scene, never an image, so it takes any colour and any shader effect. The spec is
+/// `Fixtures/logo/Specifications.txt` (the Logo Package file plus section 7, its use in Lumen); the reference pictures are
 /// `Fixtures/logo/*@2x.png` (white ink, transparent). Fraunces variable, opsz 144, SOFT 0, WONK 1.
 /// The ink of each run is measured with the export engine itself, so the nodes place the ink where the engine draws it.
 public enum NCBFLogo {
@@ -54,7 +54,7 @@ public enum NCBFLogo {
              Run(text: "Bible Fellowship", italic: false, weight: 700, tracking: -0.018, sizePoints: 132, join: .line(baselinePoints: 175.6))]
         case .wordmarkHorizontal:
             [Run(text: "New Covenant", italic: true, weight: 600, tracking: -0.026, sizePoints: 82.92, join: .line(baselinePoints: 0)),
-             // The spec text says 17 pt; the vector artwork has 16 pt between the two inks as the engine measures them, and the artwork wins.
+             // The spec's 17 pt runs from the advance of the first run (4.2). Between the two inks the engine measures that as 16 pt.
              Run(text: "Bible Fellowship", italic: false, weight: 700, tracking: -0.012, sizePoints: 82.92, join: .inkGap(points: 16.0))]
         case .lettermark:
             [Run(text: "NCBF", italic: false, weight: 600, tracking: -0.05, sizePoints: 200, join: .line(baselinePoints: 0))]
@@ -154,49 +154,66 @@ public enum NCBFLogo {
                 Double(box.x1 + 1) / Double(canvasWidth), Double(box.y1 + 1) / Double(canvasHeight))
     }
 
-    /// The texts and tracking that the spec allows for a logo run, by text.
-    static let allowed: [String: (italic: Bool, weight: Int, tracking: Set<Double>)] = [
-        "New Covenant": (true, 600, [-0.028, -0.026]),
-        "Bible Fellowship": (false, 700, [-0.018, -0.012]),
-        "NCBF": (false, 600, [-0.05]),
-        "NC": (false, 600, [-0.05]),
-        "BF": (false, 600, [-0.05]),
+    /// The face of each logo run, by text. `partner` is the other run of a two-part logo.
+    static let allowed: [String: (italic: Bool, weight: Int, tracking: [Double], partner: String?)] = [
+        "New Covenant": (true, 600, [-0.028, -0.026], "Bible Fellowship"),
+        "Bible Fellowship": (false, 700, [-0.018, -0.012], "New Covenant"),
+        "NCBF": (false, 600, [-0.05], nil),
+        "NC": (false, 600, [-0.05], "BF"),
+        "BF": (false, 600, [-0.05], "NC"),
     ]
 
-    /// The logo issues of one scene: a `Text` whose text is a logo run ("New Covenant", "Bible Fellowship", "NCBF",
-    /// "NC", "BF") but whose face props differ from the spec, and any `ImageTexture` of a logo file.
-    /// - Ensures: an empty list for a scene that follows I-APP-LOGO-1. Positions are not checked here; the
-    ///   render check in `scenelib logo-check` covers the set lockups.
+    /// The logo issues of one scene: a logo `Text` whose face props differ from the spec, and any `ImageTexture` of an
+    /// NCBF logo file.
+    ///
+    /// A `Text` is part of a logo when it is set in Fraunces, its whole text is a logo run, and the other run of a
+    /// two-part logo is in the scene too. The church name in another font, or a title "New Covenant" on its own, is
+    /// ordinary text. So a logo in the wrong font family is not found.
+    /// - Ensures: an empty list for a scene that follows I-APP-LOGO-1. Colour, size, place, alignment, effects and
+    ///   motion are the scene's choice and are not checked.
     public static func issues(in root: JSON, sceneID: String) -> [String] {
-        allNodes(root).compactMap { node in
+        let nodes = allNodes(root)
+        let logoTexts = Set(nodes.compactMap(frauncesText))
+        return nodes.compactMap { node in
             let id = node["id"]?.string ?? "?"
             let props = node["props"]?.object ?? [:]
-            switch node["type"]?.string {
-            case "ImageTexture":
+            if node["type"]?.string == "ImageTexture" {
                 let url = props["url"]?.string ?? ""
-                let isLogo = url.range(of: #"ncbf-(wordmark|lettermark)|logo"#, options: [.regularExpression, .caseInsensitive]) != nil
-                return isLogo ? "\(sceneID)/\(id): the logo is an image (\(url)); use NCBFLogo text" : nil
-            case "Text":
-                guard let text = props["text"]?.string, let rule = allowed[text] else { return nil }
-                let wrong = wrongProps(props, rule)
-                return wrong.isEmpty ? nil : "\(sceneID)/\(id): \"\(text)\" differs from the logo spec in \(wrong.joined(separator: ", "))"
-            default:
-                return nil
+                return isLogoFile(url) ? "\(sceneID)/\(id): the logo is an image (\(url)); use live Text (NCBFLogo.nodes)" : nil
             }
+            guard let text = frauncesText(node), let rule = allowed[text] else { return nil }
+            if let partner = rule.partner, !logoTexts.contains(partner) { return nil }
+            let wrong = wrongProps(props, rule)
+            return wrong.isEmpty ? nil : "\(sceneID)/\(id): \"\(text)\" differs from the logo spec in \(wrong.joined(separator: ", "))"
         }
     }
 
+    /// The text of a `Text` node set in Fraunces, or nil.
+    private static func frauncesText(_ node: JSONObject) -> String? {
+        guard node["type"]?.string == "Text", let props = node["props"]?.object, props["fontFamily"]?.string == "Fraunces" else { return nil }
+        return props["text"]?.string
+    }
+
+    /// True for a file name of the Logo Package. Another picture with "logo" in its name is not the NCBF logo.
+    private static func isLogoFile(_ url: String) -> Bool {
+        url.range(of: #"ncbf-(wordmark|lettermark|logo|[a-z]+-(avatar|watermark))"#, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
     /// The names of the face props of a logo Text that differ from the spec.
-    static func wrongProps(_ props: JSONObject, _ rule: (italic: Bool, weight: Int, tracking: Set<Double>)) -> [String] {
+    static func wrongProps(_ props: JSONObject, _ rule: (italic: Bool, weight: Int, tracking: [Double], partner: String?)) -> [String] {
+        let text = props["text"]?.string ?? ""
+        let tracking = props["letterSpacing"]?.number ?? 0
+        let transform = props["textTransform"]?.string ?? "none"
         let checks: [(String, Bool)] = [
-            ("fontFamily", props["fontFamily"]?.string == "Fraunces"),
             ("fontWeight", props["fontWeight"]?.number == Double(rule.weight)),
             ("italic", (props["italic"] == .bool(true)) == rule.italic),
             ("opticalSize", props["opticalSize"]?.number == 144),
             ("soft", props["soft"]?.number == 0),
             ("wonk", props["wonk"]?.number == 1),
-            ("letterSpacing", rule.tracking.contains(props["letterSpacing"]?.number ?? .nan)),
-            ("textTransform", (props["textTransform"]?.string ?? "none") == "none"),
+            // Half a tracking unit: a rounded value is the same setting.
+            ("letterSpacing", rule.tracking.contains { abs($0 - tracking) <= 0.0005 }),
+            // Upper case leaves "NCBF", "NC" and "BF" as they are.
+            ("textTransform", transform == "none" || (transform == "uppercase" && text == text.uppercased())),
             ("fontWidth", (props["fontWidth"]?.number ?? 0) == 0),
         ]
         return checks.filter { !$0.1 }.map(\.0)

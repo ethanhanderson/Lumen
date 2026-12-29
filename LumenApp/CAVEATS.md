@@ -104,8 +104,6 @@ Open gaps only. Delete an entry when its gap closes. IDs are not reused.
   of 255); `page.render` follows the same rule. Timed and video frames show a still at the default time.
 - C51 — A scene opened from a file opens focused with no page, and Back leaves it without a prompt.
 - C57 — The Undo button of the agent notice leaves the original window undo step in the stack, where it does nothing.
-- C62 — The one-line NCBF wordmark sets 16 pt between its two runs, not the 17 pt of the spec, to match the vector
-  artwork as the engine measures ink.
 - C63 — The app crashed once (2026-12-03) during a `lumen scene.edit` through the control socket: `EXC_BREAKPOINT` in an
   `AsyncThrowingStream` closure inside `Network.framework`. Cause not found.
 - C69 — Page motion keeps one renderer for each dynamic frame with no cap (`FrameMotionPolicy` only slows the frames),

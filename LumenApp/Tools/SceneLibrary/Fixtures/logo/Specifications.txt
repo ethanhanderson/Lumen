@@ -1,137 +1,140 @@
-NCBF WORDMARK AND LETTERMARK: FONT AND STYLE SPECIFICATION
-==========================================================
+NCBF WORDMARK AND LETTERMARK: BUILD SPECIFICATION
+=================================================
 
-This file is the source for the logo package. The Illustrator source files were deleted on 31 Oct 2026.
-Rebuild any artwork from this file and the variable Fraunces files in section 1.
-All sizes are in points (pt). At 1x, 1 pt = 1 px.
+This file gives the measurements needed to rebuild every file in the logo package.
+All sizes are in points (pt). At 1x, 1 pt = 1 px. At 2x, 1 pt = 2 px.
 
 1. FONT
 -------
-Family:    Fraunces (standard release, variable font)
+Family:    Fraunces, variable font, version 1.000
 Source:    https://github.com/undercasetype/Fraunces  (fonts/variable/)
-           https://fonts.google.com/specimen/Fraunces
 Licence:   SIL Open Font License 1.1
-Files:
-  Fraunces[SOFT,WONK,opsz,wght].ttf          roman
-  Fraunces-Italic[SOFT,WONK,opsz,wght].ttf   italic
+Files (in "New Branding/Resources"):
+  Fraunces-VF.ttf          roman
+  Fraunces-Italic-VF.ttf   italic
 
 Axis settings for all artwork:
-  opsz = 144     display optical size (not the default 9)
+  opsz = 144
   SOFT = 0
   WONK = 1
   wght = 600 (SemiBold) or 700 (Bold), set per style in section 2
 
-Editors without axis control: make a temporary static instance with fontTools.
-Do not install the instance. Use the name table option so the name is correct:
-  python3 -m fontTools.varLib.instancer --update-name-table "Fraunces[SOFT,WONK,opsz,wght].ttf" opsz=144 SOFT=0 WONK=1 wght=600 -o Fraunces144-SemiBold.ttf
-  python3 -m fontTools.varLib.instancer --update-name-table "Fraunces-Italic[SOFT,WONK,opsz,wght].ttf" opsz=144 SOFT=0 WONK=1 wght=600 -o Fraunces144-SemiBoldItalic.ttf
-  python3 -m fontTools.varLib.instancer --update-name-table "Fraunces[SOFT,WONK,opsz,wght].ttf" opsz=144 SOFT=0 WONK=1 wght=700 -o Fraunces144-Bold.ttf
+For an editor without variable-axis controls, make static fonts with fontTools. Run from "New Branding/Resources":
+  python3 -m fontTools.varLib.instancer --update-name-table Fraunces-VF.ttf opsz=144 SOFT=0 WONK=1 wght=600 -o Fraunces144-SemiBold.ttf
+  python3 -m fontTools.varLib.instancer --update-name-table Fraunces-Italic-VF.ttf opsz=144 SOFT=0 WONK=1 wght=600 -o Fraunces144-SemiBoldItalic.ttf
+  python3 -m fontTools.varLib.instancer --update-name-table Fraunces-VF.ttf opsz=144 SOFT=0 WONK=1 wght=700 -o Fraunces144-Bold.ttf
 
 2. STYLES
 ---------
-Style             File                      opsz  wght  Italic
-SemiBold          Fraunces (roman)          144   600   no
-SemiBoldItalic    Fraunces-Italic           144   600   yes
-Bold              Fraunces (roman)          144   700   no
+Style             File                      opsz  SOFT  WONK  wght
+SemiBold          Fraunces-VF.ttf           144   0     1     600
+SemiBoldItalic    Fraunces-Italic-VF.ttf    144   0     1     600
+Bold              Fraunces-VF.ttf           144   0     1     700
 
-3. SETTING RULES
-----------------
-3.1 Tracking. Tracking is in 1/1000 em, the same unit as Illustrator. Tracking -28 means letter-spacing -0.028 em.
-    Apply tracking between characters only, not after the last character.
-3.2 Kerning. Use the kerning in the font (GPOS). Do not add manual kerning.
-3.3 Centring. Centre each line horizontally on its ink bounds, not its advance width.
-    Centre the whole artwork on the artboard, both ways, by ink bounds.
-3.4 Clear space. For wordmarks and the one-line lettermark (4.1, 4.2, 4.4), add clear space on every
-    side equal to 10 percent of the larger ink dimension. The artboard is the ink bounds plus this
-    clear space. Margins measure equal on all four sides.
-    Square social avatars (4.3, 4.5) use a different rule: the artboard is a fixed square, the ink is
-    centred, and the ink bounding-box diagonal is 80 percent of the artboard width so a circular crop
-    does not clip the mark. The SermonAudio artwork (4.6) centres the one-line lettermark on a 3:2
-    artboard with ink width at 70 percent of the artboard width.
-3.5 Colour. Black (#000000) or white (#FFFFFF) foreground only. The vector files and the transparent PNGs have no background shape.
-    The background variants use a solid #FFFFFF (black on white) or #000000 (white on black).
+3. HOW THE MEASUREMENTS WORK
+----------------------------
+3.1 Tracking is in 1/1000 em, the unit Illustrator uses. Tracking -28 is a letter-spacing of -0.028 em.
+    It is applied between characters, with none after the last character of a run.
+3.2 Kerning is the font's built-in kerning (GPOS), with no manual adjustments.
+3.3 "Ink" is the visible outline of the letters. "Ink box" is the smallest rectangle around it.
+    Positions given as "centred" are measured from the ink box, not from the advance width.
+3.4 Artboards are sized in one of two ways. The ink box is centred on the artboard in both.
+    Clear space:   the artboard is the ink box plus a margin on all four sides. The margin is 10 percent
+                   of the longer side of the ink box.
+    Circle-safe:   the artboard is an 800 x 800 pt square. The artwork is scaled until the diagonal of its
+                   ink box is 640 pt (80 percent of the artboard width).
+3.5 Colour values are sRGB hex. Section 5 lists the fill and background of each file.
 
 4. ARTWORK
 ----------
 4.1 ncbf-wordmark-stacked
-    Line 1: "New Covenant"       SemiBoldItalic  150 pt  tracking -28   centred
-    Line 2: "Bible Fellowship"   Bold            132 pt  tracking -18   centred
-    Baseline to baseline: 175.6 pt (line 2 below line 1).
-    Artboard (1x): 1028.22 x 485.56 pt, clear space included.
+    Line 1: "New Covenant"       SemiBoldItalic  150 pt  tracking -28
+    Line 2: "Bible Fellowship"   Bold            132 pt  tracking -18
+    Position: the ink boxes of the two lines share one vertical centre line.
+    Baseline to baseline: 175.6 pt.
+    Artboard: clear space, 1028.22 x 485.56 pt.
 
 4.2 ncbf-wordmark-horizontal
-    "New Covenant"      SemiBoldItalic   82.92 pt  tracking -26
-    "Bible Fellowship"  Bold             82.92 pt  tracking -12
-    One line. The two runs are 17 pt apart. The pair is centred on the artboard.
-    Artboard (1x): 1216.03 x 284.11 pt, clear space included.
+    Run 1: "New Covenant"        SemiBoldItalic  82.92 pt  tracking -26
+    Run 2: "Bible Fellowship"    Bold            82.92 pt  tracking -12
+    Position: both runs sit on one baseline. Run 2 starts 17 pt after the advance width of run 1 ends.
+    Artboard: clear space, 1216.03 x 284.11 pt.
 
 4.3 ncbf-lettermark-nc-bf
-    "NC"  SemiBold  200 pt  tracking -50   centred
-    "BF"  SemiBold  200 pt  tracking -50   centred
-    Baseline to baseline: 168 pt (BF below NC).
-    Square artboard (1x): 800 x 800 pt (2x: 1600 x 1600 px). For favicons and social avatars.
-    The ink is scaled and centred so its bounding-box diagonal is 80 percent of the artboard
-    width (640 pt). The whole ink box therefore sits inside the inscribed circle with margin,
-    matching YouTube/Facebook circular avatar crops. Side/top/bottom margins are unequal because
-    the ink is not square; the binding constraint is the diagonal, not equal clear space.
+    Line 1: "NC"  SemiBold  200 pt  tracking -50
+    Line 2: "BF"  SemiBold  200 pt  tracking -50
+    Position: the ink boxes of the two lines share one vertical centre line.
+    Baseline to baseline: 168 pt.
+    Artboard: circle-safe, 800 x 800 pt. The type is about 323.3 pt after scaling.
 
 4.4 ncbf-lettermark-ncbf
-    "NCBF"  SemiBold  200 pt  tracking -50   centred
-    Artboard (1x): 558.52 x 238.77 pt, clear space included.
+    "NCBF"  SemiBold  200 pt  tracking -50
+    Artboard: clear space, 558.52 x 238.77 pt.
 
 4.5 ncbf-lettermark-nc
     "N"  SemiBold        200 pt  tracking 0
     "c"  SemiBoldItalic  200 pt  tracking 0
-    The "N" is roman. The "c" is italic. Both sit on one baseline, centred as one unit.
-    Square artboard (1x): 800 x 800 pt (2x: 1600 x 1600 px). For favicons and social avatars.
-    Same circle-safe rule as 4.3: ink bounding-box diagonal is 80 percent of the artboard width
-    (640 pt), ink centred on the artboard.
-
-4.6 ncbf-lettermark-ncbf-sermonaudio
-    Same setting as 4.4 ("NCBF" SemiBold 200 pt tracking -50), scaled onto a 3:2 landscape artboard.
-    Artboard (1x): 1500 x 1000 pt (2x: 3000 x 2000 px).
-    The lettermark is centred; ink width is 70 percent of the artboard width (1050 pt), which leaves
-    generous clear space on every side so the crop at SermonAudio's ~164 x 110 profile picture
-    does not cut any ink and the mark stays readable when small.
+    Position: both letters sit on one baseline. The "c" starts where the advance width of the "N" ends.
+    Artboard: circle-safe, 800 x 800 pt. The type is about 498.5 pt after scaling.
 
 5. PACKAGE CONTENTS
 -------------------
-vector/black/              SVG, black foreground, transparent background, outlines only
-vector/white/              SVG, white foreground, transparent background, outlines only
-png/black/1x/              PNG, black foreground, transparent background, 1 px per pt
-png/black/2x/              PNG, black foreground, transparent background, 2 px per pt (names end in @2x)
-png/white/1x/              PNG, white foreground, transparent background, 1 px per pt
-png/white/2x/              PNG, white foreground, transparent background, 2 px per pt (names end in @2x)
-png/black-on-white/1x/     PNG, black foreground on a solid #FFFFFF background, 1 px per pt
-png/black-on-white/2x/     PNG, black foreground on a solid #FFFFFF background, 2 px per pt (names end in @2x)
-png/white-on-black/1x/     PNG, white foreground on a solid #000000 background, 1 px per pt
-png/white-on-black/2x/     PNG, white foreground on a solid #000000 background, 2 px per pt (names end in @2x)
+Folder                     Format  Scale  Letters   Background
+vector/black/              SVG     1x     #000000   transparent
+vector/white/              SVG     1x     #FFFFFF   transparent
+png/black/1x/              PNG     1x     #000000   transparent
+png/black/2x/              PNG     2x     #000000   transparent
+png/white/1x/              PNG     1x     #FFFFFF   transparent
+png/white/2x/              PNG     2x     #FFFFFF   transparent
+png/black-on-white/1x/     PNG     1x     #000000   #FFFFFF
+png/black-on-white/2x/     PNG     2x     #000000   #FFFFFF
+png/white-on-black/1x/     PNG     1x     #FFFFFF   #000000
+png/white-on-black/2x/     PNG     2x     #FFFFFF   #000000
 
-The background variants fill the whole artboard, clear space included.
+Every folder holds the five artworks in section 4. The letters in the SVG files are converted to outlines.
+Solid backgrounds fill the whole artboard. PNG sizes are rounded to whole pixels. Names of 2x files end in @2x.
 
-Artworks (same name in every folder):
-  ncbf-wordmark-stacked              New Covenant / Bible Fellowship, stacked
-  ncbf-wordmark-horizontal           New Covenant Bible Fellowship, one line
-  ncbf-lettermark-nc-bf              NC / BF, stacked (circle-safe square avatar)
-  ncbf-lettermark-ncbf               NCBF, one line
-  ncbf-lettermark-nc                 Nc (circle-safe square avatar)
-  ncbf-lettermark-ncbf-sermonaudio   NCBF, one line on 3:2 (SermonAudio profile)
+6. SOCIAL IMAGES
+----------------
+All are PNG, at 800 x 800 px (1x) and 1600 x 1600 px (2x, name ends in @2x).
 
-6. KNOWN LIMITS
+6.1 social/youtube/ncbf-youtube-avatar.png
+    Artwork:     4.3
+    Letters:     #FFFFFF
+    Background:  #4A6B63 with the texture in 6.4 (FilmGrain grainSize 1.065, strength 0.735)
+
+6.2 social/youtube/ncbf-youtube-watermark.png
+    Artwork:     the type settings and position in 4.3, on a different artboard
+    Letters:     #4A6B63 (the background colour of 6.1), flat, no texture
+    Background:  transparent
+    Artboard:    800 x 800 pt square. The ink box is centred and 666.67 pt high, which leaves a margin at the
+                 top and bottom of 10 percent of the ink height. The type is about 429.3 pt after scaling.
+    YouTube accepts a square image of at least 150 x 150 px and under 1 MB.
+
+6.3 social/facebook/ncbf-facebook-avatar.png
+    Artwork:     4.3
+    Letters:     #FFFFFF
+    Background:  #6B5B8E with the texture in 6.4 (FilmGrain grainSize 0.5, strength 2.52)
+
+6.4 Avatar background texture
+    Layers, bottom to top: solid colour, FilmGrain shader, Paper shader. The letters go on top, without texture.
+    FilmGrain:   animated off, bias 0, chroma 0, with the grainSize and strength given for each avatar
+    Paper:       roughness 0.62, grainScale 0.62, displacement 0.34, seed 4
+    Render the background at 1600 x 1600 px in Display P3 and add the letters. This is the 2x file.
+    Scale it down to 800 x 800 px for the 1x file.
+
+7. USE IN LUMEN
 ---------------
-- The weights are the standard SemiBold (600) and Bold (700). Earlier Illustrator masters used intermediate weights
-  (610, 620, 680, 720, 470, 540, 550, 600) that the standard release does not have.
-- The SemiBold weight for the lettermarks was chosen for this package. It has not been checked against the brand.
+This section is only in Lumen's copy. Sections 1 to 6 are the logo package file, unchanged.
 
-7. SOCIAL PROFILE IMAGES
-------------------------
-These are PNG only. Each one is a solid colour fill with the paper texture and film grain shaders, with the mark on top.
-The background has no photo and no 3D glass shapes. Each background uses the colour of its banner scene.
-7.1 YouTube         social/youtube/ncbf-youtube-avatar.png          800 x 800 pt, 2x: @2x (1600 x 1600 px)
-                    Mark: ncbf-lettermark-nc-bf, 4.3 rules. Background: #4A6B63 (scene "youtube").
-7.2 Facebook        social/facebook/ncbf-facebook-avatar.png        800 x 800 pt, 2x: @2x (1600 x 1600 px)
-                    Mark: ncbf-lettermark-nc-bf, 4.3 rules. Background: #6B5B8E (scene "facebook").
-7.3 SermonAudio     social/sermonaudio/ncbf-sermonaudio-profile.png 1500 x 1000 pt, 2x: @2x (3000 x 2000 px)
-                    Mark: ncbf-lettermark-ncbf-sermonaudio, 4.6 rules. Background: #B8873A (scene "sermon").
-7.4 Ink colour: #2A2733 (the brand text colour from the banner scenes) or #FFFFFF. The file uses whichever has the
-    higher contrast against the average background colour under the mark.
+7.1 Always set the logo with live Text layers in Lumen, one layer for each run in section 4. Do not place a PNG or SVG
+    of the logo in a scene. The PNG files in this folder are only for comparing renders.
+7.2 Text settings: fontFamily Fraunces, opticalSize 144, soft 0, wonk 1, and the fontWeight, italic and tracking of the
+    run. Tracking / 1000 is letterSpacing (-28 is -0.028). The fonts in this folder are Fonts/Fraunces-roman.ttf and
+    Fonts/Fraunces-italic.ttf.
+7.3 Keep the size ratio, gap and baseline distance between the runs of one logo. Scale them together.
+7.4 The scene decides everything else: colour, size, place, alignment on the canvas, opacity, effects, texture, motion
+    and background. The artboards, clear space and colours in sections 3 to 6 describe the package files. They are not
+    limits on a scene.
+7.5 These settings are for the logo. The church name or "NCBF" in a title, caption or sentence is ordinary text and can
+    use any style.

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import SceneLibraryKit
 
-// I-APP-LOGO-1: every NCBF logo in a scene is live Fraunces text set as the Logo Package spec sets it.
+// I-APP-LOGO-1: every NCBF logo in a scene is live Text layers with the type settings of the Logo Package spec.
 
 /// The run table is the spec's table (Fixtures/logo/Specifications.txt, sections 1, 2 and 4).
 @Test func logoRunsAreTheSpecTable() {
@@ -41,6 +41,29 @@ import Testing
     #expect(issues.contains { $0.hasPrefix("s/wonky:") && $0.contains("wonk") })
     #expect(issues.contains { $0.hasPrefix("s/tracked:") && $0.contains("letterSpacing") })
     #expect(issues.contains { $0.hasPrefix("s/picture:") })
+}
+
+/// The check leaves ordinary text, other pictures and the scene's own choices alone.
+@Test func logoIssuesLeaveOtherContentAlone() {
+    let styledLogo: JSONObject = ["text": "NCBF", "fontFamily": "Fraunces", "fontWeight": 600, "opticalSize": 144, "soft": 0, "wonk": 1,
+                                  "letterSpacing": -0.0502, "textTransform": "uppercase", "color": "#4A6B63",
+                                  "textAlign": "right", "opacity": 0.4, "rotation": 12]
+    let root = SceneFile.node("Group", "root", [:], children: [
+        SceneFile.node("Text", "sermon-title", ["text": "New Covenant", "fontFamily": "Fraunces", "fontWeight": 400]),
+        SceneFile.node("Text", "caption", ["text": "NCBF", "fontFamily": "Inter", "fontWeight": 500]),
+        SceneFile.node("Text", "styled-logo", styledLogo),
+        SceneFile.node("ImageTexture", "partner", ["url": "partner-church-logo.png"]),
+    ])
+    #expect(NCBFLogo.issues(in: root, sceneID: "s").isEmpty)
+}
+
+/// "New Covenant" and "Bible Fellowship" together in Fraunces are the wordmark, so both are checked.
+@Test func logoIssuesCheckBothRunsOfAWordmark() {
+    let root = SceneFile.node("Group", "root", [:], children: [
+        SceneFile.node("Text", "one", ["text": "New Covenant", "fontFamily": "Fraunces", "fontWeight": 400]),
+        SceneFile.node("Text", "two", ["text": "Bible Fellowship", "fontFamily": "Fraunces", "fontWeight": 400]),
+    ])
+    #expect(NCBFLogo.issues(in: root, sceneID: "s").count == 2)
 }
 
 /// Every library scene follows I-APP-LOGO-1.
