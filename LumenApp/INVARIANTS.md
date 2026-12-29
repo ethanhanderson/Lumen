@@ -144,9 +144,10 @@ A linked copy is a scene with its own ref, page, order and history, and `SceneRe
 Participants: `SceneLink` (`LumenEdit`), `SceneDatabase+Links.swift` (`createLink`, `unlink`, `copies(of:)`, `syncCopies`, `releaseCopies`, `retargetCopies`), `SceneDatabase` (`commit`, `undo`, `revert`, `delete`, `scene`), `movePage`, `deletePage`, `importLibrary`, `exportLibrary`, `CategoryManifest.links`, `SceneSummary.link`, `PageFrameInfo.link`, `CreateScene.Source.link`, `Organize.unlink`, `LinkHandlers.swift`, `AppModel+Links.swift`, `FrameLabels`
 Enforced by: runtime check (`requireNotCopy` in each write of a copy; `createLink` refuses a copy as a source); tests (`LinkStoreTests`, `LinkExchangeTests`, `LinkCommandTests`, `SceneLinkTests`, `SchemaMigrationTests` version 4 to 5); the app side (the mark, the refused UI edit, the live update of a copy): prose only (CAVEATS C4)
 
-## I-APP-LIB-2 — The shipped libraries load with no error issues
+## I-APP-LIB-2 — The shipped libraries load with no error issues, and every scene file is listed
+A `category.json` lists each scene file under `Libraries/` once. `library.export` does not delete the file of a scene that the store no longer has, so such a file must be removed by hand. No test holds a count of the shipped scenes: the files give it.
 Participants: `LibraryLoader.discover(in:)` (both depths: library and folder), `Libraries/`
-Enforced by: tests (`LibraryTests.shippedLibrariesHaveNoErrors`, `LibraryTests.everySceneFileIsLoadedOnce`). The app shows issues in the Problems section.
+Enforced by: `scripts/verify.sh`, which runs the tests `LibraryTests.shippedLibrariesHaveNoErrors` and `LibraryTests.everySceneFileIsLoadedOnce`. The app shows issues in the Problems section.
 
 ## Export
 

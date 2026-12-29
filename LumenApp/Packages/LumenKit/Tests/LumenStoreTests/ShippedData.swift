@@ -34,6 +34,6 @@ enum ShippedData {
         return (walker?.compactMap { $0 as? String } ?? []).filter { $0.hasSuffix(suffix) }.sorted()
     }
 
-    /// The number of scene files below `Libraries/`: what every shipped library holds together (98 after the split of 2026-12-03).
+    /// The number of scene files below `Libraries/`: what every shipped library holds together.
     static var sceneFileCount: Int { files(in: librariesRoot, suffix: ".lumen.json").count }
 }

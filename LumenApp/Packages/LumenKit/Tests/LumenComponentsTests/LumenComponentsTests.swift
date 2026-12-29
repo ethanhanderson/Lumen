@@ -118,27 +118,14 @@ struct LibraryTests {
         }
     }
 
-    /// The rule behind the counts of the split (98 scenes: 85 in the NCBF folder, 13 in `examples`), stated for any layout: every
-    /// scene file under `Libraries/` is loaded by the loader exactly once, and no scene id is used twice in one library.
+    /// Every scene file under `Libraries/` is loaded by the loader exactly once: no file is missing from its `category.json`. The
+    /// expected scenes come from the files, so a new scene needs no change here.
     @Test("every scene file under Libraries/ is loaded once, whatever the layout")
     func everySceneFileIsLoadedOnce() {
         let found = LibraryLoader.discover(in: [librariesFolder])
         let loaded = found.libraries.flatMap { $0.categories.flatMap { $0.scenes.compactMap { $0.fileURL?.standardizedFileURL.path } } }
         #expect(Set(loaded).count == loaded.count)
         #expect(Set(loaded) == Set(libraryScenes().map { $0.standardizedFileURL.path }))
-    }
-
-    /// The literal counts of the shipped layout.
-    @Test("the shipped libraries hold 851 scenes: 838 in the NCBF folder and 13 examples")
-    func shippedSceneCounts() {
-        let found = LibraryLoader.discover(in: [librariesFolder])
-        func count(_ folder: String) -> Int { found.libraries.filter { $0.folderID == folder }.reduce(0) { $0 + $1.sceneCount } }
-        #expect(count("ncbf") == 838)
-        #expect(count("examples") == 13)
-        #expect(found.libraries.reduce(0) { $0 + $1.sceneCount } == 851)
-        let pages = Dictionary(uniqueKeysWithValues: found.libraries.flatMap { library in library.categories.map { ("\(library.id)/\($0.manifest.id)", $0.scenes.count) } })
-        #expect(pages["ncbf-brand/social"] == 5 && pages["ncbf-live/live"] == 4 && pages["ncbf-live/overlays"] == 4 && pages["ncbf-live/services"] == 6 && pages["ncbf-live/thumbnails"] == 2)
-        #expect(pages["ncbf-sermons/covers"] == 39 && pages.keys.filter { $0.hasPrefix("ncbf-sermons/series-") }.count == 39)
     }
 }
 
