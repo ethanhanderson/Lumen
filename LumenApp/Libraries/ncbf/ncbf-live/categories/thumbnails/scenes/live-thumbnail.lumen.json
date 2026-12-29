@@ -233,29 +233,42 @@
                 "children" : [
                   {
                     "children" : [
+                      {
+                        "children" : [
 
+                        ],
+                        "id" : "thumb-speaker",
+                        "props" : {
+                          "edges" : "transparent",
+                          "objectFit" : "cover",
+                          "url" : "jason-bearce-preach.png"
+                        },
+                        "type" : "ImageTexture"
+                      }
                     ],
-                    "id" : "thumb-speaker",
+                    "id" : "thumb-speaker-stock",
                     "props" : {
-                      "objectFit" : "cover",
-                      "transform" : {
-                        "offsetX" : 0.255,
-                        "offsetY" : 0.05,
-                        "scale" : 1.3
-                      },
-                      "url" : "jason-bearce-preach.png"
+                      "halation" : 0.06,
+                      "halationRadius" : 20,
+                      "stock" : "chrome64",
+                      "strength" : 0.45
                     },
-                    "type" : "ImageTexture"
+                    "type" : "FilmStock"
                   }
                 ],
-                "id" : "thumb-speaker-stock",
+                "id" : "thumb-speaker-frame",
                 "props" : {
-                  "halation" : 0.06,
-                  "halationRadius" : 20,
-                  "stock" : "chrome64",
-                  "strength" : 0.45
+                  "transform" : {
+                    "anchorX" : 0.5,
+                    "anchorY" : 1,
+                    "edges" : "transparent",
+                    "offsetX" : 0.25,
+                    "offsetY" : 0.05,
+                    "rotation" : 0,
+                    "scale" : 1
+                  }
                 },
-                "type" : "FilmStock"
+                "type" : "Group"
               },
               {
                 "children" : [
