@@ -63,8 +63,8 @@
                                   "objectFit" : "cover",
                                   "transform" : {
                                     "edges" : "mirror",
-                                    "offsetX" : 0.07,
-                                    "offsetY" : 0,
+                                    "offsetX" : 0.032,
+                                    "offsetY" : 0.075,
                                     "scale" : 1.17
                                   },
                                   "url" : "unsplash-qFuRjcGWxUI.jpg"
@@ -82,7 +82,7 @@
                               },
                               "count" : 40,
                               "dispersion" : 1,
-                              "dispersionColor" : 0.35,
+                              "dispersionColor" : 0.18,
                               "dispersionShift" : 0.4,
                               "focusCenter" : 0.6,
                               "focusEdges" : 0,
@@ -173,31 +173,40 @@
                     "children" : [
                       {
                         "children" : [
+                          {
+                            "children" : [
 
+                            ],
+                            "id" : "th-speaker-photo",
+                            "props" : {
+                              "edges" : "transparent",
+                              "objectFit" : "cover",
+                              "url" : "2026-12-27-luke-7-9-speaker.png"
+                            },
+                            "type" : "ImageTexture"
+                          }
                         ],
-                        "id" : "th-speaker-photo",
+                        "id" : "th-speaker-saturation",
                         "props" : {
-                          "edges" : "transparent",
-                          "objectFit" : "cover",
-                          "url" : "2026-12-27-luke-7-9-speaker.png"
+                          "intensity" : 1
                         },
-                        "type" : "ImageTexture"
+                        "type" : "Saturation"
                       }
                     ],
                     "id" : "th-speaker-grade",
                     "props" : {
-                      "amount" : 0.16,
+                      "amount" : 0.1,
                       "stops" : [
                         {
-                          "color" : "#10160f",
+                          "color" : "#0b1012",
                           "position" : 0
                         },
                         {
-                          "color" : "#8c7a66",
+                          "color" : "#7d837c",
                           "position" : 0.5
                         },
                         {
-                          "color" : "#fff6ea",
+                          "color" : "#f1efe6",
                           "position" : 1
                         }
                       ]
@@ -211,10 +220,10 @@
                     "anchorX" : 0.5,
                     "anchorY" : 1,
                     "edges" : "transparent",
-                    "offsetX" : 0.088,
-                    "offsetY" : 0.126,
+                    "offsetX" : 0.2324,
+                    "offsetY" : 0.1488,
                     "rotation" : 0,
-                    "scale" : 1.28
+                    "scale" : 1.36
                   }
                 },
                 "type" : "Group"
@@ -230,11 +239,11 @@
                       "anchorX" : "left",
                       "center" : {
                         "x" : 0.05,
-                        "y" : 0.24
+                        "y" : 0.25
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
+                      "fontSize" : 0.21,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -253,11 +262,11 @@
                       "anchorX" : "left",
                       "center" : {
                         "x" : 0.05,
-                        "y" : 0.425
+                        "y" : 0.415
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
+                      "fontSize" : 0.21,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
@@ -276,11 +285,11 @@
                       "anchorX" : "left",
                       "center" : {
                         "x" : 0.05,
-                        "y" : 0.61
+                        "y" : 0.58
                       },
                       "color" : "#FFF6E8",
                       "fontFamily" : "Archivo",
-                      "fontSize" : 0.24,
+                      "fontSize" : 0.21,
                       "fontWeight" : 900,
                       "fontWidth" : 62,
                       "letterSpacing" : -0.02,
